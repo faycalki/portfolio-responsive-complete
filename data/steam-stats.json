@@ -1,26 +1,26 @@
 {
   "floris": {
     "subs": 119387,
-    "lifetimeSubs": 247156,
-    "views": 655082,
-    "favs": 6541,
+    "lifetimeSubs": 247165,
+    "views": 655110,
+    "favs": 6542,
     "stars": 5,
-    "numRatings": 2972
+    "numRatings": 3001
   },
   "medieval": {
-    "subs": 96603,
-    "lifetimeSubs": 216140,
-    "views": 534144,
+    "subs": 96598,
+    "lifetimeSubs": 216145,
+    "views": 534154,
     "favs": 7399,
     "stars": 5,
-    "numRatings": 3181
+    "numRatings": 3200
   },
   "tainted": {
-    "subs": 31253,
-    "lifetimeSubs": 85317,
-    "views": 228562,
+    "subs": 31258,
+    "lifetimeSubs": 85322,
+    "views": 228571,
     "favs": 3415,
     "stars": 5,
-    "numRatings": 1103
+    "numRatings": 1110
   }
 }
