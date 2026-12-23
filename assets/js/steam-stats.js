@@ -45,6 +45,14 @@
         });
         renderBars(data);
         renderHeroStrip(data);
+        renderFlorisText(data);
+    }
+
+    // Keeps the count inside the Floris Evolved description in step with the live data
+    function renderFlorisText(data) {
+        const el = document.getElementById('floris-active-subs');
+        const subs = (data.floris || FALLBACK.floris).subs;
+        if (el && subs >= 1000) el.textContent = (Math.floor(subs / 1000) * 1000).toLocaleString('en-US') + '+';
     }
 
     function renderBars(data) {
@@ -95,11 +103,6 @@ function fillBar(id, value, visualMax) {
             if (lifetimeEl) lifetimeEl.textContent = formatCompact(totalLifetime);
             if (currentSubsEl) currentSubsEl.textContent = formatCompact(totalCurrentSubs);
             if (projectsEl) projectsEl.textContent = totalProjects.toString();
-
-            fillRing('ring-views', totalViews, 1500000);
-            fillRing('ring-installs', totalLifetime, 600000);
-            fillRing('ring-subs', totalCurrentSubs, 300000);
-            fillRing('ring-projects', totalProjects, 5);
         } catch (err) {
             console.warn("renderHeroStrip failed:", err);
         }
