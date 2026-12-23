@@ -101,17 +101,8 @@
         const open = new Map(repos.map(repo => [repo.name.toLowerCase(), repo]));
         withRepo().forEach(row => {
             const repo = open.get(row.dataset.repo.toLowerCase());
-            const privateTag = [...row.querySelectorAll('.tag')].find(tag => tag.textContent === 'Private until graded');
-            if (!repo && !privateTag) {
-                row.remove();
-                return;
-            }
-            if (repo && privateTag) {
-                const title = row.querySelector('h2');
-                title.replaceChildren(repoLink(repo, title.textContent));
-                privateTag.remove();
-            }
-            if (repo && repo.archived) addTag(row, 'Archived');
+            if (!repo) row.remove();
+            else if (repo.archived) addTag(row, 'Archived');
         });
 
         const listed = new Set([...SKIP, ...withRepo().map(row => row.dataset.repo.toLowerCase())]);

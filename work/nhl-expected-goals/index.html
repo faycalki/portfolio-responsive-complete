@@ -59,7 +59,6 @@
             <li><a href="https://github.com/faycalki/IFT-6758/blob/main/Blog%20Post%20Template/_posts/2026-10-19-milestone-1.md">Write-up: data and visualizations</a></li>
             <li><a href="https://github.com/faycalki/IFT-6758/blob/main/Blog%20Post%20Template/_posts/2026-11-27-milestone-2.md">Write-up: features and models</a></li>
         </ul>
-        <p>These three links stay private while the course is being graded. The results they support are on this page.</p>
 
         <h2 id="contribution">Who built what</h2>
         <ul class="key">
@@ -75,7 +74,15 @@
             <li class="mine"><b>Prediction API and Python client</b>Flask, loads models from the registry<span class="visually-hidden"> (built by me)</span></li>
             <li><b>Live game web app and deployment</b>Teammates. Streamlit, Docker, Google Cloud Run</li>
         </ol>
-        <p>I also set up the team’s repository and its blog from the course templates, took playoff games out of the training data, and reviewed a teammate’s download code before we merged it.</p>
+        <p>I also set up the team’s repository and its blog from the course templates, took playoff games out of the training data, and <a href="https://github.com/faycalki/IFT-6758/pull/16#issuecomment-6245749449">reviewed a teammate’s download code</a> before we merged it.</p>
+        <h3>My code</h3>
+        <ul class="links">
+            <li><a href="https://github.com/faycalki/IFT-6758/blob/7edbeefcaf30bcca6aeac2333c052141fb41851f/ift6758/visualizations/simple_visualizations.py">Shot charts</a></li>
+            <li><a href="https://github.com/faycalki/IFT-6758/blob/7edbeefcaf30bcca6aeac2333c052141fb41851f/ift6758/features/feature_engineering.py">Features</a></li>
+            <li><a href="https://github.com/faycalki/IFT-6758/blob/7edbeefcaf30bcca6aeac2333c052141fb41851f/ift6758/models/baselines.py">Baseline models</a></li>
+            <li><a href="https://github.com/faycalki/IFT-6758/blob/7edbeefcaf30bcca6aeac2333c052141fb41851f/serving/app.py">Prediction API</a></li>
+            <li><a href="https://github.com/faycalki/IFT-6758/blob/7edbeefcaf30bcca6aeac2333c052141fb41851f/ift6758/serving_client.py">Python client</a></li>
+        </ul>
 
         <h2 id="results">Results on a held-out season</h2>
         <p>The 2023-24 season was set aside at the start and not touched until the models were chosen. My two-feature baseline reached 0.714 ROC AUC. The team’s best model, which uses many more features, reached 0.767.</p>
