@@ -15,7 +15,7 @@ export function scanner(c, { full = false } = {}) {
   const [x, y] = [600, 450];
   const phrase = calculatePosition([x - 100, y - 130, x + 100, y + 130], W, H);
   const caption = 'Simulation of the position rule, with a sample box. No camera, no detector, no sound.';
-  c.figures?.push({ id: 'simulation', caption: `Move a detection box and read the phrase the scanner would say. ${caption}`, alt: '' });
+  c.figures?.push({ id: 'simulation', caption: `Move a detection box and read the phrase the position rule gives. ${caption}`, alt: '' });
   const sentence = `1 chair located ${phrase}.`;
   const nine = [];
   for (const cy of [150, 450, 750]) {
@@ -41,7 +41,7 @@ export function scanner(c, { full = false } = {}) {
     <div class="buttons"><button type="button" data-bounds aria-pressed="false">Show boundaries</button> <button type="button" data-reset>Reset</button></div>
   </div>
   <p class="working" data-working hidden></p>
-  <figcaption>${esc(caption)}${full ? '' : ` It gives a direction, not a distance: <a href="${c.u('projects/room-scanner/#distance')}">see why</a>.`}</figcaption>
+  <figcaption>${esc(caption)}${full ? '' : ` It gives a direction, not a distance: <a href="${c.u('projects/room-scanner/#distance')}">see why</a>. The published program does not pass the detector’s box to this rule yet: <a href="${c.u('projects/room-scanner/#fault')}">what is missing</a>.`}</figcaption>
   ${full ? `<details class="static"><summary>All nine phrases</summary>
   <div class="table-wrap"><table><thead><tr><th scope="col">Centre of the box</th><th scope="col">Phrase</th></tr></thead><tbody>
   ${nine.map((p, i) => `<tr><th scope="row">${['Top', 'Middle', 'Bottom'][Math.floor(i / 3)]} ${['left', 'middle', 'right'][i % 3]}</th><td>${esc(p)}</td></tr>`).join('')}

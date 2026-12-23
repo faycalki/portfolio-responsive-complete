@@ -14,10 +14,12 @@ import importlib.util
 import io
 import itertools
 import json
+import os
 import pathlib
 import random
 import subprocess
 import tempfile
+from types import SimpleNamespace
 
 import numpy as np
 
@@ -52,11 +54,12 @@ def load_module(path):
     return module
 
 
-def load_function(path, name):
+def load_function(path, name, scope=None):
     """Load one function, without importing a module that needs a Raspberry Pi."""
     tree = ast.parse(path.read_text())
     node = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == name)
-    scope = {}
+    node.decorator_list = []
+    scope = {} if scope is None else scope
     exec(compile(ast.Module([node], []), str(path), "exec"), scope)
     return scope[name], (node.lineno, node.end_lineno)
 
@@ -80,6 +83,46 @@ def scanner(root):
     assert small == large
     return {"width": width, "height": height, "lines": lines, "cases": cases,
             "same_centre_other_size": {"small": small, "large": large}}
+
+
+def wiring(root):
+    """What the published program says when its two halves talk to each other.
+
+    Runs the original detect_objects, get_best_model and get_detections (detector.py) and
+    the original process_image (main.py). Only the neural network, the web request, the
+    translation and the speaker are replaced.
+    """
+    detector, main_py = (root / "room-scanner-rpi/src" / f for f in ("detector.py", "main.py"))
+    width, height, box = 1200, 900, [900.0, 640.0, 1100.0, 880.0]   # a chair, bottom right
+
+    found = SimpleNamespace(cls=0, conf=0.9, xyxy=np.array([box]))
+    result = SimpleNamespace(boxes=[found], names={0: "chair"}, plot=lambda: np.zeros((1, 1, 3), np.uint8))
+    server = {
+        "models": {"n": lambda path: [result]}, "model_sizes": ["n"], "np": np, "os": os,
+        "Image": SimpleNamespace(fromarray=lambda a: a), "DEFAULT_MINIMUM_INFERENCE": 0.9,
+        "translate_name": lambda name, **_: name, "secure_filename": lambda name: name,
+        "jsonify": lambda data: data, "app": SimpleNamespace(config={"UPLOAD_FOLDER": "."}),
+    }
+    for name in ("detect_objects", "get_best_model", "get_detections"):
+        load_function(detector, name, server)
+
+    spoken = []
+
+    def post(url, files, data):
+        server["request"] = SimpleNamespace(files={"file": SimpleNamespace(filename="current.png")}, form=data)
+        reply = server["get_detections"]()
+        return SimpleNamespace(status_code=200, json=lambda: reply)
+
+    client = {"requests": SimpleNamespace(post=post, RequestException=OSError),
+              "synthesize_audio": lambda text, language: spoken.append(text)}
+    for name in ("calculate_position", "process_image"):
+        load_function(main_py, name, client)
+    with contextlib.redirect_stdout(io.StringIO()):
+        client["process_image"](str(main_py), "en")   # any file will do as the picture
+        sent = server["get_detections"]()
+    return {"box": box, "width": width, "height": height,
+            "sent": sorted(sent) + sorted(sent["detections"][0]),
+            "spoken": spoken[0], "rule": client["calculate_position"](box, width, height)}
 
 
 def backlog(root):
@@ -160,12 +203,13 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         root = args.repos or pathlib.Path(tmp)
         checkout(root)
-        results = {"scanner": scanner(root), "backlog": backlog(root), "fermat": fermat(root),
+        results = {"scanner": {**scanner(root), "program": wiring(root)}, "backlog": backlog(root), "fermat": fermat(root),
                    "degree": degree()}
     OUT.mkdir(parents=True, exist_ok=True)
     for name, data in results.items():
         (OUT / f"{name}.json").write_text(json.dumps(data, indent=1) + "\n")
     print("scanner:", len(results["scanner"]["cases"]), "boxes, lines", results["scanner"]["lines"])
+    print("program:", results["scanner"]["program"]["spoken"], "| rule:", results["scanner"]["program"]["rule"])
     print("backlog:", {k: round(v["posterior"], 6) for k, v in results["backlog"]["observations"].items()})
     print("fermat: ", len(results["fermat"]["coprime"]), "coprime bases,",
           results["fermat"]["fermat_pass"], "pass Fermat,",

@@ -24,3 +24,13 @@ test('a centre on a boundary belongs to the middle, and one pixel past it does n
 test('the size of the box does not change the phrase', () => {
   assert.equal(calculatePosition([590, 440, 610, 460], 1200, 900), calculatePosition([100, 50, 1100, 850], 1200, 900));
 });
+
+test('the page describes the fault that the original program shows when it runs', () => {
+  const { spoken, rule, sent } = python.program;
+  const page = fs.readFileSync(new URL('../../projects/room-scanner/index.html', import.meta.url), 'utf8');
+  assert.ok(!sent.includes('bounding_box') && !sent.includes('image_width'));
+  assert.match(spoken, /to the left of the camera and towards the top of the view/);
+  assert.notEqual(rule, 'to the left of the camera and towards the top of the view');
+  assert.ok(page.includes(rule));
+  assert.match(page, /id="fault"/);
+});

@@ -35,6 +35,7 @@ export const GH = 'https://github.com/faycalki';
 // Every code link points at one commit, so line numbers stay correct.
 export const pinned = {
   scanner: `${GH}/room-scanner-rpi/blob/51a64e2eb11bd7684d90d8184da71356b162f0e3/src/main.py`,
+  detector: `${GH}/room-scanner-rpi/blob/51a64e2eb11bd7684d90d8184da71356b162f0e3/src/detector.py`,
   bayes: `${GH}/VariableEliminationAlgorithm/blob/3836e3df810ca1264bdab182e776b933db747682/src/BayesNetBackend.py`,
   docsearch: `${GH}/Document-Search-and-Management-System/blob/8db8c7c065b700d5c86ef0e2002c6c698d540cf6/src/main/java/com/github/comp4721f25/teamprojectgroup3`,
   regression: `${GH}/MultivariateRegression/blob/2a772d755d45285861db8dfd3e4048b4717d4e4f`,

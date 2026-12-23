@@ -42,8 +42,8 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
   <div class="hero__text">
     <h1>Faycal Kilali</h1>
     <p class="hero__role">Machine learning engineering<br><span>M.Sc. student in Computer Science, Université de Montréal</span></p>
-    <p class="hero__say">I led software development for a Raspberry Pi scanner that describes objects aloud. My code turns each detection box into a phrase telling the listener where the object appears.</p>
-    <p class="actions"><a class="button button--first" href="projects/room-scanner/">See the scanner work</a> <a class="button" href="docs/faycal_kilali_resume_2pager.pdf">View résumé</a> <a class="button" href="#contact">Contact</a></p>
+    <p class="hero__say">I led software development for a Raspberry Pi scanner that describes objects aloud. I wrote the rule that turns a detection box into a phrase telling the listener where the object appears.</p>
+    <p class="actions"><a class="button button--first" href="projects/room-scanner/">See the scanner project</a> <a class="button" href="docs/faycal_kilali_resume_2pager.pdf">View résumé</a> <a class="button" href="#contact">Contact</a></p>
     <p class="hero__links"><span class="mail"><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a> <button type="button" class="copy js-only" data-copy="root@faycalkilali.com">Copy</button></span> <a href="https://github.com/faycalki">GitHub</a> <a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></p>
   </div>
   <figure class="scanner" id="simulation" data-scanner>
@@ -67,7 +67,7 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
     <div class="buttons"><button type="button" data-bounds aria-pressed="false">Show boundaries</button> <button type="button" data-reset>Reset</button></div>
   </div>
   <p class="working" data-working hidden></p>
-  <figcaption>Simulation of the position rule, with a sample box. No camera, no detector, no sound. It gives a direction, not a distance: <a href="projects/room-scanner/#distance">see why</a>.</figcaption>
+  <figcaption>Simulation of the position rule, with a sample box. No camera, no detector, no sound. It gives a direction, not a distance: <a href="projects/room-scanner/#distance">see why</a>. The published program does not pass the detector’s box to this rule yet: <a href="projects/room-scanner/#fault">what is missing</a>.</figcaption>
   
 </figure>
 </section>
@@ -118,7 +118,7 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
   <article class="row row--first">
     <div class="row__text">
       <h3><a href="projects/room-scanner/">A detection box becomes a phrase that says where the object is</a></h3>
-      <p>Naming the objects in a room does not tell a blind person where they are. I wrote the code that turns each detection box into a phrase such as “in front of the camera and at the center of the view”.</p>
+      <p>Naming the objects in a room does not tell a blind person where they are. I wrote the rule that turns a detection box into a phrase such as “in front of the camera and at the center of the view”.</p>
       <p class="row__role">Raspberry Pi room scanner. Lead developer. Python, YOLOv10, Flask, Raspberry Pi.</p>
       <p><a class="go" href="https://github.com/faycalki/room-scanner-rpi/blob/51a64e2eb11bd7684d90d8184da71356b162f0e3/src/main.py#L10-L36">Inspect the position code</a></p>
     </div>

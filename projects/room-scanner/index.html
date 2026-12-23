@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A detection box becomes a phrase that says where the object is | Faycal Kilali</title>
-<meta name="description" content="Naming the objects in a room does not tell a blind person where they are. I wrote the code that turns each detection box into a phrase such as “in front of the camera and at the center of the view”.">
+<meta name="description" content="Naming the objects in a room does not tell a blind person where they are. I wrote the rule that turns a detection box into a phrase such as “in front of the camera and at the center of the view”.">
 <meta name="author" content="Faycal Kilali">
 <link rel="canonical" href="https://www.faycalkilali.com/projects/room-scanner/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Faycal Kilali">
 <meta property="og:title" content="A detection box becomes a phrase that says where the object is | Faycal Kilali">
-<meta property="og:description" content="Naming the objects in a room does not tell a blind person where they are. I wrote the code that turns each detection box into a phrase such as “in front of the camera and at the center of the view”.">
+<meta property="og:description" content="Naming the objects in a room does not tell a blind person where they are. I wrote the rule that turns a detection box into a phrase such as “in front of the camera and at the center of the view”.">
 <meta property="og:url" content="https://www.faycalkilali.com/projects/room-scanner/">
 <meta property="og:image" content="https://www.faycalkilali.com/assets/og/room-scanner.jpg">
 <meta property="og:image:width" content="1200">
@@ -39,12 +39,12 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
   <p class="crumbs"><a href="../../projects/">All projects</a></p>
   <header class="lede">
     <h1>A detection box becomes a phrase that says where the object is</h1>
-    <p class="answer">Naming the objects in a room does not tell a blind person where they are. I wrote the code that turns each detection box into a phrase such as “in front of the camera and at the center of the view”.</p>
+    <p class="answer">Naming the objects in a room does not tell a blind person where they are. I wrote the rule that turns a detection box into a phrase such as “in front of the camera and at the center of the view”.</p>
   </header>
   <aside class="meta" aria-label="About the project">
     <dl><div><dt>My role</dt><dd>Lead developer</dd></div><div><dt>People</dt><dd>Ryan Budd contributed to the software. Ryan Budd and Yuezun Shan worked on the hardware design with me.</dd></div><div><dt>Year</dt><dd>2024</dd></div><div><dt>Tools</dt><dd>Python, YOLOv10, Flask, Raspberry Pi, GPIO</dd></div></dl>
     <h2>Code and links</h2>
-    <ul class="plain"><li><a href="https://github.com/faycalki/room-scanner-rpi/blob/51a64e2eb11bd7684d90d8184da71356b162f0e3/src/main.py#L10-L36">Position function, lines 10 to 36</a></li><li><a href="https://github.com/faycalki/room-scanner-rpi/blob/51a64e2eb11bd7684d90d8184da71356b162f0e3/src/main.py#L38-L90">Spoken summary, lines 38 to 90</a></li><li><a href="https://github.com/faycalki/room-scanner-rpi">Repository</a></li></ul>
+    <ul class="plain"><li><a href="https://github.com/faycalki/room-scanner-rpi/blob/51a64e2eb11bd7684d90d8184da71356b162f0e3/src/main.py#L10-L36">Position function, lines 10 to 36</a></li><li><a href="https://github.com/faycalki/room-scanner-rpi/blob/51a64e2eb11bd7684d90d8184da71356b162f0e3/src/main.py#L38-L90">Spoken summary, lines 38 to 90</a></li><li><a href="https://github.com/faycalki/room-scanner-rpi/blob/51a64e2eb11bd7684d90d8184da71356b162f0e3/src/detector.py#L169-L174">What the detector sends, lines 169 to 174</a></li><li><a href="https://github.com/faycalki/room-scanner-rpi">Repository</a></li></ul>
     
     
     
@@ -79,8 +79,12 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
   </tbody></table></div></details>
 </figure>
 
+      <h2 id="fault">What the published program still gets wrong</h2>
+      <p>The rule is right, but the real box never reaches it. The detector sends each box under the name <code>box</code> and leaves out the size of the picture. The main program <a href="https://github.com/faycalki/room-scanner-rpi/blob/51a64e2eb11bd7684d90d8184da71356b162f0e3/src/main.py#L59-L65">looks for</a> <code>bounding_box</code>, <code>image_width</code> and <code>image_height</code>, finds none of them, and falls back to zeros.</p>
+      <p>So the device names each object and then always says “to the left of the camera and towards the top of the view”. For a chair at the bottom right, the rule gives “to the right of the camera and towards the bottom of the view”. The check below runs both original files together and records the two sentences. The repair is to use one name for the box, unpack it, and send the picture size with it.</p>
+
       <h2 id="how">How the phrase is chosen</h2>
-      <p>The detector returns a box as four numbers. My function takes the centre of the box, compares it with the lines one third and two thirds of the way across the picture, and does the same from top to bottom. That gives nine possible phrases.</p>
+      <p>A detection box is four numbers. My function takes the centre of the box, compares it with the lines one third and two thirds of the way across the picture, and does the same from top to bottom. That gives nine possible phrases.</p>
       <figure class="code">
   <pre><code>x_center = (bbox[0] + bbox[2]) / 2
 
@@ -104,10 +108,10 @@ horizontal = (
       </dl>
 
       <h2 id="mine">What I wrote and what I integrated</h2>
-      <p>YOLOv10 is a pretrained model by its authors at Tsinghua University. I did not train it. I integrated its smallest version with a minimum confidence of 0.25, and wrote the camera and button handling, the request to the detector, the position phrases and the spoken summary.</p>
+      <p>YOLOv10 is a pretrained model by its authors at Tsinghua University. I did not train it. I integrated it so that the scanner starts with the smallest version and moves to a larger one only when a detection falls below a confidence of 0.25. I also wrote the camera and button handling, the request to the detector, the position phrases and the spoken summary.</p>
       <p>The repository has no accuracy measurements for the finished device. The next useful test would be a set of labelled room photos, with the phrase and the detected object scored separately.</p>
       <h2 id="reproduce">Run it yourself</h2>
-<p>Downloads the original function, runs it on every boundary case and compares the results with this page. Run it from a copy of <a href="https://github.com/faycalki/portfolio-responsive-complete">this site’s repository</a>.</p>
+<p>Downloads the original code, runs the rule on every boundary case, runs the detector’s reply through the main program, and records the results this page must match. Run it from a copy of <a href="https://github.com/faycalki/portfolio-responsive-complete">this site’s repository</a>.</p>
 <div class="command"><pre><code>python3 site/checks/verify_python.py</code></pre><button type="button" class="copy js-only" data-copy="python3 site/checks/verify_python.py">Copy</button></div>
   
   <h2 id="overview">Overview</h2>

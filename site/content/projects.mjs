@@ -28,11 +28,12 @@ export const projects = [
     tools: ['Python', 'YOLOv10', 'Flask', 'Raspberry Pi', 'GPIO'],
     topics: ['computer vision', 'embedded systems', 'accessibility', 'text to speech'],
     repo: 'room-scanner-rpi',
-    summary: 'Naming the objects in a room does not tell a blind person where they are. I wrote the code that turns each detection box into a phrase such as “in front of the camera and at the center of the view”.',
+    summary: 'Naming the objects in a room does not tell a blind person where they are. I wrote the rule that turns a detection box into a phrase such as “in front of the camera and at the center of the view”.',
     action: { label: 'Inspect the position code', href: `${pinned.scanner}#L10-L36` },
     links: [
       { label: 'Position function, lines 10 to 36', href: `${pinned.scanner}#L10-L36` },
       { label: 'Spoken summary, lines 38 to 90', href: `${pinned.scanner}#L38-L90` },
+      { label: 'What the detector sends, lines 169 to 174', href: `${pinned.detector}#L169-L174` },
       { label: 'Repository', href: `${GH}/room-scanner-rpi` },
     ],
     keywords: ['bounding box', 'position', 'thirds', 'spoken', 'voice', 'blind', 'distance', 'speech', 'sound', 'object location'],
@@ -40,8 +41,12 @@ export const projects = [
     body: (c) => `
       ${c.scanner({ full: true })}
 
+      <h2 id="fault">What the published program still gets wrong</h2>
+      <p>The rule is right, but the real box never reaches it. The detector sends each box under the name <code>box</code> and leaves out the size of the picture. The main program <a href="${pinned.scanner}#L59-L65">looks for</a> <code>bounding_box</code>, <code>image_width</code> and <code>image_height</code>, finds none of them, and falls back to zeros.</p>
+      <p>So the device names each object and then always says “to the left of the camera and towards the top of the view”. For a chair at the bottom right, the rule gives “${c.verified.scanner.program.rule}”. The check below runs both original files together and records the two sentences. The repair is to use one name for the box, unpack it, and send the picture size with it.</p>
+
       <h2 id="how">How the phrase is chosen</h2>
-      <p>The detector returns a box as four numbers. My function takes the centre of the box, compares it with the lines one third and two thirds of the way across the picture, and does the same from top to bottom. That gives nine possible phrases.</p>
+      <p>A detection box is four numbers. My function takes the centre of the box, compares it with the lines one third and two thirds of the way across the picture, and does the same from top to bottom. That gives nine possible phrases.</p>
       ${code({
         caption: 'The horizontal half of calculate_position. The vertical half works the same way.',
         href: `${pinned.scanner}#L18-L26`,
@@ -66,9 +71,9 @@ horizontal = (
       </dl>
 
       <h2 id="mine">What I wrote and what I integrated</h2>
-      <p>YOLOv10 is a pretrained model by its authors at Tsinghua University. I did not train it. I integrated its smallest version with a minimum confidence of 0.25, and wrote the camera and button handling, the request to the detector, the position phrases and the spoken summary.</p>
+      <p>YOLOv10 is a pretrained model by its authors at Tsinghua University. I did not train it. I integrated it so that the scanner starts with the smallest version and moves to a larger one only when a detection falls below a confidence of 0.25. I also wrote the camera and button handling, the request to the detector, the position phrases and the spoken summary.</p>
       <p>The repository has no accuracy measurements for the finished device. The next useful test would be a set of labelled room photos, with the phrase and the detected object scored separately.</p>
-      ${c.reproduce('python3 site/checks/verify_python.py', 'Downloads the original function, runs it on every boundary case and compares the results with this page.')}`,
+      ${c.reproduce('python3 site/checks/verify_python.py', 'Downloads the original code, runs the rule on every boundary case, runs the detector’s reply through the main program, and records the results this page must match.')}`,
   },
 
   {
@@ -337,7 +342,7 @@ java -cp "bin:lib/*" com.github.comp4721f25.teamprojectgroup3.ApplicationControl
     area: 'ml', year: '2024', role: 'Developer, supported by a $4,000 TD Ignite Grant',
     tools: ['Python', 'YOLOv10', 'Flask', 'Streamlit', 'Tkinter'], topics: ['computer vision', 'education', 'translation'],
     repo: 'object-detection-educator',
-    existing: 'Grant-funded entrepreneurial venture supported by Mount Allison University. Implemented YOLOv10 object detection with a Flask backend, Streamlit web interface, and Tkinter GUI, supporting 243 languages. Built image/video detection workflows and a multilingual educational game using translated object names.',
+    existing: 'Grant-funded entrepreneurial venture supported by Mount Allison University. Implemented YOLOv10 object detection with a Flask backend, Streamlit web interface, and Tkinter GUI. Built image/video detection workflows and a multilingual educational game using translated object names.',
     image: { src: 'assets/img/projects/object-detection-demo.jpg', alt: 'Annotated detections from the tool: a cell phone and two laptops, each with a confidence score', caption: 'Detections from the tool, each with a confidence score' },
     keywords: ['language learning', 'web app', 'API', 'video'],
   },

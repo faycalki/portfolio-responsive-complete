@@ -258,7 +258,7 @@ test('keyboard: the skip link comes first, focus is visible, and the theme is re
   await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'content');
   await page.keyboard.press('Tab');
-  assert.equal(await focused(page), 'See the scanner work');
+  assert.equal(await focused(page), 'See the scanner project');
   assert.notEqual(await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle), 'none');
   await page.getByRole('button', { name: 'Dark' }).click();
   await page.goto(`${site.url}math/`);

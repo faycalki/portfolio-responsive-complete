@@ -1063,5 +1063,25 @@
  "same_centre_other_size": {
   "small": "in front of the camera and at the center of the view",
   "large": "in front of the camera and at the center of the view"
+ },
+ "program": {
+  "box": [
+   900.0,
+   640.0,
+   1100.0,
+   880.0
+  ],
+  "width": 1200,
+  "height": 900,
+  "sent": [
+   "detections",
+   "model_size",
+   "box",
+   "confidence",
+   "name",
+   "translated_name"
+  ],
+  "spoken": "Summary of inferences: 1 chair located to the left of the camera and towards the top of the view. ",
+  "rule": "to the right of the camera and towards the bottom of the view"
  }
 }

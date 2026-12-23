@@ -35,8 +35,8 @@ export function home(c, { projects, proofs, stats }) {
   <div class="hero__text">
     <h1>${site.name}</h1>
     <p class="hero__role">${site.role}<br><span>${site.degree}</span></p>
-    <p class="hero__say">I led software development for a Raspberry Pi scanner that describes objects aloud. My code turns each detection box into a phrase telling the listener where the object appears.</p>
-    <p class="actions"><a class="button button--first" href="${c.u('projects/room-scanner/')}">See the scanner work</a> <a class="button" href="${c.u(resume.file)}">View résumé</a> <a class="button" href="#contact">Contact</a></p>
+    <p class="hero__say">I led software development for a Raspberry Pi scanner that describes objects aloud. I wrote the rule that turns a detection box into a phrase telling the listener where the object appears.</p>
+    <p class="actions"><a class="button button--first" href="${c.u('projects/room-scanner/')}">See the scanner project</a> <a class="button" href="${c.u(resume.file)}">View résumé</a> <a class="button" href="#contact">Contact</a></p>
     <p class="hero__links">${mail} <a href="${site.github}">GitHub</a> <a href="${site.linkedin}">LinkedIn</a></p>
   </div>
   ${scanner(c)}
