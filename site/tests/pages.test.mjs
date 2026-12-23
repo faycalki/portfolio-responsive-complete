@@ -70,6 +70,19 @@ test('the menu and the footer are the same on the math pages and on the pages wr
   }
 });
 
+test('every page loads the same version of each style sheet and script', () => {
+  const versions = new Map();
+  for (const u of [...urls, ...written]) {
+    for (const [, name, v] of read(`${u}index.html`).matchAll(/(?:href|src)="[^"]*\/([\w-]+\.(?:css|js))(\?v=\d+)?"/g)) {
+      if (name === 'katex.css') continue; // changes only with KaTeX itself
+      assert.ok(v, `${u}: ${name} has no version`);
+      assert.equal(v, versions.get(name) ?? v, `${u}: ${name}`);
+      versions.set(name, v);
+    }
+  }
+  assert.ok(versions.size > 5);
+});
+
 test('the math pages are in the menu and not on the home page', () => {
   assert.deepEqual(all(/href="(math\/[^"]*)"/g, read('index.html')), ['math/']);
 });
