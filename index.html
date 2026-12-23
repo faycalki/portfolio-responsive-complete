@@ -19,6 +19,15 @@ Natural Language Processing, Computer Vision, Data Scientist, Yoshua Bengio, Gil
     <meta property="og:image" content="https://www.faycalkilali.com/assets/img/about.jpg">
     <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <!-- Sets the theme before the page is drawn, so that it does not flash the wrong colours -->
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (err) { /* storage is blocked */ }
+            var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        })();
+    </script>
     <link rel="stylesheet" href="assets/css/styles.css">
 
     <!-- =====BOX ICONS===== -->
@@ -48,6 +57,10 @@ Natural Language Processing, Computer Vision, Data Scientist, Yoshua Bengio, Gil
                     <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
                 </ul>
             </div>
+
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
+                <i class='bx bx-moon'></i>
+            </button>
 
             <div class="nav__toggle" id="nav-toggle" role="button" tabindex="0" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false">
                 <i class='bx bx-menu'></i>
@@ -1237,7 +1250,7 @@ optimization, graph &amp; geometric deep learning, and AI applications in scienc
                 <!-- EAHI (existing) -->
                 <div class="project-item">
                     <div class="project-image">
-                        <img loading="lazy" src="assets/img/EAHI.png" alt="EAHI" class="project-img--contain">
+                        <img loading="lazy" src="assets/img/EAHI.png" alt="EAHI" class="project-img--contain" style="background:#fff">
                         <div class="project-overlay">
                             <h3 class="project-title">Expanded Avatar Hand Interactions (EAHI)</h3>
                             <p class="project-description">EAHI is a framework established by Faycal Kilali with the goal of expanding the functionality of avatars within Virtual Reality software.</p>
