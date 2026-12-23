@@ -1,0 +1,26 @@
+%% title: If (ab)² = a²b² for all a and b, then the group is commutative
+%% question: How little do you need to know to conclude that ab = ba?
+%% answer: One rule about squares is enough. If (ab)² = a²b² for every a and b, cancel one letter from each end and ab = ba is left.
+%% kind: proof
+%% claim: My proof of a known result
+%% topics: abstract algebra
+%% techniques: cancellation law, inverses
+%% exercise: Chapter 25, Exercise 3(a)
+%% keywords: abelian group, commutative, group axioms, squares, identity element
+%% statement
+Let \(G\) be a group in which \((ab)^2 = a^2 b^2\) for all \(a\) and \(b\). Then \(ab = ba\) for all \(a\) and \(b\).
+%% step: Write the rule out and cancel from both ends | decisive
+    We are given that \( (a \ast b) \ast (a \ast b) = a \ast a \ast b \ast b\). Since G is a group, then the inverse element exists for every element in G. Hence using the axioms \begin{align*}
+        a^{-1} \ast a \ast a \ast b \ast b &= a^{-1} \ast (a \ast b) \ast (a \ast b)  = (a^{-1} \ast a) \ast b \ast (a \ast b)\\
+        e \ast a \ast b \ast b &= e \ast b \ast (a \ast b)\\
+        a \ast b \ast b &= b \ast (a \ast b)\\
+        a \ast b \ast b \ast b^{-1} &= b \ast (a \ast b) \ast b^{-1} = b \ast a \ast (b \ast b^{-1})\\
+        a \ast b \ast e &= b \ast a \ast e\\
+        a \ast b &= b \ast a
+    \end{align*}
+%% note
+Both sides start with \(a\) and end with \(b\). Multiplying by \(a^{-1}\) on the left and by \(b^{-1}\) on the right removes them. What stays is \(ab\) on one side and \(ba\) on the other.
+%% define: Group
+A set with one operation \(\ast\) that is associative, has an identity \(e\), and gives every element an inverse. The order of the letters may matter: \(a \ast b\) need not equal \(b \ast a\).
+%% define: Abelian
+A group is abelian when \(a \ast b = b \ast a\) for all its elements.

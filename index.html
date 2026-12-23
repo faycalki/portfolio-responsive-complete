@@ -32,6 +32,8 @@
     <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/styles.css">
     <script src="assets/js/main.js" defer></script>
+    <script>document.documentElement.classList.add('js')</script>
+    <script type="module" src="assets/js/shot.js"></script>
     <script src="assets/js/steam-stats.js" defer></script>
     <!-- Facts from this page in the format search engines read. Update them when the page changes -->
     <script type="application/ld+json">
@@ -189,6 +191,7 @@
             <a href="#work">Work</a>
             <a href="#experience">Experience</a>
             <a href="projects/">All projects</a>
+            <a href="math/">Math</a>
             <a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé</a>
             <a href="#contact">Contact</a>
             <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
@@ -206,7 +209,7 @@
                     <li><b>B.Sc. (Honours) Computer Science and Mathematics</b>Mount Allison University, 2022&nbsp;–&nbsp;2026</li>
                 </ul>
                 <p class="hero__role">Seeking AI/ML and data science roles<br>Montréal, Canada</p>
-                <p class="hero__lead">I made the shot charts, features, baseline models and prediction API for a team project that estimates how likely an NHL shot is to become a goal. On a season the models had never seen, my best baseline ranked a random goal above a random saved shot 71% of the time.</p>
+                <p class="hero__lead">I made the shot charts, features, baseline models and prediction API for a team project that estimates how likely an NHL shot is to become a goal.</p>
                 <div class="actions">
                     <a class="button" href="work/nhl-expected-goals/">Read the NHL case study</a>
                     <a class="button button--plain" href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a>
@@ -217,12 +220,40 @@
                     <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
                 </ul>
             </div>
-            <figure class="panel">
-                <h2>Where the shot was taken does most of the work</h2>
+            <figure class="panel rink" data-shot>
+                <h2>Move the puck to see the chance of a goal</h2>
+                <svg class="rink__ice" viewBox="0 0 850 640" role="img" aria-label="The attacking end of a hockey rink seen from above. A line joins the puck to the net.">
+                    <g class="rink__lines">
+                        <path d="M0 640V280A280 280 0 0 1 280 2H570A280 280 0 0 1 850 280V640"/>
+                        <path d="M57 110H793M365 110A60 60 0 0 0 485 110M395 110V77H455V110"/>
+                        <circle cx="205" cy="310" r="150"/><circle cx="645" cy="310" r="150"/>
+                        <circle class="rink__dot" cx="205" cy="310" r="9"/><circle class="rink__dot" cx="645" cy="310" r="9"/>
+                        <path class="rink__middle" d="M425 110V640"/>
+                    </g>
+                    <path class="rink__aim" d="M425 110L525 300" data-line/>
+                    <g class="rink__puck" data-puck transform="translate(525 300)"><circle class="rink__grab" r="66"/><circle r="26"/></g>
+                </svg>
+                <p class="rink__out"><output aria-live="polite"><b data-chance>13%</b> <span>chance of a goal <span class="rink__where" data-where>21 ft from the net, 28° from straight on</span></span></output></p>
+                <div class="rink__controls js-only">
+                    <label>Side to side <input type="range" min="-36" max="36" step="1" value="10" data-side></label>
+                    <label>Out from the goal line <input type="range" min="1" max="50" step="1" value="19" data-out></label>
+                    <p><button type="button" data-formula aria-pressed="false">Show the sum</button> <button type="button" data-reset>Reset</button></p>
+                </div>
+                <p class="rink__sum" data-working hidden>−0.791 − 0.0344 × 21.5 ft − 0.0142 × 27.8° = −1.92. The logistic function turns −1.92 into 12.7%.</p>
+                <figcaption>My baseline model, with a shot you place. It knows only the distance and the angle, not the goalie or the pass before the shot. <a href="work/nhl-expected-goals/#limits">What that misses</a>.</figcaption>
+            </figure>
+        </section>
+
+        <section class="section scores" aria-labelledby="scores-title">
+            <div>
+                <h2 id="scores-title">Where the shot was taken does most of the work</h2>
+                <p class="section__intro">On a season the models had never seen, the model above ranked a random goal above a random saved shot 71% of the time.</p>
+            </div>
+            <figure>
                 <ul class="bars">
                     <li class="bars__row"><span>Shot angle</span><b>0.561</b><span class="bars__track"><span class="bars__bar" style="width:12.2%"></span></span></li>
                     <li class="bars__row"><span>Shot distance</span><b>0.689</b><span class="bars__track"><span class="bars__bar" style="width:37.8%"></span></span></li>
-                    <li class="bars__row"><span>Distance and angle</span><b>0.714</b><span class="bars__track"><span class="bars__bar" style="width:42.8%"></span></span></li>
+                    <li class="bars__row"><span>Distance and angle, <strong>the model above</strong></span><b>0.714</b><span class="bars__track"><span class="bars__bar" style="width:42.8%"></span></span></li>
                     <li class="bars__row"><span>Team’s best model</span><b>0.767</b><span class="bars__track"><span class="bars__bar bars__bar--other" style="width:53.4%"></span></span></li>
                 </ul>
                 <p class="bars__scale"><span>0.5, random guessing</span><span>1.0, perfect ranking</span></p>

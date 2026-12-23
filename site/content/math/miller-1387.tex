@@ -1,0 +1,28 @@
+%% title: 1387 passes Fermat’s test with base 2, and Miller’s test catches it
+%% question: What does Miller’s test see that Fermat’s test misses?
+%% answer: It looks at a square root of 1. For 1387 and base 2 that root is 512, which no prime allows.
+%% kind: worked exercise
+%% claim: My solution to a known exercise
+%% topics: number theory, primality testing
+%% techniques: modular arithmetic, repeated squaring, Fermat’s little theorem
+%% exercise: Chapter 14, Exercise 9
+%% project: rsa-encryption
+%% keywords: Miller–Rabin, pseudoprime, base 2, composite, square root of one, 19 times 73, prime test
+%% statement
+With base 2, the number 1387 passes Fermat’s primality test and fails Miller’s test. So it is not prime.
+%% step: Fermat’s test with base 2
+    For Fermat's test, we choose the same base as per the exercise, 2, hence using the method of successive squares, \( \overline{((2^{1387-1})} = (\overline{2^{18}})^{77} = \overline{1}^{77}  = \overline{1}\) in \(\mathbb{Z}_{1387}\), so by Fermat's test 1387 is prime for base 2.
+%% fix: \overline{((2^{1387-1})} -> \overline{2^{1387-1}}
+%% note
+\(2^{18} = 262144 = 189 \cdot 1387 + 1\), so \(2^{18}\) leaves remainder 1. The exponent 1386 is \(18 \cdot 77\).
+%% define: Fermat’s test
+For a prime \(N\) and a base \(a\) that \(N\) does not divide, \(a^{N-1}\) leaves remainder 1 after division by \(N\). Any other remainder proves that \(N\) is not prime. Remainder 1 proves nothing.
+%% step: Halve the exponent for Miller’s test | decisive
+    For Miller's test, we use the fact we acquired from Fermat's test to check the next step in Miller's test, that is we are able to start straight from the fact that \(2^{1386} \equiv 1 \mod 1387\), so now we check \(\overline{2^{\frac{1387-1}{2}}} = \overline{2}^{693} = (\overline{2}^{18})^{38} \cdot \overline{2^{9}} = \overline{1} \cdot \overline{512} = \overline{512}\), hence by Miller's test, 1387 fails for base 2, therefore it is for certain not a prime number.
+%% note
+Since \(2^{1386}\) is the square of \(2^{693}\), the remainder of \(2^{693}\) is a square root of 1. For a prime, the only square roots of 1 are 1 and \(-1\). Here it is 512. In fact \(1387 = 19 \cdot 73\).
+%% define: Miller’s test
+Start from \(a^{N-1} \equiv 1\) and keep halving the exponent while the result is 1. If the first other result is not \(-1\), then \(N\) is not prime.
+%% step: See how the two tests are related
+%% cut
+there is an interesting connection here: the first step in Miller's test for any base is actually fermat's test for that specific base, pretty neat.

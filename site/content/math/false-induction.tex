@@ -1,0 +1,24 @@
+%% title: Finding the broken step in a proof that all positive integers are equal
+%% question: Where does a “proof” that all positive integers are equal go wrong?
+%% answer: The inductive step subtracts 1 from both numbers. When one of them is 1, the result is 0, and the hypothesis no longer applies.
+%% kind: worked exercise
+%% claim: My solution to a known exercise
+%% topics: logic and proof
+%% techniques: counterexample, checking hypotheses, induction
+%% exercise: Chapter 8, Problem 12
+%% featured: 6
+%% keywords: fallacy, wrong proof, find the bug, invalid argument, disprove, edge case
+%% statement
+The claim: for every \(n \geq 1\), if \(a\) and \(b\) are positive integers with \(\max(a,b) = n\), then \(a = b\). The faulty argument: it holds for \(n = 1\). Assume it for \(n\), and take \(\max(a,b) = n + 1\). Then \(\max(a-1, b-1) = n\), so \(a - 1 = b - 1\), and therefore \(a = b\). Find the mistake.
+%% step: Try the inductive step on 9 and 1
+In here, we exhibit a counterexmaple in order to disprove the given proof.
+
+\emph{Disproof by counterexample}: let \(a = 9\), \(b= 1\), then in the inductive step the proof states that \(\max(a-1,b-1 ) = 8\), which is true. However, we can't apply the inductive hypothesis, since we require \(a-1 \geq 1\) and \(b -1 \geq 1\), but we have \(b \geq 1 \Rightarrow b - 1 \geq 0\) (due to simple algebraic manipulation), but we have \(b - 1 = 0\), hence the proof is invalid. 
+%% fix: counterexmaple -> counterexample
+%% step: Name the missing premise | decisive
+More clearly, in the p(n) statement as part of the antecedent we are given that \( a \geq 1\), \(b \geq 1\), we can easily deduce that \(a - 1 \geq 0\) and \(b \geq 0\), which wouldn't let us apply p(n) because we would then need \(a \geq 1\), \(b \geq 1\) as a premise for p(n), but in this case we have \(a - 1 = 0\) or \(b - 1 = 0\), so p(n) as a hypothesis fails for the inductive step. In other words we'd need \(a -1 \geq 1\), \(b -1 \geq 1\) in order to apply p(n) to \(\max (a-1, b-1) = n\) without issue.
+%% fix: and \(b \geq 0\) -> and \(b - 1 \geq 0\)
+%% note
+The hypothesis covers positive integers only. The step quietly uses it on 0.
+%% define: p(n)
+The statement being proved for each \(n\): if \(a\) and \(b\) are positive integers with \(\max(a,b) = n\), then \(a = b\).

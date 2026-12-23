@@ -1,0 +1,25 @@
+%% title: Two colours are enough for any map made of straight lines
+%% question: How many colours does a map made of straight lines need?
+%% answer: Two. Draw the lines one at a time, and swap the two colours on one side of each new line.
+%% kind: proof
+%% claim: My proof of a known result
+%% topics: combinatorics, logic and proof
+%% techniques: induction, construction
+%% exercise: Chapter 8, Example 8.9
+%% keywords: map colouring, two-colouring, four colour theorem, bipartite, regions, plane, chessboard
+%% statement
+Draw \(n\) straight lines in the plane. The regions between them can be coloured red and blue so that no two regions that share an edge have the same colour.
+%% step: Try small numbers of lines
+Notice from the \(n=1, 2, 3, 4\) we showed whenever a new line is introduced it divides the plane into two halves, and regardless of which half we swap the the region's colors the non-adjacency of colours will be maintained.
+%% step: State what has to hold for n lines
+    Suppose p(n) is the statement: if you draw any positive integer n lines, then the regions can be coloured red and blue so that no adjacent regions have the same colour.
+
+    Base case p(1) is true as we've seen in the image we've drawn, we can color them red and blue so that no adjacent regions have the same color.
+%% step: Add a line and swap one side | decisive
+    Inductive step: Suppose p(n) is true, then
+    
+    We add in an extra straight line in general position, this line halves the plane. We choose any half of the plane to  to keep the same regional colors, while swapping all the other half of the plane's colors. The none-adjacency of colours is maintained, adding an extra straight line in general position to p(n) gives us p(n+1).
+%% note
+Two neighbours on the same side of the new line had different colours before, and they still do, whether both were swapped or neither was. Two neighbours across the new line were one region with one colour. Now exactly one of them is swapped.
+%% step: Conclude
+    Hence we've shown \(p(n) \Rightarrow p(n+1)\). We've proven the statement p(n) for all positive integers.

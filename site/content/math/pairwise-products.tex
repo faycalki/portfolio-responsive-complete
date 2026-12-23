@@ -1,0 +1,22 @@
+%% title: If x + y + z = 0, then xy + yz + zx is never positive
+%% question: If three numbers add up to zero, can their pairwise products add up to something positive?
+%% answer: No. Squaring the sum shows that the products add up to minus half a sum of squares.
+%% kind: proof
+%% claim: My proof of a known result
+%% topics: inequalities
+%% techniques: algebraic identity, squares are never negative
+%% exercise: Chapter 5, Problem 11
+%% keywords: sum of squares, expand the square, sign, real numbers
+%% statement
+Let \(x, y, z\) be real numbers with \(x + y + z = 0\). Then \(xy + yz + zx \leq 0\).
+%% step: Square the sum | decisive
+    \begin{align*}
+        [(x + y + z)^2  =  (0)^2] &\Leftrightarrow [x^2 + y^2 + z^2 + 2(xy + yz + xz) = 0]\\
+        &\Leftrightarrow [xy + yz + xz = -\frac{1}{2} (x^2 + y^2 + z^2)]\\
+    \end{align*}
+%% note
+Squaring brings the three products together with squares, whose sign is known.
+%% step: Read off the sign
+    Notice the RHS is always positive due to powers of two, but multiplied with \(-\frac{1}{2}\) would always result in the RHS being negative or zero.
+
+    Therefore, we've shown that \(xy + yz + xz \leq 0\)

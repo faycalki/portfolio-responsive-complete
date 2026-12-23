@@ -1,0 +1,27 @@
+%% title: Parity decides which positions of a 3 × 3 sliding puzzle can be reached
+%% question: Can you swap two tiles of a sliding puzzle and leave the rest in place?
+%% answer: No. Every move swaps the empty square with a tile, and with the empty square back in its corner the number of swaps is even. Swapping two tiles alone is odd.
+%% kind: worked exercise
+%% claim: My solution to a known exercise
+%% topics: abstract algebra, combinatorics
+%% techniques: permutations, parity, invariant
+%% exercise: Chapter 20, Exercise 8
+%% featured: 2
+%% dated: undated. My program that uses it was published on 15 June 2021
+%% keywords: solvable, unsolvable, puzzle checker, puzzle solver, 2021, fifteen puzzle, eight puzzle, 15 puzzle, tiles, impossible position, even permutation, odd permutation, transposition, reachable, search
+%% statement
+A 3 × 3 puzzle has the tiles 1 to 8 in order and an empty square in the last corner. One move slides a tile into the empty square. Of three target positions, the first, with 1 and 3 swapped, cannot be reached. The second and the third can.
+%% step: The first position is impossible | decisive
+    For the first one, the configuration needs to be an even permutation  (since the square moves an even amount of times). But the permutation from the original to that configuration is odd, so its impossible.
+%% note
+Each move swaps the empty square with one tile. To end in the corner where it started, the empty square must go left as often as right and up as often as down, so the number of swaps is even. Swapping only 1 and 3 is one swap, which is odd.
+%% define: Even and odd permutations
+A rearrangement is even if it can be made with an even number of swaps, and odd if it needs an odd number. No rearrangement is both.
+%% step: The second position passes the test
+For the second one, the configuration is odd, and the permutation from the original configuration to that one is also odd, so its possible (I also can easily double check this one, which I did, and its correct)
+%% note
+The empty square moves from the last corner to the middle of the top row: two rows up and one column left, which is an odd number of moves. The tiles have to match that.
+%% step: The third position passes it too
+For the third one, the configuration is even, and from the original to that specific configuration is an even number of even moves, so its possible.
+%% note
+Passing the test rules nothing out, but it does not yet show a route. A computer search finds one.

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Search the proofs | Faycal Kilali</title>
+    <meta name="description" content="Search the math proofs and their figures.">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../assets/img/favicon-96.png">
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <script>
+        document.documentElement.classList.add('js');
+        try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (err) { /* storage is blocked */ }
+    </script>
+    <link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/vendor/katex/katex.css">
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <link rel="stylesheet" href="../../assets/css/math.css">
+    <script src="../../assets/js/main.js" defer></script>
+    <script type="module" src="../../assets/js/math.js"></script>
+    <script type="module" src="../../assets/js/search.js"></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <p class="header__who"><a class="header__name" href="../../">Faycal Kilali</a> <span>Computer Scientist and Mathematician</span></p>
+        <nav class="nav" aria-label="Main">
+            <a href="../../#work">Work</a>
+            <a href="../../#experience">Experience</a>
+            <a href="../../projects/">All projects</a>
+            <a href="../../math/">Math</a>
+            <a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé</a>
+            <a href="../../#contact">Contact</a>
+            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main" class="math">
+<p class="crumbs"><a href="../../math/">All math proofs</a></p>
+<h1>Search the proofs</h1>
+<form class="find" role="search" data-search data-index="../../assets/data/proofs.json" data-root="../../">
+  <label for="q">Words, a question, an exercise number or pasted LaTeX</label>
+  <div><input id="q" type="search" name="q" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit">Search</button></div>
+</form>
+<p class="fine" data-hint>Try <a href="?q=%5Cforall">\forall</a>, <a href="?q=pigeonhole">pigeonhole</a>, <a href="?q=remainder">remainder</a> or <a href="?q=Chapter+14+Exercise+3">Chapter 14 Exercise 3</a>.</p>
+<p data-status aria-live="polite"></p>
+<ol class="results" data-results></ol>
+<noscript><p>Search needs JavaScript. You can browse <a href="../../math/">all math proofs</a> without it.</p></noscript>
+    </main>
+
+    <footer class="footer">
+        <p>© Faycal Kilali, All Rights Reserved.<br>Computer Scientist and Mathematician</p>
+        <ul class="links">
+            <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
+            <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+            <li><a href="https://github.com/faycalki">GitHub</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a></li>
+        </ul>
+    </footer>
+</body>
+
+</html>

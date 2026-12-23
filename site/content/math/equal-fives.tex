@@ -1,0 +1,24 @@
+%% title: Ten numbers from 1 to 50 always hold two groups of five with the same sum
+%% question: Can ten different numbers from 1 to 50 avoid two groups of five with the same sum?
+%% answer: No. There are 252 ways to choose the five numbers and at most 240 possible sums.
+%% kind: proof
+%% claim: My proof of a known result
+%% topics: combinatorics
+%% techniques: pigeonhole principle, counting
+%% exercise: Chapter 19, Exercise 5(d)
+%% keywords: collision, binomial coefficient, injective, hash, equal sums, subsets
+%% statement
+Let \(S\) be a set of ten different integers from 1 to 50. Two different 5-element subsets of \(S\) have the same sum.
+%% step: Count the groups of five
+    Let \(S = \lbrace s_1, \dots, s_{10} \rbrace\) where for each \(i \in \lbrace 1, \dots, 10 \rbrace\), \(s_i \in \lbrace t \in \mathbb{Z} \enspace \vert \enspace 1 \leq t \leq 50 \rbrace\).
+
+    There are \({10 \choose 5}\) 5-element distinct subsets, which is 252 distinct subsets.
+%% step: Send each group to its sum
+    Define \(f\) to be the function that sends the 5-distinct element subsets of the chosen 10 element subset into its sum of elements.
+%% cut
+%% step: Compare 252 groups with 240 sums | decisive
+    Realize that the highest sum of 5 distinct integers of those subsets is \(50 + 49 + 48 + 47 + 46 = 240\), but we know that there are 252 distinct subsets, and each subset only contains positive integers. Therefore the function f is not injective, that is at least two subsets map to the same sum of elements.
+%% note
+Every sum is a whole number from 1 to 240. With 252 groups, at least two must land on the same sum.
+%% define: Injective
+A function is injective when different inputs always give different outputs.

@@ -1,0 +1,56 @@
+%% title: Why digit sums test divisibility by 9 and 11
+%% question: Why does adding a number’s digits tell you whether 9 divides it?
+%% answer: Because 10 leaves remainder 1 after division by 9. For 11 the signs alternate, because −10 leaves remainder 1.
+%% kind: proof
+%% claim: My proof of a known result
+%% topics: number theory
+%% techniques: modular arithmetic, decimal expansion
+%% exercise: Chapter 13, Problem 4
+%% keywords: divisibility rule, digit sum, alternating sum, casting out nines, rule of 9, rule of 11, check digit
+%% statement
+A whole number is divisible by 9 exactly when the sum of its digits is. It is divisible by 11 exactly when the alternating sum of its digits is. Use the second rule on 82918073579.
+%% step: Write the number out in powers of ten
+    Let  \(n,r \in \mathbb{Z}\) with digits \(a_r a_{r-1} \dots a_0\) and ordering \(r > r-1 \geq \dots 0\), therefore \(n = 10^r a_r + 10^{r-1} a_{r-1} + \dots 10^0 a_0\). 
+%% step: Replace each power of ten by 1
+    Now notice \(10 \equiv 1 \mod 9\), so by \Autoref{prop:13.4} we have \(\forall k \in \mathbb{Z}^{+}, 10^{k} \equiv 1^k \mod 9\), multiplying this by the congruence \(a_k \equiv a_k \mod 9\) we get \(10^k \cdot a_k \equiv 1^k \cdot a_k \mod 9\). By addition of congruences we get \(10^0 a_0 + 10^1 a_1 + 10^2 a_2 + \dots + 10^{r-1} a_{r-1} + 10^{r} a_r \equiv a_0 + a_1 + a_2 + \dots + a_{r-1} + a_r \mod 9\). Replacing the left side of the congruence with n, which is what we assigned it to at the start of the proof we get \(n \equiv a_0 + a_1 + a_2 + \dots + a_{r-1} + a_r \mod 9\). 
+
+    This shows us that an integer is only divisible by 9 if and only if its sum of digits is divisible by 9. This is the \emph{rule of 9} we've just proven.
+%% ref: prop:13.4 | an earlier proposition
+%% define: Earlier proposition
+Congruences can be multiplied and raised to powers: if \(a \equiv b \mod m\), then \(a^k \equiv b^k \mod m\).
+%% cut
+%% step: For 11, start from −10 instead of 10 | decisive
+    Let \(r,n \in \mathbb{Z}\), where n is with digits \(a_r a_{r-1} \dots a_0\), where \(r \geq 0\). Hence, \(n = 10^0 a_0 + 10^1 a_1 + \dots + 10^r a_r\) is the integer n decomposed into sums of its digits.
+
+    Observe that \( -10 \equiv 1 \mod 11\), hence by a previous proposition \( (-10)^k \equiv 1^k \mod 11\). Multiplying with the congruence \((-1)^k a_k \equiv (-1)^k a_k \mod 11\) we get \begin{align*}
+        (-10)^k \cdot (-1)^k a_k \equiv 1^k \cdot (-1)^k a_k \mod 11
+    \end{align*}which simplifies to \begin{align*}
+        (-10)^k (-1)^k a_k \equiv (-1)^k a_k \mod 11
+    \end{align*}
+%% note
+Ten leaves remainder 10 modulo 11, which is awkward. Its negative leaves remainder 1, and the extra minus signs become the alternating signs of the rule.
+%% cut
+%% step: Add up the digits with alternating signs
+    By addition of congruences, we have that \begin{align*}
+  (-1)^0 (-10)^0 a_0 + (-1)^1 (-10)^1 a_1 + \dots + (-1)^r (-10)^r a_r \equiv (-1)^0 a_0 + (-1)^1 a_1 + (-1)^2 a_2 + \dots + (-1)^r a_r \mod 11      
+    \end{align*}
+%% cut
+    we get \begin{align*}
+        a_0 + 10a_1 + 10^2a_2 + \dots + 10^r a_r \equiv a_0 - a_1 + a_2 - a_3 \dots (-1)^r a_r \mod 11
+    \end{align*}replacing the left hand side with n, as per our previous assignment since this shows this is its sum, we get \begin{align*}
+        n \equiv a_0 - a_1 + a_2 - a_3 \dots (-1)^r a_r \mod 11
+    \end{align*}hence we've proven that for any integer n, n is divisible by 11 \emph{if and only if} its alternating sum of digits \(a_0 - a_1 + a_2 \dots (-1)^r\) is divisible by 11.
+%% fix: \dots (-1)^r\) is divisible -> \dots (-1)^r a_r\) is divisible
+%% step: Use the rule on 82918073579
+Utilziing this rule, the number \(82918073579\) has \(a_0 = 9, a_1 = 7, a_2 = 5, a_3 = 3, a_4 = 7, a_5 = 0, a_6 = 8, a_7 = 1, a_8 = 9, a_9 = 2, a_{10} = 8\)
+
+Hence, \begin{align*}
+    a_0 - a_1 + a_2 - a_3 + a_4 - a_5 + a_6 - a_7 + a_8 - a_9 + a_10 &= 9 - 7 + 5 - 3 + 7 - 0 + 8 - 1 + 9 - 2 + 8
+    &= 9 + 5 + 7 + 8 + 9 + 8 - (7 + 3 + 0 + 1 + 2)\\
+    &= 46 - 13 = 33
+\end{align*}
+
+Well, 33 is divisible by 11. Hence \(11 \vert 82918073579\).
+%% fix: Utilziing -> Utilizing
+%% fix: + a_10 &= -> + a_{10} &=
+%% fix: - 2 + 8 -> - 2 + 8\\

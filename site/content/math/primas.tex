@@ -1,0 +1,39 @@
+%% title: Among the even numbers, factorisation into primes is not unique
+%% question: Can a number split into unsplittable parts in two different ways?
+%% answer: Yes, in a world with only even numbers. There 60 = 6 · 10 = 2 · 30, and none of the four parts can be split again.
+%% kind: worked exercise
+%% claim: My solution to a known exercise
+%% topics: number theory
+%% techniques: prime factorisation, counterexample, parity
+%% exercise: Chapter 11, Problem 6
+%% keywords: unique factorisation, fundamental theorem of arithmetic, Hilbert numbers, irreducible, even numbers, UFD
+%% statement
+Let \(E\) be the positive even numbers. Call a number in \(E\) “prima” if it is not a product of two numbers in \(E\). The primas are twice the odd numbers. Every number in \(E\) is a prima or a product of primas, but not always in only one way.
+%% step: 6 is prima and 4 is not
+    By definition, a prima we label e is an element in E that such that for any two elements multiplied together in E their product can never equal e.
+
+    Clearly 6 is prima, as there are no two elements in E that we can multiply together to obtain the product "2", yet 4 is not prima because \(2 \cdot 2 = 4\), two elements in E multiplying together (in this case 2 with itself) gives us 4.
+%% cut
+        Lets think about ways of splitting 4k into a product of even numbers, \(n = 4k = 2 \cdot 2k\), hence any number divisible by 4 is not prima, since we can write it as a product of two even numbers.
+%% fix: obtain the product "2" -> obtain the product "6"
+%% step: Twice an odd number is always prima | decisive
+    We'll say that \(k = p_1^{i-1} \dots p-n^{k_n}\) while assuming that \(2k = ab\). Now we can look at the prime factorizations of a and b, lets call them \(q_1^{s_1} \dots q_m^{s_m}\) and \(r_1^{t_1} \dots r_l^{t_l}\), then \(2p_1^{i_1} \dots p_n^{k_n} = q_1^{s_1} \dots q_m^{s_m} r_1^{t_1} \dots r_l^{t_l}\), by the uniqueness of prime factorizations these two sides are the same, and since all of the \(p_i\) are odd, that 2 is the only copy of 2 on the LHS. So exactly one of the \(q_js\) or the \(r_js\) on the RHS is 2. 
+
+    If it's one of the \(q_j\), then a is even as it has a factor of 2, and b is odd as it has no factor of 2. 
+
+    If its one of the \(r_j\), then a is odd and b is even for the same reason.
+    
+    This shows that \(2 \cdot k\) for odd k is the general form of a prima.
+%% fix: \(k = p_1^{i-1} \dots p-n^{k_n}\) -> \(k = p_1^{i_1} \dots p_n^{i_n}\)
+%% fix: \(2p_1^{i_1} \dots p_n^{k_n} = -> \(2p_1^{i_1} \dots p_n^{i_n} =
+%% note
+\(2k\) with \(k\) odd contains the factor 2 only once. If \(2k = ab\), one of \(a\) and \(b\) gets it and the other is odd, so the other is not in \(E\).
+%% step: Every even number is made of primas
+    Now, each \(e \in \mathbb{E}\), where \(e = 2^n (2k+1)\) for integers n,k can not be prima for \(n > 1\), as that is divisible by 4 (as per the proof in (i)), the other case is \(e = 2 \cdot (2k+1)\), that is \(e = (\prod_{i=1}^{n-1} 2) (2(2k+1))\), where 2 and \(2(2k+1)\) are each primas, therefore e is a product of primas, e.g., \(24 = 2 \cdot 2 \cdot (2 + 1)\).
+%% fix: 24 = 2 \cdot 2 \cdot (2 + 1) -> 24 = 2 \cdot 2 \cdot 2(2 + 1)
+%% note
+Split off factors 2 until only one is left. What remains is twice an odd number, which is prima.
+%% step: 60 splits in two ways
+\(60 = 6 \cdot 10 = 2 \cdot 30\), since 2, 6, 10, 30 are all prima, then we've shown two ways to write this number, hence proving that the set E does not satisfy \emph{unique prima factorization theorem}.
+%% note
+2, 6, 10 and 30 are twice 1, 3, 5 and 15. With odd numbers allowed, \(60 = 2 \cdot 2 \cdot 3 \cdot 5\) is the only way, and the four parts split further.

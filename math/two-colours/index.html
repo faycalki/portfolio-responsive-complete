@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How many colours does a map made of straight lines need? | Faycal Kilali</title>
+    <meta name="description" content="Two. Draw the lines one at a time, and swap the two colours on one side of each new line.">
+    <link rel="canonical" href="https://www.faycalkilali.com/math/two-colours/">
+    <meta name="robots" content="max-image-preview:large">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Faycal Kilali">
+    <meta property="og:title" content="How many colours does a map made of straight lines need? | Faycal Kilali">
+    <meta property="og:description" content="Two. Draw the lines one at a time, and swap the two colours on one side of each new line.">
+    <meta property="og:url" content="https://www.faycalkilali.com/math/two-colours/">
+    <meta property="og:image" content="https://www.faycalkilali.com/assets/og/two-colours.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The title “How many colours does a map made of straight lines need?” with a picture, formula or passage from the page">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../assets/img/favicon-96.png">
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <script>
+        document.documentElement.classList.add('js');
+        try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (err) { /* storage is blocked */ }
+    </script>
+    <link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/vendor/katex/katex.css">
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <link rel="stylesheet" href="../../assets/css/math.css">
+    <script src="../../assets/js/main.js" defer></script>
+    <script type="module" src="../../assets/js/math.js"></script>
+    <script type="module" src="../../assets/js/proof.js"></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <p class="header__who"><a class="header__name" href="../../">Faycal Kilali</a> <span>Computer Scientist and Mathematician</span></p>
+        <nav class="nav" aria-label="Main">
+            <a href="../../#work">Work</a>
+            <a href="../../#experience">Experience</a>
+            <a href="../../projects/">All projects</a>
+            <a href="../../math/">Math</a>
+            <a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé</a>
+            <a href="../../#contact">Contact</a>
+            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main" class="math">
+<article class="proof" data-proof="two-colours">
+  <div class="crumbs"><a href="../../math/">All math proofs</a> <a href="../../math/search/" data-back hidden>Back to the search results</a></div>
+  <header class="lede">
+    <h1>How many colours does a map made of straight lines need?</h1>
+    <p class="answer">Two. Draw the lines one at a time, and swap the two colours on one side of each new line.</p>
+  </header>
+  <div class="tools js-only">
+    <button type="button" data-annotations>Hide annotations</button>
+    <button type="button" data-open="latex" aria-expanded="false" aria-controls="latex">LaTeX source</button>
+    
+  </div>
+  <div class="claim">
+    <h2>What is proved</h2>
+    <p>Draw <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> straight lines in the plane. The regions between them can be coloured red and blue so that no two regions that share an edge have the same colour.</p>
+  </div>
+  
+  <nav class="outline" aria-label="Steps"><ol><li><a href="#step-1">Try small numbers of lines</a></li><li><a href="#step-2">State what has to hold for n lines</a></li><li><a href="#step-3">Add a line and swap one side</a> <span class="flag">Decisive step</span></li><li><a href="#step-4">Conclude</a></li></ol></nav>
+  <div class="sheet">
+    <section class="step" id="step-1" aria-labelledby="t-1">
+      <span class="gutter" aria-hidden="true"><span class="n">1</span></span>
+      <div class="step__text">
+        <h2 class="step__title" id="t-1"><span class="visually-hidden">Step 1: </span>Try small numbers of lines</h2>
+        <div class="own"><p>Notice from the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n=1, 2, 3, 4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span></span></span></span> we showed whenever a new line is introduced it divides the plane into two halves, and regardless of which half we swap the the region’s colors the non-adjacency of colours will be maintained.</p></div>
+      </div>
+      
+    </section>
+    <section class="step" id="step-2" aria-labelledby="t-2">
+      <span class="gutter" aria-hidden="true"><span class="n">2</span></span>
+      <div class="step__text">
+        <h2 class="step__title" id="t-2"><span class="visually-hidden">Step 2: </span>State what has to hold for n lines</h2>
+        <div class="own"><p>Suppose p(n) is the statement: if you draw any positive integer n lines, then the regions can be coloured red and blue so that no adjacent regions have the same colour.</p>
+<p>Base case p(1) is true as we’ve seen in the image we’ve drawn, we can color them red and blue so that no adjacent regions have the same color.</p></div>
+      </div>
+      
+    </section>
+    <section class="step step--decisive" id="step-3" aria-labelledby="t-3">
+      <span class="gutter" aria-hidden="true"><span class="n">3</span></span>
+      <div class="step__text">
+        <h2 class="step__title" id="t-3"><span class="visually-hidden">Step 3: </span>Add a line and swap one side <span class="flag">Decisive step</span></h2>
+        <div class="own"><p>Inductive step: Suppose p(n) is true, then</p>
+<p>We add in an extra straight line in general position, this line halves the plane. We choose any half of the plane to to keep the same regional colors, while swapping all the other half of the plane’s colors. The none-adjacency of colours is maintained, adding an extra straight line in general position to p(n) gives us p(n+1).</p></div>
+      </div>
+      <aside class="margin" aria-label="Notes on step 3">
+        <div class="margin__note"><span class="n">3</span> <p>Two neighbours on the same side of the new line had different colours before, and they still do, whether both were swapped or neither was. Two neighbours across the new line were one region with one colour. Now exactly one of them is swapped.</p></div>
+        
+      </aside>
+    </section>
+    <div class="step step--figure"><figure class="plane" id="two-colours">
+  <div class="plane__pair">
+    <svg viewBox="0 0 300 220" role="img" aria-label="Three lines cut a rectangle into regions. Neighbouring regions have different colours."><path class="tone" d="M60 0L300 0L300 60L173.1 115L84.4 76.6ZM300 170L300 220L130 220L105.9 144.1L173.1 115ZM0 190L0 40L84.4 76.6L105.9 144.1Z"/><path class="line" d="M0 40L300 170M60 0L130 220M0 190L300 60"/></svg>
+    <svg viewBox="0 0 300 220" role="img" aria-label="The same picture with a fourth line. The colours on its right are swapped."><path class="tone" d="M60 0L250 0L219.9 94.7L173.1 115L84.4 76.6ZM300 60L300 170L208.5 130.4L219.9 94.7ZM180 220L130 220L105.9 144.1L173.1 115L208.5 130.4ZM0 190L0 40L84.4 76.6L105.9 144.1Z"/><path class="line" d="M0 40L300 170M60 0L130 220M0 190L300 60"/><path class="new" d="M250 0L180 220"/></svg>
+  </div>
+  <figcaption>Three lines, coloured with two colours. A fourth line comes in, and every region on its right swaps colour. Redrawn from the picture in my notes.</figcaption>
+</figure></div>
+    <section class="step" id="step-4" aria-labelledby="t-4">
+      <span class="gutter" aria-hidden="true"><span class="n">4</span></span>
+      <div class="step__text">
+        <h2 class="step__title" id="t-4"><span class="visually-hidden">Step 4: </span>Conclude</h2>
+        <div class="own"><p>Hence we’ve shown <span class="nb"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>⇒</mo><mi>p</mi><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p(n) \Rightarrow p(n+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span>.</span> We’ve proven the statement p(n) for all positive integers.</p></div>
+      </div>
+      
+    </section>
+  </div>
+  <section class="source" id="source">
+    <h2>About this proof</h2>
+    <p>My proof of a known result. Chapter 8, Example 8.9 of my notes on Martin Liebeck’s <i>A Concise Introduction to Pure Mathematics</i>. The question is restated in new words. The argument is as I wrote it in LaTeX, undated. The step titles, numbers and margin notes were added for this site.</p>
+    
+    <p>Topics: <a href="../../math/?topic=combinatorics">combinatorics</a>, <a href="../../math/?topic=logic%20and%20proof">logic and proof</a>. Techniques: <a href="../../math/?technique=induction">induction</a>, <a href="../../math/?technique=construction">construction</a>.</p>
+    
+    <p>Next: <a href="../../math/rules-of-9-and-11/">Why does adding a number’s digits tell you whether 9 divides it?</a></p>
+  </section>
+  <section class="pane" id="latex" data-pane aria-labelledby="latex-title" tabindex="-1">
+    <div class="pane__head"><h2 id="latex-title">LaTeX source</h2> <button type="button" class="copy js-only" data-copy-from="#latex pre">Copy all</button> <button type="button" class="js-only" data-close>Close</button></div>
+    <div class="tex" data-step="1"><h3>Step 1: Try small numbers of lines</h3> <button type="button" class="copy js-only" data-copy-from="#tex-1">Copy</button><pre id="tex-1"><code>Notice from the \(n=1, 2, 3, 4\) we showed whenever a new line is introduced it divides the plane into two halves, and regardless of which half we swap the the region's colors the non-adjacency of colours will be maintained.</code></pre></div>
+    <div class="tex" data-step="2"><h3>Step 2: State what has to hold for n lines</h3> <button type="button" class="copy js-only" data-copy-from="#tex-2">Copy</button><pre id="tex-2"><code>    Suppose p(n) is the statement: if you draw any positive integer n lines, then the regions can be coloured red and blue so that no adjacent regions have the same colour.
+
+    Base case p(1) is true as we've seen in the image we've drawn, we can color them red and blue so that no adjacent regions have the same color.</code></pre></div>
+    <div class="tex" data-step="3"><h3>Step 3: Add a line and swap one side</h3> <button type="button" class="copy js-only" data-copy-from="#tex-3">Copy</button><pre id="tex-3"><code>    Inductive step: Suppose p(n) is true, then
+    
+    We add in an extra straight line in general position, this line halves the plane. We choose any half of the plane to  to keep the same regional colors, while swapping all the other half of the plane's colors. The none-adjacency of colours is maintained, adding an extra straight line in general position to p(n) gives us p(n+1).</code></pre></div>
+    <div class="tex" data-step="4"><h3>Step 4: Conclude</h3> <button type="button" class="copy js-only" data-copy-from="#tex-4">Copy</button><pre id="tex-4"><code>    Hence we've shown \(p(n) \Rightarrow p(n+1)\). We've proven the statement p(n) for all positive integers.</code></pre></div>
+  </section>
+  
+</article>
+    </main>
+
+    <footer class="footer">
+        <p>© Faycal Kilali, All Rights Reserved.<br>Computer Scientist and Mathematician</p>
+        <ul class="links">
+            <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
+            <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+            <li><a href="https://github.com/faycalki">GitHub</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a></li>
+        </ul>
+    </footer>
+</body>
+
+</html>
