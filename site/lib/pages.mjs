@@ -34,9 +34,12 @@ export function home(c, { projects, proofs, stats }) {
 <section class="hero" id="home">
   <div class="hero__text">
     <h1>${site.name}</h1>
-    <p class="hero__role">${site.role}<br><span>${site.degree}</span></p>
+    <ul class="hero__degrees">
+      ${site.degrees.map((d) => `<li><b>${d.name}</b> <span>${d.school}, ${d.years}</span></li>`).join('\n      ')}
+    </ul>
+    <p class="hero__role">${site.role}, ${site.place}</p>
     <p class="hero__say">I built the features, baseline models and prediction API for a team project that estimates how likely a hockey shot is to become a goal. My best baseline reached 0.714 ROC AUC on a season it had never seen.</p>
-    <p class="actions"><a class="button button--first" href="${c.u('projects/nhl-expected-goals/')}">See the shot model</a> <a class="button" href="${c.u(resume.file)}">View résumé</a> <a class="button" href="#contact">Contact</a></p>
+    <p class="actions"><a class="button button--first" href="${c.u('projects/nhl-expected-goals/')}">See the shot model</a> <a class="button" href="${resume.url}">View résumé</a> <a class="button" href="#contact">Contact</a></p>
     <p class="hero__links">${mail} <a href="${site.github}">GitHub</a> <a href="${site.linkedin}">LinkedIn</a></p>
   </div>
   ${shot(c)}
@@ -96,7 +99,7 @@ export function home(c, { projects, proofs, stats }) {
   <h2>Contact</h2>
   <p>To get in touch, please email me at ${mail}</p>
   <ul class="plain">
-    ${site.resumes.map((r) => `<li><a href="${c.u(r.file)}">${r.label} (PDF)</a> <span>${r.note}</span></li>`).join('\n    ')}
+    ${site.resumes.map((r) => `<li><a href="${r.url}">${r.label} (PDF)</a> <span>${r.note}</span></li>`).join('\n    ')}
     <li><a href="${site.linkedin}">LinkedIn</a></li>
     <li><a href="${site.github}">GitHub</a></li>
     <li><a href="${c.u('about/')}">About me</a></li>
@@ -335,7 +338,7 @@ export function resumePage(c) {
 <h1>Résumé</h1>
 <p class="answer">Two versions of the same background. Pick the one closest to the role.</p>
 <ul class="plain files">
-  ${site.resumes.map((r) => `<li><a class="button" href="${c.u(r.file)}">${r.label} (PDF)</a> <span>${r.note}</span></li>`).join('\n  ')}
+  ${site.resumes.map((r) => `<li><a class="button" href="${r.url}">${r.label} (PDF)</a> <span>${r.note}</span></li>`).join('\n  ')}
 </ul>
 <section id="work"><h2>Work &amp; Leadership</h2>
   ${work.map((w) => `<div class="item item--dated"><p class="fine">${w.date}</p><p>${w.text}</p></div>`).join('\n  ')}

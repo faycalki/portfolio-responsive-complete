@@ -29,9 +29,9 @@ After a change to a title, a summary or a figure, run `npm run previews` to redr
 
 ## Résumés
 
-The buttons open the two PDF files in `../docs/`. Replace a file under the same name to update it. A new name goes in `content/site.mjs`.
+The buttons open the two PDF files in [faycalki/resume](https://github.com/faycalki/resume), which that repository builds from its LaTeX. The addresses are in `content/site.mjs`. Nothing needs copying when a résumé changes.
 
-They are built from the LaTeX files in [faycalki/resume](https://github.com/faycalki/resume). When those change, run `pdflatex` twice on each file and copy the two PDFs to `../docs/`. On Debian or Ubuntu this needs `texlive-latex-extra` and `texlive-fonts-extra`. The last build used commit `9000245`.
+The PDF files in `../docs/` stay so that older shared links keep working.
 
 ## Repository list
 

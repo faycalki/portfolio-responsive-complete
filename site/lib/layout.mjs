@@ -61,7 +61,7 @@ ${body}
     <li><a href="mailto:${site.email}">${site.email}</a></li>
     <li><a href="${site.linkedin}">LinkedIn</a></li>
     <li><a href="${site.github}">GitHub</a></li>
-    ${site.resumes.map((r) => `<li><a href="${u(r.file)}">${r.label} (PDF)</a></li>`).join('\n    ')}
+    ${site.resumes.map((r) => `<li><a href="${r.url}">${r.label} (PDF)</a></li>`).join('\n    ')}
     <li><a href="${u('projects/')}">All projects</a></li>
     <li><a href="${u('math/')}">All math proofs</a></li>
     <li><a href="${u('about/')}">About</a></li>

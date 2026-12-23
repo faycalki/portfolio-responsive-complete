@@ -78,6 +78,7 @@ const person = {
   name: site.name,
   url: site.url,
   jobTitle: site.role,
+  alumniOf: site.degrees.map((d) => ({ '@type': 'CollegeOrUniversity', name: d.school })),
   email: `mailto:${site.email}`,
   sameAs: [site.github, site.linkedin],
 };
@@ -85,7 +86,7 @@ const person = {
 add('', {
   depth: 0, current: 'home', math: true, scripts: ['shot.js', 'stats.js'],
   title: `${site.name}: ${site.role.toLowerCase()}`,
-  description: 'I built the features, baselines and prediction API of a hockey shot model. Projects in machine learning, data science and software, with annotated math proofs.',
+  description: 'M.Sc. student in Computer Science with an honours degree in computer science and mathematics. Projects in machine learning, data science and software, with annotated math proofs.',
   head: `\n<script type="application/ld+json">${JSON.stringify(person)}</script>`,
   body: pages.home(context('', 0), { projects, proofs, stats }),
 });

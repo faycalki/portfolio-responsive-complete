@@ -4,22 +4,28 @@ export const site = {
   name: 'Faycal Kilali',
   role: 'Machine learning engineering',
   degree: 'M.Sc. student in Computer Science, Université de Montréal',
+  // Shown first on the home page, with the names used on the résumés.
+  degrees: [
+    { name: 'M.Sc. Computer Science', school: 'Université de Montréal', years: '2026 – 2028' },
+    { name: 'B.Sc. (Hons) Computer Science and Mathematics', school: 'Mount Allison University', years: '2022 – 2026' },
+  ],
   place: 'Montréal, Canada',
   email: 'root@faycalkilali.com',
   github: 'https://github.com/faycalki',
   linkedin: 'https://www.linkedin.com/in/faycalkilali/',
+  // The résumé repository builds these PDFs itself whenever its LaTeX changes.
   resumes: [
     {
       id: 'ml',
       label: 'AI/ML résumé',
       note: 'For machine learning and data science roles',
-      file: 'docs/faycal_kilali_resume_2pager.pdf',
+      url: 'https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf',
     },
     {
       id: 'software',
       label: 'Software résumé',
       note: 'For software engineering roles',
-      file: 'docs/faycal_kilali_resume_2pager_software.pdf',
+      url: 'https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager_software.pdf',
     },
   ],
   nav: [
