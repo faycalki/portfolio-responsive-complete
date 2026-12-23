@@ -451,6 +451,7 @@ input::placeholder { color: var(--ink-2); opacity: 1; }
 .goals text { font: 20px var(--text); fill: var(--ink); }
 .play__board { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; margin-bottom: 1.2rem; }
 .play__board > div + div { flex: 1 1 17rem; }
+.play { scroll-margin-top: 5rem; }
 .play--puzzle { max-width: none; }
 .play--puzzle > * { max-width: 42rem; }
 .play--puzzle > .play__board { max-width: none; }
