@@ -5,11 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>NHL expected goals: features, baselines and model serving | Faycal Kilali</title>
-    <meta name="description" content="Shot features, logistic regression baselines and a Flask prediction API for NHL shots, tested on a full held-out season. My part of a four-person team project.">
+    <meta name="description" content="Shot charts, features, logistic regression baselines and a Flask prediction API for NHL shots, tested on a full held-out season. My part of a four-person team project.">
     <link rel="canonical" href="https://www.faycalkilali.com/work/nhl-expected-goals/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="NHL expected goals: features, baselines and model serving | Faycal Kilali">
-    <meta property="og:description" content="Shot features, logistic regression baselines and a Flask prediction API for NHL shots, tested on a full held-out season. My part of a four-person team project.">
+    <meta property="og:description" content="Shot charts, features, logistic regression baselines and a Flask prediction API for NHL shots, tested on a full held-out season. My part of a four-person team project.">
     <meta property="og:url" content="https://www.faycalkilali.com/work/nhl-expected-goals/">
     <meta property="og:image" content="https://www.faycalkilali.com/assets/img/share.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -31,7 +31,7 @@
             <a href="../../#work">Work</a>
             <a href="../../#experience">Experience</a>
             <a href="../../projects/">All projects</a>
-            <a href="../../docs/faycal_kilali_resume_2pager.pdf">Résumé</a>
+            <a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé</a>
             <a href="../../#contact">Contact</a>
             <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
                 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
@@ -41,7 +41,7 @@
 
     <main id="main" class="page">
         <h1>NHL Expected-Goals Prediction &amp; Model Serving</h1>
-        <p class="lead">How likely is an NHL shot to become a goal? I built the shot features, the baseline models and the prediction API for a team project that answers this, and we tested every model on a season none of them had seen.</p>
+        <p class="lead">How likely is an NHL shot to become a goal? I made the shot charts, the features, the baseline models and the prediction API for a team project that answers this, and we tested every model on a season none of them had seen.</p>
         <p>Team of 4 in a graduate data science course at Université de Montréal, autumn 2026. Python, pandas, scikit-learn, Flask, Weights &amp; Biases.</p>
         <ul class="links">
             <li><a href="https://github.com/faycalki/IFT-6758">Code</a></li>
@@ -57,12 +57,14 @@
         </ul>
         <ol class="flow">
             <li><b>Download and clean seven seasons of NHL data</b>Teammate. I corrected which game IDs are requested, because the number of games changes with the number of teams.</li>
+            <li class="mine"><b>Shot charts</b>19 figures for the two write-ups, from raw shots to model quality<span class="visually-hidden"> (built by me)</span></li>
             <li class="mine"><b>Shot features</b>Distance, angle and empty net, from the shot coordinates and the game situation<span class="visually-hidden"> (built by me)</span></li>
             <li class="mine"><b>Baseline models</b>Three logistic regressions, tracked and registered in Weights &amp; Biases<span class="visually-hidden"> (built by me)</span></li>
             <li><b>Stronger models and the final test run</b>Teammates. XGBoost, then tuned gradient boosting</li>
             <li class="mine"><b>Prediction API and Python client</b>Flask, loads models from the registry<span class="visually-hidden"> (built by me)</span></li>
             <li><b>Live game web app and deployment</b>Teammates. Streamlit, Docker, Google Cloud Run</li>
         </ol>
+        <p>I also set up the team’s repository and its blog from the course templates, took playoff games out of the training data, and reviewed a teammate’s download code before we merged it.</p>
 
         <h2 id="results">Results on a held-out season</h2>
         <p>The 2023-24 season was set aside at the start and not touched until the models were chosen. My two-feature baseline reached 0.714 ROC AUC. The team’s best model, which uses many more features, reached 0.767.</p>
@@ -89,25 +91,86 @@
             <li>Shots from one game can fall on both sides of a random split, so I treat the held-out season as the result that counts. The baselines moved by at most 0.006 between the two.</li>
         </ul>
 
+        <h2 id="shots">Which shots become goals</h2>
+        <p>For the first write-up I charted the shots themselves, before any model. Both the distance of a shot and its type change the chance of a goal.</p>
+        <div class="figures wide">
+            <figure class="figure figure--full">
+                <img src="../../assets/img/projects/nhl-goal-rate-by-distance-2020-21.svg" width="1335" height="789" loading="lazy" alt="Chance of a goal by shot distance in feet for 2020-21. A fitted curve falls from about 22% at the net to near zero at 175 feet. Dots that average 500 shots each follow it closely up to about 70 feet, then sit above it at 5% to 10%.">
+                <figcaption><b>The chance of a goal drops quickly with distance.</b> 2020-21 season. The curve is a logistic regression and each dot averages 500 shots. The dots far from the net sit above the curve, mostly because of empty nets.</figcaption>
+            </figure>
+            <figure class="figure">
+                <img src="../../assets/img/projects/nhl-goals-by-shot-type.svg" width="995" height="421" loading="lazy" alt="Bar chart of shots by type in 2016-17, with goals drawn over them. Wrist shots are by far the most common, at about 42,000. Goal rates are 8.85% for wrist, 6.13% for slap, 9.20% for snap, 10.64% for backhand, 17.91% for tip-in, 19.80% for deflected and 8.30% for wrap-around shots.">
+                <figcaption><b>The most common shot is not the most dangerous.</b> Wrist shots went in 8.85% of the time in 2016-17, tip-ins 17.91% and deflected shots 19.80%. Blue is all shots, orange is goals.</figcaption>
+            </figure>
+            <figure class="figure">
+                <img src="../../assets/img/projects/nhl-goal-rate-by-type-and-distance.webp" width="1440" height="1272" loading="lazy" alt="Three-dimensional bar chart of goal percentage by shot distance and shot type for 2018-19. Most bars are low. A few reach 100% for rare shot types.">
+                <figcaption><b>Type and distance together.</b> 2018-19 season. Each bin holds 500 shots of all types, so the bars that reach 100% come from rare types with only a few shots in that bin.</figcaption>
+            </figure>
+        </div>
+
+        <h2 id="features">From shots to features</h2>
+        <p>For the second write-up I computed three features for 519,122 shots: the distance to the net the shooter was attacking, the angle to it, and whether it was empty. An angle of 0 degrees is straight in front, and anything above 90 is behind the net. I then checked how each one relates to goals before using it in a model.</p>
+        <div class="figures wide">
+            <figure class="figure">
+                <img src="../../assets/img/projects/nhl-shots-by-distance.svg" width="614" height="461" loading="lazy" alt="Histogram of shots by distance from the net on a log scale, split into goals and no goals. Both peak at 10 to 19 feet. Goals fall by more than a factor of ten by the 57 to 66 foot bin, and both drop sharply after 66 feet.">
+                <figcaption><b>Goals fall off much faster than shots.</b> There are about 16,000 goals from 10 to 19 feet and 1,100 from 57 to 66. Shots of any kind become rare past the blue line. Log scale.</figcaption>
+            </figure>
+            <figure class="figure">
+                <img src="../../assets/img/projects/nhl-shots-by-angle.svg" width="614" height="461" loading="lazy" alt="Histogram of shots by angle from the net on a log scale, split into goals and no goals. Goals peak straight in front at about 12,000. Shots that did not score peak at 27 to 36 degrees. Both fall steadily towards 180 degrees.">
+                <figcaption><b>Goals are most common straight in front of the net.</b> Shots that did not score peak at 27 to 36 degrees. Log scale.</figcaption>
+            </figure>
+            <figure class="figure">
+                <img src="../../assets/img/projects/nhl-shots-by-distance-and-angle.svg" width="614" height="461" loading="lazy" alt="Heat map of shot counts by distance and angle from the net. The busiest cell is 38 to 57 feet away at 18 to 36 degrees, followed by the area right in front of the net. The top right is empty.">
+                <figcaption><b>Shots come from two busy areas:</b> right in front of the net, and 38 to 57 feet out at 18 to 36 degrees. The top right is empty because the rink is too narrow for long shots at sharp angles.</figcaption>
+            </figure>
+            <figure class="figure">
+                <img src="../../assets/img/projects/nhl-goal-rate-by-angle.svg" width="614" height="461" loading="lazy" alt="Goal rate by angle from the net. It falls from about 13% straight in front to about 5% near 85 degrees, then jumps between 0% and 58% for shots from behind the net.">
+                <figcaption><b>Sharper angles score less.</b> The goal rate falls from about 13% straight in front to 5% near 85 degrees. Behind the net the line jumps around because there are very few shots, fewer than 10 per bin past 150 degrees.</figcaption>
+            </figure>
+        </div>
+
         <h2 id="choice">Why I did not use accuracy</h2>
         <p>My first model was right 90.3% of the time. It never predicted a single goal. Since 90.3% of shots are saved, always answering “no goal” gets the same score, and all three of my baselines did exactly that.</p>
-        <p>I compared the models on how well they rank shots and how well their probabilities match what happened: ROC AUC, goal rate by predicted rank, share of goals captured, and calibration. The 20% of shots that the distance and angle model rated highest contained 43% of all goals in the validation data.</p>
-        <figure class="figure">
-            <img src="../../assets/img/projects/nhl-roc-curves.svg" width="461" height="346" alt="ROC curves on validation shots for four models. Distance and angle together have the highest curve, with an AUC of 0.708. Distance alone reaches 0.691, angle alone 0.564 and uniform random scores 0.497.">
-            <figcaption><b>Distance carries most of the signal, and angle adds a little.</b> Validation shots, 2016-17 to 2022-23 regular seasons.</figcaption>
-        </figure>
+        <p>I compared the models on how well they rank shots and how well their probabilities match what happened: ROC AUC, goal rate by predicted rank, share of goals captured, and calibration.</p>
+        <div class="figures wide">
+            <figure class="figure">
+                <img src="../../assets/img/projects/nhl-roc-curves.svg" width="461" height="346" loading="lazy" alt="ROC curves on validation shots for four models. Distance and angle together have the highest curve, with an AUC of 0.708. Distance alone reaches 0.691, angle alone 0.564 and uniform random scores 0.497.">
+                <figcaption><b>Distance carries most of the signal, and angle adds a little.</b> ROC curves. Higher is better.</figcaption>
+            </figure>
+            <figure class="figure">
+                <img src="../../assets/img/projects/nhl-goal-rate-by-rank.svg" width="614" height="461" loading="lazy" alt="Goal rate against the percentile of the predicted chance, for four models. The two models that use distance start at about 26% for the shots they rate highest and fall to 2% to 3%, with a small rise at the very end. The random model stays near 10%.">
+                <figcaption><b>The shots my best baseline rated highest went in about 26% of the time.</b> Highest rated on the left. The random model stays at the overall rate, 9.7%. The rise at the far right is long shots, many at an empty net.</figcaption>
+            </figure>
+            <figure class="figure">
+                <img src="../../assets/img/projects/nhl-cumulative-goals.svg" width="614" height="461" loading="lazy" alt="Share of all goals captured when shots are taken in order of predicted chance, for four models. Distance and angle together captures goals fastest, just ahead of distance alone. Angle alone is slightly better than random.">
+                <figcaption><b>The top 20% of shots hold 43% of the goals, and the top half holds 79%.</b> Distance and angle model. Picking shots at random would give 20% and 50%.</figcaption>
+            </figure>
+            <figure class="figure">
+                <img src="../../assets/img/projects/nhl-calibration.svg" width="614" height="461" loading="lazy" alt="Reliability diagram for four models. The three logistic regressions lie close to the diagonal between 0.02 and 0.22. The random model is a flat line near 0.1.">
+                <figcaption><b>The predicted chances match what happened.</b> The closer to the diagonal, the better. About 90% of the predictions are between 3% and 20%, so none of my baselines can point to a near-certain goal.</figcaption>
+            </figure>
+        </div>
+        <p>All four figures use the validation shots, from the 2016-17 to 2022-23 regular seasons.</p>
 
         <h2 id="failure">The error I found in our own data</h2>
         <p>The goal rate falls with distance, as expected, and then rises again for very long shots. Most of those long goals were shots at an empty net. But 215 were recorded from more than 114 feet away with a goalie in the net, which is hard to believe.</p>
-        <figure class="figure">
-            <img src="../../assets/img/projects/nhl-goal-rate-by-distance.svg" width="461" height="346" alt="Goal rate by distance from the net in feet. It falls from about 20% next to the net to about 2.5% at 60 to 75 feet, then rises again for longer shots.">
-            <figcaption><b>The rise on the right is what I went looking into.</b> Goals divided by shots, by distance from the net in feet, 2016-17 to 2022-23 regular seasons.</figcaption>
-        </figure>
+        <div class="figures wide">
+            <figure class="figure">
+                <img src="../../assets/img/projects/nhl-goal-rate-by-distance.svg" width="461" height="346" loading="lazy" alt="Goal rate by distance from the net in feet. It falls from about 20% next to the net to about 2.5% at 60 to 75 feet, then rises again for longer shots.">
+                <figcaption><b>The rise on the right is what I went looking into.</b> Goals divided by shots, 2016-17 to 2022-23 regular seasons.</figcaption>
+            </figure>
+            <figure class="figure">
+                <img src="../../assets/img/projects/nhl-empty-net-goals.svg" width="614" height="461" loading="lazy" alt="Histogram of goals by distance on a log scale, split by whether the net was empty. Goals on an empty net stay between about 50 and 300 per bin across the rink. Goals with a goalie in the net fall from about 16,000 to about 10 per bin, then rise again to 40 to 75 per bin at 150 to 180 feet.">
+                <figcaption><b>The “Non-empty net” line should not rise again after 120 feet.</b> It counts goals with a goalie in the net, on a log scale. From 150 to 180 feet away, the shooter is standing next to their own net. The bump mirrors the real peak on the left.</figcaption>
+            </figure>
+        </div>
         <p>I checked suspicious goals against the league’s play-by-play. Our pipeline works out which net each team is shooting at from where the home team shoots in that period. Overtime often ends before the home team has taken a shot, so the pipeline falls back to a default side, which is wrong about half the time. One overtime goal scored from 9.5 feet had been recorded at 169 feet.</p>
         <p>Overtime and shootouts are about 2% of the shots, so the effect on the models is small. We documented the error in the write-up. The pipeline still has it.</p>
+        <p>Not every odd goal came from our side. In one game the league’s data puts a goal 107 feet from a shot the same player took in the same second. That was almost certainly a rebound, recorded at the wrong place.</p>
 
         <h2 id="serving">Serving the models</h2>
         <p>The Flask API takes shot features and returns goal probabilities. It can switch to another registered model while it runs. A new model is downloaded and loaded before it replaces the current one, so a failed download leaves the service answering with the model it already had. Clearing the old model first would have been simpler, but predictions would stop whenever the registry could not be reached.</p>
+        <p>Downloaded models are kept under a fingerprint of their content, so the service downloads each one once and never mistakes an old copy for a new version. I also wrote the Python client that the live app uses. It sends a table of shots and returns the chances in the same order, and it can switch the model or read the service’s logs.</p>
 
         <h2 id="limits">Limits</h2>
         <ul class="list">
@@ -119,7 +182,7 @@
 
         <h2 id="next">Next</h2>
         <ul class="links">
-            <li><a href="../../docs/faycal_kilali_resume_2pager.pdf">My résumé (PDF)</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">My résumé (PDF)</a></li>
             <li><!--email_off--><a href="mailto:root@faycalkilali.com">Email me</a><!--/email_off--></li>
             <li><a href="../object-detection/">Object detection case study</a></li>
         </ul>
@@ -131,7 +194,7 @@
             <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
             <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
             <li><a href="https://github.com/faycalki">GitHub</a></li>
-            <li><a href="../../docs/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a></li>
         </ul>
     </footer>
 </body>

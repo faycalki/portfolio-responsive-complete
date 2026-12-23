@@ -9,8 +9,8 @@ Plain HTML, CSS and JavaScript, served as is. There is no build step.
 - `index.html`: homepage
 - `work/`: case studies
 - `evaluations/`: evaluations of public projects, with their scripts, data and results
-- `projects/`: searchable list of public GitHub projects. Add a row here to describe a new project. Until then the page shows its GitHub description.
-- `docs/`: resumes
+- `projects/`: searchable list of projects. Add a row here to describe a new project. Until then the page shows its GitHub description.
+- `docs/`: older copies of the resumes, kept so that existing links still work. The site links to the PDFs in [faycalki/resume](https://github.com/faycalki/resume).
 - `data/steam-stats.json`: Steam figures, updated every six hours by a GitHub Actions workflow
 
 To preview it, run `python3 -m http.server` in this folder and open http://localhost:8000.

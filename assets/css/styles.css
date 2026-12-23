@@ -227,22 +227,29 @@ img {
   line-height: 1;
 }
 
-.hero__role {
-  max-width: 27ch;
-  margin-top: 1.1rem;
-  font-size: clamp(1.25rem, 2.1vw, 1.5rem);
-  font-weight: 600;
+.hero__degrees {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.4rem;
+  color: var(--muted);
+}
+
+.hero__degrees b {
+  display: block;
+  color: var(--ink);
+  font-size: clamp(1.1875rem, 2vw, 1.375rem);
   line-height: 1.3;
 }
 
-.hero__place {
-  margin-top: .75rem;
-  color: var(--muted);
+.hero__role {
+  max-width: 36rem;
+  margin-top: 1.4rem;
+  font-weight: 600;
 }
 
 .hero__lead {
   max-width: 36rem;
-  margin-top: 1.5rem;
+  margin-top: .75rem;
 }
 
 .actions {
@@ -636,6 +643,7 @@ img {
 }
 
 .page > .figure + p,
+.page > .figures + p,
 .page > .links + p,
 .page > .list + p,
 .page > .scroll + p {
@@ -702,6 +710,36 @@ img {
 
 .figure figcaption b {
   color: var(--ink);
+}
+
+.figures {
+  display: grid;
+  gap: 2rem 2.5rem;
+  margin-top: 1.75rem;
+}
+
+.figures .figure {
+  margin-top: 0;
+}
+
+.figure--full {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 48rem) {
+  .figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .figures--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 60rem) {
+  .work .figures {
+    grid-column: 1 / -1;
+  }
 }
 
 .chart {

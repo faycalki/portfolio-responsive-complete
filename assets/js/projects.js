@@ -18,13 +18,15 @@
     let source = snapshot;
 
     const rows = () => [...list.children];
+    // Work without a repository, such as graded coursework, stays in the list whatever GitHub answers
+    const withRepo = () => rows().filter(row => row.dataset.repo);
     const plain = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
     function search() {
         const words = plain(input.value).split(/\s+/).filter(Boolean);
         let shown = 0;
         rows().forEach(row => {
-            const text = plain(row.dataset.repo + ' ' + row.textContent);
+            const text = plain((row.dataset.repo || '') + ' ' + row.textContent);
             row.hidden = !words.every(word => text.includes(word));
             if (!row.hidden) shown++;
         });
@@ -97,7 +99,7 @@
 
     function update(repos) {
         const open = new Map(repos.map(repo => [repo.name.toLowerCase(), repo]));
-        rows().forEach(row => {
+        withRepo().forEach(row => {
             const repo = open.get(row.dataset.repo.toLowerCase());
             const privateTag = [...row.querySelectorAll('.tag')].find(tag => tag.textContent === 'Private until graded');
             if (!repo && !privateTag) {
@@ -112,7 +114,7 @@
             if (repo && repo.archived) addTag(row, 'Archived');
         });
 
-        const listed = new Set([...SKIP, ...rows().map(row => row.dataset.repo.toLowerCase())]);
+        const listed = new Set([...SKIP, ...withRepo().map(row => row.dataset.repo.toLowerCase())]);
         const added = repos.filter(repo =>
             !listed.has(repo.name.toLowerCase()) && !MATH_DOCUMENTS.test(`${repo.name.replace(/[-_]+/g, ' ')} ${repo.description}`));
         added.map(newRow).forEach((row, i) => {

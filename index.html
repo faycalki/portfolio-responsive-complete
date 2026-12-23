@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Faycal Kilali | Applied machine learning</title>
-    <meta name="description" content="M.Sc. Computer Science student in Montréal seeking AI/ML internships and early-career roles. See the models, services and evaluations I built, with code and results.">
+    <title>Faycal Kilali | Computer science, mathematics and machine learning</title>
+    <meta name="description" content="M.Sc. Computer Science student at Université de Montréal with an honours degree in computer science and mathematics, seeking AI/ML internships and early-career roles.">
     <link rel="canonical" href="https://www.faycalkilali.com/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Faycal Kilali | Applied machine learning">
-    <meta property="og:description" content="M.Sc. Computer Science student in Montréal seeking AI/ML internships and early-career roles. See the models, services and evaluations I built, with code and results.">
+    <meta property="og:title" content="Faycal Kilali | Computer science, mathematics and machine learning">
+    <meta property="og:description" content="M.Sc. Computer Science student at Université de Montréal with an honours degree in computer science and mathematics, seeking AI/ML internships and early-career roles.">
     <meta property="og:url" content="https://www.faycalkilali.com/">
     <meta property="og:image" content="https://www.faycalkilali.com/assets/img/share.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -32,7 +32,7 @@
             <a href="#work">Work</a>
             <a href="#experience">Experience</a>
             <a href="projects/">All projects</a>
-            <a href="docs/faycal_kilali_resume_2pager.pdf">Résumé</a>
+            <a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé</a>
             <a href="#contact">Contact</a>
             <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
                 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
@@ -44,12 +44,15 @@
         <section class="hero" aria-label="Introduction">
             <div class="hero__text">
                 <h1>Faycal Kilali</h1>
-                <p class="hero__role">Seeking AI/ML internships and early-career roles in applied machine learning engineering</p>
-                <p class="hero__place">M.Sc. Computer Science (with Internship), Université de Montréal, 2026&nbsp;–&nbsp;2028<br>Montréal, Canada</p>
-                <p class="hero__lead">I built the shot features, baseline models and prediction API for a team project that estimates how likely an NHL shot is to become a goal. On a season the models had never seen, my best baseline ranked a random goal above a random saved shot 71% of the time.</p>
+                <ul class="hero__degrees">
+                    <li><b>M.Sc. Computer Science (with Internship)</b>Université de Montréal, 2026&nbsp;–&nbsp;2028<br>Focus: Artificial Intelligence (Machine Learning)</li>
+                    <li><b>B.Sc. (Honours) Computer Science and Mathematics</b>Mount Allison University, 2022&nbsp;–&nbsp;2026</li>
+                </ul>
+                <p class="hero__role">Seeking AI/ML internships and early-career roles. Based in Montréal, Canada.</p>
+                <p class="hero__lead">I made the shot charts, features, baseline models and prediction API for a team project that estimates how likely an NHL shot is to become a goal. On a season the models had never seen, my best baseline ranked a random goal above a random saved shot 71% of the time.</p>
                 <div class="actions">
                     <a class="button" href="work/nhl-expected-goals/">Read the NHL case study</a>
-                    <a class="button button--plain" href="docs/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a>
+                    <a class="button button--plain" href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a>
                 </div>
                 <ul class="links">
                     <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
@@ -88,7 +91,7 @@
                         </div>
                         <div>
                             <dt>What I did</dt>
-                            <dd>I computed distance, angle and empty-net features from 519,000+ shots, compared three logistic regression baselines, and wrote the Flask API and Python client that serve them. If a new model fails to load, the service keeps the current one.</dd>
+                            <dd>I charted how shot type, distance and angle relate to goals, computed distance, angle and empty-net features from 519,000+ shots, compared three logistic regression baselines, and wrote the Flask API and Python client that serve them. If a new model fails to load, the service keeps the current one.</dd>
                         </div>
                         <div>
                             <dt>Result</dt>
@@ -102,12 +105,26 @@
                 </div>
                 <ol class="flow" aria-label="How the NHL project works, and who built each part">
                     <li><b>Download and clean NHL data</b>Teammate. I corrected the game IDs.</li>
-                    <li class="mine"><b>Shot features</b>Distance, angle, empty net<span class="visually-hidden"> (built by me)</span></li>
+                    <li class="mine"><b>Shot charts and features</b>19 figures. Distance, angle, empty net<span class="visually-hidden"> (built by me)</span></li>
                     <li class="mine"><b>Baseline models</b>Three logistic regressions<span class="visually-hidden"> (built by me)</span></li>
                     <li><b>Tuned gradient boosting</b>Teammate</li>
                     <li class="mine"><b>Prediction API and client</b>Flask, models from a registry<span class="visually-hidden"> (built by me)</span></li>
                     <li><b>Web app and deployment</b>Teammates. Streamlit, Docker, Cloud Run</li>
                 </ol>
+                <div class="figures figures--three">
+                    <figure class="figure">
+                        <img src="assets/img/projects/nhl-shots-by-distance-and-angle.svg" width="614" height="461" loading="lazy" alt="Heat map of shot counts by distance and angle from the net. The busiest cell is 38 to 57 feet away at 18 to 36 degrees, followed by the area right in front of the net.">
+                        <figcaption><b>Shots come from two busy areas:</b> right in front of the net, and 38 to 57 feet out.</figcaption>
+                    </figure>
+                    <figure class="figure">
+                        <img src="assets/img/projects/nhl-goal-rate-by-distance.svg" width="461" height="346" loading="lazy" alt="Goal rate by distance from the net in feet. It falls from about 20% next to the net to about 2.5% at 60 to 75 feet, then rises again for longer shots.">
+                        <figcaption><b>Closer shots go in more often.</b> The rise on the right led me to an error in our data.</figcaption>
+                    </figure>
+                    <figure class="figure">
+                        <img src="assets/img/projects/nhl-cumulative-goals.svg" width="614" height="461" loading="lazy" alt="Share of all goals captured when shots are taken in order of predicted chance, for four models. Distance and angle together captures goals fastest, just ahead of distance alone.">
+                        <figcaption><b>The 20% of shots my best baseline rated highest hold 43% of the goals.</b> Validation shots.</figcaption>
+                    </figure>
+                </div>
             </article>
 
             <article class="work">
@@ -202,7 +219,7 @@
                         <p class="rows__meta">Reinforcement learning, NLP, NumPy</p>
                     </div>
                     <div>
-                        <p>Implemented REINFORCE, PPO's clipped objective, and a learned value baseline in a course framework; PPO reached a return of 1,420 on HalfCheetah where vanilla policy gradient failed to learn. Wrote preprocessing and LIME explanations for a naive Bayes sentiment classifier on 50,000 reviews (87% accuracy).</p>
+                        <p>Implemented REINFORCE, PPO's clipped objective, and a learned value baseline in a course framework; PPO reached a return of 1,420 on HalfCheetah where vanilla policy gradient failed to learn. Wrote preprocessing and LIME explanations for a naive Bayes sentiment classifier on 50,000 reviews (87% accuracy). Implemented k-NN, Gaussian Bayes, logistic regression, perceptrons, decision trees, and random forests in NumPy from starter code, and hand-coded single-layer backpropagation without autograd.</p>
                     </div>
                 </li>
                 <li>
@@ -230,6 +247,30 @@
                         <ul class="links">
                             <li><a href="evaluations/#word-solver">Evaluation</a></li>
                             <li><a href="https://github.com/faycalki/ai-vs-words">Code</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <h3>Multivariate Regression Framework</h3>
+                        <p class="rows__meta">Machine learning from scratch, PyTorch, NumPy</p>
+                    </div>
+                    <div>
+                        <p>Developed a machine learning framework from mathematical foundations, implementing gradient descent optimization, L2 regularization (Ridge), and closed-form solutions using PyTorch and NumPy. Five experiments cover noise, training set size, number of parameters and regularization.</p>
+                        <ul class="links">
+                            <li><a href="https://github.com/faycalki/MultivariateRegression">Code</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <h3>Room Scanner &amp; Voice Guidance System</h3>
+                        <p class="rows__meta">Computer vision, Raspberry Pi, YOLOv10</p>
+                    </div>
+                    <div>
+                        <p>Engineered an embedded room scanning system integrating YOLOv10 computer vision with custom hardware circuits (GPIO, LED indicators, push-button controls) on Raspberry Pi. Developed real-time voice feedback for object detection to provide guidance for blind individuals, with both hardware and software debouncing and full schematic documentation. Hardware built with Ryan Budd and Yuezun Shan.</p>
+                        <ul class="links">
+                            <li><a href="https://github.com/faycalki/room-scanner-rpi">Code</a></li>
                         </ul>
                     </div>
                 </li>
@@ -298,6 +339,13 @@
                 </li>
                 <li>
                     <div>
+                        <h3>Vice President &amp; Co-Founder of the Mature Students Club</h3>
+                        <p class="rows__meta">Mount Allison University<br>2023 - 2025</p>
+                    </div>
+                    <p>Led recruitment at club fairs, engaging 50+ prospective members; organized peer tutoring sessions in CS &amp; mathematics.</p>
+                </li>
+                <li>
+                    <div>
                         <h3>Technical Lead</h3>
                         <p class="rows__meta">Dorchester Moving Forward Co-Operative<br>01 / 2023 - 08 / 2023</p>
                     </div>
@@ -339,7 +387,16 @@
                         <h3>B.Sc. (Honours) Computer Science and Mathematics</h3>
                         <p class="rows__meta">Mount Allison University — Sackville, NB<br>2022 – 2026</p>
                     </div>
-                    <p>Fundamentals of Machine Learning, Data Science, Artificial Intelligence, Probability and Statistics, Mathematical Optimization, Software Design, Database Systems, Operating Systems, Advanced Data Structures &amp; Algorithms.</p>
+                    <div>
+                        <p>Fundamentals of Machine Learning, Data Science, Artificial Intelligence, Probability and Statistics, Mathematical Optimization, Software Design, Database Systems, Operating Systems, Advanced Data Structures &amp; Algorithms.</p>
+                        <p>Mathematics: Real Analysis, Modern Algebra, Linear Algebra, Advanced Linear Algebra, Vector Calculus, Multivariable Calculus, Differential Equations, Mathematical Modeling, Discrete Structures.</p>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <h3>Certifications</h3>
+                    </div>
+                    <p>Machine Learning with Python (IBM), Object Oriented Design (UAlberta), Microsoft Learn AI Skills (Microsoft Corporation)</p>
                 </li>
             </ul>
             <div class="scroll" tabindex="0" role="region" aria-labelledby="skills-caption">
@@ -351,8 +408,10 @@
                     <tbody>
                         <tr><th scope="row">Python, scikit-learn, pandas</th><td><a href="work/nhl-expected-goals/">NHL shot features and baselines</a></td></tr>
                         <tr><th scope="row">Model evaluation</th><td><a href="work/nhl-expected-goals/">Held-out season, ROC AUC and calibration</a>, stratified cross-validation in LLM refusal prediction</td></tr>
+                        <tr><th scope="row">Data visualization: Matplotlib, Seaborn</th><td><a href="work/nhl-expected-goals/#shots">19 figures of NHL shots and models</a></td></tr>
+                        <tr><th scope="row">Statistics: t-tests, permutation tests, regression</th><td><a href="https://github.com/faycalki/CPUs">Comparison of AMD and Intel processors</a>, graduate coursework</td></tr>
                         <tr><th scope="row">Model serving: Flask, REST APIs, Weights &amp; Biases</th><td><a href="work/nhl-expected-goals/#serving">NHL prediction API</a>, <a href="work/object-detection/">object detection API</a></td></tr>
-                        <tr><th scope="row">PyTorch</th><td>Gravitational lens pipeline, policy gradient coursework</td></tr>
+                        <tr><th scope="row">PyTorch</th><td>Gravitational lens pipeline, policy gradient coursework, <a href="https://github.com/faycalki/MultivariateRegression">multivariate regression</a></td></tr>
                         <tr><th scope="row">Computer vision: YOLOv10, OpenCV</th><td><a href="work/object-detection/">Object detection tool</a>, <a href="https://github.com/faycalki/room-scanner-rpi">Raspberry Pi room scanner</a></td></tr>
                         <tr><th scope="row">Automated tests and GitHub Actions</th><td><a href="https://github.com/faycalki/vscode-docs-view">Python Syntax Shelf</a></td></tr>
                         <tr><th scope="row">Java, SQL, PostgreSQL</th><td><a href="https://github.com/faycalki/Document-Search-and-Management-System">Document search system</a></td></tr>
@@ -371,7 +430,7 @@
             <ul class="links">
                 <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
                 <li><a href="https://github.com/faycalki">GitHub</a></li>
-                <li><a href="docs/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a></li>
+                <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a></li>
             </ul>
         </section>
     </main>
@@ -382,7 +441,7 @@
             <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
             <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
             <li><a href="https://github.com/faycalki">GitHub</a></li>
-            <li><a href="docs/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a></li>
         </ul>
     </footer>
 </body>

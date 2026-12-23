@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>All public projects | Faycal Kilali</title>
-    <meta name="description" content="Search my public GitHub projects by name, task or technology. Forks, coursework and team projects are labelled.">
+    <title>All projects | Faycal Kilali</title>
+    <meta name="description" content="Search my projects by name, task or technology. Forks, coursework and team projects are labelled.">
     <link rel="canonical" href="https://www.faycalkilali.com/projects/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="All public projects | Faycal Kilali">
-    <meta property="og:description" content="Search my public GitHub projects by name, task or technology. Forks, coursework and team projects are labelled.">
+    <meta property="og:title" content="All projects | Faycal Kilali">
+    <meta property="og:description" content="Search my projects by name, task or technology. Forks, coursework and team projects are labelled.">
     <meta property="og:url" content="https://www.faycalkilali.com/projects/">
     <meta property="og:image" content="https://www.faycalkilali.com/assets/img/share.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -32,7 +32,7 @@
             <a href="../#work">Work</a>
             <a href="../#experience">Experience</a>
             <a href="../projects/" aria-current="page">All projects</a>
-            <a href="../docs/faycal_kilali_resume_2pager.pdf">Résumé</a>
+            <a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé</a>
             <a href="../#contact">Contact</a>
             <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
                 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
@@ -41,14 +41,14 @@
     </header>
 
     <main id="main" class="page">
-        <h1>All public projects</h1>
-        <p class="lead">The public projects on <a href="https://github.com/faycalki">my GitHub</a>, from graduate machine learning work to my first Python programs. Start with the <a href="../#work">selected work</a> if you are short on time.</p>
+        <h1>All projects</h1>
+        <p class="lead">The public projects on <a href="https://github.com/faycalki">my GitHub</a> and the graded work I cannot publish, from graduate machine learning to my first Python programs. Start with the <a href="../#work">selected work</a> if you are short on time.</p>
         <form class="search" role="search" hidden>
             <label for="query">Search by name, task or technology</label>
             <input type="search" id="query" name="q" autocomplete="off" spellcheck="false" aria-describedby="examples">
             <p class="search__examples" id="examples">For example: computer vision, Flask, Java, game, team</p>
         </form>
-        <p class="status" role="status">36 projects, as of 23 December 2026.</p>
+        <p class="status" role="status">40 projects, as of 23 December 2026.</p>
         <ul class="rows wide" id="projects">
             <li data-repo="IFT-6758">
                 <div>
@@ -80,6 +80,36 @@
                 <div>
                     <p>Shows the signature, parameters and examples of the Python function you click. Extends Matt Bierner’s Docs View.</p>
                     <p class="rows__meta">JavaScript, Python, VS Code, Jupyter, GitHub Actions, developer tools</p>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <h2>Gravitational Lens Mass Estimation (Kaggle)</h2>
+                    <p class="rows__meta">2026 <span class="tag">Coursework</span> <span class="tag">No public code</span></p>
+                </div>
+                <div>
+                    <p>Estimates the mass of a gravitational lens from an image. Ranked 2nd on the public leaderboard of a graduate course competition.</p>
+                    <p class="rows__meta">Python, PyTorch, U-Net, ResNet, computer vision, deep learning, machine learning</p>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <h2>LLM Refusal Prediction (Kaggle)</h2>
+                    <p class="rows__meta">2026 <span class="tag">Coursework</span> <span class="tag">No public code</span></p>
+                </div>
+                <div>
+                    <p>Predicts whether a language model refuses a request from 9 numeric features. Macro F1 rose from 0.61 to 0.80.</p>
+                    <p class="rows__meta">Python, scikit-learn, PyTorch, Seaborn, classification, cross-validation, machine learning</p>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <h2>Graduate ML &amp; Data Science Coursework</h2>
+                    <p class="rows__meta">2026 <span class="tag">Coursework</span> <span class="tag">No public code</span></p>
+                </div>
+                <div>
+                    <p>Reinforcement learning with REINFORCE and PPO, sentiment classification with LIME explanations, and classic models such as random forests in NumPy.</p>
+                    <p class="rows__meta">Python, PyTorch, Gymnasium, MuJoCo, NumPy, SciPy, NLTK, reinforcement learning, NLP, machine learning</p>
                 </div>
             </li>
             <li data-repo="VariableEliminationAlgorithm">
@@ -374,6 +404,17 @@
                     <p class="rows__meta">Python, turtle graphics</p>
                 </div>
             </li>
+            <li>
+                <div>
+                    <h2>Floris Evolved</h2>
+                    <p class="rows__meta">2015 to 2019 <span class="tag">Team</span></p>
+                </div>
+                <div>
+                    <p>Major overhaul for Mount &amp; Blade: Warband, as co-founder and developer. Includes networking changes for co-operative play.</p>
+                    <p class="rows__meta">Python, MBScript, networking, game</p>
+                    <p><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=582428582">Steam Workshop<span class="visually-hidden">: Floris Evolved</span></a></p>
+                </div>
+            </li>
             <li data-repo="medieval-conquests">
                 <div>
                     <h2><a href="https://github.com/faycalki/medieval-conquests">Medieval Conquests</a></h2>
@@ -423,7 +464,7 @@
             <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
             <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
             <li><a href="https://github.com/faycalki">GitHub</a></li>
-            <li><a href="../docs/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a></li>
         </ul>
     </footer>
 </body>
