@@ -84,6 +84,15 @@ systemDark.addEventListener('change', () =>{
 })
 applyTheme(document.documentElement.dataset.theme)
 
+/*===== PROJECT VIDEOS =====*/
+// Visitors who prefer reduced motion start the videos themselves
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.project-image video').forEach(video =>{
+        video.removeAttribute('autoplay')
+        video.pause()
+    })
+}
+
 /*===== SCROLL REVEAL ANIMATION =====*/
 // Skipped when the library did not load or the visitor prefers reduced motion
 if(window.ScrollReveal && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){

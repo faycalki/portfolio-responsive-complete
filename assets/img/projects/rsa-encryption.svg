@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img">
-<title>RSA equations</title>
-<rect width="960" height="500" fill="#20242e"/>
-<text x="480" y="130" fill="#cfd6e4" font-family="Georgia,serif" font-style="italic" font-size="46" text-anchor="middle">n = p · q</text><text x="480" y="220" fill="#cfd6e4" font-family="Georgia,serif" font-style="italic" font-size="46" text-anchor="middle">e · d ≡ 1 (mod φ(n))</text><text x="480" y="320" fill="#4C9AFF" font-family="Georgia,serif" font-style="italic" font-size="52" text-anchor="middle">c = m<tspan dy="-18" font-size="30">e</tspan><tspan dy="18"> mod n</tspan></text><text x="480" y="410" fill="#2ECC71" font-family="Georgia,serif" font-style="italic" font-size="52" text-anchor="middle">m = c<tspan dy="-18" font-size="30">d</tspan><tspan dy="18"> mod n</tspan></text>
-</svg>
