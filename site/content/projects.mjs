@@ -372,6 +372,19 @@ information_gained = information_gain(E_initial, weighted_subset_entropy)`,
   },
 
   {
+    id: 'processor-analysis',
+    title: 'Statistical Analysis of AMD and Intel Processors',
+    area: 'data', year: '2023', role: 'Undergraduate course project',
+    tools: ['Python'], topics: ['statistics', 'data cleaning', 'linear regression', 'hypothesis testing'],
+    repo: 'CPUs',
+    links: [{ label: 'Report (PDF)', href: `${GH}/CPUs/blob/master/Analysis_of_AMDs_and_Intels_Processors.pdf` }],
+    brief: 'How cores, threads, clock speeds and heat output changed in more than 2,600 processors, with t-tests and regression.',
+    existing: 'Course project in Python. Cleaned and combined datasets covering more than 2,600 AMD and Intel processors launched from 1999 to 2021, then charted how cores, threads, clock speeds, and heat output changed over time. Measured correlations between the specifications, compared the two companies with t-tests, and projected trends with least-squares linear regression adapted from course code.',
+    image: { src: 'assets/img/projects/cpu-cores-threads.png', alt: 'Line chart of average cores and threads per processor by launch year, 1999 to 2021, rising from 1 of each to about 12 cores and 23 threads', caption: 'Average cores and threads per processor by launch year' },
+    keywords: ['CPU', 't-test', 'correlation', 'TDP', 'least squares', 'trend', 'AMD', 'Intel', 'processor'],
+  },
+
+  {
     id: 'object-detection-educator',
     title: 'AI Object Detection Framework & Educational Tool',
     area: 'ml', year: '2024', role: 'Developer, supported by a $4,000 TD Ignite Grant. An AI agent wrote the frontend and the README',

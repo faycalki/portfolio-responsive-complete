@@ -43,7 +43,7 @@ export const notes = {
   'Mosaic-Pattern-Word-Generator': { about: 'Draws words as mosaic patterns in Python.' },
   'Mosaic-Pattern-Generator-by-Shape': { about: 'Draws mosaic patterns from shapes in Python.' },
   'List-prioritization': { about: 'Python script for ordering a list by priority.', labels: ['coursework'] },
-  'CPUs': { about: 'Python script with CPU data and plots.' },
+  'CPUs': { about: 'Python script with CPU data and plots.', labels: ['coursework'], project: 'processor-analysis' },
   'daily-music': { about: 'Plays a folder of music on a daily schedule on Linux.' },
   'portfolio-responsive-complete': { about: 'The source of this website.' },
   'faycalki': { about: 'GitHub profile page.' },
