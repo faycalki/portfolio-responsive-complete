@@ -800,5 +800,18 @@
    "board": "536201847",
    "reachable": true
   }
- ]
+ ],
+ "all": {
+  "boards": 362880,
+  "solvable": 181440,
+  "wrong": 0,
+  "longest": 31,
+  "printed_bounds": [
+   0,
+   1
+  ],
+  "returned_bounds": [
+   9
+  ]
+ }
 }

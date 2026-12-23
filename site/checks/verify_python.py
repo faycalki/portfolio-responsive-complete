@@ -11,6 +11,7 @@ The NHL repository is private until the course grades are out. Give a copy with 
 to repeat its check, which also needs pandas. Without it, the last recorded result stays.
 """
 import argparse
+import collections
 import ast
 import contextlib
 import importlib.util
@@ -237,7 +238,29 @@ def puzzle(root):
     for board in boards:
         (exists, _, _), _ = program.deduce_cycles(solved, board, 0)
         cases.append({"board": "".join(map(str, board)), "reachable": bool(exists)})
-    return {"cases": cases}
+
+    # Every position of the 3 x 3 puzzle, against a search that starts from the solved board.
+    far = {tuple(solved): 0}
+    queue = collections.deque(far)
+    while queue:
+        board = queue.popleft()
+        row, column = divmod(board.index(0), 3)
+        for r, c in ((row - 1, column), (row + 1, column), (row, column - 1), (row, column + 1)):
+            if 0 <= r < 3 and 0 <= c < 3:
+                moved = list(board)
+                moved[3 * row + column], moved[3 * r + c] = moved[3 * r + c], 0
+                if tuple(moved) not in far:
+                    far[tuple(moved)] = far[board] + 1
+                    queue.append(tuple(moved))
+    wrong, printed, returned, boards = 0, set(), set(), 0
+    for board in itertools.permutations(range(9)):
+        (exists, _, odd), bound = program.deduce_cycles(solved, list(board), 0)
+        boards += 1
+        wrong += bool(exists) != (board in far)
+        printed.add(odd)        # what sliding_puzzle_main.py prints as the least number of swaps
+        returned.add(bound)
+    return {"cases": cases, "all": {"boards": boards, "solvable": len(far), "wrong": wrong, "longest": max(far.values()),
+                                    "printed_bounds": sorted(printed), "returned_bounds": sorted(returned)}}
 
 
 def main():
@@ -263,7 +286,7 @@ def main():
           results["fermat"]["fermat_pass"], "pass Fermat,",
           len(results["fermat"]["miller_pass"]), "pass Miller:", results["fermat"]["miller_pass"])
     print("degree: ", results["degree"])
-    print("puzzle: ", [c["reachable"] for c in results["puzzle"]["cases"][:3]], "and", len(results["puzzle"]["cases"]) - 3, "more boards")
+    print("puzzle: ", [c["reachable"] for c in results["puzzle"]["cases"][:3]], "and", len(results["puzzle"]["cases"]) - 3, "more boards; all:", results["puzzle"]["all"])
 
 
 if __name__ == "__main__":

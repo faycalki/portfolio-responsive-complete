@@ -27,43 +27,82 @@ const play = {
 
   puzzle(find, figure) {
     const cells = [...figure.querySelectorAll('[data-cell]')];
-    const solve = [...figure.querySelectorAll('[data-solve]')];
-    let board = [...m.solved];
-    let moves = 0;
+    const proofs = [...figure.querySelectorAll('[data-proof]')];
+    const exchange = find('exchange');
+    let board = [...m.targets[0].board];
+    let hint = find('hint').textContent;
     let timer = 0;
-    function draw(message) {
+    let picked = -1;                       // the first of two tiles to swap by hand
+    const swapping = () => exchange.getAttribute('aria-pressed') === 'true';
+    function draw(quiet) {
+      const by = swapping();
       cells.forEach((cell, i) => {
         const tile = board[i];
         if (tile) cell.textContent = tile; else cell.innerHTML = '<span class="sr">Empty</span>';
-        cell.setAttribute('aria-disabled', String(!m.beside(i, board.indexOf(0))));
+        cell.setAttribute('aria-disabled', String(by ? !tile : !m.beside(i, board.indexOf(0))));
         cell.classList.toggle('empty', !tile);
+        cell.classList.toggle('picked', i === picked);
       });
-      const target = m.targets.find((t) => t.board.join() === board.join());
-      say(find('swaps'), parity(m.oddSwaps(board)));
-      say(find('steps'), `${m.emptyDistance(board)}, ${parity(m.emptyDistance(board) % 2)}`);
-      if (message !== null) say(find('out'), message || `${moves === 1 ? '1 move' : moves ? `${moves} moves` : 'No moves yet'}.${target ? ` This is the ${target.name.toLowerCase()} position.` : ''}`);
+      say(find('hint'), hint);
+      if (quiet) return;
+      const now = m.judge(board);
+      say(find('title'), now.title);
+      say(find('text'), now.text);
+      say(find('cycles'), now.cycles);
+      say(find('swaps'), now.swaps);
+      say(find('steps'), now.steps);
+      find('solve').setAttribute('aria-disabled', String(!now.moves));
+      const target = m.targets.findIndex((t) => t.board.join() === board.join());
+      proofs.forEach((p) => { p.hidden = p.dataset.proof !== String(target < 0 ? 'rule' : target); });
     }
     const stop = () => { clearInterval(timer); timer = 0; };
-    function press(i, message) {
-      const next = m.slide(board, i);
-      if (!next) return;
-      board = next;
-      moves += 1;
-      draw(message);
-    }
-    const reset = () => { stop(); board = [...m.solved]; moves = 0; draw(); };
-    cells.forEach((cell, i) => cell.addEventListener('click', () => { stop(); press(i); }));
-    find('reset').addEventListener('click', reset);
-    for (const button of solve) {
-      button.addEventListener('click', () => {
-        reset();
-        const path = [...button.dataset.solve].map(Number);
-        const step = () => press(path.shift(), path.length ? null : undefined);
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { while (path.length) step(); return; }
-        say(find('out'), `Moving to the ${button.dataset.name} position.`);
-        timer = setInterval(() => { step(); if (!path.length) stop(); }, 320);
-      });
-    }
+    const leave = () => { exchange.setAttribute('aria-pressed', 'false'); picked = -1; };
+    const put = (next, text) => { stop(); leave(); board = [...next]; hint = text; draw(); };
+    cells.forEach((cell, i) => cell.addEventListener('click', () => {
+      stop();
+      if (!swapping()) {
+        const next = m.slide(board, i);
+        if (next) { board = next; hint = 'A move never changes whether it can be solved.'; }
+      } else if (board[i] && picked < 0) {
+        picked = i;
+        hint = `Now press the tile that changes places with ${board[i]}.`;
+      } else if (board[i] && picked !== i) {
+        hint = `You swapped ${board[picked]} and ${board[i]} by hand. That always changes the answer.`;
+        board = m.exchange(board, picked, i);
+        leave();
+      }
+      draw();
+    }));
+    exchange.addEventListener('click', () => {
+      stop();
+      const on = !swapping();
+      leave();
+      exchange.setAttribute('aria-pressed', String(on));
+      hint = on ? 'Press two tiles to lift them out and swap them.' : '';
+      draw();
+    });
+    find('random').addEventListener('click', () => put(m.randomBoard(), 'Half of all positions can be solved.'));
+    find('reset').addEventListener('click', () => put(m.solved, 'In order. Slide a tile, or swap two by hand.'));
+    figure.querySelectorAll('[data-try]').forEach((button) => button.addEventListener('click', () => {
+      const target = m.targets[Number(button.dataset.try)];
+      put(target.board, `The ${target.name.toLowerCase()} position of the exercise.`);
+      cells[0].scrollIntoView({ block: 'center' });
+    }));
+    find('solve').addEventListener('click', () => {
+      if (!m.passesTest(board) || !m.outOfPlace(board)) return;
+      stop();
+      leave();
+      const path = m.route(board, m.solved);
+      const total = path.length;
+      const done = total === 1 ? 'Solved in 1 move.' : `Solved in ${total} moves.`;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { put(m.solved, done); return; }
+      timer = setInterval(() => {
+        board = m.slide(board, path.shift());
+        hint = path.length ? `Move ${total - path.length} of ${total}` : done;
+        if (!path.length) stop();
+        draw(path.length > 0);
+      }, 320);
+    });
     draw();
   },
 

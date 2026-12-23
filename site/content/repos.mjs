@@ -6,6 +6,7 @@
 // labels: 'coursework', 'team', 'exercise' (a guided GitHub course). Forks and archived
 //         repositories are labelled from GitHub's own data.
 // project: the project page that covers this repository
+// proof:   the proof page that covers it
 // hide:   names listed here never appear on the site
 export const hide = [];
 
@@ -21,7 +22,7 @@ export const notes = {
   'RSA_Encryption_and_decryption': { about: 'RSA key generation, encryption and decryption for text and files.', project: 'rsa-encryption' },
   'primality_test_using_millers_test': { about: 'Primality checker built on Miller’s test, used by the RSA program.', project: 'rsa-encryption' },
   'Euclidean_Algorithm_for_two_or_more_numbers': { about: 'Highest common factor, lowest common multiple and Bézout coefficients for any number of integers.', project: 'rsa-encryption' },
-  'sliding_puzzle_checker': { about: 'Decides from its parity whether a square sliding puzzle can be solved.' },
+  'sliding_puzzle_checker': { about: 'Decides from its parity whether a square sliding puzzle can be solved. Published on 15 June 2021.', proof: 'sliding-puzzle' },
   'Dreamy-Pastures': { about: 'Local multiplayer board game in Java.', labels: ['team'], project: 'dreamy-pastures' },
   'OOP-Design-Patterns': { about: 'UML diagrams and Java implementations of design patterns.', project: 'design-patterns' },
   'medieval-conquests': { about: 'Source of the Medieval Conquests overhaul for Mount & Blade: Warband.', labels: ['team'], project: 'medieval-conquests' },

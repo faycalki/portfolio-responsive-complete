@@ -207,7 +207,7 @@ ${projects.map((p) => `  <li data-area="${p.area}" data-tool="${esc(p.tools.join
 ${repos.map((r) => {
     const n = notes[r.name] || {};
     const tags = [...(n.labels || []).map((l) => names[l]), r.fork && 'Fork', r.archived && 'Archived'].filter(Boolean);
-    return `    <li id="repo-${slug(r.name)}"><a href="${esc(r.url)}">${esc(r.name)}</a>${tags.map((t) => ` <span class="tag">${t}</span>`).join('')}<br>${esc(n.about || r.description || 'No description on GitHub.')}${n.project ? ` <a href="${c.u(`projects/${n.project}/`)}">Project page</a>` : ''}</li>`;
+    return `    <li id="repo-${slug(r.name)}"><a href="${esc(r.url)}">${esc(r.name)}</a>${tags.map((t) => ` <span class="tag">${t}</span>`).join('')}<br>${esc(n.about || r.description || 'No description on GitHub.')}${n.project ? ` <a href="${c.u(`projects/${n.project}/`)}">Project page</a>` : ''}${n.proof ? ` <a href="${c.u(`math/${n.proof}/`)}">Proof and puzzle</a>` : ''}</li>`;
   }).join('\n')}
   </ul>
 </section>`;
@@ -240,8 +240,13 @@ const related = {
     href: (pinned) => `${pinned.rsa}/Modules/primality_tester_impl.py#L58-L118`,
   },
   'sliding-puzzle': {
-    title: 'The same test in my puzzle checker',
-    text: 'I wrote this program in June 2021. It takes a square puzzle of any size, breaks the rearrangement into cycles to find out whether it is even or odd, and compares that with the steps of the empty square. For the three positions on this page it gives the same answers as the proof.',
+    title: 'The same test in my program from 2021',
+    made: (pinned) => `Made before AI became popular. I published <a href="${pinned.puzzleRepo}">my program built on this proof</a> on <time datetime="2021-06-15">15 June 2021</time>, 17 months before ChatGPT.`,
+    text: [
+      'The program takes a square puzzle of any size. It breaks the rearrangement into cycles to find out whether it is even or odd, and compares that with the steps of the empty square. The board on this page uses the same rule.',
+      'The proof shows that a position where the two differ can never be solved. The program also says that every other position can be solved. For 3 × 3 that was checked for this page: on all 362,880 positions the program agrees with an exact search, and 181,440 of them can be solved. For larger squares it is a theorem from 1879 by Johnson and Story.',
+      'The program gives a lower bound on the moves as well, but a slip makes it print 0 or 1. This page shows the bound it was meant to print: every tile out of place has to move at least once.',
+    ],
     excerpt: 'puzzle',
     href: (pinned) => `${pinned.puzzle}/sliding_puzzle_impl.py#L206-L219`,
   },
@@ -279,7 +284,8 @@ export function proofPage(c, e, { proofs, projects, pinned, excerpts }) {
   <div class="crumbs"><a href="${c.u('math/')}">All math proofs</a> <a href="${c.u('search/')}" data-back hidden>Back to the search results</a></div>
   <header class="lede">
     <h1>${esc(e.question)}</h1>
-    <p class="answer">${inline(e.answer)}</p>
+    <p class="answer">${inline(e.answer)}</p>${rel?.made ? `
+    <p class="made">${rel.made(pinned)}</p>` : ''}
   </header>
   <div class="tools js-only">
     <button type="button" data-annotations>Hide annotations</button>
@@ -290,14 +296,14 @@ export function proofPage(c, e, { proofs, projects, pinned, excerpts }) {
     <h2>What is proved</h2>
     ${blocks(e.statement, e.refs)}
   </div>
-  ${playable[e.id] ? playable[e.id](c) : ''}
+  ${playable[e.id] ? playable[e.id](c, e) : ''}
   ${e.steps.length > 3 ? `<nav class="outline" aria-label="Steps"><ol>${e.steps.map((s) => `<li><a href="#step-${s.n}">${esc(s.title)}</a>${s.decisive ? ' <span class="flag">Decisive step</span>' : ''}</li>`).join('')}</ol></nav>` : ''}
   <div class="sheet">
     ${e.steps.map(step).join('\n    ')}
   </div>
   <section class="source" id="source">
     <h2>About this ${e.kind}</h2>
-    <p>${esc(e.claim)}. ${origin(e)} The question is restated in new words. The argument is as I wrote it in LaTeX, ${e.year ? `in ${esc(e.year)}` : 'undated'}${e.fixes.length ? `, with ${e.fixes.length === 1 ? 'one slip' : `${e.fixes.length} slips`} corrected` : ''}. The step titles, numbers and margin notes were added for this site.${e.steps.some((s) => s.shown.length > 1) ? ' The mark […] shows where a repeated or unused passage is left out.' : ''}</p>
+    <p>${esc(e.claim)}. ${origin(e)} The question is restated in new words. The argument is as I wrote it in LaTeX, ${e.year ? `in ${esc(e.year)}` : esc(e.dated || 'undated')}${e.fixes.length ? `, with ${e.fixes.length === 1 ? 'one slip' : `${e.fixes.length} slips`} corrected` : ''}. The step titles, numbers and margin notes were added for this site.${e.steps.some((s) => s.shown.length > 1) ? ' The mark […] shows where a repeated or unused passage is left out.' : ''}</p>
     ${e.fixes.length ? `<details><summary>Corrections</summary><ul>${e.fixes.map((f) => `<li>Step ${f.step}: <code>${esc(f.from)}</code> is shown as <code>${esc(f.to)}</code></li>`).join('')}</ul></details>` : ''}
     <p>Topics: ${e.topics.map((t) => `<a href="${c.u(`math/?topic=${encodeURIComponent(t)}`)}">${esc(t)}</a>`).join(', ')}. Techniques: ${e.techniques.map((t) => `<a href="${c.u(`math/?technique=${encodeURIComponent(t)}`)}">${esc(t)}</a>`).join(', ')}.</p>
     ${project ? `<p>Connected project: <a href="${c.u(`projects/${project.id}/`)}">${esc(project.title)}</a></p>` : ''}
@@ -309,7 +315,7 @@ export function proofPage(c, e, { proofs, projects, pinned, excerpts }) {
   </section>
   ${rel ? `<section class="pane" id="related" data-pane aria-labelledby="related-title" tabindex="-1">
     <div class="pane__head"><h2 id="related-title">${esc(rel.title)}</h2> <button type="button" class="js-only" data-close>Close</button></div>
-    <p>${esc(rel.text)}</p>
+    ${[rel.text].flat().map((t) => `<p>${esc(t)}</p>`).join('\n    ')}
     <pre><code>${esc(excerpts[rel.excerpt])}</code></pre>
     <p><a href="${rel.href(pinned)}">See it in the file</a></p>
   </section>` : ''}

@@ -42,6 +42,7 @@ const repos = repoData.repos
 const ids = new Set(projects.map((p) => p.id));
 for (const [name, n] of Object.entries(notes)) {
   if (n.project && !ids.has(n.project)) throw new Error(`repos.mjs: ${name} points at unknown project ${n.project}`);
+  if (n.proof && !proofs.some((e) => e.id === n.proof)) throw new Error(`repos.mjs: ${name} points at unknown proof ${n.proof}`);
 }
 for (const e of proofs) if (e.project && !ids.has(e.project)) throw new Error(`${e.id}: unknown project ${e.project}`);
 

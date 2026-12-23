@@ -1,6 +1,7 @@
 // The five proofs that can be played with, written so that they read correctly before any script runs.
 import * as m from '../../assets/js/play-model.js';
 import { esc } from './html.mjs';
+import { renderStep } from './tex.mjs';
 
 const table = (summary, head, rows, open = false) => `<details class="static"${open ? ' open' : ''}><summary>${summary}</summary>
   <div class="table-wrap"><table><thead><tr>${head.map((h, i) => `<th scope="col"${i ? ' class="num"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>
@@ -30,24 +31,35 @@ export function shuffleFigure(c) {
 const grid = (board, label) => `<svg viewBox="0 0 96 96" role="img" aria-label="${esc(label)}"><path class="cells" d="M1 1H95V95H1ZM32.3 1V95M63.6 1V95M1 32.3H95M1 63.6H95"/>${board.map((t, i) => (t ? `<text x="${16.6 + 31.3 * (i % 3)}" y="${23.5 + 31.3 * Math.floor(i / 3)}" text-anchor="middle">${t}</text>` : '')).join('')}</svg>`;
 const spoken = (board) => [0, 3, 6].map((i) => board.slice(i, i + 3).map((t) => t || 'empty').join(', ')).join('; ');
 
-export function puzzleFigure(c) {
-  const routes = Object.fromEntries(m.targets.map((t) => [t.id, m.passesTest(t.board) ? m.route(m.solved, t.board) : null]));
-  const verdict = (t) => (routes[t.id] ? `Can be reached in ${routes[t.id].length} moves` : 'Cannot be reached');
-  const caption = 'Press a tile beside the empty square to move it. Every move changes both counts from even to odd or back, so they always agree. In the first position they differ: one swap, no steps.';
-  c.figures?.push({ id: 'play', caption: `Play a 3 × 3 sliding puzzle and watch the number of swaps and the empty square stay in step. ${caption}`, alt: '' });
+export function puzzleFigure(c, e) {
+  const first = m.targets[0].board;
+  const now = m.judge(first);
+  const verdict = ({ can, tiles, moves }) => (can ? `<b>Can be solved</b> in ${moves} moves. The bound says at least ${tiles}.` : '<b>Cannot be solved.</b>');
+  const caption = `Press a tile beside the empty square to slide it. Each move is one swap and one step of the empty square, so in every position that can be solved the two counts are both even or both odd. No position of this size needs more than ${m.longest} moves.`;
+  c.figures?.push({ id: 'play', caption: `Check whether a 3 × 3 sliding puzzle can be solved, and how many moves it needs. ${caption}`, alt: '' });
   return `<figure class="play play--puzzle" id="play" data-play="puzzle">
-  <ul class="goals">
-    ${m.targets.map((t) => `<li><p><b>${t.name}</b></p>${grid(t.board, `${t.name} position: ${spoken(t.board)}`)}<p>${verdict(t)}</p>${routes[t.id] ? `<p class="js-only"><button type="button" data-solve="${routes[t.id].join('')}" data-name="${t.name.toLowerCase()}">Show the moves</button></p>` : ''}</li>`).join('\n    ')}
-  </ul>
   <div class="js-only play__board">
-    <div class="board" data-board role="group" aria-label="The puzzle">${m.solved.map((t, i) => `<button type="button" data-cell="${i}"${t ? '' : ' aria-disabled="true"'}>${t || '<span class="sr">Empty</span>'}</button>`).join('')}</div>
     <div>
-      <p class="play__out"><output aria-live="polite" data-out>No moves yet.</output></p>
-      <dl class="parity"><div><dt>Swaps from the start</dt><dd data-swaps>even</dd></div><div><dt>Steps back to the corner</dt><dd data-steps>0, even</dd></div></dl>
-      <p><button type="button" data-reset>Start again</button></p>
+      <div class="board" data-board role="group" aria-label="The puzzle">${first.map((t, i) => `<button type="button" data-cell="${i}">${t || '<span class="sr">Empty</span>'}</button>`).join('')}</div>
+      <p class="board__hint" data-hint>1 and 3 have changed places.</p>
     </div>
+    <div>
+      <p class="verdict"><output aria-live="polite"><b data-title>${now.title}</b> <span data-text>${now.text}</span></output></p>
+      <dl class="parity"><div><dt>Cycles of the rearrangement</dt><dd data-cycles>${now.cycles}</dd></div><div><dt>The rearrangement is</dt><dd data-swaps>${now.swaps}</dd></div><div><dt>Empty square to its corner</dt><dd data-steps>${now.steps}</dd></div></dl>
+      <div class="buttons"><button type="button" data-solve>Solve it</button> <button type="button" data-random>Random position</button> <button type="button" data-exchange aria-pressed="false">Swap any two tiles</button> <button type="button" data-reset>Put in order</button></div>
+    </div>
+    <aside class="beside" aria-label="The proof for this position">
+      ${m.targets.map((t, i) => `<div data-proof="${i}"${i ? ' hidden' : ''}><h2>My proof for the ${t.name.toLowerCase()} position</h2>${renderStep(e.steps[i], e.refs)}</div>`).join('\n      ')}
+      <div data-proof="rule" hidden><h2>The rule from the proof</h2><p>A move swaps the empty square with one tile and takes it one step. So the rearrangement is odd exactly when the number of steps is odd. If the two differ, no moves lead there.</p></div>
+      <p><a href="#step-1">The whole proof, step by step</a></p>
+      <p><button type="button" data-open="related" aria-expanded="false" aria-controls="related">The rule in my 2021 code</button></p>
+    </aside>
   </div>
   <figcaption>${caption}</figcaption>
+  <h2 class="goals__title">The three positions of the exercise</h2>
+  <ul class="goals">
+    ${m.targets.map((t, i) => `<li><p><b>${t.name}</b></p>${grid(t.board, `${t.name} position: ${spoken(t.board)}`)}<p>${verdict(m.judge(t.board))}</p><p class="js-only"><button type="button" data-try="${i}">Try it<span class="sr"> on the board: ${t.name.toLowerCase()} position</span></button></p></li>`).join('\n    ')}
+  </ul>
 </figure>`;
 }
 

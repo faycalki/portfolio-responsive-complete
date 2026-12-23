@@ -40,13 +40,22 @@ export function slide(board, cell) {
   return next;
 }
 
-// Whether an odd number of swaps leads from the solved board to this one.
-export function oddSwaps(board) {
-  const pieces = board.map((t) => (t === 0 ? 9 : t));
-  let odd = false;
-  for (let i = 0; i < 9; i += 1) for (let j = i + 1; j < 9; j += 1) if (pieces[i] > pieces[j]) odd = !odd;
-  return odd;
+// The rearrangement as cycles, leaving out the tiles that are in place. Each piece is followed by the
+// one that now stands where it belongs. My program from 2021 takes a puzzle apart in the same way.
+export function cycles(board) {
+  const left = new Set(solved);
+  const found = [];
+  for (const first of solved) {
+    const cycle = [];
+    for (let t = first; left.delete(t); t = board[solved.indexOf(t)]) cycle.push(t);
+    if (cycle.length > 1) found.push(cycle);
+  }
+  return found;
 }
+export const cycleText = (board) => cycles(board).map((c) => `(${c.map((t) => t || '□').join(' ')})`).join(' ') || 'none';
+
+// Whether an odd number of swaps leads from the solved board to this one. A cycle of k pieces takes k − 1.
+export const oddSwaps = (board) => cycles(board).filter((c) => c.length % 2 === 0).length % 2 === 1;
 
 // How far the empty square is from its corner, in moves.
 export function emptyDistance(board) {
@@ -56,27 +65,72 @@ export function emptyDistance(board) {
 
 export const passesTest = (board) => oddSwaps(board) === (emptyDistance(board) % 2 === 1);
 
-// A shortest route from one board to another, as the cells to press, or null.
+// Every tile that is out of place has to move at least once, so this many moves are needed.
+export const outOfPlace = (board) => board.filter((t, i) => t && t !== solved[i]).length;
+
+// Two tiles lifted out and exchanged, which no move can do.
+export function exchange(board, a, b) {
+  const next = [...board];
+  [next[a], next[b]] = [next[b], next[a]];
+  return next;
+}
+
+export function randomBoard(random = Math.random) {
+  const board = [...solved];
+  for (let i = 8; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [board[i], board[j]] = [board[j], board[i]];
+  }
+  return board;
+}
+
+// A shortest route from one board to another, as the cells to press, or null. It searches from both
+// ends, one round of moves at a time, until the two searches meet.
 export function route(from, to) {
-  const goal = to.join('');
-  const seen = new Map([[from.join(''), null]]);
-  let edge = [from];
-  while (edge.length && !seen.has(goal)) {
+  if (from.join() === to.join()) return [];
+  const sides = [from, to].map((b) => ({ seen: new Map([[b.join(''), null]]), edge: [b] }));
+  while (sides[0].edge.length && sides[1].edge.length) {
+    const side = sides[0].edge.length <= sides[1].edge.length ? 0 : 1;
+    const { seen, edge } = sides[side];
+    const other = sides[1 - side].seen;
     const next = [];
     for (const board of edge) {
+      const empty = board.indexOf(0);
       for (let cell = 0; cell < 9; cell += 1) {
         const moved = slide(board, cell);
-        if (!moved || seen.has(moved.join(''))) continue;
-        seen.set(moved.join(''), [board.join(''), cell]);
+        const key = moved?.join('');
+        if (!moved || seen.has(key)) continue;
+        // Towards the goal the tile that is pressed stands at `cell`; coming back it stands at `empty`.
+        seen.set(key, [board.join(''), side ? empty : cell]);
+        if (other.has(key)) return join(sides, key);
         next.push(moved);
       }
     }
-    edge = next;
+    sides[side].edge = next;
   }
-  if (!seen.has(goal)) return null;
+  return null;
+}
+
+function join([start, end], key) {
   const cells = [];
-  for (let step = seen.get(goal); step; step = seen.get(step[0])) cells.unshift(step[1]);
+  for (let step = start.seen.get(key); step; step = start.seen.get(step[0])) cells.unshift(step[1]);
+  for (let step = end.seen.get(key); step; step = end.seen.get(step[0])) cells.push(step[1]);
   return cells;
+}
+
+// What the page says about a board.
+export const longest = 31;
+export function judge(board) {
+  const odd = oddSwaps(board);
+  const steps = emptyDistance(board);
+  const can = passesTest(board);
+  const tiles = outOfPlace(board);
+  const moves = can ? route(board, solved).length : null;
+  const word = (o) => (o ? 'odd' : 'even');
+  const n = (k, one) => `${k} ${one}${k === 1 ? '' : 's'}`;
+  let text = `The rearrangement is ${word(odd)} and the steps of the empty square are ${word(steps % 2)}. They have to match.`;
+  if (can) text = moves ? `${n(tiles, 'tile')} out of place, so at least ${n(tiles, 'move')}. The shortest solution has ${moves}.` : 'Every tile is in its place.';
+  return { can, moves, tiles, title: !can ? 'Cannot be solved' : moves ? 'Can be solved' : 'Solved', text, cycles: cycleText(board), swaps: word(odd), steps: `${n(steps, 'step')}, ${word(steps % 2)}` };
 }
 
 // --- Tangent lines ---------------------------------------------------------

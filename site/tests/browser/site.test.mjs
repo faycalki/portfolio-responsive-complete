@@ -165,29 +165,53 @@ test('card shuffle: three shuffles restore eight cards, and another deck starts 
   await done(page);
 });
 
-test('sliding puzzle: pressing tiles, showing a solution, stopping it and starting again', async () => {
-  const page = await open('math/sliding-puzzle/');
+test('sliding puzzle: says whether a position can be solved, with the proof beside it, and solves it', async () => {
+  const page = await open('math/sliding-puzzle/', { ...desktop, reducedMotion: 'reduce' });
   const cell = (i) => page.locator(`[data-cell="${i}"]`);
   const board = () => page.locator('[data-cell]').allInnerTexts().then((t) => t.map((v) => (/\d/.test(v) ? v.trim() : '0')).join(''));
+  const say = (name) => page.locator(`[data-${name}]`).innerText();
+  const press = (name) => page.getByRole('button', { name, exact: true });
+  const beside = () => page.locator('.beside h2:visible').innerText();
+  assert.deepEqual([await board(), await say('title'), await say('cycles'), await say('swaps')], ['321456780', 'Cannot be solved', '(1 3)', 'odd']);
+  assert.equal(await beside(), 'My proof for the first position');
+  assert.equal(await press('Solve it').getAttribute('aria-disabled'), 'true');
+
+  await press('Put in order').click();
   await cell(0).click({ force: true });  // not beside the empty square
   assert.equal(await board(), '123456780');
   await cell(5).focus();
   await page.keyboard.press('Enter');
-  assert.equal(await board(), '123450786');
-  assert.deepEqual([await page.locator('[data-swaps]').innerText(), await page.locator('[data-steps]').innerText()], ['odd', '1, odd']);
-  await page.locator('[data-solve]').first().click();
-  await cell(4).click({ force: true, delay: 400 });   // a press stops the replay
+  assert.deepEqual([await board(), await say('title'), await say('steps')], ['123450786', 'Can be solved', '1 step, odd']);
+  assert.equal(await say('text'), '1 tile out of place, so at least 1 move. The shortest solution has 1.');
+  assert.equal(await beside(), 'The rule from the proof');
+
+  await press('Swap any two tiles').click();
+  await cell(0).click();
+  await cell(1).click();
+  assert.deepEqual([await board(), await say('title')], ['213450786', 'Cannot be solved']);
+  assert.equal(await press('Swap any two tiles').getAttribute('aria-pressed'), 'false');
+
+  await page.locator('[data-try="2"]').click();
+  assert.equal(await say('text'), '6 tiles out of place, so at least 6 moves. The shortest solution has 24.');
+  await press('Solve it').click();
+  assert.deepEqual([await board(), await say('title'), await say('hint')], ['123456780', 'Solved', 'Solved in 24 moves.']);
+  await press('Random position').click();
+  assert.match(await say('title'), /^(Can be solved|Cannot be solved|Solved)$/);
+  await done(page);
+});
+
+test('sliding puzzle: the solution plays move by move, and a press stops it', async () => {
+  const page = await open('math/sliding-puzzle/');
+  const board = () => page.locator('[data-cell]').allInnerTexts().then((t) => t.join());
+  await page.locator('[data-try="1"]').click();
+  await page.getByRole('button', { name: 'Solve it' }).click();
+  await page.getByText('Move 2 of 21').waitFor();
+  await page.locator('[data-cell="4"]').click({ force: true });
   const stopped = await board();
   await page.waitForTimeout(500);
   assert.equal(await board(), stopped);
-  await page.getByRole('button', { name: 'Start again' }).click();
-  assert.equal(await board(), '123456780');
+  assert.equal(await page.locator('[data-title]').innerText(), 'Can be solved');
   await done(page);
-
-  const still = await open('math/sliding-puzzle/', { ...desktop, reducedMotion: 'reduce' });
-  await still.locator('[data-solve]').nth(1).click();
-  assert.equal(await still.locator('[data-out]').innerText(), '24 moves. This is the third position.');
-  await done(still);
 });
 
 test('tangent lines: sliders and dragging, with two lines, one and none', async () => {
@@ -427,7 +451,7 @@ test('without JavaScript the proofs, the results and the source can still be rea
   await page.goto(`${site.url}projects/bayesian-inference/`);
   assert.ok((await page.locator('noscript').allTextContents()).join(' ').includes('12.2%'));
   await page.goto(`${site.url}math/sliding-puzzle/`);
-  assert.match(await page.locator('.goals').innerText(), /Cannot be reached[^]*21 moves[^]*24 moves/);
+  assert.match(await page.locator('.goals').innerText(), /Cannot be solved[^]*21 moves[^]*24 moves/);
   assert.equal(await page.locator('.play__board').isVisible(), false);
   await page.goto(`${site.url}math/circle-regions/`);
   assert.match(await page.locator('.play__out').innerText(), /^31/);
