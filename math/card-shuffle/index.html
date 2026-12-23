@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many perfect shuffles bring eight cards back to their first order? | Faycal Kilali</title>
+<meta name="description" content="Three. The shuffle moves the cards around two loops of three and leaves two cards alone.">
+<meta name="author" content="Faycal Kilali">
+<link rel="canonical" href="https://www.faycalkilali.com/math/card-shuffle/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Faycal Kilali">
+<meta property="og:title" content="How many perfect shuffles bring eight cards back to their first order? | Faycal Kilali">
+<meta property="og:description" content="Three. The shuffle moves the cards around two loops of three and leaves two cards alone.">
+<meta property="og:url" content="https://www.faycalkilali.com/math/card-shuffle/">
+<meta property="og:image" content="https://www.faycalkilali.com/assets/og/card-shuffle.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}
+var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add('js')})()</script>
+<link rel="preload" href="../../assets/fonts/cmu-concrete.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/cmu-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<script type="module" src="../../assets/js/proof.js"></script>
+<script type="module" src="../../assets/js/play.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <p class="top__name"><a href="../../">Faycal Kilali</a> <span>Machine learning engineering</span></p>
+  <nav aria-label="Main"><ul><li><a href="../../projects/">Projects</a></li><li><a href="../../math/" aria-current="page">Math proofs</a></li><li><a href="../../resume/">Résumé</a></li><li><a href="../../#contact">Contact</a></li><li><a href="../../search/">Search</a></li></ul></nav>
+  <button type="button" class="theme js-only" data-theme-toggle aria-pressed="false">Dark</button>
+</header>
+<main id="content" tabindex="-1">
+
+<article class="proof" data-proof="card-shuffle">
+  <div class="crumbs"><a href="../../math/">All math proofs</a> <a href="../../search/" data-back hidden>Back to the search results</a></div>
+  <header class="lede">
+    <h1>How many perfect shuffles bring eight cards back to their first order?</h1>
+    <p class="answer">Three. The shuffle moves the cards around two loops of three and leaves two cards alone.</p>
+  </header>
+  <div class="tools js-only">
+    <button type="button" data-annotations>Hide annotations</button>
+    <button type="button" data-open="latex" aria-expanded="false" aria-controls="latex">LaTeX source</button>
+    
+  </div>
+  <div class="claim">
+    <h2>What is proved</h2>
+    <p>Cut eight cards into two halves and interlace them, so that <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>4</mn><mo separator="true">,</mo><mn>5</mn><mo separator="true">,</mo><mn>6</mn><mo separator="true">,</mo><mn>7</mn><mo separator="true">,</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">1, 2, 3, 4, 5, 6, 7, 8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">5</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">6</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">7</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">8</span></span></span></span> becomes <span class="nb"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo separator="true">,</mo><mn>5</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>6</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>7</mn><mo separator="true">,</mo><mn>4</mn><mo separator="true">,</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">1, 5, 2, 6, 3, 7, 4, 8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">5</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">6</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">7</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">8</span></span></span></span>.</span> Three of these shuffles give back the first order, and fewer do not.</p>
+  </div>
+  <figure class="play play--cards" id="play" data-play="shuffle">
+  <ol class="cards" data-cards aria-label="The deck, from top to bottom"><li class="home">1</li><li class="home">2</li><li class="home">3</li><li class="home">4</li><li class="home">5</li><li class="home">6</li><li class="home">7</li><li class="home">8</li></ol>
+  <p class="play__out"><output aria-live="polite" data-out>8 cards, not shuffled yet. They need 3 shuffles.</output></p>
+  <div class="controls controls--row js-only">
+    <div class="buttons"><button type="button" data-shuffle>Shuffle once</button> <button type="button" data-reset>Start again</button></div>
+    <label>Cards in the deck <select data-size><option value="8" selected>8</option><option value="10">10</option><option value="16">16</option><option value="32">32</option><option value="52">52</option></select></label>
+  </div>
+  <figcaption>Try the shuffle on other decks. A marked card is in its first place.</figcaption>
+  <details class="static"><summary>All three shuffles of eight cards</summary>
+  <div class="table-wrap"><table><thead><tr><th scope="col">After</th><th scope="col" class="num">Place 1</th><th scope="col" class="num">Place 2</th><th scope="col" class="num">Place 3</th><th scope="col" class="num">Place 4</th><th scope="col" class="num">Place 5</th><th scope="col" class="num">Place 6</th><th scope="col" class="num">Place 7</th><th scope="col" class="num">Place 8</th></tr></thead><tbody>
+  <tr><th scope="row">Start</th><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td><td class="num">7</td><td class="num">8</td></tr>
+  <tr><th scope="row">1 shuffle</th><td class="num">1</td><td class="num">5</td><td class="num">2</td><td class="num">6</td><td class="num">3</td><td class="num">7</td><td class="num">4</td><td class="num">8</td></tr>
+  <tr><th scope="row">2 shuffles</th><td class="num">1</td><td class="num">3</td><td class="num">5</td><td class="num">7</td><td class="num">2</td><td class="num">4</td><td class="num">6</td><td class="num">8</td></tr>
+  <tr><th scope="row">3 shuffles</th><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td><td class="num">7</td><td class="num">8</td></tr>
+  </tbody></table></div></details>
+</figure>
+  
+  <div class="sheet">
+    <section class="step" id="step-1" aria-labelledby="t-1">
+      <span class="gutter" aria-hidden="true"><span class="n">1</span></span>
+      <div class="step__text">
+        <h2 class="step__title" id="t-1"><span class="sr">Step 1: </span>Shuffle once</h2>
+        <div class="own"><p>Notice that interlacing means “alternating”, and cutting in half in general speech means “cutting into the middle”, in this case we are cutting into the middle of the deck, so our halves are 1, 2, 3, 4 and 5, 6, 7, 8 respectively.</p>
+<p>Since we interlace the deck after cutting it in half, and we are told how our interlacing starts, then we have the shuffled deck as 1, 5, 2, 6, 3, 7, 4, 8.</p></div>
+      </div>
+      
+    </section>
+    <section class="step step--decisive" id="step-2" aria-labelledby="t-2">
+      <span class="gutter" aria-hidden="true"><span class="n">2</span></span>
+      <div class="step__text">
+        <h2 class="step__title" id="t-2"><span class="sr">Step 2: </span>Follow each card around its loop <span class="flag">Decisive step</span></h2>
+        <div class="own"><p>Well, that tells us <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>↦</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo>↦</mo><mn>5</mn><mo separator="true">,</mo><mn>3</mn><mo>↦</mo><mn>2</mn><mo separator="true">,</mo><mn>4</mn><mo>↦</mo><mn>6</mn><mo separator="true">,</mo><mn>5</mn><mo>↦</mo><mn>3</mn><mo separator="true">,</mo><mn>6</mn><mo>↦</mo><mn>7</mn><mo separator="true">,</mo><mn>7</mn><mo>↦</mo><mn>4</mn><mo separator="true">,</mo><mn>8</mn><mo>↦</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">1 \mapsto 1, 2 \mapsto 5, 3 \mapsto 2, 4 \mapsto 6, 5 \mapsto 3, 6 \mapsto 7, 7 \mapsto 4, 8 \mapsto 8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6554em;vertical-align:-0.011em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↦</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↦</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">5</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↦</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↦</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">6</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↦</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↦</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">7</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">7</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↦</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">4</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↦</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span>⁠. In Cycle Notation this permutation is <span class="display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right" columnspacing=""><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>2</mn><mspace width="0.5em"/><mn>5</mn><mspace width="0.5em"/><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>4</mn><mspace width="0.5em"/><mn>6</mn><mspace width="0.5em"/><mn>7</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>8</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+    (1)(2 \enspace 5 \enspace 3)(4 \enspace 6 \enspace 7)(8)
+\end{align*}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.85em;"><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord">2</span><span class="mspace" style="margin-right:0.5em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.5em;"></span><span class="mord">3</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord">4</span><span class="mspace" style="margin-right:0.5em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.5em;"></span><span class="mord">7</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord">8</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.35em;"><span></span></span></span></span></span></span></span></span></span></span></span><span class="rows" hidden><span class="rows__line"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>2</mn><mspace width="0.5em"/><mn>5</mn><mspace width="0.5em"/><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>4</mn><mspace width="0.5em"/><mn>6</mn><mspace width="0.5em"/><mn>7</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>8</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle (1)(2 \enspace 5 \enspace 3)(4 \enspace 6 \enspace 7)(8)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord">2</span><span class="mspace" style="margin-right:0.5em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.5em;"></span><span class="mord">3</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord">4</span><span class="mspace" style="margin-right:0.5em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.5em;"></span><span class="mord">7</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord">8</span><span class="mclose">)</span></span></span></span></span></span></span></p></div>
+      </div>
+      <aside class="margin" aria-label="Notes on step 2">
+        <div class="margin__note"><span class="n">2</span> <p>Read it as a list of places: place 2 now holds card 5, place 5 holds card 3, and place 3 holds card 2. After three moves around that loop, everything in it is back.</p></div>
+        <details><summary>Cycle notation</summary><p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mspace width="0.5em"/><mn>5</mn><mspace width="0.5em"/><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(2 \enspace 5 \enspace 3)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">2</span><span class="mspace" style="margin-right:0.5em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.5em;"></span><span class="mord">3</span><span class="mclose">)</span></span></span></span> means that 2 goes to 5, 5 goes to 3, and 3 goes back to 2. A number alone in its brackets does not move.</p></details>
+      </aside>
+    </section>
+    <section class="step" id="step-3" aria-labelledby="t-3">
+      <span class="gutter" aria-hidden="true"><span class="n">3</span></span>
+      <div class="step__text">
+        <h2 class="step__title" id="t-3"><span class="sr">Step 3: </span>Find when all the loops close together</h2>
+        <div class="own"><p>Therefore, the cycle-shape is <span class="nb"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msup><mn>3</mn><mn>2</mn></msup><mo separator="true">,</mo><msup><mn>1</mn><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(3^2, 1^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord">3</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord">1</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>.</span> The LCM of the disjoint cycles in this cycle shape is 3, so we need 3 shuffles to return to the original order 1, 2, 3, 4, 5, 6, 7, 8.</p></div>
+      </div>
+      <aside class="margin" aria-label="Notes on step 3">
+        <div class="margin__note"><span class="n">3</span> <p>A loop of length 3 closes after 3, 6, 9 and so on shuffles. A loop of length 1 is always closed. The first number that suits every loop is their least common multiple.</p></div>
+        <details><summary>Cycle-shape</summary><p>The lengths of the loops. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msup><mn>3</mn><mn>2</mn></msup><mo separator="true">,</mo><msup><mn>1</mn><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(3^2, 1^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord">3</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord">1</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> says two loops of length 3 and two of length 1.</p></details>
+      </aside>
+    </section>
+  </div>
+  <section class="source" id="source">
+    <h2>About this worked exercise</h2>
+    <p>My solution to a known exercise. Chapter 20, the example on card shuffling of my notes on Martin Liebeck’s <i>A Concise Introduction to Pure Mathematics</i>. The question is restated in new words. The argument is as I wrote it in LaTeX, undated, with one slip corrected. The step titles, numbers and margin notes were added for this site.</p>
+    <details><summary>Corrections</summary><ul><li>Step 3: <code>3 more shuffles</code> is shown as <code>3 shuffles</code></li></ul></details>
+    <p>Topics: <a href="../../math/?topic=abstract%20algebra">abstract algebra</a>, <a href="../../math/?topic=combinatorics">combinatorics</a>. Techniques: <a href="../../math/?technique=permutations">permutations</a>, <a href="../../math/?technique=cycle%20notation">cycle notation</a>, <a href="../../math/?technique=least%20common%20multiple">least common multiple</a>.</p>
+    
+    <p>Next: <a href="../../math/primas/">Can a number split into unsplittable parts in two different ways?</a></p>
+  </section>
+  <section class="pane" id="latex" data-pane aria-labelledby="latex-title" tabindex="-1">
+    <div class="pane__head"><h2 id="latex-title">LaTeX source</h2> <button type="button" class="copy js-only" data-copy-from="#latex pre">Copy all</button> <button type="button" class="js-only" data-close>Close</button></div>
+    <div class="tex" data-step="1"><h3>Step 1: Shuffle once</h3> <button type="button" class="copy js-only" data-copy-from="#tex-1">Copy</button><pre id="tex-1"><code>Notice that interlacing means &quot;alternating&quot;, and cutting in half in general speech means &quot;cutting into the middle&quot;, in this case we are cutting into the middle of the deck, so our halves are 1, 2, 3, 4 and 5, 6, 7, 8 respectively.
+
+Since we interlace the deck after cutting it in half, and we are told how our interlacing starts, then we have the shuffled deck as 1, 5, 2, 6, 3, 7, 4, 8.</code></pre></div>
+    <div class="tex" data-step="2"><h3>Step 2: Follow each card around its loop</h3> <button type="button" class="copy js-only" data-copy-from="#tex-2">Copy</button><pre id="tex-2"><code>Well, that tells us \(1 \mapsto 1, 2 \mapsto 5, 3 \mapsto 2, 4 \mapsto 6, 5 \mapsto 3, 6 \mapsto 7, 7 \mapsto 4,  8 \mapsto 8\). In Cycle Notation this permutation is \begin{align*}
+    (1)(2 \enspace 5 \enspace 3)(4 \enspace 6 \enspace 7)(8)
+\end{align*}</code></pre></div>
+    <div class="tex" data-step="3"><h3>Step 3: Find when all the loops close together</h3> <button type="button" class="copy js-only" data-copy-from="#tex-3">Copy</button><pre id="tex-3"><code>Therefore, the cycle-shape is \( (3^2, 1^2)\). The LCM of the disjoint cycles in this cycle shape is 3, so we need 3 more shuffles to return to the original order 1, 2, 3, 4, 5, 6, 7, 8.</code></pre></div>
+  </section>
+  
+</article>
+</main>
+<footer class="foot">
+  <p><b>Faycal Kilali</b> <span>Machine learning engineering, Montréal, Canada</span></p>
+  <ul>
+    <li><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a></li>
+    <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+    <li><a href="https://github.com/faycalki">GitHub</a></li>
+    <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a></li>
+    <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a></li>
+    <li><a href="../../projects/">All projects</a></li>
+    <li><a href="../../math/">All math proofs</a></li>
+    <li><a href="../../about/">About</a></li>
+  </ul>
+</footer>
+</body>
+</html>

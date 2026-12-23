@@ -113,7 +113,7 @@ test('each proof states its kind, its author’s claim and its source, and marks
     const html = pages.get(`math/${e.id}/`);
     assert.equal(all(/class="step (step--decisive)"/g, html).length, 1, e.id);
     assert.match(e.claim, /^My (proof of a known result|solution to a known exercise)$/, e.id);
-    assert.ok(html.includes('Martin Liebeck'), e.id);
+    assert.ok(html.includes(e.source || 'Martin Liebeck'), e.id);
     assert.ok(html.includes(e.claim), e.id);
     for (const s of e.steps) assert.ok(html.includes(`id="tex-${s.n}"`), e.id);
   }

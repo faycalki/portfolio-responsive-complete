@@ -1,0 +1,44 @@
+%% title: If tan α and tan β solve x² + 6x + 7 = 0, then sin(α + β) = cos(α + β)
+%% question: What can two angles have in common if you only know a quadratic for their tangents?
+%% answer: Their sum has the same sine and cosine. The quadratic gives the sum and the product of the tangents, and nothing else is needed.
+%% kind: worked exercise
+%% claim: My solution to a known exercise
+%% topics: algebra, trigonometry
+%% techniques: sum and product of roots, comparing coefficients, addition formulas
+%% exercise: Polynomials and factoring, Example 1
+%% source: The chapter on precalculus in my notes
+%% keywords: Vieta, tangent, roots of a quadratic, sine, cosine, angle sum
+%% statement
+Suppose \(\tan \alpha\) and \(\tan \beta\) are the two solutions of \(x^2 + 6x + 7 = 0\). Then \(\sin(\alpha + \beta) = \cos(\alpha + \beta)\).
+%% step: Factor the quadratic with the tangents
+Since its a given that \(\tan \alpha\) and \(\tan \beta\) are solutions to the polynomial \(x^2 + 6x + 7\) We don't actually need to complete the square to solve the problem, since we know that the factored form is \((x-\tan \alpha)(x - \tan \beta)\).
+
+Thus, expanding \((x-\tan \alpha)(x-\tan \beta) = x^2 -x \tan \beta -x \tan \alpha \tan \alpha \tan \beta \)
+%% fix: -x \tan \alpha \tan \alpha \tan \beta \) -> -x \tan \alpha + \tan \alpha \tan \beta \)
+%% step: Read off the sum and the product | decisive
+\begin{align*}
+    -\tan \alpha - \tan \beta &= 6\\
+\frac{-\tan \alpha - \tan \beta}{-1} &= \frac{6}{-1}\\
+\tan \alpha + \tan \beta &= -6
+\end{align*}
+
+This process is valid due to the \(bx\) term.
+
+And \(\tan \alpha \tan \beta = 7\), since they multiplied to c, which is \(7\).
+%% note
+There is no need to solve the equation. The two solutions are \(-3 + \sqrt{2}\) and \(-3 - \sqrt{2}\), but only their sum and product matter.
+%% step: Divide both sides by cos α cos β
+Thus, back to the original probelm at hand, we write \(\sin \alpha + \beta\) and \(\cos(\alpha + \beta)\) in tan sum formula, since we are dividing both by \(\cos \alpha \cos \beta\) the equality will not change by that operation.
+
+\(\frac{\sin \alpha + \beta}{\cos \alpha \cos \beta} = \tan \alpha + \tan \beta = -6\)
+
+\(\frac{\cos \alpha + \beta}{\cos \alpha \cos \beta} = 1 - \tan \alpha \tan \beta = 1 - 7 = -6\)
+
+\emph{We conclude that the equality holds.}
+%% fix: we write \(\sin \alpha + \beta\) -> we write \(\sin (\alpha + \beta)\)
+%% fix: \frac{\sin \alpha + \beta} -> \frac{\sin (\alpha + \beta)}
+%% fix: \frac{\cos \alpha + \beta} -> \frac{\cos (\alpha + \beta)}
+%% note
+Neither cosine is zero, because both tangents exist. So dividing by them is allowed.
+%% define: Addition formulas
+\(\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta\) and \(\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta\). Dividing each by \(\cos\alpha\cos\beta\) leaves only tangents.

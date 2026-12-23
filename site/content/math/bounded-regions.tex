@@ -1,0 +1,34 @@
+%% title: How many regions between n lines are closed off
+%% question: Of the regions that n lines cut out of a plane, how many are closed off on all sides?
+%% answer: n²/2 − 3n/2 + 1 of them. Seen from far away the lines look as if they all meet in one point, and that counts the open ones: 2n.
+%% kind: proof
+%% claim: My proof of a known result
+%% topics: combinatorics
+%% techniques: induction, counting in two ways, simplifying a picture
+%% exercise: Chapter 8, Problem 13
+%% keywords: finite regions, infinite regions, unbounded, arrangement of lines, general position, zoom out
+%% statement
+Let \(n\) lines in the plane be in general position: no two are parallel and no three meet in a point. They cut the plane into \(\frac{1}{2}(n^2 + n + 2)\) regions. Of these, \(2n\) go on forever and \(\frac{n^2}{2} - \frac{3n}{2} + 1\) are closed off.
+%% step: Lines through one point make 2n open regions
+    Let p(n) be the statement: each straight line passing through a single point divides the plane into two new regions. p(1) is true, 1 line divides the plane to two regions.
+
+    Inductive step: Suppose p(n) is true, then add an extra straight line that passes through the single point (this line is not entirely inside another line) this halves the plane, creating 2 more unbounded regions. We've shown \(p(n) \Rightarrow p(n+1)\) hence we've proven \(p(n)\) for all integers \(n \geq 1\) by induction.
+%% note
+One new line through the point cuts two opposite regions in half. That adds two regions, and none of them is closed off.
+%% step: Shrink everything in the middle to one point | decisive
+    All the bounded regions are completely contained inside the circle, and the circle itself is a bounded region (doesn't have infinite area)
+
+    Now imagine crushing everything in the circle to a point, we'll be able left with a point and n lines going through the point, which creates 2n unbounded sets (regions)
+%% note
+Draw a circle that holds every crossing. Outside it, the lines never meet again, so the open regions are the same ones that \(n\) lines through a single point would make.
+%% step: Subtract the open regions from all regions
+    Now notice that total = bounded sets + unbounded sets, by example 8.8 we know the total regions are \(\frac{1}{2} (n^2 + n + 1)\) by (a) we know unbounded regions are 2n, hence setting that equation we have \begin{align*}
+        \frac{1}{2}(n^2 + n  - 1) - 2n &= 2n - 2n + \text{bounded sets} \\
+        \frac{n^2}{2} - \frac{3n}{2} + 1 &= \text{bounded sets}
+    \end{align*}
+
+    And so, we've proven that for any n lines in general position, we have \(\frac{n^2}{2} - \frac{3n}{2} + 1\) bounded sets (also known as bounded regions or finite regions)
+%% fix: \(\frac{1}{2} (n^2 + n + 1)\) -> \(\frac{1}{2} (n^2 + n + 2)\)
+%% fix: \frac{1}{2}(n^2 + n  - 1) - 2n -> \frac{1}{2}(n^2 + n + 2) - 2n
+%% note
+Example 8.8 in the notes counts all the regions. For three lines this gives \(4.5 - 4.5 + 1 = 1\) closed region, the triangle.

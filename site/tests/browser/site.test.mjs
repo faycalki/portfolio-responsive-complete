@@ -53,7 +53,7 @@ test('no page has script errors, failed requests or sideways scrolling, from 320
 });
 
 test('no accessibility violations in axe, light and dark, desktop and phone', async () => {
-  const sample = ['', 'projects/', 'projects/room-scanner/', 'projects/bayesian-inference/', 'projects/nhl-expected-goals/', 'projects/document-search/', 'projects/rsa-encryption/', 'projects/game-of-life/', 'projects/floris-evolved/', 'math/', 'math/fermat-561/', 'math/subset-sum/', 'math/rules-of-9-and-11/', 'math/fermat-561/?view=latex', 'search/?q=remainder', 'resume/', 'about/'];
+  const sample = ['', 'projects/', 'projects/room-scanner/', 'projects/bayesian-inference/', 'projects/nhl-expected-goals/', 'projects/document-search/', 'projects/rsa-encryption/', 'projects/game-of-life/', 'projects/floris-evolved/', 'math/', 'math/fermat-561/', 'math/subset-sum/', 'math/rules-of-9-and-11/', 'math/fermat-561/?view=latex', 'math/card-shuffle/', 'math/sliding-puzzle/', 'math/tangent-lines/', 'math/circle-regions/', 'math/salamanders/', 'math/two-colours/', 'math/bounded-regions/', 'math/fibonacci-fraction/', 'math/bombelli-cubic/', 'search/?q=remainder', 'resume/', 'about/'];
   await Promise.all([[desktop, 'light'], [phone, 'dark']].map(async ([size, colorScheme]) => {
     const context = await browser.newContext({ ...size, colorScheme });
     const page = await context.newPage();
@@ -148,6 +148,117 @@ test('delivery example: every state by keyboard, and the linked highlight', asyn
   await done(page);
 });
 
+test('card shuffle: three shuffles restore eight cards, and another deck starts fresh', async () => {
+  const page = await open('math/card-shuffle/');
+  const cards = () => page.locator('[data-cards] li').allInnerTexts().then((t) => t.join(' '));
+  const say = () => page.locator('[data-out]').innerText();
+  const shuffle = page.getByRole('button', { name: 'Shuffle once' });
+  await shuffle.click();
+  assert.equal(await cards(), '1 5 2 6 3 7 4 8');
+  assert.equal(await say(), 'After 1 shuffle: 2 more to go.');
+  await shuffle.click();
+  await shuffle.click();
+  assert.equal(await cards(), '1 2 3 4 5 6 7 8');
+  assert.equal(await say(), 'After 3 shuffles: back in the first order.');
+  await page.locator('[data-size]').selectOption('52');
+  assert.equal(await say(), '52 cards, not shuffled yet. They need 8 shuffles.');
+  await done(page);
+});
+
+test('sliding puzzle: pressing tiles, showing a solution, stopping it and starting again', async () => {
+  const page = await open('math/sliding-puzzle/');
+  const cell = (i) => page.locator(`[data-cell="${i}"]`);
+  const board = () => page.locator('[data-cell]').allInnerTexts().then((t) => t.map((v) => (/\d/.test(v) ? v.trim() : '0')).join(''));
+  await cell(0).click({ force: true });  // not beside the empty square
+  assert.equal(await board(), '123456780');
+  await cell(5).focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await board(), '123450786');
+  assert.deepEqual([await page.locator('[data-swaps]').innerText(), await page.locator('[data-steps]').innerText()], ['odd', '1, odd']);
+  await page.locator('[data-solve]').first().click();
+  await cell(4).click({ force: true, delay: 400 });   // a press stops the replay
+  const stopped = await board();
+  await page.waitForTimeout(500);
+  assert.equal(await board(), stopped);
+  await page.getByRole('button', { name: 'Start again' }).click();
+  assert.equal(await board(), '123456780');
+  await done(page);
+
+  const still = await open('math/sliding-puzzle/', { ...desktop, reducedMotion: 'reduce' });
+  await still.locator('[data-solve]').nth(1).click();
+  assert.equal(await still.locator('[data-out]').innerText(), '24 moves. This is the third position.');
+  await done(still);
+});
+
+test('tangent lines: sliders and dragging, with two lines, one and none', async () => {
+  const page = await open('math/tangent-lines/');
+  const read = () => page.locator('.play__out output').innerText();
+  assert.equal(await read(), 'Two tangent lines from (7, 8): y = 4x − 20 and y = −2x + 22');
+  const set = (name, v) => page.locator(`[data-${name}]`).evaluate((e, value) => { e.value = value; e.dispatchEvent(new Event('input')); }, v);
+  await set('x', 6);
+  await set('y', 12);
+  assert.equal(await read(), 'One tangent line from (6, 12): y = 12');
+  await page.locator('.play__view').scrollIntoViewIfNeeded();
+  const view = await page.locator('.play__view svg').boundingBox();
+  const point = await page.locator('[data-point] .tag').boundingBox();
+  await page.mouse.move(point.x + point.width / 2, point.y + point.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(point.x + point.width / 2, view.y + view.height * 0.2, { steps: 5 });
+  await page.mouse.up();
+  assert.match(await read(), /^No tangent lines from/);
+  await page.getByRole('button', { name: 'Back to (7, 8)' }).click();
+  assert.match(await read(), /^Two tangent lines from \(7, 8\)/);
+  await done(page);
+});
+
+test('circle: the slider adds points and counts regions', async () => {
+  const page = await open('math/circle-regions/');
+  const read = () => page.locator('.play__out output').innerText().then((t) => t.replace(/\s+/g, ' '));
+  assert.equal(await read(), '31 regions 6 points, 15 lines, 15 crossings. Doubling would give 32.');
+  await page.locator('[data-n]').focus();
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await read(), '57 regions 7 points, 21 lines, 35 crossings. Doubling would give 64.');
+  assert.equal(await page.locator('[data-dots] circle').count(), 35);
+  for (let i = 0; i < 4; i += 1) await page.keyboard.press('ArrowLeft');
+  assert.equal(await read(), '4 regions 3 points, 3 lines, 0 crossings. Doubling still works.');
+  await done(page);
+});
+
+test('salamanders: meetings change the counts and never the set of remainders', async () => {
+  const page = await open('math/salamanders/');
+  const amounts = () => page.locator('[data-amount]').allInnerTexts();
+  const remainders = () => page.locator('[data-remainder]').allInnerTexts().then((r) => r.sort().join(''));
+  await page.getByRole('button', { name: 'Red and green' }).click();
+  assert.deepEqual(await amounts(), ['14', '7', '9']);
+  for (let i = 0; i < 3; i += 1) {
+    await page.getByRole('button', { name: '100 random meetings' }).click();
+    assert.equal(await remainders(), '012');
+    assert.equal((await amounts()).reduce((a, b) => a + Number(b), 0), 30);
+  }
+  await page.getByRole('button', { name: 'Start again' }).click();
+  assert.deepEqual(await amounts(), ['15', '8', '7']);
+  await done(page);
+});
+
+test('proof: on a phone no formula is cut off, in any proof', async () => {
+  const page = await open('math/', phone);
+  const cut = [];
+  for (const u of urls.filter((x) => /^math\/[^/]+\/$/.test(x))) {
+    await page.goto(site.url + u);
+    await page.evaluate(() => document.fonts.ready);
+    if (await page.locator('.display').evaluateAll((all) => all.some((d) => d.clientWidth && d.scrollWidth > d.clientWidth + 1))) cut.push(u);
+  }
+  assert.deepEqual(cut, []);
+  await done(page);
+});
+
+test('proof: on a wide screen the equals signs line up, and the other form stays hidden', async () => {
+  const page = await open('math/fixed-sums/');
+  assert.equal(await page.locator('.display .katex-display:visible').count(), await page.locator('.display').count());
+  assert.equal(await page.locator('.rows:visible').count(), 0);
+  await done(page);
+});
+
 test('proof: annotations can be hidden, and the choice is kept', async () => {
   const page = await open('math/fermat-561/');
   assert.equal(await page.locator('.margin').first().isVisible(), true);
@@ -228,7 +339,7 @@ test('copying gives the original LaTeX', async () => {
 test('search: typeset passages, shared address, and the way back', async () => {
   const page = await open('search/?q=%5Cforall&kind=proof');
   await page.locator('.context .katex').first().waitFor();
-  assert.match(await page.locator('.results h2').first().textContent(), /digits/);
+  assert.match((await page.locator('.results h2').allTextContents()).join(' '), /digits/);
   assert.equal(await page.locator('.hit-math annotation').first().evaluate((e) => e.textContent.includes('\\forall')), true);
   assert.equal(await page.getByLabel('Proofs').isChecked(), true);
 
@@ -263,11 +374,20 @@ test('search: nothing found, and data that does not load', async () => {
 test('filters: combine, stay in the address and never end empty', async () => {
   const page = await open('math/');
   await page.getByLabel('Topic').selectOption('combinatorics');
-  assert.match(await page.locator('[data-count]').textContent(), /^3 entries of 13$/);
+  const all = await page.locator('#proof-list > li').count();
+  const some = await page.locator('#proof-list > li:visible').count();
+  assert.ok(some > 2 && some < all);
+  assert.equal(await page.locator('[data-count]').textContent(), `${some} entries of ${all}`);
   assert.match(page.url(), /topic=combinatorics/);
   await page.reload();
-  assert.equal(await page.locator('#proof-list > li:visible').count(), 3);
-  assert.equal(await page.locator('select[name="type"] option[value="worked exercise"]').evaluate((o) => o.disabled), true);
+  assert.equal(await page.locator('#proof-list > li:visible').count(), some);
+  // Choices that would leave the list empty cannot be picked; the others give something.
+  const options = (state) => page.locator(`select[name="technique"] option${state}`).evaluateAll((o) => o.map((x) => x.value).filter(Boolean));
+  assert.ok((await options(':disabled')).length > 0);
+  for (const value of (await options(':enabled')).slice(0, 4)) {
+    await page.locator('select[name="technique"]').selectOption(value);
+    assert.ok(await page.locator('#proof-list > li:visible').count() > 0, value);
+  }
   await page.goto(`${site.url}projects/?tool=PyTorch`);
   assert.ok(await page.locator('#project-list > li:visible').count() >= 2);
   await done(page);
@@ -306,6 +426,11 @@ test('without JavaScript the proofs, the results and the source can still be rea
   assert.equal(await page.locator('.tools').isVisible(), false);
   await page.goto(`${site.url}projects/bayesian-inference/`);
   assert.ok((await page.locator('noscript').allTextContents()).join(' ').includes('12.2%'));
+  await page.goto(`${site.url}math/sliding-puzzle/`);
+  assert.match(await page.locator('.goals').innerText(), /Cannot be reached[^]*21 moves[^]*24 moves/);
+  assert.equal(await page.locator('.play__board').isVisible(), false);
+  await page.goto(`${site.url}math/circle-regions/`);
+  assert.match(await page.locator('.play__out').innerText(), /^31/);
   await page.goto(`${site.url}projects/room-scanner/`);
   assert.match(await page.locator('.phrase').textContent(), /in front of the camera/);
   await done(page);

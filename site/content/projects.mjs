@@ -16,6 +16,8 @@ export const areas = {
 
 const IFT = `${GH}/IFT-6758`;
 
+const nhl = (c, id, file, alt, caption, lead, type = 'svg') => figure({ c, id, src: `assets/img/projects/nhl-${file}.${type}`, alt, caption, lead, open: true });
+
 export const projects = [
   {
     id: 'nhl-expected-goals',
@@ -38,7 +40,7 @@ export const projects = [
       { label: 'Milestone 1: data and visualizations', href: `${IFT}/blob/main/Blog%20Post%20Template/_posts/2026-10-19-milestone-1.md` },
       { label: 'Milestone 2: features and models', href: `${IFT}/blob/main/Blog%20Post%20Template/_posts/2026-11-27-milestone-2.md` },
     ],
-    keywords: ['simulation', 'probability', 'sigmoid', 'hockey', 'xG', 'AUC', 'shot distance', 'shot angle', 'empty net', 'gradient boosting', 'model registry'],
+    keywords: ['simulation', 'probability', 'sigmoid', 'hockey', 'exploratory data analysis', 'data quality', 'error analysis', 'xG', 'AUC', 'shot distance', 'shot angle', 'empty net', 'gradient boosting', 'model registry'],
     existing: 'Team of 4. Engineered distance, angle, and empty-net features from 519,000+ NHL shots and trained logistic regression baselines, tracked and registered in Weights & Biases, reaching 0.71 ROC AUC on a held-out season (team’s best model: 0.77). Built the model-as-a-service: a Flask inference API and Python client with live model swapping from the W&B registry, used by the Streamlit app my team containerized with Docker and deployed to Google Cloud Run.',
     body: (c) => `
       ${c.shot({ full: true })}
@@ -50,26 +52,64 @@ export const projects = [
       <h2 id="results">How the models compare</h2>
       <p>ROC AUC is the chance that a goal gets a higher score than a shot that was saved. For my baseline that is about 71 times in 100.</p>
       ${table({
-        caption: 'ROC AUC on the held-out 2023-24 regular season. 0.5 is random guessing and 1 is perfect ranking.',
-        head: ['Model', 'Who', 'ROC AUC'],
+        caption: 'ROC AUC on the held-out 2023-24 season. 0.5 is random guessing and 1 is perfect ranking.',
+        head: ['Model', 'Who', 'Regular season', 'Playoffs'],
         rows: [
-          ['Logistic regression on distance and angle', 'Faycal', '0.714'],
-          ['Tuned gradient boosting', 'Team', '0.767'],
+          ['Logistic regression on angle', 'Faycal', '0.561', '0.576'],
+          ['Logistic regression on distance', 'Faycal', '0.689', '0.661'],
+          ['Logistic regression on distance and angle', 'Faycal', '0.714', '0.689'],
+          ['XGBoost', 'Teammate', '0.744', '0.733'],
+          ['Tuned gradient boosting', 'Teammate', '0.767', '0.758'],
         ],
-        numeric: [2],
+        numeric: [2, 3],
       })}
+      <p>I compared my three baselines in four ways before the test season was touched. The figures use a random quarter of the shots from 2016-17 to 2022-23 that the models were not trained on. Each figure on this page opens larger.</p>
       <div class="pair">
-        ${figure({ c, src: 'assets/img/projects/nhl-roc-curves.svg', id: 'roc', alt: 'ROC curves of the three logistic regression models and a random baseline. Distance and angle together have the highest curve, with an AUC of 0.708.', caption: 'ROC curves of my baseline models on the validation set. Look at the gap between the angle curve and the distance curve: distance carries most of the signal.' })}
-        ${figure({ c, src: 'assets/img/projects/nhl-goal-rate-by-distance.svg', id: 'goal-rate', alt: 'Goal rate by shot distance. It falls from about 20% next to the net to about 2.5% at 60 to 75 feet, then rises again for longer shots.', caption: 'Goal rate by distance. The rise at long range is mostly empty-net goals, which is why I added an empty-net feature.' })}
+        ${nhl(c, 'roc', 'roc-curves', 'ROC curves of the three logistic regression models and a random baseline. Distance and angle together have the highest curve, with an AUC of 0.708.', 'ROC curves of my baseline models on the validation set. Look at the gap between the angle curve and the distance curve: distance carries most of the signal.')}
+        ${nhl(c, 'goal-rate-by-rank', 'goal-rate-by-rank', 'Goal rate of shots ordered from the highest to the lowest rated. For distance and angle it falls from 26% to about 2%, then rises to 7% at the very end. The random baseline stays near 9.7%.', 'Goal rate by rank, with the highest rated shots on the left. The shots my best baseline likes most went in 26% of the time. The rise at the far right is very long shots, many of them at an empty net.')}
+        ${nhl(c, 'cumulative-goals', 'cumulative-goals', 'Share of all goals found when shots are taken from the highest to the lowest rated. The curve for distance and angle lies well above the diagonal of the random baseline.', 'Share of goals found, starting from the highest rated shots. The top fifth of the shots holds 43% of the goals, and the top half holds 79%.')}
+        ${nhl(c, 'calibration', 'calibration', 'Reliability diagram. The points of the three logistic regressions lie on the diagonal between 0 and about 0.22. The random baseline is flat at 0.1.', 'Predicted chance against what happened. My three models stay close to the diagonal, so a predicted 15% does mean about 15 goals in 100 shots. Nine in ten predictions lie between 3% and 20%, so none of them can point to a near-certain goal.')}
       </div>
+
+      <h2 id="shots">Looking at the shots first</h2>
+      <p>Before any model, for our first write-up, I drew how often each kind of shot goes in.</p>
+      ${nhl(c, 'shot-types', 'goals-by-shot-type', 'Bar chart of shots and goals by shot type in 2016-17. Wrist shots are by far the most common, with a goal rate of 8.85%. Tip-ins score 17.91% of the time and deflected shots 19.80%.', 'All shots of the 2016-17 season in blue, with the goals among them in orange. The most common shot, the wrist shot, goes in 8.85% of the time. Tip-ins reach 17.91% and deflected shots 19.80%.')}
+      ${nhl(c, 'distance-2020-21', 'goal-rate-by-distance-2020-21', 'Goal rate against shot distance in 2020-21. A fitted curve falls from 22% next to the net towards 0. Dots follow it closely up to about 75 feet, and a few dots beyond that lie above it.', '2020-21 season. The curve is a logistic regression on distance, and each dot is the average of 500 shots. Far from the net the dots leave the curve, because long shots are often aimed at an empty net.')}
+      <div class="pair">
+        ${nhl(c, 'distance-2018-19', 'goal-rate-by-distance-2018-19', 'The same figure for 2018-19. The curve has the same shape. The orange dots are wrong: many of them average shots from different distances.', 'Shots with no recorded position broke the sorting in my code, so many dots average shots from different distances. The 2020-21 dots are not affected.', '2018-19 season. The curve is right, but the orange dots are not.')}
+        ${nhl(c, 'distance-2019-20', 'goal-rate-by-distance-2019-20', 'The same figure for 2019-20. The orange dots are wrong: they crowd between 23 and 50 feet.', 'It is why none of them is closer than 23 feet, although many shots are. The curve is right.', '2019-20 season. The same mistake affects these dots.')}
+      </div>
+      ${nhl(c, 'type-and-distance', 'goal-rate-by-type-and-distance', 'Three-dimensional bar chart of goal percentage by distance and shot type in 2018-19. A few bars of rare shot types reach 100%.', 'Shot type and distance together, 2018-19 season. The bars that reach 100% come from rare types with only a few shots at that distance.', '', 'webp')}
+
+      <h2 id="features">From coordinates to features</h2>
+      <p>The league’s data gives a point on the ice. For the models I turned each of the 519,122 shots into a distance to the net under attack, an angle to it, and whether that net was empty. An angle of 0° is straight in front, and anything above 90° is behind the net.</p>
+      <div class="pair">
+        ${nhl(c, 'shots-by-distance', 'shots-by-distance', 'Number of goals and other shots by distance, on a log scale. Both are highest from 10 to 19 feet and drop sharply after 66 feet.', 'Goals fall off faster than shots: about 16,000 from 10 to 19 feet, but 1,100 from 57 to 66. Past the blue line every kind of shot is rare. Log scale.')}
+        ${nhl(c, 'shots-by-angle', 'shots-by-angle', 'Number of goals and other shots by angle, on a log scale. Both fall steadily towards 90 degrees and are very small behind the net.', 'Goals are most common straight in front of the net. Shots that did not score peak at 27° to 36°. Log scale.')}
+        ${nhl(c, 'shots-by-both', 'shots-by-distance-and-angle', 'Heat map of shot counts by distance and angle. The brightest cells are at 38 to 57 feet with 18 to 36 degrees, and right in front of the net.', 'Two busy areas: right in front of the net, and 38 to 57 feet out at 18° to 36°. The top right is empty because the rink is too narrow for long shots at sharp angles.')}
+        ${nhl(c, 'goal-rate-by-angle', 'goal-rate-by-angle', 'Goal rate by angle. It falls from 13% straight in front to 5% near 85 degrees, then jumps up and down behind the net.', 'Goal rate by angle. It falls from about 13% straight in front to 5% near 85°. Behind the net the line jumps around, because there are fewer than 10 shots per bin past 150°.')}
+      </div>
+
+      <h2 id="impossible">Goals that could not have happened</h2>
+      <p>The goal rate falls with distance, as it should, and then climbs again. An empty net explains most of that. So I split the goals by whether the goalie was in, and one line still made no sense.</p>
+      <div class="pair">
+        ${nhl(c, 'goal-rate', 'goal-rate-by-distance', 'Goal rate by shot distance. It falls from about 20% next to the net to about 2.5% at 60 to 75 feet, then rises again for longer shots.', 'Goal rate by distance. The rise at long range is mostly empty-net goals, which is why I added an empty-net feature.')}
+        ${nhl(c, 'empty-net', 'empty-net-goals', 'Number of goals by distance with and without a goalie in the net, on a log scale. Goals against a goalie drop to about 2 per bin near 105 feet and then rise again to about 75 near 160 feet.', 'Goals with a goalie in the net are in red. After 120 feet they rise again. From 150 to 180 feet away, the shooter is standing beside their own net. Log scale.')}
+      </div>
+      <p>The bump mirrors the real peak on the left, as if we had measured to the wrong net. We had. Our pipeline works out which net a team attacks from where the home team shoots in that period. Overtime can end before the home team has taken a shot, and then the pipeline picks a side by default, which is wrong about half the time. One overtime goal scored from 9.5 feet had been recorded at 169 feet.</p>
+      <p>My feature code writes the first few suspicious goals to a file, so that they can be compared with the league’s play-by-play. That turned up a different error, in the league’s own data: a goal placed 107 feet away from a shot the same player had taken in the same second. It was almost certainly a rebound.</p>
+      <p>Overtime and shootouts make up about 2% of the shots, so the effect on the models is small. We described the error in the write-up. The pipeline still has it.</p>
+
       <h2 id="mine">My part</h2>
       <ul>
-        <li><b>Data:</b> corrected which game IDs are downloaded for each season, since the number of games changes with the number of teams.</li>
+        <li><b>Setup:</b> the team’s repository and its blog, from the course templates.</li>
+        <li><b>Data:</b> corrected which game IDs are downloaded for each season, since the number of games changes with the number of teams. Later I took the playoff games out of the training data and redrew the figures of the second write-up. I also reviewed a teammate’s download code before we merged it.</li>
         <li><b>Shot visualizations:</b> goal rates by shot type, by distance, and by both together.</li>
         <li><b>Features:</b> distance, angle, and empty net, from the shot coordinates and the game situation.</li>
         <li><b>Baselines:</b> three logistic regressions, compared on ROC AUC, goal rate, cumulative goals, and calibration.</li>
         <li><b>Serving:</b> the Flask API and its Python client. If a new model fails to load, the service keeps the current one.</li>
       </ul>
+      <p>All the figures on this page are mine. I used AI tools for guidance, debugging and some of the code, and the files say so. Teammates made the rink heat maps, the tool that steps through a game, the question-answering tool, the later features and the stronger models.</p>
       <h2 id="choice">Choice, trade-off and failure</h2>
       <dl class="facts">
         <div><dt>Choice</dt><dd>Start from a model with two inputs. It gives every later model a number to beat, and its coefficients can be read.</dd></div>

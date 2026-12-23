@@ -10,6 +10,12 @@ export function imageSize(file) {
     return { width: Math.round(w * scale), height: Math.round(h * scale) };
   }
   if (file.endsWith('.png')) return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
+  if (file.endsWith('.webp')) {
+    const kind = b.toString('latin1', 12, 16);
+    if (kind === 'VP8 ') return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };
+    if (kind === 'VP8L') return { width: (b.readUInt32LE(21) & 0x3fff) + 1, height: ((b.readUInt32LE(21) >> 14) & 0x3fff) + 1 };
+    if (kind === 'VP8X') return { width: b.readUIntLE(24, 3) + 1, height: b.readUIntLE(27, 3) + 1 };
+  }
   // JPEG: walk the segments until the frame header.
   let i = 2;
   while (i < b.length) {

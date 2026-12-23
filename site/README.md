@@ -21,6 +21,8 @@ npm test           # checks links, search, both examples and the importer
 | Work, education, awards, skills, about text | `content/background.mjs` |
 | Notes and labels on repositories, or hiding one | `content/repos.mjs` |
 | A proof | `content/math/<name>.tex` |
+| A drawing on a proof page | `lib/figures.mjs`, listed in `figures` in `lib/pages.mjs` |
+| A proof to play with, such as the sliding puzzle | `lib/play.mjs` for the page, `../assets/js/play-model.js` for the rules, `../assets/js/play.js` for the buttons |
 | Look | `../assets/css/site.css` |
 
 The home page shows the shot model and three projects, chosen in `home()` in `lib/pages.mjs`. The project list follows the order of `projects.mjs`. A project with a `summary` and a `body` gets a full page. A project with only `existing` text gets a short one.
@@ -79,9 +81,10 @@ The original notes stay outside this repository.
 | `%% kind:` | `proof`, `worked exercise`, `definition` or `worked example` |
 | `%% claim:` | Whose work it is, for example `My proof of a known result` |
 | `%% topics:`, `techniques:`, `keywords:` | Separated by commas. Topics and techniques become filters |
-| `%% exercise:` | Chapter and number in the book |
+| `%% exercise:` | Chapter and number in the book, or the section of the notes |
+| `%% source:` | Which notes it comes from, when they do not follow Liebeck's book |
 | `%% year:` | Only when you are sure of it |
-| `%% featured:` | A number puts the entry first. The first three are shown at the top |
+| `%% featured:` | A number puts the entry first. The first six are shown at the top |
 | `%% project:` | A connected project, only when the connection is real |
 | `%% statement` | What is proved |
 | `%% step: Title` | Starts a step. Add `\| decisive` to exactly one |

@@ -3,8 +3,8 @@
  "dev": [
   {"q": "Fermat primality test", "ok": ["fermat-561"]},
   {"q": "pigeonhole principle", "ok": ["subset-sum", "equal-fives"]},
-  {"q": "\\forall", "ok": ["rules-of-9-and-11"]},
-  {"q": "∀", "ok": ["rules-of-9-and-11"]},
+  {"q": "\\forall", "ok": ["rules-of-9-and-11", "cauchy-subsequence", "product-rule"]},
+  {"q": "∀", "ok": ["rules-of-9-and-11", "cauchy-subsequence", "product-rule"]},
   {"q": "there exists", "ok": ["packs-of-4-and-9"]},
   {"q": "Chapter 13 Problem 7", "ok": ["forty-divides-n"]},
   {"q": "a^{560}", "ok": ["fermat-561"]},
@@ -24,13 +24,13 @@
   {"q": "wordle", "ok": ["wordle-solver", "repo:ai-vs-words"]},
   {"q": "VS Code extension", "ok": ["python-syntax-shelf", "repo:vscode-docs-view"]},
   {"q": "gcd", "ok": ["packs-of-4-and-9", "rsa-encryption", "repo:Euclidean_Algorithm_for_two_or_more_numbers", "fermat-561"]},
-  {"q": "cryptography", "ok": ["rsa-encryption"]}
+  {"q": "cryptography", "ok": ["crack-rsa", "rsa-encryption"]}
  ],
  "held_out": [
   {"q": "Carmichael number", "ok": ["fermat-561"]},
   {"q": "for all bases", "ok": ["fermat-561"]},
   {"q": "coin problem", "ok": ["packs-of-4-and-9"]},
-  {"q": "Bezout", "ok": ["packs-of-4-and-9", "rsa-encryption", "repo:Euclidean_Algorithm_for_two_or_more_numbers"]},
+  {"q": "Bezout", "ok": ["crack-rsa", "packs-of-4-and-9", "rsa-encryption", "repo:Euclidean_Algorithm_for_two_or_more_numbers"]},
   {"q": "Exercise 4(c)", "ok": ["subset-sum"]},
   {"q": "Chapter 25 Exercise 4", "ok": ["even-order-group"]},
   {"q": "\\frac{1}{\\sqrt{5}} (\\alpha^{n} - \\beta^{n})", "ok": ["binet-formula"]},
@@ -58,7 +58,23 @@
   {"q": "Mount & Blade mod", "ok": ["floris-evolved", "medieval-conquests", "tainted-paths", "master-server"]},
   {"q": "goal rate by distance figure", "ok": ["projects/nhl-expected-goals/#goal-rate", "nhl-expected-goals"]},
   {"q": "running totals remainder", "ok": ["subset-sum", "math/subset-sum/#running-totals"]},
-  {"q": "board game in Java", "ok": ["dreamy-pastures", "repo:Dreamy-Pastures"]}
+  {"q": "board game in Java", "ok": ["dreamy-pastures", "repo:Dreamy-Pastures"]},
+  {"q": "RSA without the private key", "ok": ["crack-rsa"]},
+  {"q": "fifteen puzzle", "ok": ["sliding-puzzle", "repo:sliding_puzzle_checker"]},
+  {"q": "shuffle a deck of cards", "ok": ["card-shuffle", "math/card-shuffle/#play"]},
+  {"q": "tangent to a parabola", "ok": ["tangent-lines", "math/tangent-lines/#play"]},
+  {"q": "product rule", "ok": ["product-rule"]},
+  {"q": "Cauchy sequence", "ok": ["cauchy-subsequence"]},
+  {"q": "colour a map with two colours", "ok": ["two-colours", "math/two-colours/#two-colours"]},
+  {"q": "Moser circle", "ok": ["circle-regions"]},
+  {"q": "abelian group", "ok": ["abelian-squares"]},
+  {"q": "discriminant", "ok": ["tangent-lines"]},
+  {"q": "epsilon", "ok": ["cauchy-subsequence"]},
+  {"q": "chameleons", "ok": ["salamanders"]},
+  {"q": "empty net goals figure", "ok": ["projects/nhl-expected-goals/#empty-net", "nhl-expected-goals"]},
+  {"q": "calibration of the hockey model", "ok": ["nhl-expected-goals", "projects/nhl-expected-goals/#calibration"]},
+  {"q": "Carathéodory", "ok": ["product-rule"]},
+  {"q": "\\binom{n}{4}", "ok": ["circle-regions"]}
  ],
  "no_answer": ["quantum chemistry", "Riemann hypothesis", "\\exists \\forall kubernetes"]
 }

@@ -47,7 +47,7 @@ export function buildIndex({ projects, proofs, repos, notes, figures, pages }) {
         title: e.title,
         question: e.question,
         summary: `${plain(e.answer)} ${plain(e.statement)}`,
-        exercise: `${e.exercise} Liebeck`,
+        exercise: `${e.exercise} ${e.source || 'Liebeck'}`,
         topics: e.topics.join(', '),
         techniques: e.techniques.join(', '),
         keywords: `${e.keywords.join(', ')}, ${e.kind}`,

@@ -72,3 +72,88 @@ export function subsetSumFigure(c, { id = 'running-totals' } = {}) {
   <figcaption>${esc(caption)} Made for this page.</figcaption>
 </figure>`;
 }
+
+// --- Lines in the plane ----------------------------------------------------
+
+const side = ([a, b, d], [x, y]) => a * x + b * y - d;
+
+// Cuts convex polygons along lines [a, b, d], meaning ax + by = d.
+function pieces(w, h, lines) {
+  let polygons = [[[0, 0], [w, 0], [w, h], [0, h]]];
+  for (const line of lines) {
+    polygons = polygons.flatMap((poly) => [1, -1].map((sign) => poly.flatMap((p, i) => {
+      const q = poly[(i + 1) % poly.length];
+      const [s, t] = [side(line, p) * sign, side(line, q) * sign];
+      const cross = s * t < 0 ? [[p[0] + (q[0] - p[0]) * (s / (s - t)), p[1] + (q[1] - p[1]) * (s / (s - t))]] : [];
+      return [...(s >= 0 ? [p] : []), ...cross];
+    })).filter((poly2) => poly2.length > 2));
+  }
+  return polygons;
+}
+
+const through = ([x1, y1], [x2, y2]) => [y2 - y1, x1 - x2, (y2 - y1) * x1 + (x1 - x2) * y1];
+const shape = (poly) => `M${poly.map(([x, y]) => `${Number(x.toFixed(1))} ${Number(y.toFixed(1))}`).join('L')}Z`;
+const middle = (poly) => [0, 1].map((k) => poly.reduce((t, p) => t + p[k], 0) / poly.length);
+const stroke = ([p, q]) => `M${p.join(' ')}L${q.join(' ')}`;
+
+// Four lines before and after the last one is drawn, coloured by the rule in the proof.
+export function twoColourFigure(c, { id = 'two-colours' } = {}) {
+  const ends = [[[0, 40], [300, 170]], [[60, 0], [130, 220]], [[0, 190], [300, 60]], [[250, 0], [180, 220]]];
+  const lines = ends.map(([p, q]) => through(p, q));
+  const panel = (n) => {
+    const filled = pieces(300, 220, lines.slice(0, n)).filter((poly) => lines.slice(0, n).filter((l) => side(l, middle(poly)) > 0).length % 2);
+    return `<path class="tone" d="${filled.map(shape).join('')}"/><path class="line" d="${ends.slice(0, 3).map(stroke).join('')}"/>${n > 3 ? `<path class="new" d="${stroke(ends[3])}"/>` : ''}`;
+  };
+  const caption = 'Three lines, coloured with two colours. A fourth line comes in, and every region on its right swaps colour.';
+  c.figures?.push({ id, caption, alt: '' });
+  return `<figure class="plane" id="${id}">
+  <div class="plane__pair">
+    <svg viewBox="0 0 300 220" role="img" aria-label="Three lines cut a rectangle into regions. Neighbouring regions have different colours.">${panel(3)}</svg>
+    <svg viewBox="0 0 300 220" role="img" aria-label="The same picture with a fourth line. The colours on its right are swapped.">${panel(4)}</svg>
+  </div>
+  <figcaption>${esc(caption)} Redrawn from the picture in my notes.</figcaption>
+</figure>`;
+}
+
+// Four lines with a circle around every crossing, next to the same lines through one point.
+export function boundedFigure(c, { id = 'zoom-out' } = {}) {
+  const ends = [[[87, 0], [183, 220]], [[208, 0], [74, 220]], [[0, 157], [256, 0]], [[0, 59], [218, 220]]];
+  const lines = ends.map(([p, q]) => through(p, q));
+  const all = pieces(300, 220, lines);
+  const closed = all.filter((poly) => poly.every(([x, y]) => x > 0.01 && y > 0.01 && x < 299.99 && y < 219.99));
+  const open = all.length - closed.length;
+  if (closed.length !== 3 || open !== 8) throw new Error(`expected 3 closed and 8 open regions, got ${closed.length} and ${open}`);
+  // The same directions, moved to the centre.
+  const centred = ends.map(([[x1, y1], [x2, y2]]) => {
+    const long = 200 / Math.hypot(x2 - x1, y2 - y1);
+    const [dx, dy] = [(x2 - x1) * long, (y2 - y1) * long].map((v) => Number(v.toFixed(1)));
+    return `M${150 - dx} ${110 - dy}L${150 + dx} ${110 + dy}`;
+  });
+  const caption = 'Four lines make 3 closed regions, all inside the dashed circle, and 8 open ones. Shrink the circle to a point and only the 8 open ones are left.';
+  c.figures?.push({ id, caption, alt: '' });
+  return `<figure class="plane" id="${id}">
+  <div class="plane__pair">
+    <svg viewBox="0 0 300 220" role="img" aria-label="Four lines. The three closed regions between them are filled and lie inside a dashed circle."><path class="tone" d="${closed.map(shape).join('')}"/><path class="line" d="${ends.map(stroke).join('')}"/><circle class="ring" cx="150" cy="110" r="88"/></svg>
+    <svg viewBox="0 0 300 220" role="img" aria-label="Four lines through one point, with eight open regions between them."><path class="line" d="${centred.join('')}"/><circle class="point" cx="150" cy="110" r="7"/></svg>
+  </div>
+  <figcaption>${esc(caption)} Redrawn from the picture in my notes.</figcaption>
+</figure>`;
+}
+
+// The digits of 100/9899 in pairs, above the Fibonacci numbers.
+export function fibonacciFigure(c, { id = 'digits' } = {}) {
+  const n = 13;
+  const digits = String((100n * 10n ** BigInt(2 * n)) / 9899n).padStart(2 * n, '0').match(/../g);
+  const fib = [1, 1];
+  while (fib.length < n) fib.push(fib.at(-1) + fib.at(-2));
+  const caption = 'The digits after the decimal point in pairs, next to the Fibonacci numbers. The first mismatch is where 89 should be.';
+  c.figures?.push({ id, caption, alt: '' });
+  const row = (name, cells) => `<tr><th scope="row">${name}</th>${cells.map((v, i) => `<td class="num${Number(digits[i]) !== fib[i] ? ' off' : ''}">${v}</td>`).join('')}</tr>`;
+  return `<figure class="digits" id="${id}">
+  <div class="table-wrap"><table><tbody>
+  ${row('Digits', digits)}
+  ${row('Fibonacci', fib)}
+  </tbody></table></div>
+  <figcaption>${esc(caption)}</figcaption>
+</figure>`;
+}

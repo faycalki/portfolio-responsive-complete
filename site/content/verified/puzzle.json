@@ -1,0 +1,804 @@
+{
+ "cases": [
+  {
+   "board": "321456780",
+   "reachable": false
+  },
+  {
+   "board": "102345678",
+   "reachable": true
+  },
+  {
+   "board": "172645380",
+   "reachable": true
+  },
+  {
+   "board": "752614083",
+   "reachable": true
+  },
+  {
+   "board": "504128637",
+   "reachable": false
+  },
+  {
+   "board": "180254367",
+   "reachable": false
+  },
+  {
+   "board": "670125438",
+   "reachable": false
+  },
+  {
+   "board": "248730615",
+   "reachable": false
+  },
+  {
+   "board": "042768531",
+   "reachable": false
+  },
+  {
+   "board": "150724368",
+   "reachable": true
+  },
+  {
+   "board": "708342651",
+   "reachable": true
+  },
+  {
+   "board": "851374620",
+   "reachable": false
+  },
+  {
+   "board": "205143768",
+   "reachable": true
+  },
+  {
+   "board": "372085164",
+   "reachable": false
+  },
+  {
+   "board": "605173482",
+   "reachable": false
+  },
+  {
+   "board": "321740685",
+   "reachable": true
+  },
+  {
+   "board": "643507218",
+   "reachable": false
+  },
+  {
+   "board": "672531408",
+   "reachable": false
+  },
+  {
+   "board": "835420617",
+   "reachable": true
+  },
+  {
+   "board": "637820145",
+   "reachable": true
+  },
+  {
+   "board": "512408763",
+   "reachable": false
+  },
+  {
+   "board": "081237645",
+   "reachable": true
+  },
+  {
+   "board": "624381057",
+   "reachable": true
+  },
+  {
+   "board": "854763201",
+   "reachable": true
+  },
+  {
+   "board": "037458261",
+   "reachable": true
+  },
+  {
+   "board": "541306278",
+   "reachable": false
+  },
+  {
+   "board": "148532706",
+   "reachable": false
+  },
+  {
+   "board": "357804621",
+   "reachable": true
+  },
+  {
+   "board": "825607143",
+   "reachable": true
+  },
+  {
+   "board": "348071562",
+   "reachable": false
+  },
+  {
+   "board": "602847513",
+   "reachable": true
+  },
+  {
+   "board": "184205763",
+   "reachable": true
+  },
+  {
+   "board": "074358162",
+   "reachable": false
+  },
+  {
+   "board": "406137582",
+   "reachable": true
+  },
+  {
+   "board": "356720841",
+   "reachable": false
+  },
+  {
+   "board": "378651042",
+   "reachable": true
+  },
+  {
+   "board": "348750162",
+   "reachable": true
+  },
+  {
+   "board": "152306847",
+   "reachable": true
+  },
+  {
+   "board": "314680275",
+   "reachable": false
+  },
+  {
+   "board": "217308645",
+   "reachable": true
+  },
+  {
+   "board": "713062584",
+   "reachable": true
+  },
+  {
+   "board": "081645732",
+   "reachable": true
+  },
+  {
+   "board": "817306245",
+   "reachable": true
+  },
+  {
+   "board": "624807351",
+   "reachable": false
+  },
+  {
+   "board": "708241653",
+   "reachable": true
+  },
+  {
+   "board": "581762340",
+   "reachable": false
+  },
+  {
+   "board": "348670251",
+   "reachable": false
+  },
+  {
+   "board": "137265804",
+   "reachable": false
+  },
+  {
+   "board": "104875623",
+   "reachable": false
+  },
+  {
+   "board": "728560314",
+   "reachable": false
+  },
+  {
+   "board": "537146820",
+   "reachable": false
+  },
+  {
+   "board": "625378014",
+   "reachable": true
+  },
+  {
+   "board": "816045273",
+   "reachable": true
+  },
+  {
+   "board": "204731685",
+   "reachable": true
+  },
+  {
+   "board": "630517842",
+   "reachable": false
+  },
+  {
+   "board": "270156438",
+   "reachable": false
+  },
+  {
+   "board": "528740136",
+   "reachable": true
+  },
+  {
+   "board": "730486251",
+   "reachable": false
+  },
+  {
+   "board": "473521680",
+   "reachable": false
+  },
+  {
+   "board": "328571406",
+   "reachable": false
+  },
+  {
+   "board": "865130247",
+   "reachable": false
+  },
+  {
+   "board": "603217845",
+   "reachable": true
+  },
+  {
+   "board": "276508134",
+   "reachable": true
+  },
+  {
+   "board": "854263071",
+   "reachable": false
+  },
+  {
+   "board": "138264057",
+   "reachable": true
+  },
+  {
+   "board": "012643875",
+   "reachable": false
+  },
+  {
+   "board": "715364280",
+   "reachable": false
+  },
+  {
+   "board": "213560478",
+   "reachable": false
+  },
+  {
+   "board": "524017638",
+   "reachable": true
+  },
+  {
+   "board": "638502471",
+   "reachable": true
+  },
+  {
+   "board": "168457203",
+   "reachable": false
+  },
+  {
+   "board": "325086741",
+   "reachable": true
+  },
+  {
+   "board": "502648137",
+   "reachable": false
+  },
+  {
+   "board": "461275380",
+   "reachable": true
+  },
+  {
+   "board": "236758041",
+   "reachable": false
+  },
+  {
+   "board": "813026457",
+   "reachable": true
+  },
+  {
+   "board": "463072815",
+   "reachable": false
+  },
+  {
+   "board": "034658127",
+   "reachable": true
+  },
+  {
+   "board": "572406381",
+   "reachable": true
+  },
+  {
+   "board": "628015347",
+   "reachable": false
+  },
+  {
+   "board": "021765483",
+   "reachable": true
+  },
+  {
+   "board": "052783416",
+   "reachable": false
+  },
+  {
+   "board": "342806175",
+   "reachable": true
+  },
+  {
+   "board": "783506214",
+   "reachable": false
+  },
+  {
+   "board": "687251430",
+   "reachable": false
+  },
+  {
+   "board": "321058674",
+   "reachable": false
+  },
+  {
+   "board": "371046528",
+   "reachable": false
+  },
+  {
+   "board": "603751842",
+   "reachable": false
+  },
+  {
+   "board": "716340582",
+   "reachable": true
+  },
+  {
+   "board": "162830745",
+   "reachable": true
+  },
+  {
+   "board": "287154063",
+   "reachable": true
+  },
+  {
+   "board": "708156243",
+   "reachable": false
+  },
+  {
+   "board": "425716083",
+   "reachable": false
+  },
+  {
+   "board": "451867023",
+   "reachable": true
+  },
+  {
+   "board": "018542376",
+   "reachable": true
+  },
+  {
+   "board": "025647381",
+   "reachable": false
+  },
+  {
+   "board": "268075431",
+   "reachable": true
+  },
+  {
+   "board": "734601258",
+   "reachable": false
+  },
+  {
+   "board": "183047625",
+   "reachable": false
+  },
+  {
+   "board": "574203186",
+   "reachable": false
+  },
+  {
+   "board": "358462710",
+   "reachable": true
+  },
+  {
+   "board": "364015782",
+   "reachable": false
+  },
+  {
+   "board": "683471025",
+   "reachable": true
+  },
+  {
+   "board": "143075268",
+   "reachable": false
+  },
+  {
+   "board": "502143786",
+   "reachable": true
+  },
+  {
+   "board": "510632784",
+   "reachable": true
+  },
+  {
+   "board": "356708124",
+   "reachable": true
+  },
+  {
+   "board": "425678013",
+   "reachable": true
+  },
+  {
+   "board": "078321546",
+   "reachable": true
+  },
+  {
+   "board": "274856310",
+   "reachable": false
+  },
+  {
+   "board": "516078234",
+   "reachable": false
+  },
+  {
+   "board": "028137654",
+   "reachable": false
+  },
+  {
+   "board": "756412038",
+   "reachable": false
+  },
+  {
+   "board": "467320815",
+   "reachable": true
+  },
+  {
+   "board": "408631257",
+   "reachable": false
+  },
+  {
+   "board": "312560784",
+   "reachable": true
+  },
+  {
+   "board": "460518372",
+   "reachable": false
+  },
+  {
+   "board": "857124603",
+   "reachable": true
+  },
+  {
+   "board": "082435716",
+   "reachable": true
+  },
+  {
+   "board": "054162837",
+   "reachable": false
+  },
+  {
+   "board": "413287650",
+   "reachable": true
+  },
+  {
+   "board": "563021748",
+   "reachable": true
+  },
+  {
+   "board": "846325107",
+   "reachable": true
+  },
+  {
+   "board": "123854607",
+   "reachable": false
+  },
+  {
+   "board": "435627081",
+   "reachable": true
+  },
+  {
+   "board": "805137462",
+   "reachable": false
+  },
+  {
+   "board": "362405178",
+   "reachable": false
+  },
+  {
+   "board": "784256103",
+   "reachable": true
+  },
+  {
+   "board": "518407236",
+   "reachable": true
+  },
+  {
+   "board": "201867453",
+   "reachable": true
+  },
+  {
+   "board": "710843256",
+   "reachable": true
+  },
+  {
+   "board": "215863740",
+   "reachable": true
+  },
+  {
+   "board": "804673125",
+   "reachable": true
+  },
+  {
+   "board": "783516042",
+   "reachable": true
+  },
+  {
+   "board": "250173648",
+   "reachable": true
+  },
+  {
+   "board": "807253164",
+   "reachable": false
+  },
+  {
+   "board": "745360281",
+   "reachable": true
+  },
+  {
+   "board": "260857143",
+   "reachable": false
+  },
+  {
+   "board": "825013746",
+   "reachable": false
+  },
+  {
+   "board": "371826054",
+   "reachable": true
+  },
+  {
+   "board": "258410376",
+   "reachable": true
+  },
+  {
+   "board": "347026518",
+   "reachable": true
+  },
+  {
+   "board": "426381570",
+   "reachable": false
+  },
+  {
+   "board": "512870364",
+   "reachable": true
+  },
+  {
+   "board": "263074185",
+   "reachable": false
+  },
+  {
+   "board": "643085712",
+   "reachable": true
+  },
+  {
+   "board": "675204138",
+   "reachable": false
+  },
+  {
+   "board": "672435180",
+   "reachable": false
+  },
+  {
+   "board": "068152437",
+   "reachable": false
+  },
+  {
+   "board": "023746851",
+   "reachable": true
+  },
+  {
+   "board": "483102576",
+   "reachable": true
+  },
+  {
+   "board": "623451807",
+   "reachable": true
+  },
+  {
+   "board": "052431867",
+   "reachable": true
+  },
+  {
+   "board": "634507812",
+   "reachable": false
+  },
+  {
+   "board": "023165874",
+   "reachable": true
+  },
+  {
+   "board": "316708254",
+   "reachable": true
+  },
+  {
+   "board": "831207456",
+   "reachable": true
+  },
+  {
+   "board": "315842076",
+   "reachable": true
+  },
+  {
+   "board": "861243075",
+   "reachable": true
+  },
+  {
+   "board": "721450386",
+   "reachable": true
+  },
+  {
+   "board": "582160743",
+   "reachable": true
+  },
+  {
+   "board": "640523781",
+   "reachable": false
+  },
+  {
+   "board": "251067348",
+   "reachable": true
+  },
+  {
+   "board": "730682541",
+   "reachable": true
+  },
+  {
+   "board": "028316574",
+   "reachable": true
+  },
+  {
+   "board": "084712635",
+   "reachable": false
+  },
+  {
+   "board": "180476352",
+   "reachable": false
+  },
+  {
+   "board": "436851072",
+   "reachable": false
+  },
+  {
+   "board": "706481235",
+   "reachable": true
+  },
+  {
+   "board": "546872031",
+   "reachable": false
+  },
+  {
+   "board": "428350176",
+   "reachable": true
+  },
+  {
+   "board": "782510643",
+   "reachable": false
+  },
+  {
+   "board": "487162350",
+   "reachable": false
+  },
+  {
+   "board": "678023154",
+   "reachable": true
+  },
+  {
+   "board": "876315240",
+   "reachable": true
+  },
+  {
+   "board": "237568410",
+   "reachable": false
+  },
+  {
+   "board": "471638205",
+   "reachable": true
+  },
+  {
+   "board": "756302481",
+   "reachable": false
+  },
+  {
+   "board": "321465087",
+   "reachable": false
+  },
+  {
+   "board": "470328561",
+   "reachable": true
+  },
+  {
+   "board": "657120483",
+   "reachable": false
+  },
+  {
+   "board": "264507813",
+   "reachable": false
+  },
+  {
+   "board": "574601238",
+   "reachable": false
+  },
+  {
+   "board": "460357821",
+   "reachable": true
+  },
+  {
+   "board": "254683107",
+   "reachable": true
+  },
+  {
+   "board": "285730641",
+   "reachable": true
+  },
+  {
+   "board": "258013476",
+   "reachable": true
+  },
+  {
+   "board": "718456230",
+   "reachable": false
+  },
+  {
+   "board": "167850342",
+   "reachable": false
+  },
+  {
+   "board": "507681234",
+   "reachable": false
+  },
+  {
+   "board": "720156843",
+   "reachable": true
+  },
+  {
+   "board": "406732815",
+   "reachable": true
+  },
+  {
+   "board": "837645012",
+   "reachable": true
+  },
+  {
+   "board": "825461073",
+   "reachable": true
+  },
+  {
+   "board": "703245861",
+   "reachable": true
+  },
+  {
+   "board": "807156342",
+   "reachable": false
+  },
+  {
+   "board": "324156807",
+   "reachable": false
+  },
+  {
+   "board": "531780642",
+   "reachable": false
+  },
+  {
+   "board": "860142753",
+   "reachable": false
+  },
+  {
+   "board": "536201847",
+   "reachable": true
+  }
+ ]
+}

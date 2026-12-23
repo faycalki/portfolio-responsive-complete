@@ -42,6 +42,7 @@ export function inline(tex, refs = {}) {
       return esc(refs[m[1]]);
     }],
     [/^\\([%&#_$])/, (m) => esc(m[1])],
+    [/^\\dots(?![a-z])/, () => '…'],
     [/^[^\\]+/, (m) => typography(m[0])],
   ];
   while (rest) {
@@ -53,20 +54,39 @@ export function inline(tex, refs = {}) {
   return out;
 }
 
-// Paragraphs and align* blocks. Display formulas stay inside their paragraph, as in the notes.
+// The same formula with one line of text per row, for screens too narrow to line up its equals signs.
+// Unlike an aligned block, such a line can break. The script picks the form that fits.
+function rows(body) {
+  const lines = body.replace(/^\\begin\{\w+\*\}|\\end\{\w+\*\}$/g, '').split(/\\\\(?:\[[^\]]*\])?/).map((l) => l.trim()).filter(Boolean);
+  if (/\\begin/.test(lines.join('')) || lines.every((l) => l.length < 22)) return '';
+  try {
+    return `<span class="rows" hidden>${lines.map((l) => `<span class="rows__line${/^&/.test(l) ? ' rows__line--next' : ''}">${formula(`\\displaystyle ${l.replace(/(?<!\\)&/g, '{}')}`)}</span>`).join('')}</span>`;
+  } catch { return ''; }                 // a bracket that opens in one column and closes in another
+}
+
+// Paragraphs, lists and display formulas. A display formula stays inside its paragraph, as in the notes.
+const display = /(\\begin\{(align\*?|gather\*?)\}[\s\S]*?\\end\{\2\})/;
+
 export function blocks(tex, refs = {}) {
+  const list = /^([\s\S]*?)\\begin\{enumerate\}([\s\S]*?)\\end\{enumerate\}([\s\S]*)$/.exec(tex);
+  if (list) {
+    const items = list[2].split('\\item').slice(1).map((item) => `<li>${inline(item.trim().replace(/\s+/g, ' '), refs)}</li>`);
+    return [blocks(list[1], refs), `<ol>${items.join('')}</ol>`, blocks(list[3], refs)].filter(Boolean).join('\n');
+  }
   return tex.trim().split(/\n\s*\n/).map((para) => {
-    const parts = para.trim().split(/(\\begin\{align\*\}[\s\S]*?\\end\{align\*\})/);
+    // The pattern has two groups, so every third part is only the name of an environment.
+    const parts = para.trim().split(display).filter((_, i) => i % 3 !== 2);
     const html = parts.map((part) => {
-      if (part.startsWith('\\begin{align*}')) {
+      if (/^\\begin\{(align|gather)/.test(part)) {
+        // The numbers of numbered formulas are left out: nothing on the pages points at them.
         // A trailing line break leaves an empty last row in KaTeX.
-        const body = part.replace(/\\\\\s*\\end\{align\*\}/, '\n\\end{align*}');
-        return `<span class="display">${formula(body, { display: true })}</span>`;
+        const body = part.replace(/\{(align|gather)\}/g, '{$1*}').replace(/\\\\\s*\\end\{(\w+\*)\}/, '\n\\end{$1}');
+        return `<span class="display">${formula(body, { display: true })}${rows(body)}</span>`;
       }
       return inline(part.replace(/\s+/g, ' '), refs);
     }).join('');
     return html.trim() ? `<p>${html.trim()}</p>` : '';
-  }).join('\n');
+  }).filter(Boolean).join('\n');
 }
 
 // --- Entry files -----------------------------------------------------------

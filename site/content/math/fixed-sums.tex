@@ -1,0 +1,76 @@
+%% title: If x + y = 12 and r + s = 6, then (xr + ys)² + (xs − yr)² is at least 1296
+%% question: How small can (xr + ys)² + (xs − yr)² be when x + y = 12 and r + s = 6?
+%% answer: 1296. The expression is a product of two sums of squares, and each is smallest when its two numbers are equal.
+%% kind: proof
+%% claim: My proof of a known result
+%% topics: inequalities, algebra
+%% techniques: algebraic identity, squares are never negative
+%% exercise: Optimization, Question 11
+%% source: The chapter on precalculus in my notes
+%% keywords: lower bound, minimum, sum of squares, Brahmagupta–Fibonacci identity, optimisation, constraint
+%% statement
+Let \(x, y, r, s\) be real numbers with \(x + y = 12\) and \(r + s = 6\). Then \((xr + ys)^2 + (xs - yr)^2 \geq 1296\).
+%% step: Expand and factor | decisive
+Since we can't spot any pattern, we expand the LHS of the thing we wanna prove, to see if we can spot anything of use.
+
+\begin{align*}
+    (xr + ys)^2 + (xs-yr)^2 &= x^2r^2+2xrys+y^2s^2+x^2s^2-2xrys+y^2r^2\\
+    &=x^2r^2+x^2s^2+y^2s^2+y^2r^2\\
+    &=(x^2+y^2)(s^2+r^2)
+\end{align*}
+%% note
+The mixed terms \(2xrys\) cancel. What is left splits into one factor with only \(x\) and \(y\) and one with only \(r\) and \(s\), so each can be bounded alone.
+%% cut
+%% step: Bound the first factor
+Let's see if we can form a relation with \(x^2+y^2\)
+
+\begin{align*}
+    (x+y)&=12\\
+    (x+y)^2&=(12)^2\\
+    x^2+y^2+2xy&=(12)^2
+\end{align*}
+
+We will now find the lower bound of \(x^2 + y^2\) using the cauchy schwarz inequality.
+
+\begin{align*}
+    (x-y)^2&\geq 0\\
+    x^2 + y^2 -2xy \geq 0\\
+    x^2 + y^2 \geq 2xy
+\end{align*}
+
+Thus we can deduce the following relation: \begin{align*}
+    x^2 + y^2 + 2xy &=12^2\\
+    x^2 + y^2 +(x^2 + y^2) &\geq x^2 + y^2 + 2xy\\
+    2(x^2 + y^2) &\geq x^2 + y^2 + 2xy\\
+    2(x^2 + y^2) &\geq 12^2\\
+    \frac{2(x^2 + y^2)}{2} &\geq (\frac{12^2}{2})
+\end{align*}
+%% note
+Adding the missing \(2xy\) turns the sum of squares into \((x+y)^2 = 144\). So \(x^2 + y^2\) is at least 72, and it is 72 when \(x = y = 6\).
+%% step: Bound the second factor
+We do the same process for the \(s^2 + r^2\) term, its lower bound is \(2sr\).
+
+\begin{align*}
+    r+s&=6\\
+    (r+s)&=(6)^2\\
+    r^2 + s^2 + 2rs &= 6^2\\
+    r^2 + s^2 + (r^2 + s^2) &\geq r^2 + s^2 + 2rs\\
+    2(r^2 + s^2) &\geq r^2 + s^2 + 2rs\\
+    2(r^2 + s^2) &\geq 6^2\\
+    \frac{2(r^2 + s^2)}{2} &\geq \frac{6^2}{2}\\
+    r^2 + s^2 &\geq 18
+\end{align*}
+%% fix: (r+s)&=(6)^2 -> (r+s)^2&=(6)^2
+%% step: Multiply the two bounds
+Thus, we can deduce the following:
+
+\begin{align*}
+    (x^2 + y^2)(s^2 + r^2) &\geq \frac{12^2}{2} \cdot \frac{6^2}{2}\\
+    &\geq \frac{144}{2} \cdot \frac{36}{2}\\
+    &\geq 72 \cdot 18\\
+    &\geq 1296
+\end{align*}
+
+We've proven the statement.
+%% note
+With \(x = y = 6\) and \(r = s = 3\) the expression is \(36^2 + 0^2 = 1296\), so the bound cannot be improved.

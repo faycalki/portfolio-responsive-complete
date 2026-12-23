@@ -115,20 +115,20 @@ for (const p of projects) {
 add('math/', {
   depth: 1, current: 'math', scripts: ['filters.js'], math: true,
   title: `Math proofs by ${site.name}`,
-  description: `${proofs.length} questions in number theory, combinatorics and algebra, each with the deciding step marked.`,
+  description: `${proofs.length} questions in number theory, combinatorics, algebra and calculus, each with the deciding step marked.`,
   image: 'assets/og/math.jpg',
   body: pages.mathPage(context('math/', 1), { proofs }),
 });
 
-const excerpt = fs.readFileSync(path.join(root, 'site/content/excerpts/miller.py.txt'), 'utf8').trimEnd();
+const excerpts = Object.fromEntries(['miller', 'puzzle'].map((n) => [n, fs.readFileSync(path.join(root, `site/content/excerpts/${n}.py.txt`), 'utf8').trimEnd()]));
 for (const e of proofs) {
   const url = `math/${e.id}/`;
   add(url, {
-    depth: 2, current: 'math', type: 'article', math: true, scripts: ['proof.js'],
+    depth: 2, current: 'math', type: 'article', math: true, scripts: ['proof.js', ...(pages.playable[e.id] ? ['play.js'] : [])],
     title: `${e.question} | ${site.name}`,
     description: strip(inline(e.answer)),
     image: `assets/og/${e.id}.jpg`,
-    body: pages.proofPage(context(url, 2), e, { proofs, projects, pinned, excerpt }),
+    body: pages.proofPage(context(url, 2), e, { proofs, projects, pinned, excerpts }),
   });
 }
 

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Math proofs by Faycal Kilali</title>
-<meta name="description" content="13 questions in number theory, combinatorics and algebra, each with the deciding step marked.">
+<meta name="description" content="34 questions in number theory, combinatorics, algebra and calculus, each with the deciding step marked.">
 <meta name="author" content="Faycal Kilali">
 <link rel="canonical" href="https://www.faycalkilali.com/math/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Faycal Kilali">
 <meta property="og:title" content="Math proofs by Faycal Kilali">
-<meta property="og:description" content="13 questions in number theory, combinatorics and algebra, each with the deciding step marked.">
+<meta property="og:description" content="34 questions in number theory, combinatorics, algebra and calculus, each with the deciding step marked.">
 <meta property="og:url" content="https://www.faycalkilali.com/math/">
 <meta property="og:image" content="https://www.faycalkilali.com/assets/og/math.jpg">
 <meta property="og:image:width" content="1200">
@@ -40,20 +40,20 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
 <p class="answer">Questions I worked through in LaTeX. Each page marks the step that decides the answer.</p>
 <section class="start" id="start">
   <h2>Start with one of these</h2>
-  <ul><li><a href="../math/fermat-561/">Can a composite number pass Fermat’s primality test every time?</a><p>Yes. 561 = 3 · 11 · 17 passes for every base that shares no factor with it.</p></li><li><a href="../math/subset-sum/">Among any n integers, can you always pick some whose sum is a multiple of n?</a><p>Yes. Two of the running totals must share a remainder, and their difference is a sum of consecutive numbers from the list.</p></li><li><a href="../math/false-induction/">Where does a “proof” that all positive integers are equal go wrong?</a><p>The inductive step subtracts 1 from both numbers. When one of them is 1, the result is 0, and the hypothesis no longer applies.</p></li></ul>
+  <ul><li><a href="../math/fermat-561/">Can a composite number pass Fermat’s primality test every time?</a><p>Yes. 561 = 3 · 11 · 17 passes for every base that shares no factor with it.</p></li><li><a href="../math/sliding-puzzle/">Can you swap two tiles of a sliding puzzle and leave the rest in place?</a><p>No. Every move swaps the empty square with a tile, and with the empty square back in its corner the number of swaps is even. Swapping two tiles alone is odd.</p></li><li><a href="../math/subset-sum/">Among any n integers, can you always pick some whose sum is a multiple of n?</a><p>Yes. Two of the running totals must share a remainder, and their difference is a sum of consecutive numbers from the list.</p></li><li><a href="../math/circle-regions/">4, 8, 16 regions. Does the pattern keep doubling?</a><p>No. The next numbers are 31 and 57. Each line adds one region, and each crossing adds one more.</p></li><li><a href="../math/crack-rsa/">How do you read an RSA message without the private key?</a><p>Factor the public number. Here 1081 = 23 · 47, and from there the private key is a few lines of arithmetic.</p></li><li><a href="../math/false-induction/">Where does a “proof” that all positive integers are equal go wrong?</a><p>The inductive step subtracts 1 from both numbers. When one of them is 1, the result is 0, and the hypothesis no longer applies.</p></li></ul>
 </section>
 <section id="all">
-  <h2>All 13</h2>
+  <h2>All 34</h2>
   <form class="find" action="../search/" role="search">
     <label for="q">Search the proofs</label>
     <div><input id="q" type="search" name="q" placeholder="For example: \forall, remainder, 561" autocomplete="off" autocapitalize="off" spellcheck="false"><input type="hidden" name="kind" value="proof"><button type="submit">Search</button></div>
   </form>
   <form class="filters js-only" data-filters="#proof-list">
-    <label>Topic <select name="topic"><option value="">All</option><option value="abstract algebra">Abstract algebra</option><option value="combinatorics">Combinatorics</option><option value="inequalities">Inequalities</option><option value="logic and proof">Logic and proof</option><option value="number theory">Number theory</option><option value="primality testing">Primality testing</option><option value="probability">Probability</option><option value="sequences">Sequences</option></select></label>
-    <label>Technique <select name="technique"><option value="">All</option><option value="algebraic identity">Algebraic identity</option><option value="algebraic manipulation">Algebraic manipulation</option><option value="Bézout’s identity">Bézout’s identity</option><option value="cancellation law">Cancellation law</option><option value="cases by remainder">Cases by remainder</option><option value="Cauchy’s inequality">Cauchy’s inequality</option><option value="checking hypotheses">Checking hypotheses</option><option value="construction">Construction</option><option value="counterexample">Counterexample</option><option value="counting">Counting</option><option value="decimal expansion">Decimal expansion</option><option value="divisibility">Divisibility</option><option value="elimination by cases">Elimination by cases</option><option value="factorials">Factorials</option><option value="Fermat’s little theorem">Fermat’s little theorem</option><option value="induction">Induction</option><option value="modular arithmetic">Modular arithmetic</option><option value="pairing argument">Pairing argument</option><option value="pigeonhole principle">Pigeonhole principle</option><option value="roots of a polynomial">Roots of a polynomial</option><option value="running totals">Running totals</option><option value="squares are never negative">Squares are never negative</option><option value="strong induction">Strong induction</option><option value="working one prime at a time">Working one prime at a time</option></select></label>
+    <label>Topic <select name="topic"><option value="">All</option><option value="abstract algebra">Abstract algebra</option><option value="algebra">Algebra</option><option value="calculus and analysis">Calculus and analysis</option><option value="combinatorics">Combinatorics</option><option value="complex numbers">Complex numbers</option><option value="cryptography">Cryptography</option><option value="functions and graphs">Functions and graphs</option><option value="inequalities">Inequalities</option><option value="logic and proof">Logic and proof</option><option value="number theory">Number theory</option><option value="primality testing">Primality testing</option><option value="probability">Probability</option><option value="sequences">Sequences</option><option value="trigonometry">Trigonometry</option></select></label>
+    <label>Technique <select name="technique"><option value="">All</option><option value="adding and subtracting a term">Adding and subtracting a term</option><option value="addition formulas">Addition formulas</option><option value="algebraic identity">Algebraic identity</option><option value="algebraic manipulation">Algebraic manipulation</option><option value="Bézout’s identity">Bézout’s identity</option><option value="binomial coefficients">Binomial coefficients</option><option value="cancellation law">Cancellation law</option><option value="Cardano’s formula">Cardano’s formula</option><option value="cases by remainder">Cases by remainder</option><option value="Cauchy’s inequality">Cauchy’s inequality</option><option value="checking hypotheses">Checking hypotheses</option><option value="comparing coefficients">Comparing coefficients</option><option value="completing the square">Completing the square</option><option value="conjugates">Conjugates</option><option value="construction">Construction</option><option value="continuity">Continuity</option><option value="counterexample">Counterexample</option><option value="counting">Counting</option><option value="counting in two ways">Counting in two ways</option><option value="cycle notation">Cycle notation</option><option value="decimal expansion">Decimal expansion</option><option value="discriminant">Discriminant</option><option value="divisibility">Divisibility</option><option value="elimination by cases">Elimination by cases</option><option value="Euclid’s algorithm">Euclid’s algorithm</option><option value="factorials">Factorials</option><option value="factoring">Factoring</option><option value="Fermat’s little theorem">Fermat’s little theorem</option><option value="finding a pattern">Finding a pattern</option><option value="induction">Induction</option><option value="invariant">Invariant</option><option value="inverses">Inverses</option><option value="least common multiple">Least common multiple</option><option value="limits">Limits</option><option value="modular arithmetic">Modular arithmetic</option><option value="multiplying two divisibilities">Multiplying two divisibilities</option><option value="pairing argument">Pairing argument</option><option value="parity">Parity</option><option value="permutations">Permutations</option><option value="pigeonhole principle">Pigeonhole principle</option><option value="polar form">Polar form</option><option value="prime factorisation">Prime factorisation</option><option value="repeated squaring">Repeated squaring</option><option value="roots of a polynomial">Roots of a polynomial</option><option value="running totals">Running totals</option><option value="simplifying a picture">Simplifying a picture</option><option value="splitting an error in half">Splitting an error in half</option><option value="squares are never negative">Squares are never negative</option><option value="strong induction">Strong induction</option><option value="sum and product of roots">Sum and product of roots</option><option value="triangle inequality">Triangle inequality</option><option value="unknown slope">Unknown slope</option><option value="working one prime at a time">Working one prime at a time</option></select></label>
     <label>Type <select name="type"><option value="">All</option><option value="proof">Proof</option><option value="worked exercise">Worked exercise</option></select></label>
     
-    <output data-count aria-live="polite">13 entries</output>
+    <output data-count aria-live="polite">34 entries</output>
   </form>
   <ul class="entries" id="proof-list" data-noun="entry" data-nouns="entries">
     <li data-topic="number theory|primality testing" data-technique="modular arithmetic|Fermat’s little theorem|working one prime at a time" data-type="proof">
@@ -61,10 +61,25 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
       <p>561 passes Fermat’s test for every base coprime to it.</p>
       <p class="fine">Proof. Number theory, primality testing. Modular arithmetic, Fermat’s little theorem, working one prime at a time.</p>
     </li>
+    <li data-topic="abstract algebra|combinatorics" data-technique="permutations|parity|invariant" data-type="worked exercise">
+      <h3><a href="../math/sliding-puzzle/">Can you swap two tiles of a sliding puzzle and leave the rest in place?</a></h3>
+      <p>Parity decides which positions of a 3 × 3 sliding puzzle can be reached.</p>
+      <p class="fine">Worked exercise. Abstract algebra, combinatorics. Permutations, parity, invariant.</p>
+    </li>
     <li data-topic="combinatorics|number theory" data-technique="pigeonhole principle|running totals|modular arithmetic" data-type="proof">
       <h3><a href="../math/subset-sum/">Among any n integers, can you always pick some whose sum is a multiple of n?</a></h3>
       <p>Among any n integers, some of them add up to a multiple of n.</p>
       <p class="fine">Proof. Combinatorics, number theory. Pigeonhole principle, running totals, modular arithmetic.</p>
+    </li>
+    <li data-topic="combinatorics" data-technique="counting|binomial coefficients|finding a pattern" data-type="worked exercise">
+      <h3><a href="../math/circle-regions/">4, 8, 16 regions. Does the pattern keep doubling?</a></h3>
+      <p>Chords between n points on a circle cut it into C(n, 4) + C(n, 2) + 1 regions.</p>
+      <p class="fine">Worked exercise. Combinatorics. Counting, binomial coefficients, finding a pattern.</p>
+    </li>
+    <li data-topic="number theory|cryptography" data-technique="Euclid’s algorithm|modular arithmetic|factoring|repeated squaring" data-type="worked exercise">
+      <h3><a href="../math/crack-rsa/">How do you read an RSA message without the private key?</a></h3>
+      <p>Breaking an RSA message whose public key is too small.</p>
+      <p class="fine">Worked exercise. Number theory, cryptography. Euclid’s algorithm, modular arithmetic, factoring, repeated squaring.</p>
     </li>
     <li data-topic="logic and proof" data-technique="counterexample|checking hypotheses|induction" data-type="worked exercise">
       <h3><a href="../math/false-induction/">Where does a “proof” that all positive integers are equal go wrong?</a></h3>
@@ -76,50 +91,140 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
       <p>If 2n + 1 and 3n + 1 are both squares, then 40 divides n.</p>
       <p class="fine">Proof. Number theory. Modular arithmetic, elimination by cases.</p>
     </li>
+    <li data-topic="number theory|primality testing" data-technique="modular arithmetic|repeated squaring|Fermat’s little theorem" data-type="worked exercise">
+      <h3><a href="../math/miller-1387/">What does Miller’s test see that Fermat’s test misses?</a></h3>
+      <p>1387 passes Fermat’s test with base 2, and Miller’s test catches it.</p>
+      <p class="fine">Worked exercise. Number theory, primality testing. Modular arithmetic, repeated squaring, Fermat’s little theorem.</p>
+    </li>
+    <li data-topic="number theory" data-technique="modular arithmetic|repeated squaring" data-type="worked exercise">
+      <h3><a href="../math/power-of-seven/">What remainder does 7 to the power 137 leave after division by 11?</a></h3>
+      <p>7 to the power 137 leaves remainder 6 after division by 11.</p>
+      <p class="fine">Worked exercise. Number theory. Modular arithmetic, repeated squaring.</p>
+    </li>
+    <li data-topic="calculus and analysis" data-technique="triangle inequality|splitting an error in half" data-type="proof">
+      <h3><a href="../math/cauchy-subsequence/">If part of a sequence settles down, must the whole sequence follow?</a></h3>
+      <p>A Cauchy sequence with a convergent subsequence converges.</p>
+      <p class="fine">Proof. Calculus and analysis. Triangle inequality, splitting an error in half.</p>
+    </li>
     <li data-topic="sequences|number theory" data-technique="strong induction|roots of a polynomial" data-type="proof">
       <h3><a href="../math/binet-formula/">How can a formula full of √5 produce the Fibonacci numbers?</a></h3>
       <p>A formula for the Fibonacci numbers, by strong induction.</p>
       <p class="fine">Proof. Sequences, number theory. Strong induction, roots of a polynomial.</p>
+    </li>
+    <li data-topic="abstract algebra|combinatorics" data-technique="permutations|cycle notation|least common multiple" data-type="worked exercise">
+      <h3><a href="../math/card-shuffle/">How many perfect shuffles bring eight cards back to their first order?</a></h3>
+      <p>A perfect shuffle of eight cards restores the order after three rounds.</p>
+      <p class="fine">Worked exercise. Abstract algebra, combinatorics. Permutations, cycle notation, least common multiple.</p>
+    </li>
+    <li data-topic="number theory" data-technique="prime factorisation|counterexample|parity" data-type="worked exercise">
+      <h3><a href="../math/primas/">Can a number split into unsplittable parts in two different ways?</a></h3>
+      <p>Among the even numbers, factorisation into primes is not unique.</p>
+      <p class="fine">Worked exercise. Number theory. Prime factorisation, counterexample, parity.</p>
     </li>
     <li data-topic="abstract algebra" data-technique="pairing argument|counting|cancellation law" data-type="proof">
       <h3><a href="../math/even-order-group/">Must a group with an even number of elements contain one that undoes itself?</a></h3>
       <p>Every group with an even number of elements has an element of order 2.</p>
       <p class="fine">Proof. Abstract algebra. Pairing argument, counting, cancellation law.</p>
     </li>
+    <li data-topic="number theory" data-technique="Fermat’s little theorem|modular arithmetic|multiplying two divisibilities" data-type="proof">
+      <h3><a href="../math/two-primes/">Two primes, each raised to one less than the other. What is special about the sum?</a></h3>
+      <p>For different primes p and q, p^(q − 1) + q^(p − 1) leaves remainder 1 after division by pq.</p>
+      <p class="fine">Proof. Number theory. Fermat’s little theorem, modular arithmetic, multiplying two divisibilities.</p>
+    </li>
+    <li data-topic="algebra|complex numbers|trigonometry" data-technique="Cardano’s formula|polar form|conjugates" data-type="proof">
+      <h3><a href="../math/bombelli-cubic/">How does a cubic with the root 4 give an exact cosine?</a></h3>
+      <p>From x³ − 15x − 4 = 0 to an exact value of a cosine.</p>
+      <p class="fine">Proof. Algebra, complex numbers, trigonometry. Cardano’s formula, polar form, conjugates.</p>
+    </li>
+    <li data-topic="combinatorics" data-technique="induction|counting in two ways|simplifying a picture" data-type="proof">
+      <h3><a href="../math/bounded-regions/">Of the regions that n lines cut out of a plane, how many are closed off on all sides?</a></h3>
+      <p>How many regions between n lines are closed off.</p>
+      <p class="fine">Proof. Combinatorics. Induction, counting in two ways, simplifying a picture.</p>
+    </li>
+    <li data-topic="abstract algebra" data-technique="cancellation law|inverses" data-type="proof">
+      <h3><a href="../math/abelian-squares/">How little do you need to know to conclude that ab = ba?</a></h3>
+      <p>If (ab)² = a²b² for all a and b, then the group is commutative.</p>
+      <p class="fine">Proof. Abstract algebra. Cancellation law, inverses.</p>
+    </li>
     <li data-topic="number theory|primality testing" data-technique="algebraic manipulation" data-type="proof">
       <h3><a href="../math/factor-above-the-root/">If one factor of n is larger than √n, how large can the other be?</a></h3>
       <p>If one factor of n is above √n, the other is below it.</p>
       <p class="fine">Proof. Number theory, primality testing. Algebraic manipulation.</p>
+    </li>
+    <li data-topic="algebra|trigonometry" data-technique="sum and product of roots|comparing coefficients|addition formulas" data-type="worked exercise">
+      <h3><a href="../math/tan-roots/">What can two angles have in common if you only know a quadratic for their tangents?</a></h3>
+      <p>If tan α and tan β solve x² + 6x + 7 = 0, then sin(α + β) = cos(α + β).</p>
+      <p class="fine">Worked exercise. Algebra, trigonometry. Sum and product of roots, comparing coefficients, addition formulas.</p>
     </li>
     <li data-topic="inequalities" data-technique="algebraic identity|squares are never negative" data-type="proof">
       <h3><a href="../math/pairwise-products/">If three numbers add up to zero, can their pairwise products add up to something positive?</a></h3>
       <p>If x + y + z = 0, then xy + yz + zx is never positive.</p>
       <p class="fine">Proof. Inequalities. Algebraic identity, squares are never negative.</p>
     </li>
+    <li data-topic="inequalities|algebra" data-technique="algebraic identity|squares are never negative" data-type="proof">
+      <h3><a href="../math/fixed-sums/">How small can (xr + ys)² + (xs − yr)² be when x + y = 12 and r + s = 6?</a></h3>
+      <p>If x + y = 12 and r + s = 6, then (xr + ys)² + (xs − yr)² is at least 1296.</p>
+      <p class="fine">Proof. Inequalities, algebra. Algebraic identity, squares are never negative.</p>
+    </li>
+    <li data-topic="inequalities" data-technique="squares are never negative|algebraic manipulation" data-type="proof">
+      <h3><a href="../math/square-perimeter/">Which rectangle encloses a given area with the least fence?</a></h3>
+      <p>Of all rectangles with the same area, the square has the shortest perimeter.</p>
+      <p class="fine">Proof. Inequalities. Squares are never negative, algebraic manipulation.</p>
+    </li>
     <li data-topic="number theory|combinatorics" data-technique="Bézout’s identity|cases by remainder|construction" data-type="proof">
       <h3><a href="../math/packs-of-4-and-9/">Which totals can you buy in packs of 4 and packs of 9?</a></h3>
       <p>Packs of 4 and 9 can make every total above 23.</p>
       <p class="fine">Proof. Number theory, combinatorics. Bézout’s identity, cases by remainder, construction.</p>
+    </li>
+    <li data-topic="logic and proof|number theory" data-technique="invariant|modular arithmetic" data-type="worked exercise">
+      <h3><a href="../math/salamanders/">Can 15 red, 8 green and 7 blue salamanders all turn red?</a></h3>
+      <p>Salamanders that change colour can never all turn red.</p>
+      <p class="fine">Worked exercise. Logic and proof, number theory. Invariant, modular arithmetic.</p>
     </li>
     <li data-topic="combinatorics" data-technique="pigeonhole principle|counting" data-type="proof">
       <h3><a href="../math/equal-fives/">Can ten different numbers from 1 to 50 avoid two groups of five with the same sum?</a></h3>
       <p>Ten numbers from 1 to 50 always hold two groups of five with the same sum.</p>
       <p class="fine">Proof. Combinatorics. Pigeonhole principle, counting.</p>
     </li>
+    <li data-topic="sequences|number theory" data-technique="decimal expansion|algebraic manipulation" data-type="worked exercise">
+      <h3><a href="../math/fibonacci-fraction/">Why do the digits of 100/9899 spell out the Fibonacci numbers?</a></h3>
+      <p>The digits of 100/9899 list the Fibonacci numbers, for a while.</p>
+      <p class="fine">Worked exercise. Sequences, number theory. Decimal expansion, algebraic manipulation.</p>
+    </li>
+    <li data-topic="calculus and analysis" data-technique="adding and subtracting a term|continuity|limits" data-type="proof">
+      <h3><a href="../math/product-rule/">Why is the derivative of a product not the product of the derivatives?</a></h3>
+      <p>The product rule, proved with Carathéodory’s form of the derivative.</p>
+      <p class="fine">Proof. Calculus and analysis. Adding and subtracting a term, continuity, limits.</p>
+    </li>
     <li data-topic="inequalities|probability" data-technique="Cauchy’s inequality" data-type="proof">
       <h3><a href="../math/sum-of-squares/">How small can the sum of squared probabilities get?</a></h3>
       <p>The squares of n probabilities add up to at least 1/n.</p>
       <p class="fine">Proof. Inequalities, probability. Cauchy’s inequality.</p>
+    </li>
+    <li data-topic="algebra|functions and graphs" data-technique="discriminant|unknown slope|completing the square" data-type="worked exercise">
+      <h3><a href="../math/tangent-lines/">How do you find the tangent lines to a curve from a point that is not on it?</a></h3>
+      <p>The two tangent lines from a point to a parabola, without calculus.</p>
+      <p class="fine">Worked exercise. Algebra, functions and graphs. Discriminant, unknown slope, completing the square.</p>
     </li>
     <li data-topic="number theory" data-technique="construction|factorials|divisibility" data-type="proof">
       <h3><a href="../math/prime-gaps/">How long can a run of consecutive numbers go without a prime?</a></h3>
       <p>There are runs of any length without a prime.</p>
       <p class="fine">Proof. Number theory. Construction, factorials, divisibility.</p>
     </li>
+    <li data-topic="combinatorics|logic and proof" data-technique="induction|construction" data-type="proof">
+      <h3><a href="../math/two-colours/">How many colours does a map made of straight lines need?</a></h3>
+      <p>Two colours are enough for any map made of straight lines.</p>
+      <p class="fine">Proof. Combinatorics, logic and proof. Induction, construction.</p>
+    </li>
     <li data-topic="number theory" data-technique="modular arithmetic|decimal expansion" data-type="proof">
       <h3><a href="../math/rules-of-9-and-11/">Why does adding a number’s digits tell you whether 9 divides it?</a></h3>
       <p>Why digit sums test divisibility by 9 and 11.</p>
       <p class="fine">Proof. Number theory. Modular arithmetic, decimal expansion.</p>
+    </li>
+    <li data-topic="algebra" data-technique="roots of a polynomial|comparing coefficients|algebraic identity" data-type="proof">
+      <h3><a href="../math/three-equations/">Three numbers, their squares and their cubes all add up to 3. What are they?</a></h3>
+      <p>x + y + z = x² + y² + z² = x³ + y³ + z³ = 3 has one solution.</p>
+      <p class="fine">Proof. Algebra. Roots of a polynomial, comparing coefficients, algebraic identity.</p>
     </li>
   </ul>
   <p class="fine">All of them are my own solutions to known results and exercises, not new theorems. The originals carry no dates, so none are shown.</p>

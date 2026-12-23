@@ -1,0 +1,83 @@
+%% title: From x³ − 15x − 4 = 0 to an exact value of a cosine
+%% question: How does a cubic with the root 4 give an exact cosine?
+%% answer: The formula for cubics writes 4 as a sum of two complex numbers. In polar form that sum is 2√5 times a cosine, so the cosine is 2/√5.
+%% kind: proof
+%% claim: My solution to a known exercise
+%% topics: algebra, complex numbers, trigonometry
+%% techniques: Cardano’s formula, polar form, conjugates
+%% exercise: Chapter 7, Problem 3
+%% keywords: Bombelli, cubic formula, imaginary numbers, cube root, arctangent, de Moivre, Euler, casus irreducibilis
+%% statement
+The equation \(x^3 - 15x - 4 = 0\) has the root 4, and it follows that \(\cos(\frac{1}{3}\tan^{-1}(\frac{11}{2})) = \frac{2}{\sqrt{5}}\).
+%% step: Use the formula for cubics
+ Let \(3h = -15\), \(k = -4\), set \(x = u +v\), then 
+
+u + v is a root of \(x^3 - 3uvx - (u^3 + v^3) =0\)
+
+Using the formula for solving cubics, \begin{gather*}
+    (u^3)^\frac{1}{3} = (\frac{1}{2} ( -k + \sqrt{k^2 + 4h^3}))^\frac{1}{3}
+\end{gather*}
+Where we chose u as the expression with the positive square root without loss of generality.
+
+Substituting in the values of h and k of the original cubic, \begin{align*}
+[    u = (\frac{1}{2} ( - ( -4)  + \sqrt{(-4)^2 + 4(-5)^3}))^\frac{1}{3} ]&\Leftrightarrow [u= ( \frac{1}{2} (4 + \sqrt{-484}))^\frac{1}{3}]\\
+&\Leftrightarrow [u = ( \frac{1}{2} (4 + 22i))^\frac{1}{3}]\\
+&\Leftrightarrow [u = (2 + 11i)^\frac{1}{3}]
+\end{align*}
+
+Notice that \begin{align*}
+    (2 + 11i)^\frac{1}{3} = ( (2+i)^3)^\frac{1}{3}
+\end{align*}
+%% note
+The number under the square root is \(-484\), although the cubic has the plain root 4. The way to it leads through complex numbers.
+%% define: The formula for cubics
+If \(u + v = x\) and \(uv = -h\), then \(x\) solves \(x^3 + 3hx + k = 0\) when \(u^3 + v^3 = -k\). So \(u^3\) and \(v^3\) are the two solutions of a quadratic.
+%% cut
+Now as instructed to in the question, we notice an integer  root just by looking at the cubic \(x^3 - 15x - 4 =0\) and plugging in small values of x to check if they cause the polynomial to equal 0.
+
+4 is the integer root they are talking about, as that causes the polynomial to equal 0.
+%% step: Write the cube root in polar form
+Since \begin{align*}
+    (2 + 11i) &= \sqrt{2^2 + 11^2}(\cos ( \tan^{-1} ( \frac{11}{2})) + i \sin ( \tan^{-1} (\frac{11}{2})) )\\
+     &\Leftrightarrow (2+11i)^\frac{1}{3} = (\sqrt{2^2 + 11^2})^\frac{1}{3} (\cos (\frac{1}{3} \tan^{-1} (\frac{11}{2})) + i \sin ( \frac{1}{3} \tan^{-1} ( \frac{11}{2})))\\  
+     &\Leftrightarrow \sqrt{5}((\cos (\frac{1}{3} \tan^{-1} (\frac{11}{2})) + i \sin ( \frac{1}{3} \tan^{-1} ( \frac{11}{2}))))\\
+    &\Leftrightarrow \sqrt{5} e^{\frac{1}{3} \tan^{-1} (\frac{11}{2} i)}
+\end{align*}
+
+
+
+For convenience, we write \begin{gather*}
+    c = \cos (\frac{1}{3} \tan^{-1}(\frac{11}{2}))\\
+    s = \sin (\frac{1}{3} \tan^{-1}(\frac{11}{2}))
+\end{gather*}
+%% fix: e^{\frac{1}{3} \tan^{-1} (\frac{11}{2} i)} -> e^{\frac{1}{3} \tan^{-1} (\frac{11}{2}) i}
+%% note
+\(2 + i\) is the cube root with a third of the angle. Its angle is \(\tan^{-1}(\frac{1}{2})\), which lies between 0° and 30°, as a third of the angle of \(2 + 11i\) must.
+%% define: Polar form
+\(r(\cos \theta + i \sin \theta)\) is the complex number at distance \(r\) from 0 in the direction \(\theta\). Taking a cube root takes the cube root of \(r\) and a third of \(\theta\).
+%% step: Add the two halves of the root | decisive
+The root u + v is \begin{gather*}
+    \sqrt{5} e^{\frac{1}{3} \tan^{-1} (\frac{11}{2} i)} - \frac{-5}{\sqrt{5} e^{\frac{1}{3} \tan^{-1} (\frac{11}{2} i)}} = \sqrt{5}(c + is) - \frac{-5}{\sqrt{5}(c + is)}
+\end{gather*}
+
+\begin{align*}
+    \sqrt{5} ( c + is) + \frac{5}{\sqrt{5} (c + is)} &= \sqrt{5}(c + is) + \frac{5}{\sqrt{5}(c + is)} \cdot \frac{\sqrt{5}(c - is)}{\sqrt{5} ( c - is)}\\
+    &= \sqrt{5}(c + is) + \frac{5 \sqrt{5}(c - is)}{5(c^2 + s^2)}\\
+(1) \enspace &= \sqrt{5} (c + is) + \sqrt{5}(c - is)\\
+&= \sqrt{5}c + \sqrt{5}is + \sqrt{5}c - \sqrt{5}is\\
+&= 2\sqrt{5}c
+\end{align*}
+%% fix: \sqrt{5} e^{\frac{1}{3} \tan^{-1} (\frac{11}{2} i)} - \frac{-5} -> \sqrt{5} e^{\frac{1}{3} \tan^{-1} (\frac{11}{2}) i} - \frac{-5}
+%% fix: {\sqrt{5} e^{\frac{1}{3} \tan^{-1} (\frac{11}{2} i)}} = -> {\sqrt{5} e^{\frac{1}{3} \tan^{-1} (\frac{11}{2}) i}} =
+%% note
+The two terms are conjugates, so their imaginary parts cancel and a cosine is left.
+%% step: Compare with the root 4
+Note that in (1), \(c^2 + s^2 = 1\) by the pythagorean identity, and since \(u - \frac{h}{u} = 4\), then \begin{align*}
+    2 \sqrt{5}c &= 4\\
+    c &= \frac{4}{2 \sqrt{5}}\\
+    c &= \frac{2}{\sqrt{5}}
+\end{align*}
+
+We've proven that \(\cos(\frac{1}{3} \tan^{-1} (\frac{11}{2})) = \frac{2}{\sqrt{5}}\).
+%% note
+With \(u = 2 + i\) and \(h = -5\), the root is \((2 + i) + (2 - i) = 4\).

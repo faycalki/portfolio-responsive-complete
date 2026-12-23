@@ -1,0 +1,50 @@
+%% title: The product rule, proved with Carathéodory’s form of the derivative
+%% question: Why is the derivative of a product not the product of the derivatives?
+%% answer: Both factors change. Adding and subtracting one mixed term separates the change in f from the change in g, and each brings the other factor along.
+%% kind: proof
+%% claim: My proof of a known result
+%% topics: calculus and analysis
+%% techniques: adding and subtracting a term, continuity, limits
+%% exercise: Derivative rules, the product rule
+%% source: My notes on real analysis
+%% ref: thm:56 | the derivative existence theorem
+%% keywords: derivative, differentiable, Carathéodory, Leibniz rule, limit, real analysis, gradient
+%% statement
+If \(f\) and \(g\) are differentiable at \(a\), then so is \(fg\), and \((fg)'(a) = f'(a)g(a) + g'(a)f(a)\).
+%% step: Replace each derivative by a continuous function
+	Let \(f,g\) be functions that are differentiable at \(a\). Since they are differentiable at \(a\), then they are continuous at \(a\). By two invokations of \Autoref{thm:56}, there exists two functions \(s_f, s_g\) such that 
+
+	\begin{align*}
+		\forall x \neq a, s_f(x)(x-a) = f(x) - f(a) \wedge s_g(x)(x-a) = g(x) - g(a)\\
+		s_f, s_g \enspace \text{are continuous at a}
+	\end{align*}
+%% define: The derivative existence theorem
+Carathéodory’s theorem: \(f\) is differentiable at \(a\) exactly when there is a function \(s\), continuous at \(a\), with \(f(x) - f(a) = s(x)(x - a)\). Then \(f'(a) = s(a)\).
+%% note
+\(s_f(x)\) is the slope of the line between the points at \(a\) and at \(x\). Being continuous at \(a\) says that this slope settles on the derivative.
+%% step: Say what has to be shown
+	We want to show \begin{align*}
+		(fg)'(a) = \lim_{x \to a} (\frac{(fg)(x) - (fg)(a)}{x-a})
+	\end{align*}
+	Consider \begin{align*}
+		(fg)(x) - (fg)(a) = f(x)g(x) - f(a)g(a)
+	\end{align*}which is the numerator in the thing we want to show.
+%% step: Add and subtract f(a)g(x) | decisive
+	Observe \begin{align*}
+		f(x)g(x) - f(a)g(a) + (f(a)g(x) - f(a)g(x)) &= g(x)(f(x) - f(a)) + f(a)(g(x) - g(a))\\
+		&= g(x)(s_f(x)(x-a)) + f(a)(s_g(x)(x-a))\\
+		&= (x-a)(g(x) s_f(x) + f(a)s_g(x))
+	\end{align*}
+	Thus, we get \begin{align*}
+		s_f(x)g(x) + s_g(x)f(a) &= \frac{f(x)g(x) - f(a)g(a)}{x-a} = \frac{(fg)(x) - (fg)(a)}{x-a}
+	\end{align*}
+%% note
+The added bracket is zero, so nothing changes. It splits the change of \(fg\) into a change of \(f\) while \(g\) stays, and a change of \(g\) while \(f\) stays.
+%% step: Let x go to a
+	Notice \(s_f(a), s_g(a)\) are continuous by the properties being satisfied for the DET, and \(g, f\) are continuous at \(a\) since they are differentiable at \(a\). Therefore, all the properties are satisfiesd for the expression. Thus, by the DET, \begin{align*}
+		\lim_{x \to a} (s_f(x)g(x) + s_g(x)f(a)) &= f'(a)g(a) + g'(a)f(a) = (fg)'(a) = \lim_{x \to a} \frac{f(x)g(x) - f(a)g(a)}{x-a} = \lim_{x \to a} \frac{(fg)(x) - (fg)(a)}{x-a}
+	\end{align*}
+	This is equivalent to the expression we wished to prove, as required.
+%% fix: Notice \(s_f(a), s_g(a)\) are continuous -> Notice \(s_f, s_g\) are continuous at \(a\)
+%% note
+\(s_f\), \(s_g\) and \(g\) are continuous at \(a\), so in the limit each takes its value there: \(f'(a)\), \(g'(a)\) and \(g(a)\).

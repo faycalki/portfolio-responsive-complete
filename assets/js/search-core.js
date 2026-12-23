@@ -117,7 +117,10 @@ export class SearchIndex {
     if (this.df.has(word)) {
       const extra = word.length > 3 && /^[a-z]+$/.test(word)
         ? this.vocabulary.filter((v) => v !== word && v.startsWith(word)).map((v) => [v, 0.5]) : [];
-      return [[word, 1], ...extra.slice(0, 20)];
+      // A word that one entry spells its own way may be a slip there too.
+      const usual = this.df.get(word) === 1 && word.length > 5 && /^[a-z]+$/.test(word)
+        ? this.vocabulary.filter((v) => /^[a-z]+$/.test(v) && this.df.get(v) > 2 && !v.startsWith(word) && near(v, word)).map((v) => [v, 0.5]) : [];
+      return [[word, 1], ...extra.slice(0, 20), ...usual];
     }
     if (!/^[a-z]{3,}$/.test(word)) return [];
     const starts = this.vocabulary.filter((v) => v.startsWith(word)).map((v) => [v, 0.6]);

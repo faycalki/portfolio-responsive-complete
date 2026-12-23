@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you swap two tiles of a sliding puzzle and leave the rest in place? | Faycal Kilali</title>
+<meta name="description" content="No. Every move swaps the empty square with a tile, and with the empty square back in its corner the number of swaps is even. Swapping two tiles alone is odd.">
+<meta name="author" content="Faycal Kilali">
+<link rel="canonical" href="https://www.faycalkilali.com/math/sliding-puzzle/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Faycal Kilali">
+<meta property="og:title" content="Can you swap two tiles of a sliding puzzle and leave the rest in place? | Faycal Kilali">
+<meta property="og:description" content="No. Every move swaps the empty square with a tile, and with the empty square back in its corner the number of swaps is even. Swapping two tiles alone is odd.">
+<meta property="og:url" content="https://www.faycalkilali.com/math/sliding-puzzle/">
+<meta property="og:image" content="https://www.faycalkilali.com/assets/og/sliding-puzzle.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}
+var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add('js')})()</script>
+<link rel="preload" href="../../assets/fonts/cmu-concrete.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/cmu-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<script type="module" src="../../assets/js/proof.js"></script>
+<script type="module" src="../../assets/js/play.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <p class="top__name"><a href="../../">Faycal Kilali</a> <span>Machine learning engineering</span></p>
+  <nav aria-label="Main"><ul><li><a href="../../projects/">Projects</a></li><li><a href="../../math/" aria-current="page">Math proofs</a></li><li><a href="../../resume/">Résumé</a></li><li><a href="../../#contact">Contact</a></li><li><a href="../../search/">Search</a></li></ul></nav>
+  <button type="button" class="theme js-only" data-theme-toggle aria-pressed="false">Dark</button>
+</header>
+<main id="content" tabindex="-1">
+
+<article class="proof" data-proof="sliding-puzzle">
+  <div class="crumbs"><a href="../../math/">All math proofs</a> <a href="../../search/" data-back hidden>Back to the search results</a></div>
+  <header class="lede">
+    <h1>Can you swap two tiles of a sliding puzzle and leave the rest in place?</h1>
+    <p class="answer">No. Every move swaps the empty square with a tile, and with the empty square back in its corner the number of swaps is even. Swapping two tiles alone is odd.</p>
+  </header>
+  <div class="tools js-only">
+    <button type="button" data-annotations>Hide annotations</button>
+    <button type="button" data-open="latex" aria-expanded="false" aria-controls="latex">LaTeX source</button>
+    <button type="button" data-open="related" aria-expanded="false" aria-controls="related">Related code</button>
+  </div>
+  <div class="claim">
+    <h2>What is proved</h2>
+    <p>A 3 × 3 puzzle has the tiles 1 to 8 in order and an empty square in the last corner. One move slides a tile into the empty square. Of three target positions, the first, with 1 and 3 swapped, cannot be reached. The second and the third can.</p>
+  </div>
+  <figure class="play play--puzzle" id="play" data-play="puzzle">
+  <ul class="goals">
+    <li><p><b>First</b></p><svg viewBox="0 0 96 96" role="img" aria-label="First position: 3, 2, 1; 4, 5, 6; 7, 8, empty"><path class="cells" d="M1 1H95V95H1ZM32.3 1V95M63.6 1V95M1 32.3H95M1 63.6H95"/><text x="16.6" y="23.5" text-anchor="middle">3</text><text x="47.900000000000006" y="23.5" text-anchor="middle">2</text><text x="79.2" y="23.5" text-anchor="middle">1</text><text x="16.6" y="54.8" text-anchor="middle">4</text><text x="47.900000000000006" y="54.8" text-anchor="middle">5</text><text x="79.2" y="54.8" text-anchor="middle">6</text><text x="16.6" y="86.1" text-anchor="middle">7</text><text x="47.900000000000006" y="86.1" text-anchor="middle">8</text></svg><p>Cannot be reached</p></li>
+    <li><p><b>Second</b></p><svg viewBox="0 0 96 96" role="img" aria-label="Second position: 1, empty, 2; 3, 4, 5; 6, 7, 8"><path class="cells" d="M1 1H95V95H1ZM32.3 1V95M63.6 1V95M1 32.3H95M1 63.6H95"/><text x="16.6" y="23.5" text-anchor="middle">1</text><text x="79.2" y="23.5" text-anchor="middle">2</text><text x="16.6" y="54.8" text-anchor="middle">3</text><text x="47.900000000000006" y="54.8" text-anchor="middle">4</text><text x="79.2" y="54.8" text-anchor="middle">5</text><text x="16.6" y="86.1" text-anchor="middle">6</text><text x="47.900000000000006" y="86.1" text-anchor="middle">7</text><text x="79.2" y="86.1" text-anchor="middle">8</text></svg><p>Can be reached in 21 moves</p><p class="js-only"><button type="button" data-solve="543678521476345876341" data-name="second">Show the moves</button></p></li>
+    <li><p><b>Third</b></p><svg viewBox="0 0 96 96" role="img" aria-label="Third position: 1, 7, 2; 6, 4, 5; 3, 8, empty"><path class="cells" d="M1 1H95V95H1ZM32.3 1V95M63.6 1V95M1 32.3H95M1 63.6H95"/><text x="16.6" y="23.5" text-anchor="middle">1</text><text x="47.900000000000006" y="23.5" text-anchor="middle">7</text><text x="79.2" y="23.5" text-anchor="middle">2</text><text x="16.6" y="54.8" text-anchor="middle">6</text><text x="47.900000000000006" y="54.8" text-anchor="middle">4</text><text x="79.2" y="54.8" text-anchor="middle">5</text><text x="16.6" y="86.1" text-anchor="middle">3</text><text x="47.900000000000006" y="86.1" text-anchor="middle">8</text></svg><p>Can be reached in 24 moves</p><p class="js-only"><button type="button" data-solve="521034785436785430143678" data-name="third">Show the moves</button></p></li>
+  </ul>
+  <div class="js-only play__board">
+    <div class="board" data-board role="group" aria-label="The puzzle"><button type="button" data-cell="0">1</button><button type="button" data-cell="1">2</button><button type="button" data-cell="2">3</button><button type="button" data-cell="3">4</button><button type="button" data-cell="4">5</button><button type="button" data-cell="5">6</button><button type="button" data-cell="6">7</button><button type="button" data-cell="7">8</button><button type="button" data-cell="8" aria-disabled="true"><span class="sr">Empty</span></button></div>
+    <div>
+      <p class="play__out"><output aria-live="polite" data-out>No moves yet.</output></p>
+      <dl class="parity"><div><dt>Swaps from the start</dt><dd data-swaps>even</dd></div><div><dt>Steps back to the corner</dt><dd data-steps>0, even</dd></div></dl>
+      <p><button type="button" data-reset>Start again</button></p>
+    </div>
+  </div>
+  <figcaption>Press a tile beside the empty square to move it. Every move changes both counts from even to odd or back, so they always agree. In the first position they differ: one swap, no steps.</figcaption>
+</figure>
+  
+  <div class="sheet">
+    <section class="step step--decisive" id="step-1" aria-labelledby="t-1">
+      <span class="gutter" aria-hidden="true"><span class="n">1</span></span>
+      <div class="step__text">
+        <h2 class="step__title" id="t-1"><span class="sr">Step 1: </span>The first position is impossible <span class="flag">Decisive step</span></h2>
+        <div class="own"><p>For the first one, the configuration needs to be an even permutation (since the square moves an even amount of times). But the permutation from the original to that configuration is odd, so its impossible.</p></div>
+      </div>
+      <aside class="margin" aria-label="Notes on step 1">
+        <div class="margin__note"><span class="n">1</span> <p>Each move swaps the empty square with one tile. To end in the corner where it started, the empty square must go left as often as right and up as often as down, so the number of swaps is even. Swapping only 1 and 3 is one swap, which is odd.</p></div>
+        <details><summary>Even and odd permutations</summary><p>A rearrangement is even if it can be made with an even number of swaps, and odd if it needs an odd number. No rearrangement is both.</p></details>
+      </aside>
+    </section>
+    <section class="step" id="step-2" aria-labelledby="t-2">
+      <span class="gutter" aria-hidden="true"><span class="n">2</span></span>
+      <div class="step__text">
+        <h2 class="step__title" id="t-2"><span class="sr">Step 2: </span>The second position passes the test</h2>
+        <div class="own"><p>For the second one, the configuration is odd, and the permutation from the original configuration to that one is also odd, so its possible (I also can easily double check this one, which I did, and its correct)</p></div>
+      </div>
+      <aside class="margin" aria-label="Notes on step 2">
+        <div class="margin__note"><span class="n">2</span> <p>The empty square moves from the last corner to the middle of the top row: two rows up and one column left, which is an odd number of moves. The tiles have to match that.</p></div>
+        
+      </aside>
+    </section>
+    <section class="step" id="step-3" aria-labelledby="t-3">
+      <span class="gutter" aria-hidden="true"><span class="n">3</span></span>
+      <div class="step__text">
+        <h2 class="step__title" id="t-3"><span class="sr">Step 3: </span>The third position passes it too</h2>
+        <div class="own"><p>For the third one, the configuration is even, and from the original to that specific configuration is an even number of even moves, so its possible.</p></div>
+      </div>
+      <aside class="margin" aria-label="Notes on step 3">
+        <div class="margin__note"><span class="n">3</span> <p>Passing the test rules nothing out, but it does not yet show a route. A computer search finds one: at least 21 moves for the second position and at least 24 for the third. The puzzle on this page can play both.</p></div>
+        
+      </aside>
+    </section>
+  </div>
+  <section class="source" id="source">
+    <h2>About this worked exercise</h2>
+    <p>My solution to a known exercise. Chapter 20, Exercise 8 of my notes on Martin Liebeck’s <i>A Concise Introduction to Pure Mathematics</i>. The question is restated in new words. The argument is as I wrote it in LaTeX, undated. The step titles, numbers and margin notes were added for this site.</p>
+    
+    <p>Topics: <a href="../../math/?topic=abstract%20algebra">abstract algebra</a>, <a href="../../math/?topic=combinatorics">combinatorics</a>. Techniques: <a href="../../math/?technique=permutations">permutations</a>, <a href="../../math/?technique=parity">parity</a>, <a href="../../math/?technique=invariant">invariant</a>.</p>
+    
+    <p>Next: <a href="../../math/subset-sum/">Among any n integers, can you always pick some whose sum is a multiple of n?</a></p>
+  </section>
+  <section class="pane" id="latex" data-pane aria-labelledby="latex-title" tabindex="-1">
+    <div class="pane__head"><h2 id="latex-title">LaTeX source</h2> <button type="button" class="copy js-only" data-copy-from="#latex pre">Copy all</button> <button type="button" class="js-only" data-close>Close</button></div>
+    <div class="tex" data-step="1"><h3>Step 1: The first position is impossible</h3> <button type="button" class="copy js-only" data-copy-from="#tex-1">Copy</button><pre id="tex-1"><code>    For the first one, the configuration needs to be an even permutation  (since the square moves an even amount of times). But the permutation from the original to that configuration is odd, so its impossible.</code></pre></div>
+    <div class="tex" data-step="2"><h3>Step 2: The second position passes the test</h3> <button type="button" class="copy js-only" data-copy-from="#tex-2">Copy</button><pre id="tex-2"><code>For the second one, the configuration is odd, and the permutation from the original configuration to that one is also odd, so its possible (I also can easily double check this one, which I did, and its correct)</code></pre></div>
+    <div class="tex" data-step="3"><h3>Step 3: The third position passes it too</h3> <button type="button" class="copy js-only" data-copy-from="#tex-3">Copy</button><pre id="tex-3"><code>For the third one, the configuration is even, and from the original to that specific configuration is an even number of even moves, so its possible.</code></pre></div>
+  </section>
+  <section class="pane" id="related" data-pane aria-labelledby="related-title" tabindex="-1">
+    <div class="pane__head"><h2 id="related-title">The same test in my puzzle checker</h2> <button type="button" class="js-only" data-close>Close</button></div>
+    <p>I wrote this program in June 2021. It takes a square puzzle of any size, breaks the rearrangement into cycles to find out whether it is even or odd, and compares that with the steps of the empty square. For the three positions on this page it gives the same answers as the proof.</p>
+    <pre><code># Sum the differences as per the constraint laid above.
+
+num_of_blank_space_swaps = row_difference + column_difference
+if num_of_blank_space_swaps % 2 == 0:
+    permutation_type_required = 0  # even permutation required
+else:
+    permutation_type_required = 1  # odd permutation required
+
+# If the required permutation type is a match with the image's permutation type, then a solution exists.
+
+if permutation_type_required == image_permutation_type:
+    solution_exists = 1
+else:
+    solution_exists = 0</code></pre>
+    <p><a href="https://github.com/faycalki/sliding_puzzle_checker/blob/88400e35ebda7424b60b80a29011675917cdc5f4/src/sliding_puzzle_impl.py#L206-L219">See it in the file</a></p>
+  </section>
+</article>
+</main>
+<footer class="foot">
+  <p><b>Faycal Kilali</b> <span>Machine learning engineering, Montréal, Canada</span></p>
+  <ul>
+    <li><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a></li>
+    <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+    <li><a href="https://github.com/faycalki">GitHub</a></li>
+    <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a></li>
+    <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a></li>
+    <li><a href="../../projects/">All projects</a></li>
+    <li><a href="../../math/">All math proofs</a></li>
+    <li><a href="../../about/">About</a></li>
+  </ul>
+</footer>
+</body>
+</html>

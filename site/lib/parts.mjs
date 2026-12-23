@@ -22,11 +22,14 @@ export function image(c, { src, alt, contain, lazy = true, cls = '', tall = 560 
   return `<img${names ? ` class="${names}"` : ''} src="${c.u(src)}" alt="${esc(alt)}" width="${width}" height="${height}"${lazy ? ' loading="lazy" decoding="async"' : ''}>`;
 }
 
-export function figure({ c, src, alt, caption, id, contain, lazy, tall }) {
-  c.figures?.push({ id, caption, alt });
+// `lead` is the part of the caption that must not be missed. It is set in bold.
+// `open` turns the picture into a link to the file, for pictures that are shown small.
+export function figure({ c, src, alt, caption, lead = '', id, contain, lazy, tall, open }) {
+  const picture = image(c, { src, alt, contain, lazy, tall });
+  c.figures?.push({ id, caption: `${lead} ${caption}`.trim(), alt });
   return `<figure class="plate" id="${id}">
-  ${image(c, { src, alt, contain, lazy, tall })}
-  <figcaption>${esc(caption)}</figcaption>
+  ${open ? `<a href="${c.u(src)}">${picture}</a>` : picture}
+  <figcaption>${lead ? `<b>${esc(lead)}</b> ` : ''}${esc(caption)}</figcaption>
 </figure>`;
 }
 

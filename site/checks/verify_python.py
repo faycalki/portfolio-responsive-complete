@@ -2,7 +2,7 @@
 
     python3 site/checks/verify_python.py [--repos DIR] [--nhl DIR]
 
-Clones three public repositories at pinned commits (or reuses DIR), runs the
+Clones four public repositories at pinned commits (or reuses DIR), runs the
 original functions, and writes the results to site/content/verified/*.json.
 The site's build and tests read those files, so a page can't show a number that
 the original code did not produce. Needs Python 3.10+, git and NumPy.
@@ -33,6 +33,7 @@ REPOS = {
     "room-scanner-rpi": "51a64e2",
     "VariableEliminationAlgorithm": "3836e3df810ca1264bdab182e776b933db747682",
     "RSA_Encryption_and_decryption": "22c3c76",
+    "sliding_puzzle_checker": "88400e35ebda7424b60b80a29011675917cdc5f4",
 }
 
 
@@ -225,6 +226,20 @@ def degree(draws=2000, points=10, sigma=2.5):
                                 "degree_4": round(float(np.median(poly_err)), 2)}}
 
 
+def puzzle(root):
+    """Ask the 2021 program which 3 x 3 positions can be reached from the solved board."""
+    program = load_module(root / "sliding_puzzle_checker" / "src" / "sliding_puzzle_impl.py")
+    solved = [1, 2, 3, 4, 5, 6, 7, 8, 0]
+    boards = [[3, 2, 1, 4, 5, 6, 7, 8, 0], [1, 0, 2, 3, 4, 5, 6, 7, 8], [1, 7, 2, 6, 4, 5, 3, 8, 0]]
+    rng = random.Random(2021)
+    boards += [rng.sample(solved, 9) for _ in range(197)]
+    cases = []
+    for board in boards:
+        (exists, _, _), _ = program.deduce_cycles(solved, board, 0)
+        cases.append({"board": "".join(map(str, board)), "reachable": bool(exists)})
+    return {"cases": cases}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--repos", type=pathlib.Path, help="folder that holds (or gets) the clones")
@@ -234,7 +249,7 @@ def main():
         root = args.repos or pathlib.Path(tmp)
         checkout(root)
         results = {"scanner": {**scanner(root), "program": wiring(root)}, "backlog": backlog(root), "fermat": fermat(root),
-                   "degree": degree()}
+                   "degree": degree(), "puzzle": puzzle(root)}
         if args.nhl:
             results["shot"] = shot(args.nhl)
             print("shot:   ", len(results["shot"]["cases"]), "shots")
@@ -248,6 +263,7 @@ def main():
           results["fermat"]["fermat_pass"], "pass Fermat,",
           len(results["fermat"]["miller_pass"]), "pass Miller:", results["fermat"]["miller_pass"])
     print("degree: ", results["degree"])
+    print("puzzle: ", [c["reachable"] for c in results["puzzle"]["cases"][:3]], "and", len(results["puzzle"]["cases"]) - 3, "more boards")
 
 
 if __name__ == "__main__":

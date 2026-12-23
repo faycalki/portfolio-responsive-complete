@@ -1,0 +1,50 @@
+%% title: The digits of 100/9899 list the Fibonacci numbers, for a while
+%% question: Why do the digits of 100/9899 spell out the Fibonacci numbers?
+%% answer: Each pair of digits is forced to be the sum of the two pairs before it. It stops when a number needs three digits.
+%% kind: worked exercise
+%% claim: My solution to a known exercise
+%% topics: sequences, number theory
+%% techniques: decimal expansion, algebraic manipulation
+%% exercise: Chapter 3, Problem 6
+%% keywords: Fibonacci, decimal digits, fraction, generating function, carry, 0.010102030508132134
+%% statement
+For \(x = \frac{100}{9899} = 0.010102030508132134\dots\), the pairs of digits after the decimal point are \(01, 01, 02, 03, 05, 08, 13, 21, 34\): the Fibonacci numbers. The pattern stops at the first number that is changed by a carry.
+%% step: Turn the fraction into a rule for its digits | decisive
+    So this hint tells us that: \begin{gather*}
+        x = (\frac{1}{10^2} + \frac{x}{10^4} + \frac{x}{10^2})
+    \end{gather*}
+
+    So we can see that in the relation \(100 + x + 100x = 10000x\) the successive pairs of digits add up in a way that is identical to the fibonaci relation.
+
+    So the 100 and 10000 in that relation means we are shifting the decimal expansion by 2 and then 4, so the relation tells us about how pairs of digits add up.
+
+    Which we can see from the \(\frac{x}{10^2} + \frac{x}{10^4}\) in the computation earlier.
+%% note
+Multiply \(9899x = 100\) out as \(100 + x + 100x = 10000x\) and divide by 10000. Dividing by \(10^2\) moves the digits one pair to the right and dividing by \(10^4\) moves them two pairs. So each pair is the sum of the two before it, which is the Fibonacci rule.
+%% step: Find the first number that does not fit in two digits
+    We can tell that this relation has to break at some point, specifically, at the latest when the minimal fibonacci sequence number results in a value of > 99, e.g; 100 or larger.
+
+    So lets list the fibonacci numbers: \begin{gather*}
+ f_0 = 1\\
+f_1 = 1\\
+f_2 = 2\\
+f_3 = 3\\
+f_4 = 5\\
+f_5 = 8\\
+f_6 = 13\\
+f_7 = 21\\
+f_8 = 34\\
+f_9 = 55\\
+f_10 = 89\\
+f_11 = 89 + 55 = 144
+    \end{gather*}
+%% fix: f_10 = 89 -> f_{10} = 89
+%% fix: f_11 = 89 -> f_{11} = 89
+%% step: See what the carry does
+    Now lets think about the expansion of that number... we should have...5589... at some point, but 144 comes after 89, so:\dots5589(144)... the 1 carries over to become \dots559044\dots
+
+    Thus, the relation breaks starting from the position of \(f_9\) which is 55.
+%% fix: \dots559044\dots -> \dots559046\dots
+%% fix: the position of \(f_9\) which is 55 -> the position of \(f_{10}\) which is 89
+%% note
+The 1 of 144 turns 89 into 90. The next number, 233, carries 2 more, so 44 becomes 46. The pairs go 34, 55, 90, 46, 36, and 89 is the first number that shows wrongly.

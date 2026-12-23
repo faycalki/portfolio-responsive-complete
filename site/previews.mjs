@@ -27,7 +27,7 @@ const css = `
   .share .who b { font: 400 30px var(--title); margin-right: 14px; }
   .share .what { align-self: center; min-width: 0; font-size: 25px; }
   .share .what > img, .share .what > video { width: 100%; height: auto; max-height: 440px; object-fit: contain; object-position: left center; }
-  .share .what > svg { width: 100%; height: auto; border: 1px solid var(--edge); }
+  .share .what > svg { width: 100%; height: auto; max-height: 470px; border: 1px solid var(--edge); }
   .share .totals-share > svg { border: 0; }
   .share .grids__pair { gap: 34px; } .share .grids__name { font-size: 21px; }
   .share .own { position: relative; padding-left: 26px; } .share .own::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 11px; border: 4px solid var(--mark); border-right: 0; }
@@ -51,7 +51,7 @@ function compose() {
   const what = document.createElement('div');
   what.className = 'what';
   let wide = false;
-  const pick = ['.shot__view svg', '.scanner__view svg', '.chain__row', '.grids__pair', '.totals svg', '.step--decisive .own', '.project__body .plate img', '.project__body video', '.project__body .code pre', '.start'].find((s) => q(s));
+  const pick = ['.shot__view svg', '.play__view svg', '#two-colours svg', '.scanner__view svg', '.chain__row', '.grids__pair', '.totals svg', '.step--decisive .own', '.project__body .plate img', '.project__body video', '.project__body .code pre', '.start'].find((s) => q(s));
   if (pick === '.start') {
     q('.start').querySelectorAll('li p, h2').forEach((e) => e.remove());
     wide = true;

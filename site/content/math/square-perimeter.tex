@@ -1,0 +1,33 @@
+%% title: Of all rectangles with the same area, the square has the shortest perimeter
+%% question: Which rectangle encloses a given area with the least fence?
+%% answer: The square. The difference between the two perimeters comes down to (b − h)², which is never negative.
+%% kind: proof
+%% claim: My proof of a known result
+%% topics: inequalities
+%% techniques: squares are never negative, algebraic manipulation
+%% exercise: Chapter 5, Problem 8
+%% keywords: isoperimetric, optimisation, minimum perimeter, arithmetic and geometric mean, AM–GM, fence, rectangle
+%% statement
+A rectangle with sides \(b\) and \(h\) has the same area as a square with side \(\sqrt{bh}\), and its perimeter is at least as long. The two are equal only when \(b = h\).
+%% step: Write both perimeters with the same letters
+    The area of a rectangle is base times height, therefore the perimeter of a rectangle is always \(2 (b+h)\).
+
+    This gives us the relation that the side of a square must be \(\sqrt{A} = \sqrt{bh}\), and the perimeter of a square therefore must be \(4 \sqrt{A} = 4\sqrt{bh}\)
+
+    Therefore we need to show that \begin{gather*}
+        4\sqrt{A} \leq 2(b+h)
+    \end{gather*}
+%% step: Square both sides and collect | decisive
+    \begin{align*}
+        [(2(b+h))^2 \geq (4\sqrt{bh})^2] &\Leftrightarrow [4(b^2 + 2bh + h^2) \geq 16bh]\\
+        &\Leftrightarrow [4b^2 + 8bh + 4h^2 \geq 16bh]\\
+        &\Leftrightarrow [4b^2 + 4h^2 -8bh \geq 0]\\
+        &\Leftrightarrow [4 (b-h)^2 \geq 0]
+    \end{align*}
+%% note
+Both sides are positive, so squaring keeps the order. The arrows run both ways: the last line is always true, so the first one is too.
+%% step: Read off the answer
+    Therefore \(2(b+h)^2\) is always greater than or equal to the perimeter of a square, so the perimeter of a rectangle is always greater than or equal to the perimeter of the unique square that uses the same area.
+
+    We end up with the area of a square (when the rectangle perimeter is equal to the perimeter of the square) when \(b = h\), that is \(4(0)^2 \geq 0\)
+%% fix: Therefore \(2(b+h)^2\) is always -> Therefore \(2(b+h)\) is always

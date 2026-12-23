@@ -41,7 +41,7 @@ test('finds exercise numbers, pasted LaTeX, topics, tools and captions', () => {
 
 test('opens the matching step, and forgives one wrong letter', () => {
   assert.equal(index.search('running totals', { kind: 'proof' })[0].part.id, 'step-2');
-  assert.equal(ids('fibonaci')[0], 'binet-formula');
+  assert.deepEqual(ids('fibonaci').slice(0, 2).sort(), ['binet-formula', 'fibonacci-fraction']);
 });
 
 test('filters by kind, and returns nothing for empty or unknown words', () => {

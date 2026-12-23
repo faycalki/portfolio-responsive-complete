@@ -52,9 +52,20 @@ document.addEventListener('click', async (event) => {
 });
 
 // Wide formulas, tables and code scroll sideways. They take keyboard focus only when they do.
+// A formula that is a little too wide is set smaller first, so that none of it is cut off.
 const scrollers = [...document.querySelectorAll('.display, .table-wrap, pre')];
 const measure = () => {
   for (const s of scrollers) {
+    if (s.matches('.display')) {
+      // A little too wide: set it smaller. Much too wide: use the form with rows that can break. Then scroll.
+      const [aligned, rows] = s.children;
+      const room = () => s.clientWidth / s.scrollWidth;
+      const show = (narrow) => { if (rows) { aligned.hidden = narrow; rows.hidden = !narrow; } };
+      s.style.fontSize = '';
+      show(false);
+      if (s.clientWidth && room() < 0.85) show(true);
+      if (s.clientWidth && room() < 0.999) s.style.fontSize = `${Math.max(0.72, room() * 0.99).toFixed(3)}em`;
+    }
     if (s.scrollWidth > s.clientWidth + 1) s.tabIndex = 0; else s.removeAttribute('tabindex');
   }
 };

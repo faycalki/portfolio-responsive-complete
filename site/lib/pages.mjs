@@ -5,7 +5,8 @@ import { areas } from '../content/projects.mjs';
 import { esc, list, longDate, number, slug } from './html.mjs';
 import { figure, image, link } from './parts.mjs';
 import { blocks, inline, renderStep } from './tex.mjs';
-import { fermatFigure, subsetSumFigure } from './figures.mjs';
+import { boundedFigure, fermatFigure, fibonacciFigure, subsetSumFigure, twoColourFigure } from './figures.mjs';
+import { circleFigure, puzzleFigure, salamanderFigure, shuffleFigure, tangentFigure } from './play.mjs';
 import { chainStill, shot } from './widgets.mjs';
 
 const mail = `<span class="mail"><a href="mailto:${site.email}">${site.email}</a> <button type="button" class="copy js-only" data-copy="${site.email}">Copy</button></span>`;
@@ -131,6 +132,9 @@ export function projectPage(c, p, { proofs, stats, repos }) {
   if (p.repo && !closed && !links.some((l) => l.href === repoUrl)) links.unshift({ label: 'Repository', href: repoUrl });
   const math = proofs.filter((e) => e.project === p.id);
   const s = p.steam && stats[p.steam];
+  const body = p.body ? p.body(c) : '';
+  // A long page gets a list of its sections.
+  const parts = [...body.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)];
   const media = !p.body && p.image ? (p.video
     ? `<figure class="plate" id="media"><video controls muted loop playsinline preload="none" poster="${c.u(p.image.src)}" width="960" height="520" aria-label="${esc(p.image.alt)}"><source src="${c.u(p.video)}" type="video/mp4"></video><figcaption>${esc(p.image.caption)}</figcaption></figure>`
     : figure({ c, id: 'media', lazy: false, ...pick(p.image) })) : '';
@@ -144,15 +148,17 @@ export function projectPage(c, p, { proofs, stats, repos }) {
   </header>
   <aside class="meta" aria-label="About the project">
     <dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    ${parts.length > 6 ? `<nav aria-labelledby="on-this-page"><h2 id="on-this-page">On this page</h2>
+    <ul class="plain">${parts.map(([, id, title]) => `<li><a href="#${id}">${title}</a></li>`).join('')}</ul></nav>` : ''}
     ${links.length ? `<h2>Code and links</h2>
     <ul class="plain">${links.map((l) => `<li>${link(c, l)}</li>`).join('')}</ul>` : ''}
     ${p.repoNote || closed ? `<p class="fine">${esc(p.repoNote || 'The repository is not public at the moment.')}</p>` : ''}
     ${repo && repo.fork ? '<p class="fine">The repository is a fork on GitHub.</p>' : ''}
-    ${math.length ? `<h2>Related proof</h2>
+    ${math.length ? `<h2>Related ${math.length === 1 ? 'proof' : 'proofs'}</h2>
     <ul class="plain">${math.map((e) => `<li><a href="${c.u(`math/${e.id}/`)}">${esc(e.question)}</a></li>`).join('')}</ul>` : ''}
   </aside>
   <div class="project__body">
-  ${p.body ? p.body(c) : ''}
+  ${body}
   ${media}
   ${known(p).length ? `${p.body ? '<h2 id="overview">Overview</h2>\n  ' : ''}${known(p).map((t) => `<p>${esc(t)}</p>`).join('\n  ')}` : ''}
   ${s ? `<div class="table-wrap"><table class="stats" data-stats="${c.u('data/steam-stats.json')}"><caption>Steam Workshop, <span data-stat="updated">${longDate(stats.updated)}</span></caption><tbody>
@@ -209,16 +215,46 @@ ${repos.map((r) => {
 
 // --- Mathematics -----------------------------------------------------------
 
-const figures = { 'fermat-561': (c) => c.fermatFigure({ id: 'grid' }), 'subset-sum': (c) => subsetSumFigure(c) };
+const figures = {
+  'fermat-561': (c) => c.fermatFigure({ id: 'grid' }),
+  'subset-sum': (c) => subsetSumFigure(c),
+  'two-colours': (c) => twoColourFigure(c),
+  'bounded-regions': (c) => boundedFigure(c),
+  'fibonacci-fraction': (c) => fibonacciFigure(c),
+};
+
+// Proofs that can be played with. The figure stands above the proof, because it explains the question.
+export const playable = {
+  'card-shuffle': shuffleFigure,
+  'sliding-puzzle': puzzleFigure,
+  'tangent-lines': tangentFigure,
+  'circle-regions': circleFigure,
+  salamanders: salamanderFigure,
+};
 
 const related = {
   'fermat-561': {
     title: 'Miller’s test in my RSA code',
     text: 'The proof shows why my key generator could not rely on Fermat’s test. This is the loop it uses instead, from 2021, with the printed messages left out.',
+    excerpt: 'miller',
+    href: (pinned) => `${pinned.rsa}/Modules/primality_tester_impl.py#L58-L118`,
+  },
+  'sliding-puzzle': {
+    title: 'The same test in my puzzle checker',
+    text: 'I wrote this program in June 2021. It takes a square puzzle of any size, breaks the rearrangement into cycles to find out whether it is even or odd, and compares that with the steps of the empty square. For the three positions on this page it gives the same answers as the proof.',
+    excerpt: 'puzzle',
+    href: (pinned) => `${pinned.puzzle}/sliding_puzzle_impl.py#L206-L219`,
   },
 };
 
-export function proofPage(c, e, { proofs, projects, pinned, excerpt }) {
+const liebeck = 'notes on Martin Liebeck’s <i>A Concise Introduction to Pure Mathematics</i>.';
+const origin = (e) => {
+  if (e.source) return `${esc(e.source)}: ${esc(e.exercise[0].toLowerCase() + e.exercise.slice(1))}.`;
+  if (e.exercise.includes('Custom')) return `From my own problem in the notes on ${esc(e.exercise.split(',')[0])} of my ${liebeck}`;
+  return `${esc(e.exercise)} of my ${liebeck}`;
+};
+
+export function proofPage(c, e, { proofs, projects, pinned, excerpts }) {
   const project = e.project && projects.find((p) => p.id === e.project);
   const rel = related[e.id];
   const i = proofs.indexOf(e);
@@ -254,13 +290,14 @@ export function proofPage(c, e, { proofs, projects, pinned, excerpt }) {
     <h2>What is proved</h2>
     ${blocks(e.statement, e.refs)}
   </div>
+  ${playable[e.id] ? playable[e.id](c) : ''}
   ${e.steps.length > 3 ? `<nav class="outline" aria-label="Steps"><ol>${e.steps.map((s) => `<li><a href="#step-${s.n}">${esc(s.title)}</a>${s.decisive ? ' <span class="flag">Decisive step</span>' : ''}</li>`).join('')}</ol></nav>` : ''}
   <div class="sheet">
     ${e.steps.map(step).join('\n    ')}
   </div>
   <section class="source" id="source">
     <h2>About this ${e.kind}</h2>
-    <p>${esc(e.claim)}. ${e.exercise.includes('Custom') ? `From my own problem in the notes on ${esc(e.exercise.split(',')[0])}` : esc(e.exercise)} of my notes on Martin Liebeck’s <i>A Concise Introduction to Pure Mathematics</i>. The question is restated in new words. The argument is as I wrote it in LaTeX, ${e.year ? `in ${esc(e.year)}` : 'undated'}${e.fixes.length ? `, with ${e.fixes.length === 1 ? 'one slip' : `${e.fixes.length} slips`} in spelling or symbols corrected` : ''}. The step titles, numbers and margin notes were added for this site.${e.steps.some((s) => s.shown.length > 1) ? ' The mark […] shows where a repeated or unused passage is left out.' : ''}</p>
+    <p>${esc(e.claim)}. ${origin(e)} The question is restated in new words. The argument is as I wrote it in LaTeX, ${e.year ? `in ${esc(e.year)}` : 'undated'}${e.fixes.length ? `, with ${e.fixes.length === 1 ? 'one slip' : `${e.fixes.length} slips`} corrected` : ''}. The step titles, numbers and margin notes were added for this site.${e.steps.some((s) => s.shown.length > 1) ? ' The mark […] shows where a repeated or unused passage is left out.' : ''}</p>
     ${e.fixes.length ? `<details><summary>Corrections</summary><ul>${e.fixes.map((f) => `<li>Step ${f.step}: <code>${esc(f.from)}</code> is shown as <code>${esc(f.to)}</code></li>`).join('')}</ul></details>` : ''}
     <p>Topics: ${e.topics.map((t) => `<a href="${c.u(`math/?topic=${encodeURIComponent(t)}`)}">${esc(t)}</a>`).join(', ')}. Techniques: ${e.techniques.map((t) => `<a href="${c.u(`math/?technique=${encodeURIComponent(t)}`)}">${esc(t)}</a>`).join(', ')}.</p>
     ${project ? `<p>Connected project: <a href="${c.u(`projects/${project.id}/`)}">${esc(project.title)}</a></p>` : ''}
@@ -273,8 +310,8 @@ export function proofPage(c, e, { proofs, projects, pinned, excerpt }) {
   ${rel ? `<section class="pane" id="related" data-pane aria-labelledby="related-title" tabindex="-1">
     <div class="pane__head"><h2 id="related-title">${esc(rel.title)}</h2> <button type="button" class="js-only" data-close>Close</button></div>
     <p>${esc(rel.text)}</p>
-    <pre><code>${esc(excerpt)}</code></pre>
-    <p><a href="${pinned.rsa}/Modules/primality_tester_impl.py#L58-L118">See it in the file</a></p>
+    <pre><code>${esc(excerpts[rel.excerpt])}</code></pre>
+    <p><a href="${rel.href(pinned)}">See it in the file</a></p>
   </section>` : ''}
 </article>`;
 }
@@ -285,7 +322,7 @@ export function mathPage(c, { proofs }) {
   const kinds = uniq(proofs.map((p) => p.kind));
   const years = uniq(proofs.map((p) => p.year).filter(Boolean));
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
-  const top = proofs.filter((p) => p.featured).slice(0, 3);
+  const top = proofs.filter((p) => p.featured).slice(0, 6);
   return `
 <h1>Math proofs</h1>
 <p class="answer">Questions I worked through in LaTeX. Each page marks the step that decides the answer.</p>
