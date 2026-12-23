@@ -52,7 +52,7 @@
 
     <main id="main" class="page">
         <h1>AI Object Detection Framework &amp; Educational Tool</h1>
-        <p class="lead">Upload a photo and get back what is in it, named in the language you are learning. I built the API and its rule for picking a model size, around object detectors that others trained. An AI coding agent wrote the web app, the desktop app with its game, and the README.</p>
+        <p class="lead">Upload a photo and get back what is in it, named in the language you are learning. I built the API and its rule for picking a model size, around object detectors that others trained. I also came up with the guessing game and wrote its backend. An AI coding agent wrote the web and desktop interfaces and the README.</p>
         <p>Solo project from July to August 2024, funded by a $4,000 TD Ignite Grant through Mount Allison University. Python, Flask, OpenCV, YOLOv10.</p>
         <ul class="links">
             <li><a href="https://github.com/faycalki/object-detection-educator">Code</a></li>
@@ -70,10 +70,11 @@
             <li>Not built by me</li>
         </ul>
         <ol class="flow">
-            <li><b>Web app, desktop app and guessing game</b>Streamlit and Tkinter. Written by an AI coding agent</li>
+            <li><b>Web and desktop interfaces</b>Streamlit and Tkinter, including the game’s screens. Written by an AI coding agent</li>
             <li class="mine"><b>Detection API</b>Flask. Accepts a file, picks a model size, returns an annotated image or JSON<span class="visually-hidden"> (built by me)</span></li>
             <li><b>YOLOv10 detectors in six sizes</b>Trained by researchers at Tsinghua University on COCO, a public photo dataset</li>
             <li><b>Translation of the object names</b>Google Translate, through the deep-translator library</li>
+            <li class="mine"><b>Guessing game</b>Idea and backend. Name the object in the photo in the other language<span class="visually-hidden"> (built by me)</span></li>
         </ol>
 
         <h2 id="choice">The choice: letting the tool pick a model size</h2>
