@@ -16,7 +16,7 @@ const key = '<p class="keys keys--tiles" aria-hidden="true"><span><span class="t
 
 export function wordGame(c) {
   const turns = play(first);
-  const caption = 'My solver, running on this page. Each row shows the state before the guess, with gain and uncertainty in bits.';
+  const caption = 'My solver, moved to JavaScript for this page. Each row shows the state before the guess, with gain and uncertainty in bits.';
   c.figures?.push({ id: 'try', caption: `Type a five-letter word and watch the solver find it. ${caption}`, alt: '' });
   return `<figure class="words" id="try" data-words>
   <form class="js-only" data-form>

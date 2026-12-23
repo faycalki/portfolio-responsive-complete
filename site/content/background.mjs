@@ -53,7 +53,7 @@ export const work = [
   },
   {
     "date": "05 / 2024 - 09 / 2024",
-    "text": "Fullstack Software Developer — AI Object Detection Framework &amp; Educational Tool. Secured $4,000 TD Ignite Grant; implemented YOLOv10 across Flask backend, Streamlit web interface, and Tkinter GUI. Built image/video detection workflows and a multilingual educational game using translated object names; integrated REST APIs, multi-platform deployment, and technical documentation."
+    "text": "Fullstack Software Developer — AI Object Detection Framework &amp; Educational Tool. Secured $4,000 TD Ignite Grant; implemented YOLOv10 across Flask backend, Streamlit web interface, and Tkinter GUI, the last two written by an AI agent. Built image/video detection workflows and a multilingual educational game using translated object names; integrated REST APIs, multi-platform deployment, and technical documentation."
   },
   {
     "date": "03 / 2023 - 09 / 2024",

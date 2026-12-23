@@ -177,7 +177,7 @@ export const projects = [
     headline: 'Which guess tells you the most about a hidden word?',
     area: 'ml',
     year: '2024',
-    role: 'Solo project',
+    role: 'Solo project. I wrote the solver, and an AI agent wrote the frontend',
     team: 'Dr. Michael Cormier wrote the functions that load the words, give the clues and filter the list.',
     tools: ['Python', 'Streamlit'],
     topics: ['information theory', 'search', 'decision making', 'entropy'],
@@ -192,7 +192,7 @@ export const projects = [
       { label: 'Repository', href: `${GH}/ai-vs-words` },
     ],
     keywords: ['entropy', 'information gain', 'Shannon', 'bits', 'word game', 'guess', 'intelligent agent', 'heuristic', 'greedy', 'puzzle solver'],
-    existing: 'Implemented four AI paradigms (Information-Theoretic, Model-Based, Goal-Based, Utility-Based) using entropy calculations and information gain maximization to achieve optimal 3–5 guess performance. Architected a Streamlit visualization dashboard displaying real-time AI decision-making with time complexity of O(W²L).',
+    existing: 'Implemented four AI paradigms (Information-Theoretic, Model-Based, Goal-Based, Utility-Based) using entropy calculations and information gain maximization to achieve optimal 3–5 guess performance. Real-time AI decision-making with time complexity of O(W²L).',
     body: (c) => `
       ${c.wordGame()}
 
@@ -234,7 +234,7 @@ information_gained = information_gain(E_initial, weighted_subset_entropy)`,
       </dl>
 
       <h2 id="app">The app</h2>
-      <p>The Streamlit app plays one guess at a time and shows how the list shrinks. These are the two pictures in the repository.</p>
+      <p>The Streamlit app plays one guess at a time and shows how the list shrinks. An AI agent wrote this frontend and the README. The solver behind it is mine. These are the two pictures in the repository.</p>
       <div class="pair">
         ${figure({ c, id: 'app-start', open: true, src: 'assets/img/projects/ai-vs-words-start.webp', alt: 'The app before the first guess. The word is spike, 3,264 words are possible and the entropy is 11.67 bits. A bar chart counts the possible words by first letter, with s far ahead.', caption: 'Before the first guess: 3,264 possible words, or 11.67 bits. More of them begin with s than with any other letter.' })}
         ${figure({ c, id: 'app-end', open: true, src: 'assets/img/projects/ai-vs-words-end.webp', alt: 'The app after four guesses: aloes, spine, spice and spike. The list shrinks from 3,264 words to 56, 4 and 3. The game is solved and the entropy is 0.', caption: 'Solved in four guesses. The table shows the clue, the words that were left and the information gain of each guess.' })}
@@ -374,11 +374,11 @@ information_gained = information_gain(E_initial, weighted_subset_entropy)`,
   {
     id: 'object-detection-educator',
     title: 'AI Object Detection Framework & Educational Tool',
-    area: 'ml', year: '2024', role: 'Developer, supported by a $4,000 TD Ignite Grant',
+    area: 'ml', year: '2024', role: 'Developer, supported by a $4,000 TD Ignite Grant. An AI agent wrote the frontend and the README',
     tools: ['Python', 'YOLOv10', 'Flask', 'Streamlit', 'Tkinter'], topics: ['computer vision', 'education', 'translation'],
     repo: 'object-detection-educator',
-    brief: 'YOLOv10 in a web app, a desktop app and a language game, funded by a $4,000 grant.',
-    existing: 'Grant-funded entrepreneurial venture supported by Mount Allison University. Implemented YOLOv10 object detection with a Flask backend, Streamlit web interface, and Tkinter GUI. Built image/video detection workflows and a multilingual educational game using translated object names.',
+    brief: 'I put YOLOv10 behind a Flask service, with a language game, funded by a $4,000 grant. An AI agent wrote the frontend.',
+    existing: 'Grant-funded entrepreneurial venture supported by Mount Allison University. Implemented YOLOv10 object detection with a Flask backend, Streamlit web interface, and Tkinter GUI, the last two written by an AI agent. Built image/video detection workflows and a multilingual educational game using translated object names.',
     image: { src: 'assets/img/projects/object-detection-demo.jpg', alt: 'Annotated detections from the tool: a cell phone and two laptops, each with a confidence score', caption: 'Detections from the tool, each with a confidence score' },
     keywords: ['language learning', 'web app', 'API', 'video'],
   },
@@ -448,7 +448,7 @@ horizontal = (
       </dl>
 
       <h2 id="mine">What I wrote and what I integrated</h2>
-      <p>YOLOv10 is a pretrained model by its authors at Tsinghua University. I did not train it. I integrated it so that the scanner starts with the smallest version and moves to a larger one only when a detection falls below a confidence of 0.25. I also wrote the camera and button handling, the request to the detector, the position phrases and the spoken summary.</p>
+      <p>YOLOv10 is a pretrained model by its authors at Tsinghua University. I did not train it. I integrated it so that the scanner starts with the smallest version and moves to a larger one only when a detection falls below a confidence of 0.25. I also wrote the camera and button handling, the request to the detector, the position phrases and the spoken summary. An AI agent wrote the README.</p>
       <p>The repository has no accuracy measurements for the finished device. The next useful test would be a set of labelled room photos, with the phrase and the detected object scored separately.</p>
       ${c.reproduce('python3 site/checks/verify_python.py', 'Downloads the original code, runs the rule on every boundary case, runs the detector’s reply through the main program, and records the results this page must match.')}`,
   },
