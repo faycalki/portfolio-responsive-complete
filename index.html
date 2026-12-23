@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Online portfolio of Faycal Kilali">
+    <meta name="description" content="Online portfolio of Faycal Kilali, AI/ML Developer and M.Sc. Computer Science student at Université de Montréal: machine learning projects, software and games.">
     <meta name="author" content="Faycal Kilali">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="keywords" content="HTML, CSS, JavaScript, Faycal Kilali, Portfolio, Software Developer,
@@ -12,13 +12,127 @@ Computer Scientist, Mathematician, Machine Learning, Artificial Intelligence, De
 AI Developer, ML Developer, AI Specialist, ML Specialist, MILA, Quebec AI Institute, Université de Montréal, University of Montreal, UdeM, Reinforcement Learning,
 Natural Language Processing, Computer Vision, Data Scientist, Yoshua Bengio, Gilles Brassard">
     <link rel="canonical" href="https://www.faycalkilali.com/">
+    <!-- Lets Google show a large picture next to the result -->
+    <meta name="robots" content="max-image-preview:large">
+    <!-- The preview shown when someone shares the link -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Faycal Kilali's Portfolio">
-    <meta property="og:description" content="Online portfolio of Faycal Kilali">
+    <meta property="og:site_name" content="Faycal Kilali">
+    <meta property="og:title" content="Faycal Kilali's Portfolio | Computer Scientist, AI/ML Developer">
+    <meta property="og:description" content="Online portfolio of Faycal Kilali, AI/ML Developer and M.Sc. Computer Science student at Université de Montréal: machine learning projects, software and games.">
     <meta property="og:url" content="https://www.faycalkilali.com/">
-    <meta property="og:image" content="https://www.faycalkilali.com/assets/img/about.jpg">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://www.faycalkilali.com/assets/img/social-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Faycal Kilali, Computer Scientist, AI/ML Developer, Mathematician">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Google does not support SVG icons in search results, so there are PNG and ICO copies -->
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon-96.png">
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <!-- Facts from this page in the format search engines read. Update them when the page changes -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://www.faycalkilali.com/#website",
+                "url": "https://www.faycalkilali.com/",
+                "name": "Faycal Kilali",
+                "alternateName": ["Faycal Kilali's Portfolio", "faycalkilali.com"],
+                "inLanguage": "en"
+            },
+            {
+                "@type": "ProfilePage",
+                "@id": "https://www.faycalkilali.com/#page",
+                "url": "https://www.faycalkilali.com/",
+                "name": "Faycal Kilali's Portfolio",
+                "isPartOf": { "@id": "https://www.faycalkilali.com/#website" },
+                "mainEntity": {
+                    "@type": "Person",
+                    "@id": "https://www.faycalkilali.com/#person",
+                    "name": "Faycal Kilali",
+                    "alternateName": "faycalki",
+                    "url": "https://www.faycalkilali.com/",
+                    "image": "https://www.faycalkilali.com/assets/img/about.jpg",
+                    "description": "Computer Scientist, AI/ML Developer, Mathematician, Software Developer, Data Scientist",
+                    "jobTitle": ["Computer Scientist", "AI/ML Developer", "Mathematician", "Software Developer", "Data Scientist"],
+                    "address": {
+                        "@type": "PostalAddress",
+                        "addressLocality": "Montreal",
+                        "addressRegion": "QC",
+                        "addressCountry": "CA"
+                    },
+                    "affiliation": {
+                        "@type": "CollegeOrUniversity",
+                        "name": "Université de Montréal",
+                        "url": "https://www.umontreal.ca/"
+                    },
+                    "alumniOf": {
+                        "@type": "CollegeOrUniversity",
+                        "name": "Mount Allison University",
+                        "url": "https://mta.ca/"
+                    },
+                    "knowsAbout": [
+                        "Artificial Intelligence", "Machine Learning", "Deep Learning", "Reinforcement Learning",
+                        "Natural Language Processing", "Computer Vision", "Data Science", "Software Engineering", "Mathematics"
+                    ],
+                    "sameAs": ["https://www.linkedin.com/in/faycalkilali/", "https://github.com/faycalki"]
+                },
+                "hasPart": [
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "NHL Expected-Goals Prediction & Model Serving",
+                        "codeRepository": "https://github.com/faycalki/IFT-6758",
+                        "programmingLanguage": "Python",
+                        "contributor": { "@id": "https://www.faycalkilali.com/#person" }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "AI Object Detection Framework & Educational Tool",
+                        "codeRepository": "https://github.com/faycalki/object-detection-educator",
+                        "programmingLanguage": "Python",
+                        "author": { "@id": "https://www.faycalkilali.com/#person" }
+                    },
+                    {
+                        "@type": "VideoGame",
+                        "name": "Floris Evolved",
+                        "isBasedOn": { "@type": "VideoGame", "name": "Mount & Blade: Warband" },
+                        "author": { "@id": "https://www.faycalkilali.com/#person" },
+                        "sameAs": [
+                            "https://steamcommunity.com/sharedfiles/filedetails/?id=582428582",
+                            "https://www.moddb.com/mods/floris-evolved",
+                            "https://www.nexusmods.com/mbwarband/mods/6019/"
+                        ]
+                    },
+                    {
+                        "@type": "VideoGame",
+                        "name": "Medieval Conquests",
+                        "isBasedOn": { "@type": "VideoGame", "name": "Mount & Blade: Warband" },
+                        "author": { "@id": "https://www.faycalkilali.com/#person" },
+                        "sameAs": [
+                            "https://steamcommunity.com/sharedfiles/filedetails/?id=770266833",
+                            "https://www.moddb.com/mods/medieval-conquests",
+                            "https://www.nexusmods.com/mbwarband/mods/6128"
+                        ]
+                    },
+                    {
+                        "@type": "VideoGame",
+                        "name": "Tainted Paths",
+                        "isBasedOn": { "@type": "VideoGame", "name": "Mount & Blade: Warband" },
+                        "author": { "@id": "https://www.faycalkilali.com/#person" },
+                        "sameAs": [
+                            "https://steamcommunity.com/sharedfiles/filedetails/?id=1302156823",
+                            "https://www.moddb.com/mods/tainted-paths",
+                            "https://www.nexusmods.com/mbwarband/mods/6206/"
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
     <!-- Sets the theme before the page is drawn, so that it does not flash the wrong colours -->
     <script>
         (function () {
@@ -33,7 +147,7 @@ Natural Language Processing, Computer Vision, Data Scientist, Yoshua Bengio, Gil
     <!-- =====BOX ICONS===== -->
     <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
 
-    <title>Faycal Kilali's Portfolio</title>
+    <title>Faycal Kilali's Portfolio | Computer Scientist, AI/ML Developer</title>
 </head>
 
 <body>
@@ -158,24 +272,26 @@ Natural Language Processing, Computer Vision, Data Scientist, Yoshua Bengio, Gil
                 <span class="profession">Data Scientist</span>
             </h1>
 
+            <!-- The numbers here and in Selected Projects are a snapshot for crawlers that do not run scripts.
+                 steam-stats.js replaces them with the current ones -->
             <div class="hero-stats-bar" id="hero-stats-strip">
                 <div class="hero-stat-col">
-                    <span class="hero-stats-bar__value" id="hero-stat-views">···</span>
+                    <span class="hero-stats-bar__value" id="hero-stat-views">1.4M+</span>
                     <span class="hero-stats-bar__label">Users<br>Reached</span>
                 </div>
 
                 <div class="hero-stat-col">
-                    <span class="hero-stats-bar__value" id="hero-stat-lifetime">···</span>
+                    <span class="hero-stats-bar__value" id="hero-stat-lifetime">549K+</span>
                     <span class="hero-stats-bar__label">Total<br>Installs</span>
                 </div>
 
                 <div class="hero-stat-col">
-                    <span class="hero-stats-bar__value" id="hero-stat-current-subs">···</span>
+                    <span class="hero-stats-bar__value" id="hero-stat-current-subs">247K+</span>
                     <span class="hero-stats-bar__label">Current<br>Subs</span>
                 </div>
 
                 <div class="hero-stat-col">
-                    <span class="hero-stats-bar__value" id="hero-stat-projects">···</span>
+                    <span class="hero-stats-bar__value" id="hero-stat-projects">3</span>
                     <span class="hero-stats-bar__label">Flagship<br>Projects</span>
                 </div>
             </div>
@@ -525,19 +641,19 @@ optimization, graph &amp; geometric deep learning, and AI applications in scienc
 
                     <div class="selected-project__bars" style="margin:18px 0;">
                         <div class="stat-row" style="margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Active Users</span><span class="stat-value" id="stat-floris-subs">…</span></div>
+                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Active Users</span><span class="stat-value" id="stat-floris-subs">119,336</span></div>
                             <div class="bar-track"><div class="bar-fill bar-fill--subs" id="bar-floris-subs"></div></div>
                         </div>
                         <div class="stat-row" style="margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Total Installs</span><span class="stat-value" id="stat-floris-lifetime">…</span></div>
+                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Total Installs</span><span class="stat-value" id="stat-floris-lifetime">247,350</span></div>
                             <div class="bar-track"><div class="bar-fill bar-fill--lifetime" id="bar-floris-lifetimeSubs"></div></div>
                         </div>
                         <div class="stat-row">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Page Views</span><span class="stat-value" id="stat-floris-views">…</span></div>
+                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Page Views</span><span class="stat-value" id="stat-floris-views">655,776</span></div>
                             <div class="bar-track"><div class="bar-fill bar-fill--views" id="bar-floris-views"></div></div>
                         </div>
                     </div>
-                    <span class="favs-pill">★ <b id="stat-floris-favs">…</b> favorites</span> <span class="rating-pill" id="rating-floris">…</span>
+                    <span class="favs-pill">★ <b id="stat-floris-favs">6,558</b> favorites</span> <span class="rating-pill" id="rating-floris">★★★★★ (2,972 ratings)</span>
 
                     <div class="social-icons" style="margin-top:16px;">
                         <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=582428582" target="_blank"><img src="assets/img/Steam_icon_logo.png" alt="Steam Workshop"></a>
@@ -553,19 +669,19 @@ optimization, graph &amp; geometric deep learning, and AI applications in scienc
 
                     <div class="selected-project__bars" style="margin:18px 0;">
                         <div class="stat-row" style="margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Active Users</span><span class="stat-value" id="stat-medieval-subs">…</span></div>
+                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Active Users</span><span class="stat-value" id="stat-medieval-subs">96,502</span></div>
                             <div class="bar-track"><div class="bar-fill bar-fill--subs" id="bar-medieval-subs"></div></div>
                         </div>
                         <div class="stat-row" style="margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Total Installs</span><span class="stat-value" id="stat-medieval-lifetime">…</span></div>
+                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Total Installs</span><span class="stat-value" id="stat-medieval-lifetime">216,253</span></div>
                             <div class="bar-track"><div class="bar-fill bar-fill--lifetime" id="bar-medieval-lifetimeSubs"></div></div>
                         </div>
                         <div class="stat-row">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Page Views</span><span class="stat-value" id="stat-medieval-views">…</span></div>
+                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Page Views</span><span class="stat-value" id="stat-medieval-views">534,593</span></div>
                             <div class="bar-track"><div class="bar-fill bar-fill--views" id="bar-medieval-views"></div></div>
                         </div>
                     </div>
-                    <span class="favs-pill">★ <b id="stat-medieval-favs">…</b> favorites</span> <span class="rating-pill" id="rating-medieval">…</span>
+                    <span class="favs-pill">★ <b id="stat-medieval-favs">7,418</b> favorites</span> <span class="rating-pill" id="rating-medieval">★★★★★ (3,181 ratings)</span>
 
                     <div class="social-icons" style="margin-top:16px;">
                         <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=770266833&searchtext=medieval+conquest" target="_blank"><img src="assets/img/Steam_icon_logo.png" alt="Steam Workshop"></a>
@@ -582,19 +698,19 @@ optimization, graph &amp; geometric deep learning, and AI applications in scienc
 
                     <div class="selected-project__bars" style="margin:18px 0;">
                         <div class="stat-row" style="margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Active Users</span><span class="stat-value" id="stat-tainted-subs">…</span></div>
+                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Active Users</span><span class="stat-value" id="stat-tainted-subs">31,217</span></div>
                             <div class="bar-track"><div class="bar-fill bar-fill--subs" id="bar-tainted-subs"></div></div>
                         </div>
                         <div class="stat-row" style="margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Total Installs</span><span class="stat-value" id="stat-tainted-lifetime">…</span></div>
+                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Total Installs</span><span class="stat-value" id="stat-tainted-lifetime">85,362</span></div>
                             <div class="bar-track"><div class="bar-fill bar-fill--lifetime" id="bar-tainted-lifetimeSubs"></div></div>
                         </div>
                         <div class="stat-row">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Page Views</span><span class="stat-value" id="stat-tainted-views">…</span></div>
+                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Page Views</span><span class="stat-value" id="stat-tainted-views">228,723</span></div>
                             <div class="bar-track"><div class="bar-fill bar-fill--views" id="bar-tainted-views"></div></div>
                         </div>
                     </div>
-                    <span class="favs-pill">★ <b id="stat-tainted-favs">…</b> favorites</span> <span class="rating-pill" id="rating-tainted">…</span>
+                    <span class="favs-pill">★ <b id="stat-tainted-favs">3,425</b> favorites</span> <span class="rating-pill" id="rating-tainted">★★★★★ (1,103 ratings)</span>
 
                     <div class="social-icons" style="margin-top:16px;">
                         <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1302156823" target="_blank"><img src="assets/img/Steam_icon_logo.png" alt="Steam Workshop"></a>
