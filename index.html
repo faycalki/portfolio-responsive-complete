@@ -220,8 +220,16 @@
                     <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
                 </ul>
             </div>
-            <figure class="panel rink" data-shot>
+            <figure class="panel rink" data-shot="both">
                 <h2>Move the puck to see the chance of a goal</h2>
+                <fieldset class="rink__models js-only">
+                    <legend>Choose one of my models</legend>
+                    <div>
+                        <label><input type="radio" name="shot-model" value="distance"><span>Distance only</span></label>
+                        <label><input type="radio" name="shot-model" value="angle"><span>Angle only</span></label>
+                        <label><input type="radio" name="shot-model" value="both" checked><span>Distance and angle</span></label>
+                    </div>
+                </fieldset>
                 <svg class="rink__ice" viewBox="0 0 850 640" role="img" aria-label="The attacking end of a hockey rink seen from above. A line joins the puck to the net.">
                     <g class="rink__lines">
                         <path d="M0 640V280A280 280 0 0 1 280 2H570A280 280 0 0 1 850 280V640"/>
@@ -240,20 +248,20 @@
                     <p><button type="button" data-formula aria-pressed="false">Show the sum</button> <button type="button" data-reset>Reset</button></p>
                 </div>
                 <p class="rink__sum" data-working hidden>−0.791 − 0.0344 × 21.5 ft − 0.0142 × 27.8° = −1.92. The logistic function turns −1.92 into 12.7%.</p>
-                <figcaption>My baseline model, with a shot you place. It knows only the distance and the angle, not the goalie or the pass before the shot. <a href="work/nhl-expected-goals/#limits">What that misses</a>.</figcaption>
+                <figcaption>One of my three baseline models, with a shot you place. <span data-knows>It knows only the distance and the angle, not the goalie or the pass before the shot.</span> <a href="work/nhl-expected-goals/#limits">What they miss</a>.</figcaption>
             </figure>
         </section>
 
         <section class="section scores" aria-labelledby="scores-title">
             <div>
                 <h2 id="scores-title">Where the shot was taken does most of the work</h2>
-                <p class="section__intro">On a season the models had never seen, the model above ranked a random goal above a random saved shot 71% of the time.</p>
+                <p class="section__intro">On a season the models had never seen, the model above ranked a random goal above a random saved shot <span data-share>71%</span> of the time.</p>
             </div>
             <figure>
                 <ul class="bars">
-                    <li class="bars__row"><span>Shot angle</span><b>0.561</b><span class="bars__track"><span class="bars__bar" style="width:12.2%"></span></span></li>
-                    <li class="bars__row"><span>Shot distance</span><b>0.689</b><span class="bars__track"><span class="bars__bar" style="width:37.8%"></span></span></li>
-                    <li class="bars__row"><span>Distance and angle, <strong>the model above</strong></span><b>0.714</b><span class="bars__track"><span class="bars__bar" style="width:42.8%"></span></span></li>
+                    <li class="bars__row"><span>Angle only<span data-for-model="angle" hidden>, <strong>the model above</strong></span></span><b>0.561</b><span class="bars__track"><span class="bars__bar" style="width:12.2%"></span></span></li>
+                    <li class="bars__row"><span>Distance only<span data-for-model="distance" hidden>, <strong>the model above</strong></span></span><b>0.689</b><span class="bars__track"><span class="bars__bar" style="width:37.8%"></span></span></li>
+                    <li class="bars__row"><span>Distance and angle<span data-for-model="both">, <strong>the model above</strong></span></span><b>0.714</b><span class="bars__track"><span class="bars__bar" style="width:42.8%"></span></span></li>
                     <li class="bars__row"><span>Team’s best model</span><b>0.767</b><span class="bars__track"><span class="bars__bar bars__bar--other" style="width:53.4%"></span></span></li>
                 </ul>
                 <p class="bars__scale"><span>0.5, random guessing</span><span>1.0, perfect ranking</span></p>

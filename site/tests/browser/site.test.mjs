@@ -70,7 +70,7 @@ test('no accessibility violations in axe, light and dark, desktop and phone', as
 
 test('home: the name, both degrees, the roles and the rink are on the first screen, the scores come next', async () => {
   const page = await open('', { viewport: { width: 1366, height: 768 } });
-  for (const q of ['h1', '.hero__degrees', '.hero__role', '.hero .actions', '.rink__ice', '.rink__out']) {
+  for (const q of ['h1', '.hero__degrees', '.hero__role', '.hero .actions', '.rink__models', '.rink__ice', '.rink__out']) {
     const box = await page.locator(q).boundingBox();
     assert.ok(box.y >= 0 && box.y + box.height <= 768, q);
   }
@@ -101,6 +101,36 @@ test('rink on a phone: the puck follows a finger, and the page still scrolls bes
   await swipe({ x: ice.x + ice.width * 0.92, y: ice.y + ice.height * 0.9 }, { x: ice.x + ice.width * 0.92, y: ice.y + ice.height * 0.9 - 150 });
   await page.waitForFunction((y) => scrollY > y + 50, top);
   await done(page);
+});
+
+test('shot models: choosing one by mouse, keyboard or finger changes the estimate, the sum and the marked score', async () => {
+  const read = (page) => page.locator('.rink__out output').innerText().then((t) => t.replace(/\s+/g, ' '));
+  const marked = (page) => page.locator('.bars__row strong:visible').evaluateAll((all) => all.map((e) => e.parentElement.parentElement.textContent));
+  const page = await open('');
+  assert.deepEqual(await marked(page), ['Distance and angle, the model above']);
+  await page.getByRole('button', { name: 'Show the sum' }).click();
+  await page.locator('.rink__models label', { hasText: 'Distance only' }).click();
+  assert.equal(await read(page), '12% chance of a goal 21 ft from the net');
+  assert.match(await page.locator('[data-working]').textContent(), /^−1\.255 − 0\.0327 × 21\.5 ft = −1\.96\./);
+  assert.match(await page.locator('.rink figcaption').textContent(), /It knows only the distance, not the angle/);
+  assert.equal(await page.locator('[data-share]').textContent(), '69%');
+  assert.deepEqual(await marked(page), ['Distance only, the model above']);
+  assert.equal(await page.locator('.rink__middle').evaluate((e) => getComputedStyle(e).visibility), 'hidden');
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await page.getByRole('radio', { name: 'Angle only' }).isChecked(), true);
+  assert.equal(await read(page), '10% chance of a goal 28° from straight on');
+  assert.equal(await page.locator('[data-share]').textContent(), '56%');
+  assert.notEqual(await page.locator('.rink__models input:checked + span').evaluate((e) => getComputedStyle(e).outlineStyle), 'none');
+  await page.getByRole('button', { name: 'Reset' }).click();
+  assert.match(await read(page), /^13%/);
+  assert.deepEqual(await marked(page), ['Distance and angle, the model above']);
+  await done(page);
+
+  const small = await open('', phone);
+  for (const label of await small.locator('.rink__models label').all()) assert.ok((await label.boundingBox()).height >= 36);
+  await small.locator('.rink__models label', { hasText: 'Angle only' }).tap();
+  assert.match(await read(small), /^10%/);
+  await done(small);
 });
 
 test('shot model: sliders, dragging, the sum and reset', async () => {
