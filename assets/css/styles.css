@@ -491,6 +491,7 @@ html:not(.js) .js-only {
 .rink__controls {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  align-items: end;
   gap: .25rem 1.5rem;
   max-width: 34rem;
   margin-top: .75rem;
@@ -567,6 +568,11 @@ html:not(.js) .js-only {
 
 .rink :focus-visible {
   outline-color: var(--on-panel);
+}
+
+.rink__controls input:focus-visible {
+  outline-offset: -3px;
+  border-radius: 4px;
 }
 
 .rink__sum {
