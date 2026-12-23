@@ -332,6 +332,7 @@ input[type="radio"] { width: 1.1em; height: 1.1em; margin: 0; accent-color: var(
 .keys--tiles .tile { margin-right: 0.35rem; }
 .chart { margin-top: 1.4rem; max-width: 42rem; }
 .legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; font-size: 0.94em; }
+.chart .legend li { margin: 0; }
 .legend i { display: inline-block; width: 0.75em; height: 0.75em; border-radius: 2px; margin-right: 0.5em; }
 .mine { background: var(--mark); }
 .base { background: var(--edge); }
