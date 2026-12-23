@@ -427,19 +427,42 @@ optimization, graph &amp; geometric deep learning, and AI applications in scienc
             <h2 class="section-title">Selected Projects</h2>
 
             <h3 class="selected-projects__group">AI &amp; Machine Learning</h3>
-            <div class="projects-container">
+            <div class="projects-container projects-container--feature">
 
                 <!-- NHL Expected Goals -->
-                <div class="project-item">
+                <div class="project-item project-item--feature">
                     <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/nhl-roc-curves.svg" alt="ROC curves of the logistic regression models trained on NHL shots" class="project-img--contain" style="background:#fff">
+                        <div class="project-figures">
+                            <figure>
+                                <img loading="lazy" src="assets/img/projects/nhl-roc-curves.svg" alt="ROC curves of the three logistic regression models and a random baseline. Distance and angle together have the highest curve, with an AUC of 0.708.">
+                                <figcaption>ROC curves of my baseline models on the validation set</figcaption>
+                            </figure>
+                            <figure>
+                                <img loading="lazy" src="assets/img/projects/nhl-goal-rate-by-distance.svg" alt="Goal rate by shot distance. It falls from about 20% next to the net to about 2.5% at 60 to 75 feet, then rises again for longer shots.">
+                                <figcaption>Goal rate by distance. The rise at long range is mostly empty-net goals</figcaption>
+                            </figure>
+                        </div>
                         <div class="project-overlay">
                             <h3 class="project-title">NHL Expected-Goals Prediction &amp; Model Serving</h3>
                             <p class="project-description">Team of 4. Engineered distance, angle, and empty-net features from 519,000+ NHL shots and trained logistic regression baselines, tracked and registered in Weights &amp; Biases, reaching 0.71 ROC AUC on a held-out season (team's best model: 0.77). Built the model-as-a-service: a Flask inference API and Python client with live model swapping from the W&amp;B registry, used by the Streamlit app my team containerized with Docker and deployed to Google Cloud Run.</p>
                         </div>
                     </div>
+                    <div class="project-details">
+                        <h4>My part</h4>
+                        <ul>
+                            <li><b>Data:</b> corrected which game IDs are downloaded for each season, since the number of games changes with the number of teams.</li>
+                            <li><b>Shot visualizations:</b> goal rates by shot type, by distance, and by both together.</li>
+                            <li><b>Features:</b> distance, angle, and empty net, from the shot coordinates and the game situation.</li>
+                            <li><b>Baselines:</b> three logistic regressions, compared on ROC AUC, goal rate, cumulative goals, and calibration.</li>
+                            <li><b>Serving:</b> the Flask API and its Python client. If a new model fails to load, the service keeps the current one.</li>
+                        </ul>
+                        <h4>Team result</h4>
+                        <p>On the held-out 2023-24 regular season, the team's tuned gradient boosting model reached 0.767 ROC AUC, against 0.714 for my best baseline (distance and angle).</p>
+                    </div>
                     <div class="social-icons">
                         <a href="https://github.com/faycalki/IFT-6758" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
+                        <a class="project-link" href="https://github.com/faycalki/IFT-6758/blob/main/Blog%20Post%20Template/_posts/2026-10-19-milestone-1.md" target="_blank">Milestone 1: data and visualizations</a>
+                        <a class="project-link" href="https://github.com/faycalki/IFT-6758/blob/main/Blog%20Post%20Template/_posts/2026-11-27-milestone-2.md" target="_blank">Milestone 2: features and models</a>
                     </div>
                 </div>
 
@@ -468,7 +491,7 @@ optimization, graph &amp; geometric deep learning, and AI applications in scienc
                 <!-- AI Object Detection Framework -->
                 <div class="project-item">
                     <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/object-detection-demo.jpg" alt="Annotated detections from the tool: a cell phone and two laptops, each with a confidence score">
+                        <img loading="lazy" src="assets/img/projects/object-detection-demo.jpg" style="object-position:left top" alt="Annotated detections from the tool: a cell phone and two laptops, each with a confidence score">
                         <div class="project-overlay">
                             <h3 class="project-title">AI Object Detection Framework &amp; Educational Tool</h3>
                             <p class="project-description">Grant-funded entrepreneurial venture supported by Mount Allison University. Implemented YOLOv10 object detection with a Flask backend, Streamlit web interface, and Tkinter GUI, supporting 243 languages. Built image/video detection workflows and a multilingual educational game using translated object names.</p>
