@@ -46,6 +46,8 @@ The PDF files in `../docs/` stay so that older shared links keep working.
 
 The workflow `refresh-site.yml` does this every Monday. GitHub only runs it once it is on the default branch.
 
+`../sitemap.xml` is not part of the build, because its dates come from the git history. After you add or remove a page, commit it, run `python3 ../scripts/update_sitemap.py` and commit again. On the default branch, `update-sitemap.yml` does this after every push that changes a page.
+
 The Steam numbers come from `../data/steam-stats.json`, which `update-steam-stats.yml` refreshes. The pages load the newest file when they open. If Steam does not answer, the last file and its date stay.
 
 ## Adding a proof

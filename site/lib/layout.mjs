@@ -38,7 +38,10 @@ export function page({ path, title, description, body, depth, current, image, ty
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(`The title “${title.replace(/ \| .*$/, '')}” with a picture, formula or passage from the page`)}">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${u('favicon.ico')}" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="${u('assets/img/favicon-96.png')}">
 <link rel="icon" type="image/svg+xml" href="${u('assets/img/favicon.svg')}">
+<link rel="apple-touch-icon" href="${u('apple-touch-icon.png')}">
 <script>${theme}</script>
 <link rel="preload" href="${u('assets/fonts/cmu-concrete.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${u('assets/fonts/cmu-serif.woff2')}" as="font" type="font/woff2" crossorigin>

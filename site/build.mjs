@@ -69,7 +69,7 @@ function add(url, options) {
   const { depth, body } = options;
   const html = page({ path: url, ...options, body });
   write(url === '404.html' ? url : `${url}index.html`, html);
-  built.push({ url, title: options.title, listed: !options.robots, html });
+  built.push({ url, title: options.title, html });
   return depth;
 }
 
@@ -178,16 +178,10 @@ add('404.html', {
   body: pages.missingPage((p) => `/${p}`),
 });
 
-// --- Search index, sitemap, formula styles ---------------------------------
+// --- Search index, formula styles ------------------------------------------
 
 const index = buildIndex({ projects, proofs, repos, notes, figures: figureList, pages: built });
 write('assets/data/search.json', JSON.stringify(index));
-
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${built.filter((b) => b.listed).map((b) => `  <url><loc>${site.url}${b.url}</loc></url>`).join('\n')}
-</urlset>
-`);
 
 // KaTeX's styles, limited to WOFF2 and to the fonts these pages use.
 const katex = path.join(root, 'site/node_modules/katex/dist');

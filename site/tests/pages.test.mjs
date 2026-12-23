@@ -121,5 +121,5 @@ test('each proof states its kind, its author’s claim and its source, and marks
 
 test('the sitemap lists every page that may be found, and nothing else', () => {
   const listed = all(/<loc>([^<]*)<\/loc>/g, read('sitemap.xml')).map((l) => l.slice(site.url.length)).sort();
-  assert.deepEqual(listed, urls.filter((u) => u !== 'search/').sort());
+  assert.deepEqual(listed, urls.filter((u) => u !== 'search/').sort(), 'Commit the pages, then run scripts/update_sitemap.py');
 });
