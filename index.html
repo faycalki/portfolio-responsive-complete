@@ -7,13 +7,24 @@
     <title>Faycal Kilali | Computer science, mathematics and machine learning</title>
     <meta name="description" content="M.Sc. Computer Science student at Université de Montréal with an honours degree in computer science and mathematics, seeking AI/ML internships and early-career roles.">
     <link rel="canonical" href="https://www.faycalkilali.com/">
+    <!-- Lets Google show a large picture next to the result -->
+    <meta name="robots" content="max-image-preview:large">
+    <!-- The preview shown when someone shares the link -->
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Faycal Kilali">
     <meta property="og:title" content="Faycal Kilali | Computer science, mathematics and machine learning">
     <meta property="og:description" content="M.Sc. Computer Science student at Université de Montréal with an honours degree in computer science and mathematics, seeking AI/ML internships and early-career roles.">
     <meta property="og:url" content="https://www.faycalkilali.com/">
     <meta property="og:image" content="https://www.faycalkilali.com/assets/img/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Faycal Kilali, M.Sc. Computer Science, B.Sc. (Honours) Computer Science and Mathematics, and the test results of the NHL goal prediction models">
     <meta name="twitter:card" content="summary_large_image">
+    <!-- Google does not support SVG icons in search results, so there are PNG and ICO copies -->
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon-96.png">
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <!-- A theme picked with the toggle applies before the page is drawn, so that it does not flash -->
     <script>
         try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (err) { /* storage is blocked */ }
@@ -22,6 +33,145 @@
     <link rel="stylesheet" href="assets/css/styles.css">
     <script src="assets/js/main.js" defer></script>
     <script src="assets/js/steam-stats.js" defer></script>
+    <!-- Facts from this page in the format search engines read. Update them when the page changes -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://www.faycalkilali.com/#website",
+                "url": "https://www.faycalkilali.com/",
+                "name": "Faycal Kilali",
+                "alternateName": [
+                    "Faycal Kilali's Portfolio",
+                    "faycalkilali.com"
+                ],
+                "inLanguage": "en"
+            },
+            {
+                "@type": "ProfilePage",
+                "@id": "https://www.faycalkilali.com/#page",
+                "url": "https://www.faycalkilali.com/",
+                "name": "Faycal Kilali",
+                "isPartOf": {
+                    "@id": "https://www.faycalkilali.com/#website"
+                },
+                "mainEntity": {
+                    "@type": "Person",
+                    "@id": "https://www.faycalkilali.com/#person",
+                    "name": "Faycal Kilali",
+                    "alternateName": "faycalki",
+                    "url": "https://www.faycalkilali.com/",
+                    "description": "M.Sc. Computer Science student at Université de Montréal with an honours B.Sc. in Computer Science and Mathematics, seeking AI/ML internships and early-career roles.",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "addressLocality": "Montréal",
+                        "addressCountry": "CA"
+                    },
+                    "affiliation": {
+                        "@type": "CollegeOrUniversity",
+                        "name": "Université de Montréal",
+                        "url": "https://www.umontreal.ca/"
+                    },
+                    "alumniOf": {
+                        "@type": "CollegeOrUniversity",
+                        "name": "Mount Allison University",
+                        "url": "https://mta.ca/"
+                    },
+                    "hasCredential": {
+                        "@type": "EducationalOccupationalCredential",
+                        "credentialCategory": "degree",
+                        "name": "B.Sc. (Honours) Computer Science and Mathematics"
+                    },
+                    "knowsAbout": [
+                        "Machine Learning",
+                        "Artificial Intelligence",
+                        "Computer Science",
+                        "Mathematics",
+                        "Computer vision",
+                        "Reinforcement learning",
+                        "NLP"
+                    ],
+                    "sameAs": [
+                        "https://www.linkedin.com/in/faycalkilali/",
+                        "https://github.com/faycalki"
+                    ]
+                },
+                "hasPart": [
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "NHL Expected-Goals Prediction & Model Serving",
+                        "url": "https://www.faycalkilali.com/work/nhl-expected-goals/",
+                        "programmingLanguage": "Python",
+                        "contributor": {
+                            "@id": "https://www.faycalkilali.com/#person"
+                        }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "AI Object Detection Framework & Educational Tool",
+                        "url": "https://www.faycalkilali.com/work/object-detection/",
+                        "codeRepository": "https://github.com/faycalki/object-detection-educator",
+                        "programmingLanguage": "Python",
+                        "author": {
+                            "@id": "https://www.faycalkilali.com/#person"
+                        }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "Python Syntax Shelf (VS Code Extension)",
+                        "url": "https://marketplace.visualstudio.com/items?itemName=faycalki.python-syntax-shelf",
+                        "codeRepository": "https://github.com/faycalki/vscode-docs-view",
+                        "programmingLanguage": [
+                            "JavaScript",
+                            "Python"
+                        ],
+                        "contributor": {
+                            "@id": "https://www.faycalkilali.com/#person"
+                        }
+                    },
+                    {
+                        "@type": "VideoGame",
+                        "name": "Floris Evolved",
+                        "isBasedOn": {
+                            "@type": "VideoGame",
+                            "name": "Mount & Blade: Warband"
+                        },
+                        "author": {
+                            "@id": "https://www.faycalkilali.com/#person"
+                        },
+                        "sameAs": "https://steamcommunity.com/sharedfiles/filedetails/?id=582428582"
+                    },
+                    {
+                        "@type": "VideoGame",
+                        "name": "Medieval Conquests",
+                        "isBasedOn": {
+                            "@type": "VideoGame",
+                            "name": "Mount & Blade: Warband"
+                        },
+                        "author": {
+                            "@id": "https://www.faycalkilali.com/#person"
+                        },
+                        "sameAs": "https://steamcommunity.com/sharedfiles/filedetails/?id=770266833"
+                    },
+                    {
+                        "@type": "VideoGame",
+                        "name": "Tainted Paths",
+                        "isBasedOn": {
+                            "@type": "VideoGame",
+                            "name": "Mount & Blade: Warband"
+                        },
+                        "author": {
+                            "@id": "https://www.faycalkilali.com/#person"
+                        },
+                        "sameAs": "https://steamcommunity.com/sharedfiles/filedetails/?id=1302156823"
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
 </head>
 
 <body>
