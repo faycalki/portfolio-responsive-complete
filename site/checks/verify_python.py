@@ -240,8 +240,8 @@ def puzzle(root):
         cases.append({"board": "".join(map(str, board)), "reachable": bool(exists)})
 
     # Every position of the 3 x 3 puzzle, against a search that starts from the solved board.
-    far = {tuple(solved): 0}
-    queue = collections.deque(far)
+    reached = {tuple(solved)}
+    queue = collections.deque(reached)
     while queue:
         board = queue.popleft()
         row, column = divmod(board.index(0), 3)
@@ -249,18 +249,15 @@ def puzzle(root):
             if 0 <= r < 3 and 0 <= c < 3:
                 moved = list(board)
                 moved[3 * row + column], moved[3 * r + c] = moved[3 * r + c], 0
-                if tuple(moved) not in far:
-                    far[tuple(moved)] = far[board] + 1
+                if tuple(moved) not in reached:
+                    reached.add(tuple(moved))
                     queue.append(tuple(moved))
-    wrong, printed, returned, boards = 0, set(), set(), 0
+    wrong = boards = 0
     for board in itertools.permutations(range(9)):
-        (exists, _, odd), bound = program.deduce_cycles(solved, list(board), 0)
+        (exists, _, _), _ = program.deduce_cycles(solved, list(board), 0)
         boards += 1
-        wrong += bool(exists) != (board in far)
-        printed.add(odd)        # what sliding_puzzle_main.py prints as the least number of swaps
-        returned.add(bound)
-    return {"cases": cases, "all": {"boards": boards, "solvable": len(far), "wrong": wrong, "longest": max(far.values()),
-                                    "printed_bounds": sorted(printed), "returned_bounds": sorted(returned)}}
+        wrong += bool(exists) != (board in reached)
+    return {"cases": cases, "all": {"boards": boards, "solvable": len(reached), "wrong": wrong}}
 
 
 def main():

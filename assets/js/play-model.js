@@ -65,9 +65,6 @@ export function emptyDistance(board) {
 
 export const passesTest = (board) => oddSwaps(board) === (emptyDistance(board) % 2 === 1);
 
-// Every tile that is out of place has to move at least once, so this many moves are needed.
-export const outOfPlace = (board) => board.filter((t, i) => t && t !== solved[i]).length;
-
 // Two tiles lifted out and exchanged, which no move can do.
 export function exchange(board, a, b) {
   const next = [...board];
@@ -119,18 +116,15 @@ function join([start, end], key) {
 }
 
 // What the page says about a board.
-export const longest = 31;
 export function judge(board) {
   const odd = oddSwaps(board);
   const steps = emptyDistance(board);
   const can = passesTest(board);
-  const tiles = outOfPlace(board);
-  const moves = can ? route(board, solved).length : null;
+  const done = board.join() === solved.join();
   const word = (o) => (o ? 'odd' : 'even');
-  const n = (k, one) => `${k} ${one}${k === 1 ? '' : 's'}`;
   let text = `The rearrangement is ${word(odd)} and the steps of the empty square are ${word(steps % 2)}. They have to match.`;
-  if (can) text = moves ? `${n(tiles, 'tile')} out of place, so at least ${n(tiles, 'move')}. The shortest solution has ${moves}.` : 'Every tile is in its place.';
-  return { can, moves, tiles, title: !can ? 'Cannot be solved' : moves ? 'Can be solved' : 'Solved', text, cycles: cycleText(board), swaps: word(odd), steps: `${n(steps, 'step')}, ${word(steps % 2)}` };
+  if (can) text = done ? 'Every tile is in its place.' : `The rearrangement and the steps of the empty square are both ${word(odd)}, so they match.`;
+  return { can, done, title: !can ? 'Cannot be solved' : done ? 'Solved' : 'Can be solved', text, cycles: cycleText(board), swaps: word(odd), steps: `${steps} step${steps === 1 ? '' : 's'}, ${word(steps % 2)}` };
 }
 
 // --- Tangent lines ---------------------------------------------------------

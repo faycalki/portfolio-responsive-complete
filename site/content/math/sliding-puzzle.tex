@@ -8,7 +8,7 @@
 %% exercise: Chapter 20, Exercise 8
 %% featured: 2
 %% dated: undated. My program that uses it was published on 15 June 2021
-%% keywords: solvable, unsolvable, puzzle checker, puzzle solver, lower bound, fewest moves, shortest solution, 2021, fifteen puzzle, eight puzzle, 15 puzzle, tiles, impossible position, even permutation, odd permutation, transposition, reachable, search
+%% keywords: solvable, unsolvable, puzzle checker, puzzle solver, 2021, fifteen puzzle, eight puzzle, 15 puzzle, tiles, impossible position, even permutation, odd permutation, transposition, reachable, search
 %% statement
 A 3 × 3 puzzle has the tiles 1 to 8 in order and an empty square in the last corner. One move slides a tile into the empty square. Of three target positions, the first, with 1 and 3 swapped, cannot be reached. The second and the third can.
 %% step: The first position is impossible | decisive
@@ -24,4 +24,4 @@ The empty square moves from the last corner to the middle of the top row: two ro
 %% step: The third position passes it too
 For the third one, the configuration is even, and from the original to that specific configuration is an even number of even moves, so its possible.
 %% note
-Passing the test rules nothing out, but it does not yet show a route. A computer search finds one. The shortest has 21 moves for the second position and 24 for the third.
+Passing the test rules nothing out, but it does not yet show a route. A computer search finds one.

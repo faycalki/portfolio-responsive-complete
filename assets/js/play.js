@@ -51,7 +51,7 @@ const play = {
       say(find('cycles'), now.cycles);
       say(find('swaps'), now.swaps);
       say(find('steps'), now.steps);
-      find('solve').setAttribute('aria-disabled', String(!now.moves));
+      find('solve').setAttribute('aria-disabled', String(!now.can || now.done));
       const target = m.targets.findIndex((t) => t.board.join() === board.join());
       proofs.forEach((p) => { p.hidden = p.dataset.proof !== String(target < 0 ? 'rule' : target); });
     }
@@ -89,7 +89,7 @@ const play = {
       cells[0].scrollIntoView({ block: 'center' });
     }));
     find('solve').addEventListener('click', () => {
-      if (!m.passesTest(board) || !m.outOfPlace(board)) return;
+      if (find('solve').getAttribute('aria-disabled') === 'true') return;
       stop();
       leave();
       const path = m.route(board, m.solved);

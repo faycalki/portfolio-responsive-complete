@@ -244,7 +244,6 @@ const related = {
     text: [
       'The program takes a square puzzle of any size. It breaks the rearrangement into cycles to find out whether it is even or odd, and compares that with the steps of the empty square. The board on this page uses the same rule.',
       'The proof shows that a position where the two differ can never be solved. The program also says that every other position can be solved. For 3 × 3 that was checked for this page: on all 362,880 positions the program agrees with an exact search, and 181,440 of them can be solved. For larger squares it is a theorem from 1879 by Johnson and Story.',
-      'The program gives a lower bound on the moves as well, but a slip makes it print 0 or 1. This page shows the bound it was meant to print: every tile out of place has to move at least once.',
     ],
     excerpt: 'puzzle',
     href: (pinned) => `${pinned.puzzle}/sliding_puzzle_impl.py#L206-L219`,

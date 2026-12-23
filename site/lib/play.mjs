@@ -34,9 +34,8 @@ const spoken = (board) => [0, 3, 6].map((i) => board.slice(i, i + 3).map((t) => 
 export function puzzleFigure(c, e) {
   const first = m.targets[0].board;
   const now = m.judge(first);
-  const verdict = ({ can, tiles, moves }) => (can ? `<b>Can be solved</b> in ${moves} moves. The bound says at least ${tiles}.` : '<b>Cannot be solved.</b>');
-  const caption = `Press a tile beside the empty square to slide it. Each move is one swap and one step of the empty square, so in every position that can be solved the two counts are both even or both odd. No position of this size needs more than ${m.longest} moves.`;
-  c.figures?.push({ id: 'play', caption: `Check whether a 3 × 3 sliding puzzle can be solved, and how many moves it needs. ${caption}`, alt: '' });
+  const caption = 'Press a tile beside the empty square to slide it. Each move is one swap and one step of the empty square, so in every position that can be solved the two counts are both even or both odd.';
+  c.figures?.push({ id: 'play', caption: `Check whether a 3 × 3 sliding puzzle can be solved, and watch it being solved. ${caption}`, alt: '' });
   return `<figure class="play play--puzzle" id="play" data-play="puzzle">
   <div class="js-only play__board">
     <div>
@@ -58,7 +57,7 @@ export function puzzleFigure(c, e) {
   <figcaption>${caption}</figcaption>
   <h2 class="goals__title">The three positions of the exercise</h2>
   <ul class="goals">
-    ${m.targets.map((t, i) => `<li><p><b>${t.name}</b></p>${grid(t.board, `${t.name} position: ${spoken(t.board)}`)}<p>${verdict(m.judge(t.board))}</p><p class="js-only"><button type="button" data-try="${i}">Try it<span class="sr"> on the board: ${t.name.toLowerCase()} position</span></button></p></li>`).join('\n    ')}
+    ${m.targets.map((t, i) => `<li><p><b>${t.name}</b></p>${grid(t.board, `${t.name} position: ${spoken(t.board)}`)}<p><b>${m.judge(t.board).title}.</b></p><p class="js-only"><button type="button" data-try="${i}">Try it<span class="sr"> on the board: ${t.name.toLowerCase()} position</span></button></p></li>`).join('\n    ')}
   </ul>
 </figure>`;
 }

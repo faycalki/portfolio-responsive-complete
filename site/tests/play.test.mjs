@@ -39,18 +39,16 @@ test('sliding puzzle: half of all positions can be reached, exactly those that p
   assert.deepEqual(m.targets.map((t) => m.passesTest(t.board)), [false, true, true]);
 });
 
-test('sliding puzzle: the bound is never too high, and the shortest solutions are', () => {
+test('sliding puzzle: the solution it plays is as short as can be', () => {
   const far = new Map([[m.solved.join(''), 0]]);
   for (const [key, d] of far) {          // a Map visits what is added on the way
     const board = [...key].map(Number);
-    assert.ok(m.outOfPlace(board) <= d, key);
     for (let cell = 0; cell < 9; cell += 1) {
       const moved = m.slide(board, cell)?.join('');
       if (moved && !far.has(moved)) far.set(moved, d + 1);
     }
   }
-  assert.equal([...far.values()].at(-1), m.longest);
-  const sample = [...far].filter(([, d], i) => i % 1500 === 0 || d === m.longest);
+  const sample = [...far].filter((_, i) => i % 1500 === 0 || i > far.size - 4);
   for (const [key, d] of sample) {
     const path = m.route([...key].map(Number), m.solved);
     assert.equal(path.length, d, key);
@@ -74,13 +72,13 @@ test('sliding puzzle: swapping two tiles by hand always changes the answer', () 
 
 test('sliding puzzle: the page says what is true of the three positions', () => {
   const said = m.targets.map((t) => m.judge(t.board));
-  assert.deepEqual(said.map((j) => [j.title, j.cycles, j.swaps, j.steps, j.moves]), [
-    ['Cannot be solved', '(1 3)', 'odd', '0 steps, even', null],
-    ['Can be solved', '(2 □ 8 7 6 5 4 3)', 'odd', '3 steps, odd', 21],
-    ['Can be solved', '(2 7 3) (4 6 5)', 'even', '0 steps, even', 24],
+  assert.deepEqual(said.map((j) => [j.title, j.cycles, j.swaps, j.steps]), [
+    ['Cannot be solved', '(1 3)', 'odd', '0 steps, even'],
+    ['Can be solved', '(2 □ 8 7 6 5 4 3)', 'odd', '3 steps, odd'],
+    ['Can be solved', '(2 7 3) (4 6 5)', 'even', '0 steps, even'],
   ]);
   const goals = /<ul class="goals">[^]*?<\/ul>/.exec(page('sliding-puzzle'))[0].replace(/<svg[^]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-  assert.match(goals, /First Cannot be solved\..*Second Can be solved in 21 moves\. The bound says at least 7\..*Third Can be solved in 24 moves\. The bound says at least 6\./);
+  assert.match(goals, /First Cannot be solved\..*Second Can be solved\..*Third Can be solved\./);
 });
 
 test('sliding puzzle: agrees with my program from 2021, which is right about every position', () => {
@@ -88,9 +86,11 @@ test('sliding puzzle: agrees with my program from 2021, which is right about eve
   const { cases, all } = JSON.parse(fs.readFileSync(new URL('../content/verified/puzzle.json', import.meta.url), 'utf8'));
   assert.equal(cases.length, 200);
   for (const { board, reachable } of cases) assert.equal(m.passesTest([...board].map(Number)), reachable, board);
-  assert.deepEqual(all, { boards: 362880, solvable: 181440, wrong: 0, longest: m.longest, printed_bounds: [0, 1], returned_bounds: [9] });
+  assert.deepEqual(all, { boards: 362880, solvable: 181440, wrong: 0 });
   const text = page('sliding-puzzle');
-  for (const fact of ['362,880', '181,440', 'print 0 or 1', '15 June 2021']) assert.ok(text.includes(fact), fact);
+  for (const fact of ['362,880', '181,440', '15 June 2021']) assert.ok(text.includes(fact), fact);
+  // On purpose, the page does not say how many moves a position needs.
+  assert.doesNotMatch(text, /bound on|lower bound|at least \d+ moves|out of place|shortest/i);
 });
 
 test('tangent lines: each one touches the curve once and goes through the point', () => {

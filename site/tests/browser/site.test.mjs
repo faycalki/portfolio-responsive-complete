@@ -182,7 +182,7 @@ test('sliding puzzle: says whether a position can be solved, with the proof besi
   await cell(5).focus();
   await page.keyboard.press('Enter');
   assert.deepEqual([await board(), await say('title'), await say('steps')], ['123450786', 'Can be solved', '1 step, odd']);
-  assert.equal(await say('text'), '1 tile out of place, so at least 1 move. The shortest solution has 1.');
+  assert.equal(await say('text'), 'The rearrangement and the steps of the empty square are both odd, so they match.');
   assert.equal(await beside(), 'The rule from the proof');
 
   await press('Swap any two tiles').click();
@@ -192,7 +192,7 @@ test('sliding puzzle: says whether a position can be solved, with the proof besi
   assert.equal(await press('Swap any two tiles').getAttribute('aria-pressed'), 'false');
 
   await page.locator('[data-try="2"]').click();
-  assert.equal(await say('text'), '6 tiles out of place, so at least 6 moves. The shortest solution has 24.');
+  assert.equal(await say('text'), 'The rearrangement and the steps of the empty square are both even, so they match.');
   await press('Solve it').click();
   assert.deepEqual([await board(), await say('title'), await say('hint')], ['123456780', 'Solved', 'Solved in 24 moves.']);
   await press('Random position').click();
@@ -451,7 +451,7 @@ test('without JavaScript the proofs, the results and the source can still be rea
   await page.goto(`${site.url}projects/bayesian-inference/`);
   assert.ok((await page.locator('noscript').allTextContents()).join(' ').includes('12.2%'));
   await page.goto(`${site.url}math/sliding-puzzle/`);
-  assert.match(await page.locator('.goals').innerText(), /Cannot be solved[^]*21 moves[^]*24 moves/);
+  assert.match(await page.locator('.goals').innerText(), /Cannot be solved[^]*Can be solved[^]*Can be solved/);
   assert.equal(await page.locator('.play__board').isVisible(), false);
   await page.goto(`${site.url}math/circle-regions/`);
   assert.match(await page.locator('.play__out').innerText(), /^31/);
