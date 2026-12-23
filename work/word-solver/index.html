@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wordle solver AI agent: information gain and evaluation | Faycal Kilali</title>
+    <meta name="description" content="An agent that solves word puzzles by information gain, tested on all 3,264 words in its list. It averages 3.81 guesses, against 4.35 for random guesses that fit.">
+    <link rel="canonical" href="https://www.faycalkilali.com/work/word-solver/">
+    <!-- Lets Google show a large picture next to the result -->
+    <meta name="robots" content="max-image-preview:large">
+    <!-- The preview shown when someone shares the link -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Faycal Kilali">
+    <meta property="og:title" content="Wordle solver AI agent: information gain and evaluation | Faycal Kilali">
+    <meta property="og:description" content="An agent that solves word puzzles by information gain, tested on all 3,264 words in its list. It averages 3.81 guesses, against 4.35 for random guesses that fit.">
+    <meta property="og:url" content="https://www.faycalkilali.com/work/word-solver/">
+    <meta property="og:image" content="https://www.faycalkilali.com/assets/img/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Faycal Kilali, M.Sc. Computer Science, B.Sc. (Honours) Computer Science and Mathematics, and the test results of the NHL goal prediction models">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Google does not support SVG icons in search results, so there are PNG and ICO copies -->
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../assets/img/favicon-96.png">
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <!-- A theme picked with the toggle applies before the page is drawn, so that it does not flash -->
+    <script>
+        try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (err) { /* storage is blocked */ }
+    </script>
+    <link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <script src="../../assets/js/main.js" defer></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <p class="header__who"><a class="header__name" href="../../">Faycal Kilali</a> <span>Computer science and mathematics</span></p>
+        <nav class="nav" aria-label="Main">
+            <a href="../../#work">Work</a>
+            <a href="../../#experience">Experience</a>
+            <a href="../../projects/">All projects</a>
+            <a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé</a>
+            <a href="../../#contact">Contact</a>
+            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main" class="page">
+        <h1>Multi-Paradigm Wordle Puzzle Solver AI Agent</h1>
+        <p class="lead">An agent that always guesses the word expected to rule out the most alternatives. It finds 97.9% of the 3,264 words in its list within six guesses.</p>
+        <p>Coursework, 2024. Python, Streamlit, information theory. Some helper functions by Dr. Michael Cormier.</p>
+        <ul class="links">
+            <li><a href="https://github.com/faycalki/ai-vs-words">Code</a></li>
+            <li><a href="https://github.com/faycalki/ai-vs-words/blob/077d4244fbd239b1350ebafc8ee6f3b92d879310/src/aivswords_backend.py#L100-L163">The solver</a></li>
+            <li><a href="https://github.com/faycalki/portfolio-responsive-complete/blob/545a36dacf5fce1c25692a8975515ee8ce8d8bbe/evaluations/word-solver/play.py">Evaluation script</a></li>
+        </ul>
+        <div class="figures">
+            <figure class="figure figure--screen">
+                <img src="../../assets/img/projects/word-solver-start.webp" width="989" height="985" alt="The web app before the first guess for the word Spike. 3,264 words remain, which is 11.67 bits of entropy. A bar chart counts the remaining words by first letter.">
+                <figcaption><b>Before the first guess.</b> 3,264 words are possible, so the agent is missing 11.67 bits of information.</figcaption>
+            </figure>
+            <figure class="figure figure--screen">
+                <img src="../../assets/img/projects/word-solver-solved.webp" width="1002" height="672" alt="The web app after solving Spike in 4 guesses: aloes, spine, spice, spike. The words remaining before each guess were 3,264, then 56, 4 and 3.">
+                <figcaption><b>Solved in four guesses.</b> The words left before each guess were 3,264, then 56, 4 and 3.</figcaption>
+            </figure>
+        </div>
+
+        <h2 id="how">How it decides</h2>
+        <p>Every guess splits the remaining words into groups, one for each clue it could get back. The agent works out how many bits of information each candidate would give on average, and guesses the best one. Its best first guess is “rates”, worth 6.18 bits on average.</p>
+        <ul class="key">
+            <li class="mine">Built by me</li>
+            <li>Already existing</li>
+        </ul>
+        <ol class="flow">
+            <li><b>Word list, clues and filter</b>Four helper functions by Dr. Michael Cormier</li>
+            <li class="mine"><b>Expected information gain</b>Entropy before a guess, minus the average entropy after it<span class="visually-hidden"> (built by me)</span></li>
+            <li class="mine"><b>Solver</b>Guess, read the clue, keep the words that still fit, repeat<span class="visually-hidden"> (built by me)</span></li>
+            <li class="mine"><b>Web app</b>Streamlit. Shows each guess, its clue and the words left<span class="visually-hidden"> (built by me)</span></li>
+        </ol>
+        <h3>Why multi-paradigm</h3>
+        <ul class="list">
+            <li><b>Information-theoretic agent:</b> uses entropy and information gain to measure uncertainty and make decisions.</li>
+            <li><b>Model-based agent:</b> maintains an internal model of possible solutions and updates it after each guess.</li>
+            <li><b>Goal-based agent:</b> has a clear goal state, finding the correct word.</li>
+            <li><b>Utility-based components:</b> maximize information gain with each guess.</li>
+        </ul>
+
+        <h2 id="results">How good it is</h2>
+        <p><strong>It needs 3.81 guesses on average.</strong> Guessing any word that still fits the clues needs 4.35. The project had no such measurement, so in December 2026 the solver played every word in its list once.</p>
+        <figure class="figure">
+            <svg class="chart" viewBox="0 0 560 300" role="img" aria-labelledby="word-chart-title">
+                <title id="word-chart-title">Share of games by number of guesses. The solver finishes 37% of games in 3 guesses and 40% in 4. Random guesses that fit finish 21% in 3, 36% in 4 and 25% in 5. The table below sums up both.</title>
+                <line class="grid" x1="44" x2="550" y1="254.0" y2="254.0"/><text class="axis" x="36" y="258.0" text-anchor="end">0%</text>
+                <line class="grid" x1="44" x2="550" y1="202.4" y2="202.4"/><text class="axis" x="36" y="206.4" text-anchor="end">10%</text>
+                <line class="grid" x1="44" x2="550" y1="150.9" y2="150.9"/><text class="axis" x="36" y="154.9" text-anchor="end">20%</text>
+                <line class="grid" x1="44" x2="550" y1="99.3" y2="99.3"/><text class="axis" x="36" y="103.3" text-anchor="end">30%</text>
+                <line class="grid" x1="44" x2="550" y1="47.8" y2="47.8"/><text class="axis" x="36" y="51.8" text-anchor="end">40%</text>
+                <rect class="own" x="47.0" y="253.8" width="19.0" height="0.2"><title>Solver, 1 guess: 0.0% of games</title></rect>
+                <rect class="other" x="68.0" y="253.8" width="19.0" height="0.2"><title>Random guess that fits, 1 guess: 0.0% of games</title></rect>
+                <text class="axis" x="67.0" y="272" text-anchor="middle">1</text>
+                <rect class="own" x="93.0" y="228.9" width="19.0" height="25.1"><title>Solver, 2 guesses: 4.9% of games</title></rect>
+                <rect class="other" x="114.0" y="238.2" width="19.0" height="15.8"><title>Random guess that fits, 2 guesses: 3.1% of games</title></rect>
+                <text class="axis" x="113.0" y="272" text-anchor="middle">2</text>
+                <rect class="own" x="139.0" y="62.1" width="19.0" height="191.9"><title>Solver, 3 guesses: 37.2% of games</title></rect>
+                <rect class="other" x="160.0" y="146.6" width="19.0" height="107.4"><title>Random guess that fits, 3 guesses: 20.8% of games</title></rect>
+                <text class="axis" x="159.0" y="272" text-anchor="middle">3</text>
+                <rect class="own" x="185.0" y="50.2" width="19.0" height="203.8"><title>Solver, 4 guesses: 39.5% of games</title></rect>
+                <rect class="other" x="206.0" y="67.7" width="19.0" height="186.3"><title>Random guess that fits, 4 guesses: 36.1% of games</title></rect>
+                <text class="axis" x="205.0" y="272" text-anchor="middle">4</text>
+                <rect class="own" x="231.0" y="191.3" width="19.0" height="62.7"><title>Solver, 5 guesses: 12.2% of games</title></rect>
+                <rect class="other" x="252.0" y="124.8" width="19.0" height="129.2"><title>Random guess that fits, 5 guesses: 25.1% of games</title></rect>
+                <text class="axis" x="251.0" y="272" text-anchor="middle">5</text>
+                <rect class="own" x="277.0" y="233.2" width="19.0" height="20.8"><title>Solver, 6 guesses: 4.0% of games</title></rect>
+                <rect class="other" x="298.0" y="204.0" width="19.0" height="50.0"><title>Random guess that fits, 6 guesses: 9.7% of games</title></rect>
+                <text class="axis" x="297.0" y="272" text-anchor="middle">6</text>
+                <rect class="own" x="323.0" y="246.9" width="19.0" height="7.1"><title>Solver, 7 guesses: 1.4% of games</title></rect>
+                <rect class="other" x="344.0" y="236.0" width="19.0" height="18.0"><title>Random guess that fits, 7 guesses: 3.5% of games</title></rect>
+                <text class="axis" x="343.0" y="272" text-anchor="middle">7</text>
+                <rect class="own" x="369.0" y="251.3" width="19.0" height="2.7"><title>Solver, 8 guesses: 0.5% of games</title></rect>
+                <rect class="other" x="390.0" y="248.1" width="19.0" height="5.9"><title>Random guess that fits, 8 guesses: 1.1% of games</title></rect>
+                <text class="axis" x="389.0" y="272" text-anchor="middle">8</text>
+                <rect class="own" x="415.0" y="252.9" width="19.0" height="1.1"><title>Solver, 9 guesses: 0.2% of games</title></rect>
+                <rect class="other" x="436.0" y="251.7" width="19.0" height="2.3"><title>Random guess that fits, 9 guesses: 0.4% of games</title></rect>
+                <text class="axis" x="435.0" y="272" text-anchor="middle">9</text>
+                <rect class="own" x="461.0" y="253.8" width="19.0" height="0.2"><title>Solver, 10 guesses: 0.0% of games</title></rect>
+                <rect class="other" x="482.0" y="253.5" width="19.0" height="0.5"><title>Random guess that fits, 10 guesses: 0.1% of games</title></rect>
+                <text class="axis" x="481.0" y="272" text-anchor="middle">10</text>
+                <rect class="other" x="528.0" y="253.9" width="19.0" height="0.1"><title>Random guess that fits, 11 guesses: 0.0% of games</title></rect>
+                <text class="axis" x="527.0" y="272" text-anchor="middle">11</text>
+                <text x="148.5" y="55.1" text-anchor="middle">37%</text>
+                <text x="194.5" y="43.2" text-anchor="middle">40%</text>
+                <text class="axis" x="297" y="294" text-anchor="middle">Guesses needed</text>
+            </svg>
+            <figcaption><b>The solver (filled) finishes earlier than random guesses that fit (outlined).</b> Share of games by number of guesses. 3,264 games for the solver, 13,056 for random guesses.</figcaption>
+        </figure>
+        <div class="scroll" tabindex="0" role="region" aria-labelledby="word-caption">
+            <table>
+                <caption id="word-caption">Guesses needed, solver against baseline</caption>
+                <thead>
+                    <tr><th scope="col">Strategy</th><th scope="col" class="num">Mean guesses</th><th scope="col" class="num">Within 6</th><th scope="col" class="num">Within 3 to 5</th><th scope="col" class="num">Worst</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Solver</th><td class="num">3.81</td><td class="num">97.9%</td><td class="num">88.9%</td><td class="num">10</td></tr>
+                    <tr><th scope="row">Random word that fits</th><td class="num">4.35</td><td class="num">94.8%</td><td class="num">82.0%</td><td class="num">11</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 id="failure">A failure case</h2>
+        <p>Words that differ by one letter. Once the solver knows a word ends in “ines”, each guess rules out little more than itself, and “wines” takes ten guesses. The solver only guesses words that can still be the answer. Allowing another word that tests several first letters at once could be a way out.</p>
+
+        <h2 id="limits">Limits</h2>
+        <ul class="list">
+            <li>The solver knows the list that the answers come from, so an unknown word would always fail.</li>
+            <li>Clues for repeated letters differ slightly from the official Wordle rules.</li>
+            <li>The web app looks at only the first 100 candidates to stay fast. That is why it opens with “aloes” in the picture, not “rates”.</li>
+        </ul>
+        <p>The evaluation script was written and run with an AI coding assistant. The solver it tests is mine.</p>
+
+        <h2 id="next">Next</h2>
+        <ul class="links">
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">My résumé (PDF)</a></li>
+            <li><!--email_off--><a href="mailto:root@faycalkilali.com">Email me</a><!--/email_off--></li>
+            <li><a href="../llm-refusal-prediction/">LLM refusal prediction</a></li>
+        </ul>
+    </main>
+
+    <footer class="footer">
+        <p>© Faycal Kilali, All Rights Reserved.</p>
+        <ul class="links">
+            <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
+            <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+            <li><a href="https://github.com/faycalki">GitHub</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a></li>
+        </ul>
+    </footer>
+</body>
+
+</html>

@@ -4,16 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Faycal Kilali | Computer science, mathematics and machine learning</title>
-    <meta name="description" content="M.Sc. Computer Science student at Université de Montréal with an honours degree in computer science and mathematics, seeking AI/ML internships and early-career roles.">
+    <title>Faycal Kilali | Computer science and mathematics</title>
+    <meta name="description" content="M.Sc. Computer Science student at Université de Montréal with an honours degree in computer science and mathematics, seeking AI/ML and data science roles.">
     <link rel="canonical" href="https://www.faycalkilali.com/">
     <!-- Lets Google show a large picture next to the result -->
     <meta name="robots" content="max-image-preview:large">
     <!-- The preview shown when someone shares the link -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Faycal Kilali">
-    <meta property="og:title" content="Faycal Kilali | Computer science, mathematics and machine learning">
-    <meta property="og:description" content="M.Sc. Computer Science student at Université de Montréal with an honours degree in computer science and mathematics, seeking AI/ML internships and early-career roles.">
+    <meta property="og:title" content="Faycal Kilali | Computer science and mathematics">
+    <meta property="og:description" content="M.Sc. Computer Science student at Université de Montréal with an honours degree in computer science and mathematics, seeking AI/ML and data science roles.">
     <meta property="og:url" content="https://www.faycalkilali.com/">
     <meta property="og:image" content="https://www.faycalkilali.com/assets/img/share.png">
     <meta property="og:image:width" content="1200">
@@ -63,7 +63,7 @@
                     "name": "Faycal Kilali",
                     "alternateName": "faycalki",
                     "url": "https://www.faycalkilali.com/",
-                    "description": "M.Sc. Computer Science student at Université de Montréal with an honours B.Sc. in Computer Science and Mathematics, seeking AI/ML internships and early-career roles.",
+                    "description": "M.Sc. Computer Science student at Université de Montréal with an honours B.Sc. in Computer Science and Mathematics, seeking AI/ML and data science roles.",
                     "address": {
                         "@type": "PostalAddress",
                         "addressLocality": "Montréal",
@@ -110,6 +110,14 @@
                         }
                     },
                     {
+                        "@type": "CreativeWork",
+                        "name": "LLM Refusal Prediction (Kaggle)",
+                        "url": "https://www.faycalkilali.com/work/llm-refusal-prediction/",
+                        "author": {
+                            "@id": "https://www.faycalkilali.com/#person"
+                        }
+                    },
+                    {
                         "@type": "SoftwareSourceCode",
                         "name": "AI Object Detection Framework & Educational Tool",
                         "url": "https://www.faycalkilali.com/work/object-detection/",
@@ -121,14 +129,11 @@
                     },
                     {
                         "@type": "SoftwareSourceCode",
-                        "name": "Python Syntax Shelf (VS Code Extension)",
-                        "url": "https://marketplace.visualstudio.com/items?itemName=faycalki.python-syntax-shelf",
-                        "codeRepository": "https://github.com/faycalki/vscode-docs-view",
-                        "programmingLanguage": [
-                            "JavaScript",
-                            "Python"
-                        ],
-                        "contributor": {
+                        "name": "Multi-Paradigm Wordle Puzzle Solver AI Agent",
+                        "url": "https://www.faycalkilali.com/work/word-solver/",
+                        "codeRepository": "https://github.com/faycalki/ai-vs-words",
+                        "programmingLanguage": "Python",
+                        "author": {
                             "@id": "https://www.faycalkilali.com/#person"
                         }
                     },
@@ -178,7 +183,7 @@
 <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="header">
-        <a class="header__name" href="./">Faycal Kilali</a>
+        <p class="header__who"><a class="header__name" href="./">Faycal Kilali</a> <span>Computer science and mathematics</span></p>
         <nav class="nav" aria-label="Main">
             <a href="#work">Work</a>
             <a href="#experience">Experience</a>
@@ -199,7 +204,7 @@
                     <li><b>M.Sc. Computer Science (with Internship)</b>Université de Montréal, 2026&nbsp;–&nbsp;2028<br>Focus: Artificial Intelligence (Machine Learning)</li>
                     <li><b>B.Sc. (Honours) Computer Science and Mathematics</b>Mount Allison University, 2022&nbsp;–&nbsp;2026</li>
                 </ul>
-                <p class="hero__role">Seeking AI/ML internships and early-career roles. Based in Montréal, Canada.</p>
+                <p class="hero__role">Seeking AI/ML and data science roles<br>Montréal, Canada</p>
                 <p class="hero__lead">I made the shot charts, features, baseline models and prediction API for a team project that estimates how likely an NHL shot is to become a goal. On a season the models had never seen, my best baseline ranked a random goal above a random saved shot 71% of the time.</p>
                 <div class="actions">
                     <a class="button" href="work/nhl-expected-goals/">Read the NHL case study</a>
@@ -280,6 +285,50 @@
 
             <article class="work">
                 <div>
+                    <h3><a href="work/llm-refusal-prediction/">LLM Refusal Prediction (Kaggle)</a></h3>
+                    <p class="work__meta">Solo, graduate course, 2026. Python, scikit-learn, pandas, Seaborn</p>
+                    <dl class="points">
+                        <div>
+                            <dt>Problem</dt>
+                            <dd>Checking what a language model refuses usually takes a second model that reads every answer. Can a few numbers per request predict it instead?</dd>
+                        </div>
+                        <div>
+                            <dt>What I did</dt>
+                            <dd>Predicted whether a language model refuses a request from 9 numeric features; explored interactions with correlation heatmaps and pair plots, then compared single-feature, feature-pair, polynomial, and MLP classifiers under stratified 5-fold cross-validation, raising macro F1 from 0.61 to 0.80.</dd>
+                        </div>
+                        <div>
+                            <dt>Result</dt>
+                            <dd>The neural network reached 0.803 and a polynomial model 0.787. Logistic regression on the same nine features stopped at 0.607, so the signal is in how the features combine. Always predicting “answered” scores 0.355.</dd>
+                        </div>
+                    </dl>
+                    <ul class="links">
+                        <li><a href="work/llm-refusal-prediction/">Case study and results</a></li>
+                    </ul>
+                </div>
+                <ol class="flow" aria-label="How I predicted refusals, and which parts are mine">
+                    <li><b>1,800 labelled requests</b>Nine features, given by the course</li>
+                    <li class="mine"><b>Exploration</b>Heatmap, histograms, pair plot<span class="visually-hidden"> (done by me)</span></li>
+                    <li class="mine"><b>Four families of models</b>From one feature to a neural network<span class="visually-hidden"> (done by me)</span></li>
+                    <li class="mine"><b>Comparison and choice</b>Stratified 5-fold cross-validation<span class="visually-hidden"> (done by me)</span></li>
+                </ol>
+                <div class="figures figures--three">
+                    <figure class="figure">
+                        <img src="assets/img/projects/refusal-correlation-matrix.webp" width="1036" height="946" loading="lazy" alt="Correlation heatmap of the nine features and the target, refus. The strongest correlation with the target is about minus 0.19, for part_majuscules.">
+                        <figcaption><b>No feature says much alone.</b> The strongest correlation with refusal, in the bottom row, is −0.19.</figcaption>
+                    </figure>
+                    <figure class="figure">
+                        <img src="assets/img/projects/refusal-histograms.webp" width="1076" height="890" loading="lazy" alt="Nine histograms, one per feature, with answered requests in blue and refused requests in orange. The text features pile up at zero for both.">
+                        <figcaption><b>The text features are mostly zero for both classes.</b> Orange is refused, blue is answered.</figcaption>
+                    </figure>
+                    <figure class="figure">
+                        <img src="assets/img/projects/refusal-pair-plot-detail.webp" width="948" height="1002" loading="lazy" alt="Part of the pair plot: v1 to v4 against each other, coloured by answered and refused. v1 against v2 shows seven separate round groups. v3 and v4 each split into two.">
+                        <figcaption><b>Pairs of features show structure.</b> The anonymous features v1 to v4 form separate groups.</figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            <article class="work">
+                <div>
                     <h3><a href="work/object-detection/">AI Object Detection Framework &amp; Educational Tool</a></h3>
                     <p class="work__meta">Solo, funded by a $4,000 TD Ignite Grant, 2024. Python, Flask, Streamlit, Tkinter, YOLOv10</p>
                     <dl class="points">
@@ -312,34 +361,85 @@
 
             <article class="work">
                 <div>
-                    <h3>Python Syntax Shelf (VS Code Extension)</h3>
-                    <p class="work__meta">Published 2026, more than 300 installs as of December 2026. JavaScript, Python, GitHub Actions</p>
+                    <h3><a href="work/word-solver/">Multi-Paradigm Wordle Puzzle Solver AI Agent</a></h3>
+                    <p class="work__meta">Coursework, 2024. Python, Streamlit, information theory</p>
                     <dl class="points">
                         <div>
                             <dt>Problem</dt>
-                            <dd>Checking how a NumPy or pandas function works usually means leaving the notebook.</dd>
+                            <dd>Find one word out of 3,264 in as few guesses as possible, when each guess only tells you which letters fit.</dd>
                         </div>
                         <div>
                             <dt>What I did</dt>
-                            <dd>Published VS Code extension that shows the signature, parameters, and examples of the Python function you click, in files and Jupyter notebooks. Works offline with a bundled reference of 35,094 entries across Python, NumPy, pandas, SciPy, scikit-learn, seaborn, Matplotlib, and PyTorch. Extends Matt Bierner's open source Docs View.</dd>
+                            <dd>I built an agent that always guesses the word expected to rule out the most alternatives, measured in bits of information, and a web app that shows its reasoning. Some helper functions are by Dr. Michael Cormier.</dd>
                         </div>
                         <div>
                             <dt>Result</dt>
-                            <dd>Anyone can install it from the Marketplace. The tests cover lookup through aliases, chained calls and earlier notebook cells, and they run before every release. PyTorch coverage is still small, at 18 entries.</dd>
+                            <dd>New evaluation, December 2026: over all 3,264 words in its list it averages 3.81 guesses, against 4.35 for random guesses that fit the clues. It needs more than the usual six for 2.1% of words.</dd>
                         </div>
                     </dl>
                     <ul class="links">
-                        <li><a href="https://marketplace.visualstudio.com/items?itemName=faycalki.python-syntax-shelf">Marketplace</a></li>
-                        <li><a href="https://github.com/faycalki/vscode-docs-view">Code</a></li>
-                        <li><a href="https://github.com/faycalki/vscode-docs-view/blob/main/test/reference.test.js">Tests</a></li>
+                        <li><a href="work/word-solver/">Case study and evaluation</a></li>
+                        <li><a href="https://github.com/faycalki/ai-vs-words">Code</a></li>
                     </ul>
                 </div>
-                <ol class="flow" aria-label="How Python Syntax Shelf works, and who built each part">
-                    <li><b>Docs View panel</b>Matt Bierner’s extension</li>
-                    <li class="mine"><b>Symbol lookup</b>Imports, aliases, notebook cells<span class="visually-hidden"> (built by me)</span></li>
-                    <li class="mine"><b>Offline reference and search</b>Built from the libraries’ own docs<span class="visually-hidden"> (built by me)</span></li>
-                    <li class="mine"><b>Test and release workflow</b>GitHub Actions to the Marketplace<span class="visually-hidden"> (built by me)</span></li>
+                <ol class="flow" aria-label="How the word solver works, and who built each part">
+                    <li><b>Word list, clues and filter</b>Helper functions by Dr. Michael Cormier</li>
+                    <li class="mine"><b>Expected information gain</b>Entropy of the words left<span class="visually-hidden"> (built by me)</span></li>
+                    <li class="mine"><b>Solver</b>Guess, read the clue, repeat<span class="visually-hidden"> (built by me)</span></li>
+                    <li class="mine"><b>Web app</b>Streamlit<span class="visually-hidden"> (built by me)</span></li>
                 </ol>
+                <div class="figures">
+                    <figure class="figure figure--screen">
+                        <img src="assets/img/projects/word-solver-solved.webp" width="1002" height="672" loading="lazy" alt="The web app after solving Spike in 4 guesses: aloes, spine, spice, spike. The words remaining before each guess were 3,264, then 56, 4 and 3.">
+                        <figcaption><b>The app finds “spike” in four guesses.</b> The words left before each guess were 3,264, then 56, 4 and 3.</figcaption>
+                    </figure>
+                    <figure class="figure">
+            <svg class="chart" viewBox="0 0 560 300" role="img" aria-labelledby="word-chart-title">
+                <title id="word-chart-title">Share of games by number of guesses. The solver finishes 37% of games in 3 guesses and 40% in 4. Random guesses that fit finish 21% in 3, 36% in 4 and 25% in 5. The table below sums up both.</title>
+                <line class="grid" x1="44" x2="550" y1="254.0" y2="254.0"/><text class="axis" x="36" y="258.0" text-anchor="end">0%</text>
+                <line class="grid" x1="44" x2="550" y1="202.4" y2="202.4"/><text class="axis" x="36" y="206.4" text-anchor="end">10%</text>
+                <line class="grid" x1="44" x2="550" y1="150.9" y2="150.9"/><text class="axis" x="36" y="154.9" text-anchor="end">20%</text>
+                <line class="grid" x1="44" x2="550" y1="99.3" y2="99.3"/><text class="axis" x="36" y="103.3" text-anchor="end">30%</text>
+                <line class="grid" x1="44" x2="550" y1="47.8" y2="47.8"/><text class="axis" x="36" y="51.8" text-anchor="end">40%</text>
+                <rect class="own" x="47.0" y="253.8" width="19.0" height="0.2"><title>Solver, 1 guess: 0.0% of games</title></rect>
+                <rect class="other" x="68.0" y="253.8" width="19.0" height="0.2"><title>Random guess that fits, 1 guess: 0.0% of games</title></rect>
+                <text class="axis" x="67.0" y="272" text-anchor="middle">1</text>
+                <rect class="own" x="93.0" y="228.9" width="19.0" height="25.1"><title>Solver, 2 guesses: 4.9% of games</title></rect>
+                <rect class="other" x="114.0" y="238.2" width="19.0" height="15.8"><title>Random guess that fits, 2 guesses: 3.1% of games</title></rect>
+                <text class="axis" x="113.0" y="272" text-anchor="middle">2</text>
+                <rect class="own" x="139.0" y="62.1" width="19.0" height="191.9"><title>Solver, 3 guesses: 37.2% of games</title></rect>
+                <rect class="other" x="160.0" y="146.6" width="19.0" height="107.4"><title>Random guess that fits, 3 guesses: 20.8% of games</title></rect>
+                <text class="axis" x="159.0" y="272" text-anchor="middle">3</text>
+                <rect class="own" x="185.0" y="50.2" width="19.0" height="203.8"><title>Solver, 4 guesses: 39.5% of games</title></rect>
+                <rect class="other" x="206.0" y="67.7" width="19.0" height="186.3"><title>Random guess that fits, 4 guesses: 36.1% of games</title></rect>
+                <text class="axis" x="205.0" y="272" text-anchor="middle">4</text>
+                <rect class="own" x="231.0" y="191.3" width="19.0" height="62.7"><title>Solver, 5 guesses: 12.2% of games</title></rect>
+                <rect class="other" x="252.0" y="124.8" width="19.0" height="129.2"><title>Random guess that fits, 5 guesses: 25.1% of games</title></rect>
+                <text class="axis" x="251.0" y="272" text-anchor="middle">5</text>
+                <rect class="own" x="277.0" y="233.2" width="19.0" height="20.8"><title>Solver, 6 guesses: 4.0% of games</title></rect>
+                <rect class="other" x="298.0" y="204.0" width="19.0" height="50.0"><title>Random guess that fits, 6 guesses: 9.7% of games</title></rect>
+                <text class="axis" x="297.0" y="272" text-anchor="middle">6</text>
+                <rect class="own" x="323.0" y="246.9" width="19.0" height="7.1"><title>Solver, 7 guesses: 1.4% of games</title></rect>
+                <rect class="other" x="344.0" y="236.0" width="19.0" height="18.0"><title>Random guess that fits, 7 guesses: 3.5% of games</title></rect>
+                <text class="axis" x="343.0" y="272" text-anchor="middle">7</text>
+                <rect class="own" x="369.0" y="251.3" width="19.0" height="2.7"><title>Solver, 8 guesses: 0.5% of games</title></rect>
+                <rect class="other" x="390.0" y="248.1" width="19.0" height="5.9"><title>Random guess that fits, 8 guesses: 1.1% of games</title></rect>
+                <text class="axis" x="389.0" y="272" text-anchor="middle">8</text>
+                <rect class="own" x="415.0" y="252.9" width="19.0" height="1.1"><title>Solver, 9 guesses: 0.2% of games</title></rect>
+                <rect class="other" x="436.0" y="251.7" width="19.0" height="2.3"><title>Random guess that fits, 9 guesses: 0.4% of games</title></rect>
+                <text class="axis" x="435.0" y="272" text-anchor="middle">9</text>
+                <rect class="own" x="461.0" y="253.8" width="19.0" height="0.2"><title>Solver, 10 guesses: 0.0% of games</title></rect>
+                <rect class="other" x="482.0" y="253.5" width="19.0" height="0.5"><title>Random guess that fits, 10 guesses: 0.1% of games</title></rect>
+                <text class="axis" x="481.0" y="272" text-anchor="middle">10</text>
+                <rect class="other" x="528.0" y="253.9" width="19.0" height="0.1"><title>Random guess that fits, 11 guesses: 0.0% of games</title></rect>
+                <text class="axis" x="527.0" y="272" text-anchor="middle">11</text>
+                <text x="148.5" y="55.1" text-anchor="middle">37%</text>
+                <text x="194.5" y="43.2" text-anchor="middle">40%</text>
+                <text class="axis" x="297" y="294" text-anchor="middle">Guesses needed</text>
+            </svg>
+                        <figcaption><b>The solver (filled) finishes earlier than random guesses that fit (outlined).</b> Share of games by number of guesses.</figcaption>
+                    </figure>
+                </div>
             </article>
         </section>
 
@@ -353,15 +453,6 @@
                     </div>
                     <div>
                         <p>Solo, graduate course. Directed AI tools to build a two-stage PyTorch U-Net/ResNet pipeline; ran GPU training and chose approaches, reaching 0.019 MAE vs. 0.129 mean baseline (ranked 2nd on the public leaderboard).</p>
-                    </div>
-                </li>
-                <li>
-                    <div>
-                        <h3>LLM Refusal Prediction (Kaggle)</h3>
-                        <p class="rows__meta">Classification, scikit-learn, PyTorch</p>
-                    </div>
-                    <div>
-                        <p>Solo, graduate course. Predicted whether a language model refuses a request from 9 numeric features; explored interactions with correlation heatmaps and pair plots, then compared single-feature, feature-pair, polynomial, and MLP classifiers under stratified 5-fold cross-validation, raising macro F1 from 0.61 to 0.80.</p>
                     </div>
                 </li>
                 <li>
@@ -384,20 +475,6 @@
                         <ul class="links">
                             <li><a href="evaluations/#variable-elimination">Evaluation</a></li>
                             <li><a href="https://github.com/faycalki/VariableEliminationAlgorithm">Code</a></li>
-                        </ul>
-                    </div>
-                </li>
-                <li>
-                    <div>
-                        <h3>Multi-Paradigm Wordle Puzzle Solver AI Agent</h3>
-                        <p class="rows__meta">Information gain, Streamlit</p>
-                    </div>
-                    <div>
-                        <p>An agent that always guesses the word expected to rule out the most alternatives.</p>
-                        <p>New evaluation, December 2026: over all 3,264 words in its list it averages 3.81 guesses, against 4.35 for random guesses that fit the clues. It needs more than the usual six for 2.1% of words.</p>
-                        <ul class="links">
-                            <li><a href="evaluations/#word-solver">Evaluation</a></li>
-                            <li><a href="https://github.com/faycalki/ai-vs-words">Code</a></li>
                         </ul>
                     </div>
                 </li>
@@ -560,14 +637,14 @@
                         <tr><th scope="col">Skill</th><th scope="col">Where I used it</th></tr>
                     </thead>
                     <tbody>
-                        <tr><th scope="row">Python, scikit-learn, pandas</th><td><a href="work/nhl-expected-goals/">NHL shot features and baselines</a></td></tr>
-                        <tr><th scope="row">Model evaluation</th><td><a href="work/nhl-expected-goals/">Held-out season, ROC AUC and calibration</a>, stratified cross-validation in LLM refusal prediction</td></tr>
-                        <tr><th scope="row">Data visualization: Matplotlib, Seaborn</th><td><a href="work/nhl-expected-goals/#shots">19 figures of NHL shots and models</a></td></tr>
+                        <tr><th scope="row">Python, scikit-learn, pandas</th><td><a href="work/nhl-expected-goals/">NHL shot features and baselines</a>, <a href="work/llm-refusal-prediction/">LLM refusal prediction</a></td></tr>
+                        <tr><th scope="row">Model evaluation</th><td><a href="work/nhl-expected-goals/">Held-out season, ROC AUC and calibration</a>, <a href="work/llm-refusal-prediction/#results">stratified cross-validation in LLM refusal prediction</a></td></tr>
+                        <tr><th scope="row">Data visualization: Matplotlib, Seaborn</th><td><a href="work/nhl-expected-goals/#shots">19 figures of NHL shots and models</a>, <a href="work/llm-refusal-prediction/#exploration">pair plots of refusal data</a></td></tr>
                         <tr><th scope="row">Statistics: t-tests, permutation tests, regression</th><td><a href="https://github.com/faycalki/CPUs">Comparison of AMD and Intel processors</a>, graduate coursework</td></tr>
                         <tr><th scope="row">Model serving: Flask, REST APIs, Weights &amp; Biases</th><td><a href="work/nhl-expected-goals/#serving">NHL prediction API</a>, <a href="work/object-detection/">object detection API</a></td></tr>
                         <tr><th scope="row">PyTorch</th><td>Gravitational lens pipeline, policy gradient coursework, <a href="https://github.com/faycalki/MultivariateRegression">multivariate regression</a></td></tr>
                         <tr><th scope="row">Computer vision: YOLOv10, OpenCV</th><td><a href="work/object-detection/">Object detection tool</a>, <a href="https://github.com/faycalki/room-scanner-rpi">Raspberry Pi room scanner</a></td></tr>
-                        <tr><th scope="row">Automated tests and GitHub Actions</th><td><a href="https://github.com/faycalki/vscode-docs-view">Python Syntax Shelf</a></td></tr>
+                        <tr><th scope="row">Search and probabilistic inference</th><td><a href="work/word-solver/">Wordle solver agent</a>, <a href="evaluations/#variable-elimination">variable elimination for Bayesian networks</a></td></tr>
                         <tr><th scope="row">Java, SQL, PostgreSQL</th><td><a href="https://github.com/faycalki/Document-Search-and-Management-System">Document search system</a></td></tr>
                     </tbody>
                 </table>
@@ -577,7 +654,7 @@
 
         <section class="section contact" id="contact">
             <h2>Contact</h2>
-            <p>I am looking for AI/ML internships and early-career roles, and I am based in Montréal. To get in touch, please email me.</p>
+            <p>I am looking for AI/ML and data science internships and early-career roles, and I am based in Montréal. To get in touch, please email me.</p>
             <div class="actions">
                 <!--email_off--><a class="button" href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off-->
             </div>

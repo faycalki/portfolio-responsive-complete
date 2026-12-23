@@ -5,8 +5,9 @@
     const PER_PAGE = 100;
     const CACHE_KEY = 'public-repos';
     const CACHE_MS = 60 * 60 * 1000;
-    // The resume has its own link. The rest are profile files, course templates and forks without work of mine
-    const SKIP = ['resume', 'faycalki', 'airbreak', 'portfolio-gamma', 'skills-copilot-codespaces-vscode', 'skills-code-with-codespaces'];
+    // The resume has its own link. The rest are profile files, course templates, forks without work of mine
+    // and code that AI wrote
+    const SKIP = ['resume', 'faycalki', 'airbreak', 'vscode-docs-view', 'portfolio-gamma', 'skills-copilot-codespaces-vscode', 'skills-code-with-codespaces'];
     // Mathematical documents are not part of this site
     const MATH_DOCUMENTS = /\b(proofs|propositions|theorems|latex)\b/i;
 
