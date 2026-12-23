@@ -53,7 +53,7 @@ test('no page has script errors, failed requests or sideways scrolling, from 320
 });
 
 test('no accessibility violations in axe, light and dark, desktop and phone', async () => {
-  const sample = ['', 'projects/', 'projects/room-scanner/', 'projects/bayesian-inference/', 'projects/nhl-expected-goals/', 'projects/wordle-solver/', 'projects/llm-refusal-prediction/', 'projects/document-search/', 'projects/rsa-encryption/', 'projects/game-of-life/', 'projects/floris-evolved/', 'math/', 'math/fermat-561/', 'math/subset-sum/', 'math/rules-of-9-and-11/', 'math/fermat-561/?view=latex', 'math/card-shuffle/', 'math/sliding-puzzle/', 'math/tangent-lines/', 'math/circle-regions/', 'math/salamanders/', 'math/two-colours/', 'math/bounded-regions/', 'math/fibonacci-fraction/', 'math/bombelli-cubic/', 'search/?q=remainder', 'resume/', 'about/'];
+  const sample = ['', 'projects/', 'projects/room-scanner/', 'projects/bayesian-inference/', 'projects/nhl-expected-goals/', 'projects/wordle-solver/', 'projects/llm-refusal-prediction/', 'projects/gravitational-lens/', 'projects/document-search/', 'projects/rsa-encryption/', 'projects/game-of-life/', 'projects/floris-evolved/', 'math/', 'math/fermat-561/', 'math/subset-sum/', 'math/rules-of-9-and-11/', 'math/fermat-561/?view=latex', 'math/card-shuffle/', 'math/sliding-puzzle/', 'math/tangent-lines/', 'math/circle-regions/', 'math/salamanders/', 'math/two-colours/', 'math/bounded-regions/', 'math/fibonacci-fraction/', 'math/bombelli-cubic/', 'search/?q=remainder', 'resume/', 'about/'];
   await Promise.all([[desktop, 'light'], [phone, 'dark']].map(async ([size, colorScheme]) => {
     const context = await browser.newContext({ ...size, colorScheme });
     const page = await context.newPage();

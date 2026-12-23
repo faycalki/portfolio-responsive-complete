@@ -290,12 +290,40 @@ information_gained = information_gain(E_initial, weighted_subset_entropy)`,
   {
     id: 'gravitational-lens',
     title: 'Gravitational Lens Mass Estimation (Kaggle)',
-    area: 'ml', year: '2026', role: 'Solo, graduate course',
+    headline: 'Estimating the mass of a gravitational lens from a noisy picture',
+    area: 'ml', year: '2026', role: 'Solo, graduate course. I directed AI tools, which wrote the code',
     tools: ['Python', 'PyTorch', 'U-Net', 'ResNet'], topics: ['computer vision', 'regression', 'astronomy'],
-    brief: 'Two stages, a U-Net and a ResNet. Mean absolute error of 0.019, and 2nd place on the public leaderboard.',
+    summary: 'I directed AI tools to build a model that finds the lens in a noisy picture and estimates its mass.',
+    result: 'Its error on the public leaderboard was 0.019, which ranked 2nd. Always predicting the mean gives 0.129.',
+    brief: 'I directed AI tools to build a U-Net and ResNet pipeline. Mean absolute error of 0.019, and 2nd place on the public leaderboard.',
     existing: 'Solo, graduate course. Directed AI tools to build a two-stage PyTorch U-Net/ResNet pipeline; ran GPU training and chose approaches, reaching 0.019 MAE vs. 0.129 mean baseline (ranked 2nd on the public leaderboard).',
-    image: { src: 'assets/img/projects/gravitational-lens.svg', alt: 'Illustration of a gravitational lens', caption: 'Illustration of a gravitational lens' },
-    keywords: ['deep learning', 'mean absolute error', 'leaderboard', 'competition'],
+    image: { src: 'assets/img/projects/lens-predicted-vs-true.svg', alt: 'Predicted against true mass for 400 lenses. Most points lie close to the diagonal.', caption: 'Predicted against true mass for 400 lenses that the model never trained on' },
+    keywords: ['deep learning', 'mean absolute error', 'MAE', 'leaderboard', 'competition', 'validation', 'overfitting', 'dex', 'convolutional neural network', 'AI-assisted'],
+    body: (c) => `
+      ${figure({ c, id: 'predictions', lazy: false, open: true, src: 'assets/img/projects/lens-predicted-vs-true.svg', alt: 'Predicted against true mass for 400 lenses. Most points lie close to the diagonal, and a few are far from it.', caption: 'Predicted against true mass for 400 lenses that the model never trained on. On the dashed line, the prediction is exact. Drawn in December 2026 by running the saved models again.' })}
+      <p>The mass is measured as log<sub>10</sub> of the number of solar masses, and so is the error. An error of 0.019 means a factor of 10<sup>0.019</sup>, or about 4.5% of the mass.</p>
+      ${table({
+        caption: 'Mean absolute error, where lower is better',
+        head: ['Approach', '400 held-out lenses', 'Public leaderboard'],
+        numeric: [1, 2],
+        rows: [['Always predict the mean', '0.125', '0.129'], ['Final model', '0.020', '0.019']],
+      })}
+
+      <h2 id="who">Who did what</h2>
+      <dl class="facts">
+        <div><dt>AI tools</dt><dd>ChatGPT wrote the first pipeline and Claude the final notebook.</dd></div>
+        <div><dt>Me</dt><dd>I directed them, ran the training on a GPU, and chose the approaches and the submissions.</dd></div>
+      </dl>
+
+      <h2 id="how">Two steps</h2>
+      <p>The training pictures are clean and centred. The test pictures are noisy, and the lens is moved by up to 10 pixels. So a U-Net first finds the centre of the lens among 441 positions. Then three ResNets estimate the mass from a crop around it, and their answers are averaged over flips, turns and the 10 most likely centres.</p>
+
+      <h2 id="limits">Choice and limit</h2>
+      <dl class="facts">
+        <div><dt>Choice</dt><dd>The 400 lenses were set aside before any copies were made for training, so no picture of them could leak into it.</dd></div>
+        <div><dt>Limit</dt><dd>Training for longer made the result worse, because the networks memorised the 1,600 lenses they learned from.</dd></div>
+        <div><dt>Not public</dt><dd>The pictures and the notebooks belong to a course, so only the results are here.</dd></div>
+      </dl>`,
   },
 
   {
