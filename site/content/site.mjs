@@ -2,7 +2,9 @@
 export const site = {
   url: 'https://www.faycalkilali.com/',
   name: 'Faycal Kilali',
-  role: 'Machine learning engineering',
+  // Fields, not a job title. The goal stands under the degrees on the home page.
+  role: 'Computer science and mathematics',
+  seeking: 'Seeking AI/ML and data science roles',
   degree: 'M.Sc. student in Computer Science, Université de Montréal',
   // Shown first on the home page, with the names used on the résumés.
   degrees: [
@@ -46,6 +48,7 @@ export const pinned = {
   docsearch: `${GH}/Document-Search-and-Management-System/blob/8db8c7c065b700d5c86ef0e2002c6c698d540cf6/src/main/java/com/github/comp4721f25/teamprojectgroup3`,
   regression: `${GH}/MultivariateRegression/blob/2a772d755d45285861db8dfd3e4048b4717d4e4f`,
   rsa: `${GH}/RSA_Encryption_and_decryption/blob/22c3c763db84639f1e4f9251215194f2c724e9ff/src`,
+  words: `${GH}/ai-vs-words/blob/077d4244fbd239b1350ebafc8ee6f3b92d879310/src`,
   puzzleRepo: `${GH}/sliding_puzzle_checker`,
   puzzle: `${GH}/sliding_puzzle_checker/blob/88400e35ebda7424b60b80a29011675917cdc5f4/src`,
 };

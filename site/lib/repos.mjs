@@ -1,5 +1,5 @@
 // Reads the public repositories of one GitHub account, page by page.
-export async function fetchRepos({ user, api = 'https://api.github.com', token = '', perPage = 100, fetcher = fetch }) {
+export async function fetchRepos({ user, api = 'https://api.github.com', token = '', perPage = 100, hide = [], fetcher = fetch }) {
   const all = [];
   for (let page = 1; ; page += 1) {
     const url = `${api}/users/${user}/repos?type=owner&sort=pushed&per_page=${perPage}&page=${page}`;
@@ -14,8 +14,9 @@ export async function fetchRepos({ user, api = 'https://api.github.com', token =
     if (list.length < perPage) break;
   }
   if (!all.length) throw new Error('GitHub returned no repositories');
-  // A token could see private repositories. They are dropped here, before anything is saved.
-  return all.filter((r) => r.private === false && (r.visibility ?? 'public') === 'public').map((r) => ({
+  // A token could see private repositories. They are dropped here, before
+  // anything is saved, and so are the names listed as hidden in content/repos.mjs.
+  return all.filter((r) => r.private === false && (r.visibility ?? 'public') === 'public' && !hide.includes(r.name)).map((r) => ({
     name: r.name,
     url: r.html_url,
     description: r.description,

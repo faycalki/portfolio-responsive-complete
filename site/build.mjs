@@ -12,7 +12,8 @@ import * as pages from './lib/pages.mjs';
 import { fermatFigure } from './lib/figures.mjs';
 import { scanner, backlog, shot } from './lib/widgets.mjs';
 import { buildIndex } from './lib/search-index.mjs';
-import { inline } from './lib/tex.mjs';
+import { formula, inline } from './lib/tex.mjs';
+import { guessChart, openerChart, wordGame, wordStill } from './lib/words.mjs';
 import { strip } from './lib/html.mjs';
 
 const root = parts.root;
@@ -26,7 +27,7 @@ const write = (p, text) => {
 
 // --- Data ------------------------------------------------------------------
 
-const verified = Object.fromEntries(['scanner', 'backlog', 'fermat', 'degree', 'shot'].map((n) => [n, read(`site/content/verified/${n}.json`)]));
+const verified = Object.fromEntries(['scanner', 'backlog', 'fermat', 'degree', 'shot', 'words'].map((n) => [n, read(`site/content/verified/${n}.json`)]));
 const proofs = loadProofs();
 
 const steam = read('data/steam-stats.json');
@@ -60,6 +61,12 @@ const context = (url, depth) => {
   c.scanner = () => scanner(c);
   c.shot = (o) => shot(c, o);
   c.backlog = () => backlog(c, `${pinned.bayes}#L196`);
+  c.bars = (o) => parts.bars(c, o);
+  c.wordGame = () => wordGame(c);
+  c.wordStill = () => wordStill();
+  c.guessChart = () => guessChart(c, verified.words);
+  c.openerChart = () => openerChart(c, verified.words.openers);
+  c.display = (tex) => `<div class="display wide">${formula(tex, { display: true })}</div>`;
   c.fermatFigure = (o) => fermatFigure(c, verified.fermat, o);
   return c;
 };
@@ -102,26 +109,26 @@ const facts = {
 };
 
 add('', {
-  depth: 0, current: 'home', math: true, scripts: ['shot.js', 'stats.js'],
-  title: `${site.name}: ${site.role.toLowerCase()}`,
-  description: 'M.Sc. student in Computer Science with an honours degree in computer science and mathematics. Projects in machine learning, data science and software, with annotated math proofs.',
+  depth: 0, current: 'home', math: true, scripts: ['shot.js'],
+  title: `${site.name} | ${site.role}`,
+  description: 'Seeking AI/ML and data science roles. M.Sc. student in Computer Science with an honours degree in computer science and mathematics. Projects in machine learning, data science and software, with annotated math proofs.',
   head: `\n<script type="application/ld+json">${JSON.stringify(facts)}</script>`,
-  body: pages.home(context('', 0), { projects, proofs, stats }),
+  body: pages.home(context('', 0), { projects, proofs }),
 });
 
 add('projects/', {
-  depth: 1, current: 'projects', scripts: ['filters.js'],
+  depth: 1, current: 'projects', scripts: ['filters.js', 'stats.js'],
   title: `Projects by ${site.name}`,
-  description: `${projects.length} projects in machine learning, data science, software and games, and every public repository.`,
+  description: `${projects.length} projects in machine learning, data science, software and games, and a list of my public repositories.`,
   image: 'assets/og/projects.jpg',
-  body: pages.projectsPage(context('projects/', 1), { projects, repos, notes, fetched: repoData.fetched_at }),
+  body: pages.projectsPage(context('projects/', 1), { projects, repos, notes, stats, fetched: repoData.fetched_at }),
 });
 
-const scripts = { 'nhl-expected-goals': ['shot.js'], 'room-scanner': ['scanner.js'], 'bayesian-inference': ['backlog.js'] };
+const scripts = { 'nhl-expected-goals': ['shot.js'], 'room-scanner': ['scanner.js'], 'bayesian-inference': ['backlog.js'], 'wordle-solver': ['words.js'] };
 for (const p of projects) {
   const url = `projects/${p.id}/`;
   add(url, {
-    depth: 2, current: 'projects', type: 'article', math: p.id === 'bayesian-inference',
+    depth: 2, current: 'projects', type: 'article', math: ['bayesian-inference', 'wordle-solver'].includes(p.id),
     scripts: [...(scripts[p.id] || []), ...(p.steam ? ['stats.js'] : [])],
     title: `${p.headline || p.title} | ${site.name}`,
     description: p.summary ? p.summary : [].concat(p.existing)[0].slice(0, 220),

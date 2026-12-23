@@ -15,8 +15,11 @@ const lead = (text) => /^(.*?)\.(?: |$)/.exec(text)[1];
 
 // --- Home ------------------------------------------------------------------
 
-export function home(c, { projects, proofs, stats }) {
+export function home(c, { projects, proofs }) {
   const by = Object.fromEntries(projects.map((p) => [p.id, p]));
+  // The projects shown with a picture, then the other AI and data projects as a list.
+  const shown = ['nhl-expected-goals', 'llm-refusal-prediction', 'wordle-solver', 'bayesian-inference'];
+  const more = projects.filter((p) => ['ml', 'data'].includes(p.area) && !shown.includes(p.id));
   const fermat = proofs.find((p) => p.id === 'fermat-561');
   const decisive = fermat.steps[fermat.decisive - 1];
   const resume = site.resumes[0];
@@ -38,12 +41,25 @@ export function home(c, { projects, proofs, stats }) {
     <ul class="hero__degrees">
       ${site.degrees.map((d) => `<li><b>${d.name}</b> <span>${d.school}, ${d.years}</span></li>`).join('\n      ')}
     </ul>
-    <p class="hero__role">${site.role}, ${site.place}</p>
+    <p class="hero__role"><b>${site.seeking}</b><br>${site.place}</p>
     <p class="hero__say">I built the features, baseline models and prediction API for a team project that estimates how likely a hockey shot is to become a goal. My best baseline reached 0.714 ROC AUC on a season it had never seen.</p>
     <p class="actions"><a class="button button--first" href="${c.u('projects/nhl-expected-goals/')}">See the shot model</a> <a class="button" href="${resume.url}">View résumé</a> <a class="button" href="#contact">Contact</a></p>
     <p class="hero__links">${mail} <a href="${site.github}">GitHub</a> <a href="${site.linkedin}">LinkedIn</a></p>
   </div>
   ${shot(c)}
+</section>
+
+<section class="picks" id="projects">
+  <span id="selected-projects"></span>
+  <h2>AI and machine learning projects</h2>
+  ${row(by['nhl-expected-goals'], figure({ c, id: 'home-roc', tall: 380, ...pick(by['nhl-expected-goals'].image) }), true)}
+  ${row(by['llm-refusal-prediction'], figure({ c, id: 'home-pairs', ...pick(by['llm-refusal-prediction'].image) }))}
+  ${row(by['wordle-solver'], c.wordStill())}
+  ${row(by['bayesian-inference'], chainStill(c))}
+  <ul class="more">
+    ${more.map((p) => `<li><h3><a href="${c.u(`projects/${p.id}/`)}">${esc(p.title)}</a></h3><p>${esc(p.brief || p.summary)}</p></li>`).join('\n    ')}
+  </ul>
+  <p><a class="go" href="${c.u('projects/')}">All ${projects.length} projects, with my software and games</a></p>
 </section>
 
 <section class="excerpt" id="math">
@@ -66,28 +82,9 @@ export function home(c, { projects, proofs, stats }) {
   <p class="after">My RSA key generator needs a test that does not fall for this. <a href="${c.u('projects/rsa-encryption/')}">It uses Miller’s</a>. More questions I worked through: ${proofs.filter((p) => p.featured > 1).slice(0, 2).map((p) => `<a href="${c.u(`math/${p.id}/`)}">${esc(p.question)}</a>`).join(' ')} <a href="${c.u('math/')}">See all ${proofs.length}</a>.</p>
 </section>
 
-<section class="picks" id="projects">
-  <span id="selected-projects"></span>
-  <h2>Selected projects</h2>
-  ${row(by['nhl-expected-goals'], figure({ c, id: 'home-roc', tall: 380, ...pick(by['nhl-expected-goals'].image) }), true)}
-  ${row(by['document-search'], figure({ c, id: 'home-search', tall: 380, ...pick(by['document-search'].image) }))}
-  ${row(by['bayesian-inference'], chainStill(c))}
-  <p><a class="go" href="${c.u('projects/')}">All ${projects.length} projects and every public repository</a></p>
-</section>
-
-<section class="shipped" id="work">
-  <h2>Software people use</h2>
-  <p>I led the development of three open source overhauls of the game Mount &amp; Blade: Warband. Together they have <b data-stat="total">${number(stats.total)}</b> current subscribers on Steam.</p>
-  <div class="table-wrap"><table class="stats" data-stats="${c.u('data/steam-stats.json')}">
-    <thead><tr><th scope="col">Release</th><th scope="col">My role</th><th scope="col" class="num">Current subscribers</th></tr></thead>
-    <tbody>${projects.filter((p) => p.steam).map((p) => `<tr><th scope="row"><a href="${c.u(`projects/${p.id}/`)}">${esc(p.title)}</a></th><td>${esc(p.role)}</td><td class="num" data-stat="${p.steam}.subs">${number(stats[p.steam].subs)}</td></tr>`).join('')}</tbody>
-  </table></div>
-  <p class="fine">Steam Workshop figures, <span data-stat="updated">${longDate(stats.updated)}</span>. One person can subscribe to more than one release.</p>
-</section>
-
 <section class="background" id="education">
   <h2>Experience and education</h2>
-  <span id="skills"></span><span id="awards"></span>
+  <span id="work"></span><span id="skills"></span><span id="awards"></span>
   <dl class="timeline">
     ${work.map((w) => `<div><dt>${w.date}</dt><dd>${lead(w.text)}</dd></div>`).join('\n    ')}
     ${education.filter((e) => e.date).map((e) => `<div><dt>${e.date}</dt><dd>${e.title}, ${e.place.trim()}</dd></div>`).join('\n    ')}
@@ -179,12 +176,12 @@ export const searchForm = (c, { kind, placeholder, label }) => `<form class="fin
     <div><input id="q" type="search" name="q" placeholder="${esc(placeholder)}" autocomplete="off" autocapitalize="off" spellcheck="false">${kind ? `<input type="hidden" name="kind" value="${kind}">` : ''}<button type="submit">Search</button></div>
   </form>`;
 
-export function projectsPage(c, { projects, repos, notes, fetched }) {
+export function projectsPage(c, { projects, repos, notes, stats, fetched }) {
   const tools = uniq(projects.flatMap((p) => p.tools));
   const names = { coursework: 'Coursework', team: 'Team', exercise: 'Guided exercise' };
   return `
 <h1>Projects</h1>
-<p class="answer">Start with the first three. They cover machine learning, software engineering and mathematics in code.</p>
+<p class="answer">Machine learning and data science come first. Software, mathematics in code and games follow.</p>
 ${searchForm(c, { kind: '', label: 'Search projects, code topics and proofs', placeholder: 'For example: overfitting' })}
 <form class="filters js-only" data-filters="#project-list">
   ${select('area', 'Area', Object.entries(areas))}
@@ -199,9 +196,19 @@ ${projects.map((p) => `  <li data-area="${p.area}" data-tool="${esc(p.tools.join
   </li>`).join('\n')}
 </ul>
 
+<section class="shipped" id="shipped">
+  <h2>Software people use</h2>
+  <p>I led the development of three open source overhauls of the game Mount &amp; Blade: Warband. Together they have <b data-stat="total">${number(stats.total)}</b> current subscribers on Steam.</p>
+  <div class="table-wrap"><table class="stats" data-stats="${c.u('data/steam-stats.json')}">
+    <thead><tr><th scope="col">Release</th><th scope="col">My role</th><th scope="col" class="num">Current subscribers</th></tr></thead>
+    <tbody>${projects.filter((p) => p.steam).map((p) => `<tr><th scope="row"><a href="${c.u(`projects/${p.id}/`)}">${esc(p.title)}</a></th><td>${esc(p.role)}</td><td class="num" data-stat="${p.steam}.subs">${number(stats[p.steam].subs)}</td></tr>`).join('')}</tbody>
+  </table></div>
+  <p class="fine">Steam Workshop figures, <span data-stat="updated">${longDate(stats.updated)}</span>. One person can subscribe to more than one release.</p>
+</section>
+
 <section id="repositories">
-  <h2>Every public repository</h2>
-  <p>All ${repos.length} public repositories on <a href="${site.github}">my GitHub account</a>, newest activity first. List updated ${longDate(fetched)}.</p>
+  <h2>Public repositories</h2>
+  <p>${repos.length} public repositories from <a href="${site.github}">my GitHub account</a>, newest activity first. List updated ${longDate(fetched)}.</p>
   <ul class="repos">
 ${repos.map((r) => {
     const n = notes[r.name] || {};

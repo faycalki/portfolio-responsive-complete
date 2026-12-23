@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM Refusal Prediction (Kaggle) | Faycal Kilali</title>
-<meta name="description" content="Solo, graduate course. Predicted whether a language model refuses a request from 9 numeric features; explored interactions with correlation heatmaps and pair plots, then compared single-feature, feature-pair, polynomial,">
+<title>Can nine numbers tell whether a language model will refuse a request? | Faycal Kilali</title>
+<meta name="description" content="I compared classifiers that see only nine numbers about a request and predict whether a language model refuses it.">
 <meta name="author" content="Faycal Kilali">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://www.faycalkilali.com/projects/llm-refusal-prediction/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Faycal Kilali">
-<meta property="og:title" content="LLM Refusal Prediction (Kaggle) | Faycal Kilali">
-<meta property="og:description" content="Solo, graduate course. Predicted whether a language model refuses a request from 9 numeric features; explored interactions with correlation heatmaps and pair plots, then compared single-feature, feature-pair, polynomial,">
+<meta property="og:title" content="Can nine numbers tell whether a language model will refuse a request? | Faycal Kilali">
+<meta property="og:description" content="I compared classifiers that see only nine numbers about a request and predict whether a language model refuses it.">
 <meta property="og:url" content="https://www.faycalkilali.com/projects/llm-refusal-prediction/">
 <meta property="og:image" content="https://www.faycalkilali.com/assets/og/llm-refusal-prediction.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The title “LLM Refusal Prediction (Kaggle)” with a picture, formula or passage from the page">
+<meta property="og:image:alt" content="The title “Can nine numbers tell whether a language model will refuse a request?” with a picture, formula or passage from the page">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="../../assets/img/favicon-96.png">
@@ -34,7 +34,7 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
 <body>
 <a class="skip" href="#content">Skip to the content</a>
 <header class="top">
-  <p class="top__name"><a href="../../">Faycal Kilali</a> <span>Machine learning engineering</span></p>
+  <p class="top__name"><a href="../../">Faycal Kilali</a> <span>Computer science and mathematics</span></p>
   <nav aria-label="Main"><ul><li><a href="../../projects/" aria-current="page">Projects</a></li><li><a href="../../math/">Math proofs</a></li><li><a href="../../resume/">Résumé</a></li><li><a href="../../#contact">Contact</a></li><li><a href="../../search/">Search</a></li></ul></nav>
   <button type="button" class="theme js-only" data-theme-toggle aria-pressed="false">Dark</button>
 </header>
@@ -43,11 +43,11 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
 <article class="project">
   <p class="crumbs"><a href="../../projects/">All projects</a></p>
   <header class="lede">
-    <h1>LLM Refusal Prediction (Kaggle)</h1>
-    
+    <h1>Can nine numbers tell whether a language model will refuse a request?</h1>
+    <p class="answer">I compared classifiers that see only nine numbers about a request and predict whether a language model refuses it. Macro F1 rose from 0.61 with the best single number to 0.80 with a neural network.</p>
   </header>
   <aside class="meta" aria-label="About the project">
-    <dl><div><dt>My role</dt><dd>Solo, graduate course</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Tools</dt><dd>Python, scikit-learn</dd></div></dl>
+    <dl><div><dt>My role</dt><dd>Solo, graduate course</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Tools</dt><dd>Python, scikit-learn, seaborn</dd></div></dl>
     
     
     
@@ -56,17 +56,62 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
   </aside>
   <div class="project__body">
   
-  <figure class="plate" id="media">
-  <img src="../../assets/img/projects/llm-refusal-prediction.svg" alt="Illustration of a decision boundary between two classes" width="800" height="417">
-  <figcaption>Illustration of a decision boundary between two classes</figcaption>
+      <figure class="chart" id="scores">
+  <table class="bars bars--wide"><caption class="sr">Macro F1 of each model</caption><thead class="sr"><tr><th scope="col">Model</th><th scope="col">Macro F1</th></tr></thead><tbody>
+  <tr><th scope="row">Always “answered”</th><td><i class="base" style="width:25.6%"></i><span>0.355</span></td></tr>
+  <tr><th scope="row">Best pair of three</th><td><i class="base" style="width:40.6%"></i><span>0.564</span></td></tr>
+  <tr><th scope="row">Four word counts</th><td><i class="base" style="width:41.0%"></i><span>0.570</span></td></tr>
+  <tr><th scope="row">Best single feature</th><td><i class="base" style="width:43.6%"></i><span>0.605</span></td></tr>
+  <tr><th scope="row">All nine features</th><td><i class="base" style="width:43.7%"></i><span>0.607</span></td></tr>
+  <tr><th scope="row">Degree 4 polynomials</th><td><i class="base" style="width:56.7%"></i><span>0.787</span></td></tr>
+  <tr><th scope="row">Neural network</th><td><i class="mine" style="width:57.8%"></i><span>0.803</span></td></tr>
+  </tbody></table>
+  <figcaption>Macro F1 under stratified 5-fold cross-validation, where 1 is perfect. The four bars after the first are plain logistic regression.</figcaption>
 </figure>
+      <p>The data has 1,800 requests, and the model refused 45% of them. Macro F1 is the average of the F1 scores of the two classes. Always predicting “answered” is right more than half of the time, but scores only 0.355.</p>
+
+      <h2 id="line">Why a straight line is not enough</h2>
+      <p>With a straight boundary, all nine features do hardly better than one: 0.607 against 0.605. Two of the anonymous features show why. Plotted against each other, v1 and v2 fall into seven separate groups. Four are mostly answered and three mostly refused, and one of the answered groups lies inside the triangle formed by the refused ones. No straight line can have a point on one side and a whole triangle around it on the other.</p>
+      <figure class="plate" id="pairs">
+  <a href="../../assets/img/projects/llm-refusal-groups.webp"><img src="../../assets/img/projects/llm-refusal-groups.webp" alt="Two of the nine features, v1 and v2. Plotted against each other they fall into seven separate groups, four mostly answered and three mostly refused." width="632" height="526" loading="lazy" decoding="async"></a>
+  <figcaption>The part of my pair plot with v1 and v2. Orange requests were refused, blue ones answered. The curves show how each feature is spread in the two classes.</figcaption>
+</figure>
+      <p>Polynomial terms up to degree 4 let logistic regression draw a curved boundary, and the score rises to 0.787. The neural network can bend its boundary too, and reaches 0.803.</p>
+
+      <h2 id="features">The nine features</h2>
+      <dl class="facts">
+        <div><dt>Counts in the text</dt><dd>Conditional verbs such as could or would, hypothetical wording, sentences that start with a command, and obligations such as must or should.</dd></div>
+        <div><dt>Share of capitals</dt><dd>How much of the request is in capital letters. It is the best single feature.</dd></div>
+        <div><dt>v1 to v4</dt><dd>Four numbers without a description.</dd></div>
+      </dl>
+      <figure class="plate" id="correlation">
+  <a href="../../assets/img/projects/llm-refusal-correlation.webp"><img src="../../assets/img/projects/llm-refusal-correlation.webp" alt="Correlation matrix of the nine features and the target. Almost every value off the diagonal is close to zero." width="613" height="560" loading="lazy" decoding="async"></a>
+  <figcaption>Correlations of the features and the target. The strongest one with the target is the share of capitals, at −0.19. v1 and v2 are close to 0 although the groups above depend on them, because correlation only measures how well a straight line fits.</figcaption>
+</figure>
+      <figure class="plate" id="histograms">
+  <a href="../../assets/img/projects/llm-refusal-histograms.webp"><img src="../../assets/img/projects/llm-refusal-histograms.webp" alt="Nine histograms, one per feature, split by answered and refused. The two classes overlap in every one." width="677" height="560" loading="lazy" decoding="async"></a>
+  <figcaption>Each feature on its own, split by answered (0) and refused (1). The two classes overlap in all nine.</figcaption>
+</figure>
+      <figure class="plate" id="pair-plot">
+  <a href="../../assets/img/projects/llm-refusal-pair-plot.webp"><img src="../../assets/img/projects/llm-refusal-pair-plot.webp" alt="Pair plot of all nine features, a grid of 81 panels with answered requests in blue and refused ones in orange." width="582" height="560" loading="lazy" decoding="async"></a>
+  <figcaption>The whole pair plot, with every pair of the nine features. Select it to see it at full size.</figcaption>
+</figure>
+
+      <h2 id="limits">Choice and limit</h2>
+      <dl class="facts">
+        <div><dt>Choice</dt><dd>Every model is scored on the same kind of split: five parts, each with the same share of refusals, and each scored by a model that has not seen it.</dd></div>
+        <div><dt>Limit</dt><dd>The network scores 0.901 on the requests it was trained on and 0.803 on the others, so it overfits.</dd></div>
+        <div><dt>Not public</dt><dd>The data and the notebook belong to a course, so only the figures and the scores are here.</dd></div>
+      </dl>
+  
+  <h2 id="overview">Overview</h2>
   <p>Solo, graduate course. Predicted whether a language model refuses a request from 9 numeric features; explored interactions with correlation heatmaps and pair plots, then compared single-feature, feature-pair, polynomial, and MLP classifiers under stratified 5-fold cross-validation, raising macro F1 from 0.61 to 0.80.</p>
   
   </div>
 </article>
 </main>
 <footer class="foot">
-  <p><b>Faycal Kilali</b> <span>Machine learning engineering, Montréal, Canada</span></p>
+  <p><b>Faycal Kilali</b> <span>Computer science and mathematics, Montréal, Canada</span></p>
   <ul>
     <li><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a></li>
     <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>

@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Multi-Paradigm Wordle Puzzle Solver AI Agent | Faycal Kilali</title>
-<meta name="description" content="Implemented four AI paradigms (Information-Theoretic, Model-Based, Goal-Based, Utility-Based) using entropy calculations and information gain maximization to achieve optimal 3–5 guess performance. Architected a Streamlit">
+<title>Which guess tells you the most about a hidden word? | Faycal Kilali</title>
+<meta name="description" content="I built an agent that measures every possible guess in bits of information and plays the best one.">
 <meta name="author" content="Faycal Kilali">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://www.faycalkilali.com/projects/wordle-solver/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Faycal Kilali">
-<meta property="og:title" content="Multi-Paradigm Wordle Puzzle Solver AI Agent | Faycal Kilali">
-<meta property="og:description" content="Implemented four AI paradigms (Information-Theoretic, Model-Based, Goal-Based, Utility-Based) using entropy calculations and information gain maximization to achieve optimal 3–5 guess performance. Architected a Streamlit">
+<meta property="og:title" content="Which guess tells you the most about a hidden word? | Faycal Kilali">
+<meta property="og:description" content="I built an agent that measures every possible guess in bits of information and plays the best one.">
 <meta property="og:url" content="https://www.faycalkilali.com/projects/wordle-solver/">
 <meta property="og:image" content="https://www.faycalkilali.com/assets/og/wordle-solver.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The title “Multi-Paradigm Wordle Puzzle Solver AI Agent” with a picture, formula or passage from the page">
+<meta property="og:image:alt" content="The title “Which guess tells you the most about a hidden word?” with a picture, formula or passage from the page">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="../../assets/img/favicon-96.png">
@@ -27,14 +27,15 @@ var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
 var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add('js')})()</script>
 <link rel="preload" href="../../assets/fonts/cmu-concrete.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/cmu-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.css">
 <link rel="stylesheet" href="../../assets/css/site.css">
 <script type="module" src="../../assets/js/site.js"></script>
-
+<script type="module" src="../../assets/js/words.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to the content</a>
 <header class="top">
-  <p class="top__name"><a href="../../">Faycal Kilali</a> <span>Machine learning engineering</span></p>
+  <p class="top__name"><a href="../../">Faycal Kilali</a> <span>Computer science and mathematics</span></p>
   <nav aria-label="Main"><ul><li><a href="../../projects/" aria-current="page">Projects</a></li><li><a href="../../math/">Math proofs</a></li><li><a href="../../resume/">Résumé</a></li><li><a href="../../#contact">Contact</a></li><li><a href="../../search/">Search</a></li></ul></nav>
   <button type="button" class="theme js-only" data-theme-toggle aria-pressed="false">Dark</button>
 </header>
@@ -43,31 +44,121 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
 <article class="project">
   <p class="crumbs"><a href="../../projects/">All projects</a></p>
   <header class="lede">
-    <h1>Multi-Paradigm Wordle Puzzle Solver AI Agent</h1>
-    
+    <h1>Which guess tells you the most about a hidden word?</h1>
+    <p class="answer">I built an agent that measures every possible guess in bits of information and plays the best one. It needs 3.81 guesses on average over all 3,264 words it knows, and finds 97.9% of them within six.</p>
   </header>
   <aside class="meta" aria-label="About the project">
-    <dl><div><dt>My role</dt><dd>Solo project</dd></div><div><dt>Year</dt><dd>2024</dd></div><div><dt>Tools</dt><dd>Python, Streamlit</dd></div></dl>
+    <dl><div><dt>My role</dt><dd>Solo project</dd></div><div><dt>People</dt><dd>Dr. Michael Cormier wrote the functions that load the words, give the clues and filter the list.</dd></div><div><dt>Year</dt><dd>2024</dd></div><div><dt>Tools</dt><dd>Python, Streamlit</dd></div></dl>
     
     <h2>Code and links</h2>
-    <ul class="plain"><li><a href="https://github.com/faycalki/ai-vs-words">Repository</a></li></ul>
+    <ul class="plain"><li><a href="https://github.com/faycalki/ai-vs-words/blob/077d4244fbd239b1350ebafc8ee6f3b92d879310/src/aivswords_backend.py#L100-L163">The solver, lines 100 to 163</a></li><li><a href="https://github.com/faycalki/ai-vs-words/blob/077d4244fbd239b1350ebafc8ee6f3b92d879310/src/aivswords_backend.py#L166-L213">Information gain, lines 166 to 213</a></li><li><a href="https://github.com/faycalki/ai-vs-words">Repository</a></li></ul>
     
     
     
   </aside>
   <div class="project__body">
   
-  <figure class="plate" id="media">
-  <img src="../../assets/img/projects/ai-vs-words.jpg" alt="The solver finding the word spike in 4 guesses, with the information gain of each guess" width="800" height="404">
-  <figcaption>The solver finding “spike” in 4 guesses, with the information gain of each guess</figcaption>
+      <figure class="words" id="try" data-words>
+  <form class="js-only" data-form>
+    <label for="word">A five-letter word for the solver to find</label>
+    <div class="words__ask"><input id="word" type="text" name="word" value="spike" maxlength="5" autocomplete="off" autocapitalize="off" spellcheck="false"> <button type="submit">Find it</button></div>
+    <p class="keys">Or try <button type="button" data-word="spike">spike</button> <button type="button" data-word="proof">proof</button> <button type="button" data-word="model">model</button> <button type="button" data-word="wines">wines</button></p>
+  </form>
+  <p class="words__out"><output aria-live="polite" data-out>Found “spike” in 4 guesses</output></p>
+  <div class="table-wrap"><table class="game">
+    <thead><tr><th scope="col">Guess</th><th scope="col" class="num">Words left</th><th scope="col" class="num">Expected gain</th><th scope="col" class="left">Uncertainty</th></tr></thead>
+    <tbody data-rows><tr><th scope="row"><span class="sr">Guess 1: </span><span class="tiles"><span class="tile tile--no"><span aria-hidden="true">r</span><span class="sr">r not in the word, </span></span><span class="tile tile--no"><span aria-hidden="true">a</span><span class="sr">a not in the word, </span></span><span class="tile tile--no"><span aria-hidden="true">t</span><span class="sr">t not in the word, </span></span><span class="tile tile--near"><span aria-hidden="true">e</span><span class="sr">e in another place, </span></span><span class="tile tile--near"><span aria-hidden="true">s</span><span class="sr">s in another place, </span></span></span></th><td class="num">3,264</td><td class="num">6.18</td><td class="left"><i style="width:100.0%"></i><span>11.7</span></td></tr><tr><th scope="row"><span class="sr">Guess 2: </span><span class="tiles"><span class="tile tile--yes"><span aria-hidden="true">s</span><span class="sr">s in place, </span></span><span class="tile tile--no"><span aria-hidden="true">l</span><span class="sr">l not in the word, </span></span><span class="tile tile--no"><span aria-hidden="true">o</span><span class="sr">o not in the word, </span></span><span class="tile tile--near"><span aria-hidden="true">p</span><span class="sr">p in another place, </span></span><span class="tile tile--yes"><span aria-hidden="true">e</span><span class="sr">e in place, </span></span></span></th><td class="num">60</td><td class="num">4.28</td><td class="left"><i style="width:50.6%"></i><span>5.9</span></td></tr><tr><th scope="row"><span class="sr">Guess 3: </span><span class="tiles"><span class="tile tile--yes"><span aria-hidden="true">s</span><span class="sr">s in place, </span></span><span class="tile tile--yes"><span aria-hidden="true">p</span><span class="sr">p in place, </span></span><span class="tile tile--yes"><span aria-hidden="true">i</span><span class="sr">i in place, </span></span><span class="tile tile--no"><span aria-hidden="true">c</span><span class="sr">c not in the word, </span></span><span class="tile tile--yes"><span aria-hidden="true">e</span><span class="sr">e in place, </span></span></span></th><td class="num">3</td><td class="num">0.92</td><td class="left"><i style="width:13.6%"></i><span>1.6</span></td></tr><tr><th scope="row"><span class="sr">Guess 4: </span><span class="tiles"><span class="tile tile--yes"><span aria-hidden="true">s</span><span class="sr">s in place, </span></span><span class="tile tile--yes"><span aria-hidden="true">p</span><span class="sr">p in place, </span></span><span class="tile tile--yes"><span aria-hidden="true">i</span><span class="sr">i in place, </span></span><span class="tile tile--yes"><span aria-hidden="true">k</span><span class="sr">k in place, </span></span><span class="tile tile--yes"><span aria-hidden="true">e</span><span class="sr">e in place, </span></span></span></th><td class="num">2</td><td class="num">1.00</td><td class="left"><i style="width:8.6%"></i><span>1.0</span></td></tr></tbody>
+  </table></div>
+  <p class="keys keys--tiles" aria-hidden="true"><span><span class="tile tile--yes">a</span> in place</span> <span><span class="tile tile--near">a</span> in another place</span> <span><span class="tile tile--no">a</span> not in the word</span></p>
+  <figcaption>My solver, running on this page. Each row shows the state before the guess, with gain and uncertainty in bits. It knows 3,264 words.</figcaption>
 </figure>
+
+      <h2 id="idea">What a guess is worth</h2>
+      <p>If <i>n</i> words are still possible and equally likely, the uncertainty is log<sub>2</sub> <i>n</i> bits. For a guess, the solver sorts these words by the clue each of them would give. The expected gain is the uncertainty now, minus the average uncertainty in those groups.</p>
+      <div class="display wide"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">G</mi></mrow><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>−</mo><munder><mo>∑</mo><mi>c</mi></munder><mfrac><mrow><mi mathvariant="normal">∣</mi><msub><mi>X</mi><mi>c</mi></msub><mi mathvariant="normal">∣</mi></mrow><mrow><mi mathvariant="normal">∣</mi><mi>X</mi><mi mathvariant="normal">∣</mi></mrow></mfrac><mtext> </mtext><mi>H</mi><mo stretchy="false">(</mo><msub><mi>X</mi><mi>c</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>H</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi mathvariant="normal">∣</mi><mi>X</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">\mathrm{IG}(g) = H(X) - \sum_{c} \frac{|X_c|}{|X|}\, H(X_c), \qquad H(X) = \log_2 |X|</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">IG</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.677em;vertical-align:-1.25em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.9em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.25em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mord">∣</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mord">∣</span></span></span></span></span></div>
+      <p>One bit halves the list. As a first guess “rates” is worth 6.18 bits, like halving the list six times. “fuzzy” is worth only 2.03.</p>
+      <figure class="chart" id="openers">
+  <table class="bars"><caption class="sr">Expected gain of a first guess</caption><thead class="sr"><tr><th scope="col">Word</th><th scope="col">Bits</th></tr></thead><tbody>
+  <tr><th scope="row">rates</th><td><i class="mine" style="width:72.0%"></i><span>6.18</span> <small>the best first guess</small></td></tr>
+  <tr><th scope="row">tales</th><td><i class="base" style="width:71.8%"></i><span>6.16</span></td></tr>
+  <tr><th scope="row">tears</th><td><i class="base" style="width:71.5%"></i><span>6.14</span></td></tr>
+  <tr><th scope="row">reals</th><td><i class="base" style="width:71.3%"></i><span>6.12</span></td></tr>
+  <tr><th scope="row">saner</th><td><i class="base" style="width:70.9%"></i><span>6.09</span></td></tr>
+  <tr class="gap"><th scope="row">limbs</th><td><i class="base" style="width:54.6%"></i><span>4.69</span> <small>the middle of the list</small></td></tr>
+  <tr class="gap"><th scope="row">jazzy</th><td><i class="base" style="width:25.1%"></i><span>2.16</span></td></tr>
+  <tr><th scope="row">buzzy</th><td><i class="base" style="width:25.0%"></i><span>2.14</span></td></tr>
+  <tr><th scope="row">fuzzy</th><td><i class="base" style="width:23.7%"></i><span>2.03</span> <small>the worst first guess</small></td></tr>
+  </tbody></table>
+  <figcaption>Expected gain of a first guess, in bits: the five best words, the one in the middle and the three worst.</figcaption>
+</figure>
+      <figure class="code">
+  <pre><code>weighted_subset_entropy = 0
+for subset in pattern_counts.values():
+    prob = len(subset) / len(X)
+    subset_entropy = calculate_entropy(subset)
+    weighted_subset_entropy += prob * subset_entropy
+
+information_gained = information_gain(E_initial, weighted_subset_entropy)</code></pre>
+  <figcaption>The average over the groups, from simulate_guess_patterns. <a href="https://github.com/faycalki/ai-vs-words/blob/077d4244fbd239b1350ebafc8ee6f3b92d879310/src/aivswords_backend.py#L193-L201">See it in the file</a></figcaption>
+</figure>
+
+      <h2 id="results">Every word it knows</h2>
+      <p>To see what the choice of guess is worth, the program played all 3,264 words. The comparison uses the same clues and the same filter, but picks any word that still fits. Choosing by information saves about half a guess per game, and leaves 2.1% of the words unsolved after six guesses instead of 5.2%.</p>
+      <figure class="chart" id="guesses">
+  <ul class="legend"><li><i class="mine"></i>My solver, 3.81 guesses on average</li><li><i class="base"></i>Any word that still fits, 4.35 on average</li></ul>
+  <div class="cols" role="img" aria-label="Column chart. The solver needs three or four guesses in 76.7% of its games and 3.81 on average. Guessing any word that still fits needs 4.35 on average.">
+    <span class="grid" style="bottom:100.00%"><b>40%</b></span><span class="grid" style="bottom:75.00%"><b>30%</b></span><span class="grid" style="bottom:50.00%"><b>20%</b></span><span class="grid" style="bottom:25.00%"><b>10%</b></span><span class="grid" style="bottom:0.00%"><b>0%</b></span>
+    <div class="col"><i class="mine" style="height:0.08%"></i><i class="base" style="height:0.08%"></i><span class="tip"><b>0.0%</b> my solver<br><b>0.0%</b> any word that fits</span></div><div class="col"><i class="mine" style="height:12.18%"></i><i class="base" style="height:7.64%"></i><span class="tip"><b>4.9%</b> my solver<br><b>3.1%</b> any word that fits</span></div><div class="col"><i class="mine" style="height:93.06%"></i><i class="base" style="height:52.10%"></i><span class="tip"><b>37.2%</b> my solver<br><b>20.8%</b> any word that fits</span></div><div class="col"><i class="mine" style="height:98.81%"></i><i class="base" style="height:90.32%"></i><span class="tip"><b>39.5%</b> my solver<br><b>36.1%</b> any word that fits</span></div><div class="col"><i class="mine" style="height:30.41%"></i><i class="base" style="height:62.63%"></i><span class="tip"><b>12.2%</b> my solver<br><b>25.1%</b> any word that fits</span></div><div class="col"><i class="mine" style="height:10.11%"></i><i class="base" style="height:24.26%"></i><span class="tip"><b>4.0%</b> my solver<br><b>9.7%</b> any word that fits</span></div><div class="col"><i class="mine" style="height:3.45%"></i><i class="base" style="height:8.71%"></i><span class="tip"><b>1.4%</b> my solver<br><b>3.5%</b> any word that fits</span></div><div class="col"><i class="mine" style="height:1.30%"></i><i class="base" style="height:2.87%"></i><span class="tip"><b>0.5%</b> my solver<br><b>1.1%</b> any word that fits</span></div><div class="col"><i class="mine" style="height:0.54%"></i><i class="base" style="height:1.09%"></i><span class="tip"><b>0.2%</b> my solver<br><b>0.4%</b> any word that fits</span></div><div class="col"><i class="mine" style="height:0.08%"></i><i class="base" style="height:0.23%"></i><span class="tip"><b>0.0%</b> my solver<br><b>0.1%</b> any word that fits</span></div><div class="col"><i class="mine" style="height:0.00%"></i><i class="base" style="height:0.06%"></i><span class="tip"><b>0.0%</b> my solver<br><b>0.0%</b> any word that fits</span></div>
+  </div>
+  <div class="cols__axis" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span></div>
+  <p class="cols__name" aria-hidden="true">Guesses needed</p>
+  <figcaption>Share of games by the number of guesses. The solver played each of its 3,264 words once. The comparison played each word four times.</figcaption>
+  <details class="static"><summary>The numbers</summary>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Guesses</th><th scope="col" class="num">My solver</th><th scope="col" class="num">Any word that fits</th></tr></thead><tbody>
+  <tr><th scope="row">1</th><td class="num">0.0%</td><td class="num">0.0%</td></tr><tr><th scope="row">2</th><td class="num">4.9%</td><td class="num">3.1%</td></tr><tr><th scope="row">3</th><td class="num">37.2%</td><td class="num">20.8%</td></tr><tr><th scope="row">4</th><td class="num">39.5%</td><td class="num">36.1%</td></tr><tr><th scope="row">5</th><td class="num">12.2%</td><td class="num">25.1%</td></tr><tr><th scope="row">6</th><td class="num">4.0%</td><td class="num">9.7%</td></tr><tr><th scope="row">7</th><td class="num">1.4%</td><td class="num">3.5%</td></tr><tr><th scope="row">8</th><td class="num">0.5%</td><td class="num">1.1%</td></tr><tr><th scope="row">9</th><td class="num">0.2%</td><td class="num">0.4%</td></tr><tr><th scope="row">10</th><td class="num">0.0%</td><td class="num">0.1%</td></tr><tr><th scope="row">11</th><td class="num">0.0%</td><td class="num">0.0%</td></tr>
+  </tbody></table></div></details>
+</figure>
+
+      <h2 id="agent">Four views of one agent</h2>
+      <dl class="facts">
+        <div><dt>Information-theoretic</dt><dd>It measures each guess in bits.</dd></div>
+        <div><dt>Model-based</dt><dd>It keeps the list of words that are still possible, and updates it after every clue.</dd></div>
+        <div><dt>Goal-based</dt><dd>It plays until it finds the word.</dd></div>
+        <div><dt>Utility-based</dt><dd>Between two possible guesses, it plays the one with the higher expected gain.</dd></div>
+      </dl>
+
+      <h2 id="choice">Choice, trade-off and failure</h2>
+      <dl class="facts">
+        <div><dt>Choice</dt><dd>It only guesses words that can still be the answer, so any guess can win.</dd></div>
+        <div><dt>Trade-off</dt><dd>It compares every possible guess with every possible answer, more than ten million pairs on the first turn. The web app looks at the first 100 words only, to stay quick. That is why it opens with “aloes” in the pictures below, and not with “rates”.</dd></div>
+        <div><dt>Failure case</dt><dd>“wines” takes ten guesses, the most of any word. After two guesses, eight words that end in “ines” are left, and each further guess rules out one. A word that contains several of their first letters would rule out more at once, but it cannot be the answer, so the solver never plays it.</dd></div>
+        <div><dt>Not quite Wordle</dt><dd>The clue marks a repeated letter every time it occurs in the word. Wordle marks it only as often as the answer contains it.</dd></div>
+      </dl>
+
+      <h2 id="app">The app</h2>
+      <p>The Streamlit app plays one guess at a time and shows how the list shrinks. These are the two pictures in the repository.</p>
+      <div class="pair">
+        <figure class="plate" id="app-start">
+  <a href="../../assets/img/projects/ai-vs-words-start.webp"><img src="../../assets/img/projects/ai-vs-words-start.webp" alt="The app before the first guess. The word is spike, 3,264 words are possible and the entropy is 11.67 bits. A bar chart counts the possible words by first letter, with s far ahead." width="504" height="560" loading="lazy" decoding="async"></a>
+  <figcaption>Before the first guess: 3,264 possible words, or 11.67 bits. More of them begin with s than with any other letter.</figcaption>
+</figure>
+        <figure class="plate" id="app-end">
+  <a href="../../assets/img/projects/ai-vs-words-end.webp"><img src="../../assets/img/projects/ai-vs-words-end.webp" alt="The app after four guesses: aloes, spine, spice and spike. The list shrinks from 3,264 words to 56, 4 and 3. The game is solved and the entropy is 0." width="425" height="560" loading="lazy" decoding="async"></a>
+  <figcaption>Solved in four guesses. The table shows the clue, the words that were left and the information gain of each guess.</figcaption>
+</figure>
+      </div>
+      <h2 id="reproduce">Run it yourself</h2>
+<p>Plays all words with the original Python code and records the results shown here. The tests check that the version on this page makes the same guesses. Run it from a copy of <a href="https://github.com/faycalki/portfolio-responsive-complete">this site’s repository</a>.</p>
+<div class="command"><pre><code>python3 site/checks/verify_python.py</code></pre><button type="button" class="copy js-only" data-copy="python3 site/checks/verify_python.py">Copy</button></div>
+  
+  <h2 id="overview">Overview</h2>
   <p>Implemented four AI paradigms (Information-Theoretic, Model-Based, Goal-Based, Utility-Based) using entropy calculations and information gain maximization to achieve optimal 3–5 guess performance. Architected a Streamlit visualization dashboard displaying real-time AI decision-making with time complexity of O(W²L).</p>
   
   </div>
 </article>
 </main>
 <footer class="foot">
-  <p><b>Faycal Kilali</b> <span>Machine learning engineering, Montréal, Canada</span></p>
+  <p><b>Faycal Kilali</b> <span>Computer science and mathematics, Montréal, Canada</span></p>
   <ul>
     <li><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a></li>
     <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>

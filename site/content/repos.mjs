@@ -8,7 +8,7 @@
 // project: the project page that covers this repository
 // proof:   the proof page that covers it
 // hide:   names listed here never appear on the site
-export const hide = [];
+export const hide = ['vscode-docs-view'];
 
 export const notes = {
   'IFT-6758': { about: 'NHL shot data, features, goal models and the service that runs them.', labels: ['coursework', 'team'], project: 'nhl-expected-goals' },
@@ -19,7 +19,6 @@ export const notes = {
   'object-detection-educator': { about: 'Object detection tool with a translated vocabulary game.', project: 'object-detection-educator' },
   'ai-vs-words': { about: 'Word puzzle solver that picks guesses by information gain.', project: 'wordle-solver' },
   'conways-game-of-life': { about: 'Conway’s Game of Life with sparse matrices written from scratch.', project: 'game-of-life' },
-  'vscode-docs-view': { about: 'VS Code extension that shows Python documentation beside the code.', project: 'python-syntax-shelf' },
   'RSA_Encryption_and_decryption': { about: 'RSA key generation, encryption and decryption for text and files.', project: 'rsa-encryption' },
   'primality_test_using_millers_test': { about: 'Primality checker built on Miller’s test, used by the RSA program.', project: 'rsa-encryption' },
   'Euclidean_Algorithm_for_two_or_more_numbers': { about: 'Highest common factor, lowest common multiple and Bézout coefficients for any number of integers.', project: 'rsa-encryption' },

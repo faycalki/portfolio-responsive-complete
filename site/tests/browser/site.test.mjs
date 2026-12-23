@@ -53,7 +53,7 @@ test('no page has script errors, failed requests or sideways scrolling, from 320
 });
 
 test('no accessibility violations in axe, light and dark, desktop and phone', async () => {
-  const sample = ['', 'projects/', 'projects/room-scanner/', 'projects/bayesian-inference/', 'projects/nhl-expected-goals/', 'projects/document-search/', 'projects/rsa-encryption/', 'projects/game-of-life/', 'projects/floris-evolved/', 'math/', 'math/fermat-561/', 'math/subset-sum/', 'math/rules-of-9-and-11/', 'math/fermat-561/?view=latex', 'math/card-shuffle/', 'math/sliding-puzzle/', 'math/tangent-lines/', 'math/circle-regions/', 'math/salamanders/', 'math/two-colours/', 'math/bounded-regions/', 'math/fibonacci-fraction/', 'math/bombelli-cubic/', 'search/?q=remainder', 'resume/', 'about/'];
+  const sample = ['', 'projects/', 'projects/room-scanner/', 'projects/bayesian-inference/', 'projects/nhl-expected-goals/', 'projects/wordle-solver/', 'projects/llm-refusal-prediction/', 'projects/document-search/', 'projects/rsa-encryption/', 'projects/game-of-life/', 'projects/floris-evolved/', 'math/', 'math/fermat-561/', 'math/subset-sum/', 'math/rules-of-9-and-11/', 'math/fermat-561/?view=latex', 'math/card-shuffle/', 'math/sliding-puzzle/', 'math/tangent-lines/', 'math/circle-regions/', 'math/salamanders/', 'math/two-colours/', 'math/bounded-regions/', 'math/fibonacci-fraction/', 'math/bombelli-cubic/', 'search/?q=remainder', 'resume/', 'about/'];
   await Promise.all([[desktop, 'light'], [phone, 'dark']].map(async ([size, colorScheme]) => {
     const context = await browser.newContext({ ...size, colorScheme });
     const page = await context.newPage();
@@ -77,6 +77,30 @@ test('home: the first screen shows the name, the statement, the actions and the 
     }
     await done(page);
   }
+});
+
+test('home: AI and machine learning projects come first, and no job title is claimed', async () => {
+  const page = await open('');
+  assert.match(await page.locator('main > section').nth(1).locator('h2').textContent(), /AI and machine learning/);
+  assert.match(await page.locator('.hero__role').textContent(), /Seeking AI\/ML and data science roles/);
+  for (const id of ['nhl-expected-goals', 'wordle-solver', 'llm-refusal-prediction', 'gravitational-lens']) assert.ok(await page.locator(`#projects a[href*="projects/${id}/"]`).count(), id);
+  assert.doesNotMatch(await page.content(), /machine learning engineer/i);
+  await done(page);
+});
+
+test('word solver: plays a typed word, explains an unknown one, and can be used by keyboard', async () => {
+  const page = await open('projects/wordle-solver/');
+  const out = page.locator('[data-out]');
+  await page.locator('#word').fill('Wines');
+  await page.keyboard.press('Enter');
+  await out.getByText('Found “wines” in 10 guesses').waitFor();
+  assert.equal(await page.locator('[data-rows] tr').count(), 10);
+  await page.locator('#word').fill('zzzzz');
+  await page.keyboard.press('Enter');
+  assert.doesNotMatch(await out.textContent(), /Found/);
+  await page.getByRole('button', { name: 'proof', exact: true }).click();
+  await out.getByText('Found “proof” in 4 guesses').waitFor();
+  await done(page);
 });
 
 test('shot model: sliders, dragging, the sum and reset', async () => {

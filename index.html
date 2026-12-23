@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Faycal Kilali: machine learning engineering</title>
-<meta name="description" content="M.Sc. student in Computer Science with an honours degree in computer science and mathematics. Projects in machine learning, data science and software, with annotated math proofs.">
+<title>Faycal Kilali | Computer science and mathematics</title>
+<meta name="description" content="Seeking AI/ML and data science roles. M.Sc. student in Computer Science with an honours degree in computer science and mathematics. Projects in machine learning, data science and software, with annotated math proofs.">
 <meta name="author" content="Faycal Kilali">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://www.faycalkilali.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Faycal Kilali">
-<meta property="og:title" content="Faycal Kilali: machine learning engineering">
-<meta property="og:description" content="M.Sc. student in Computer Science with an honours degree in computer science and mathematics. Projects in machine learning, data science and software, with annotated math proofs.">
+<meta property="og:title" content="Faycal Kilali | Computer science and mathematics">
+<meta property="og:description" content="Seeking AI/ML and data science roles. M.Sc. student in Computer Science with an honours degree in computer science and mathematics. Projects in machine learning, data science and software, with annotated math proofs.">
 <meta property="og:url" content="https://www.faycalkilali.com/">
 <meta property="og:image" content="https://www.faycalkilali.com/assets/og/home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The title “Faycal Kilali: machine learning engineering” with a picture, formula or passage from the page">
+<meta property="og:image:alt" content="The title “Faycal Kilali” with a picture, formula or passage from the page">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon-96.png">
@@ -31,7 +31,6 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="module" src="assets/js/site.js"></script>
 <script type="module" src="assets/js/shot.js"></script>
-<script type="module" src="assets/js/stats.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.faycalkilali.com/#website","url":"https://www.faycalkilali.com/","name":"Faycal Kilali","alternateName":"faycalkilali.com","inLanguage":"en"},{"@type":"ProfilePage","@id":"https://www.faycalkilali.com/#page","url":"https://www.faycalkilali.com/","name":"Faycal Kilali","isPartOf":{"@id":"https://www.faycalkilali.com/#website"},"mainEntity":{"@type":"Person","@id":"https://www.faycalkilali.com/#person","name":"Faycal Kilali","alternateName":"faycalki","url":"https://www.faycalkilali.com/","address":{"@type":"PostalAddress","addressLocality":"Montréal","addressRegion":"QC","addressCountry":"CA"},"affiliation":{"@type":"CollegeOrUniversity","name":"Université de Montréal"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Mount Allison University"},"knowsAbout":["Machine learning","Data science","Software engineering","Mathematics"],"sameAs":["https://github.com/faycalki","https://www.linkedin.com/in/faycalkilali/"]}}]}</script>
 </head>
 <body>
@@ -50,7 +49,7 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
       <li><b>M.Sc. Computer Science</b> <span>Université de Montréal, 2026 – 2028</span></li>
       <li><b>B.Sc. (Hons) Computer Science and Mathematics</b> <span>Mount Allison University, 2022 – 2026</span></li>
     </ul>
-    <p class="hero__role">Machine learning engineering, Montréal, Canada</p>
+    <p class="hero__role"><b>Seeking AI/ML and data science roles</b><br>Montréal, Canada</p>
     <p class="hero__say">I built the features, baseline models and prediction API for a team project that estimates how likely a hockey shot is to become a goal. My best baseline reached 0.714 ROC AUC on a season it had never seen.</p>
     <p class="actions"><a class="button button--first" href="projects/nhl-expected-goals/">See the shot model</a> <a class="button" href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">View résumé</a> <a class="button" href="#contact">Contact</a></p>
     <p class="hero__links"><span class="mail"><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a> <button type="button" class="copy js-only" data-copy="root@faycalkilali.com">Copy</button></span> <a href="https://github.com/faycalki">GitHub</a> <a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></p>
@@ -82,6 +81,79 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
   <figcaption>My baseline model, with a shot you place. It knows only the distance and the angle, not the goalie or the pass before the shot. <a href="projects/nhl-expected-goals/#limits">What that misses</a>.</figcaption>
   
 </figure>
+</section>
+
+<section class="picks" id="projects">
+  <span id="selected-projects"></span>
+  <h2>AI and machine learning projects</h2>
+  <article class="row row--first">
+    <div class="row__text">
+      <h3><a href="projects/nhl-expected-goals/">Estimating how likely a hockey shot is to become a goal</a></h3>
+      <p>Given where a shot was taken, how likely is a goal? I built the features and three logistic regression baselines on 519,000+ shots, and the API that serves the team’s models. My best baseline reached 0.714 ROC AUC on a held-out regular season. The team’s tuned gradient boosting model reached 0.767.</p>
+      <p class="row__role">NHL expected goals. Data, features, baselines and serving. Python, scikit-learn, pandas, Weights &amp; Biases.</p>
+      <p><a class="go" href="projects/nhl-expected-goals/#results">Compare the models</a></p>
+    </div>
+    <figure class="plate" id="home-roc">
+  <img src="assets/img/projects/nhl-roc-curves.svg" alt="ROC curves of the three logistic regression models and a random baseline. Distance and angle together have the highest curve, with an AUC of 0.708." width="507" height="380" loading="lazy" decoding="async">
+  <figcaption>ROC curves of my baseline models on the validation set</figcaption>
+</figure>
+  </article>
+  <article class="row">
+    <div class="row__text">
+      <h3><a href="projects/llm-refusal-prediction/">Can nine numbers tell whether a language model will refuse a request?</a></h3>
+      <p>I compared classifiers that see only nine numbers about a request and predict whether a language model refuses it. Macro F1 rose from 0.61 with the best single number to 0.80 with a neural network.</p>
+      <p class="row__role">LLM Refusal Prediction (Kaggle). Solo, graduate course. Python, scikit-learn, seaborn.</p>
+      <p><a class="go" href="projects/llm-refusal-prediction/#scores">Compare the scores</a></p>
+    </div>
+    <figure class="plate" id="home-pairs">
+  <img src="assets/img/projects/llm-refusal-groups.webp" alt="Two of the nine features, v1 and v2. Plotted against each other they fall into seven separate groups, four mostly answered and three mostly refused." width="632" height="526" loading="lazy" decoding="async">
+  <figcaption>Part of my pair plot. Orange requests were refused, blue ones answered.</figcaption>
+</figure>
+  </article>
+  <article class="row">
+    <div class="row__text">
+      <h3><a href="projects/wordle-solver/">Which guess tells you the most about a hidden word?</a></h3>
+      <p>I built an agent that measures every possible guess in bits of information and plays the best one. It needs 3.81 guesses on average over all 3,264 words it knows, and finds 97.9% of them within six.</p>
+      <p class="row__role">Multi-Paradigm Wordle Puzzle Solver AI Agent. Solo project. Python, Streamlit.</p>
+      <p><a class="go" href="projects/wordle-solver/#try">Give it a word</a></p>
+    </div>
+    <figure class="words words--still">
+  <p class="words__out">Found “spike” in 4 guesses</p>
+  <div class="table-wrap"><table class="game">
+    <thead><tr><th scope="col">Guess</th><th scope="col" class="num">Words left</th><th scope="col" class="num">Expected gain</th><th scope="col" class="left">Uncertainty</th></tr></thead>
+    <tbody data-rows><tr><th scope="row"><span class="sr">Guess 1: </span><span class="tiles"><span class="tile tile--no"><span aria-hidden="true">r</span><span class="sr">r not in the word, </span></span><span class="tile tile--no"><span aria-hidden="true">a</span><span class="sr">a not in the word, </span></span><span class="tile tile--no"><span aria-hidden="true">t</span><span class="sr">t not in the word, </span></span><span class="tile tile--near"><span aria-hidden="true">e</span><span class="sr">e in another place, </span></span><span class="tile tile--near"><span aria-hidden="true">s</span><span class="sr">s in another place, </span></span></span></th><td class="num">3,264</td><td class="num">6.18</td><td class="left"><i style="width:100.0%"></i><span>11.7</span></td></tr><tr><th scope="row"><span class="sr">Guess 2: </span><span class="tiles"><span class="tile tile--yes"><span aria-hidden="true">s</span><span class="sr">s in place, </span></span><span class="tile tile--no"><span aria-hidden="true">l</span><span class="sr">l not in the word, </span></span><span class="tile tile--no"><span aria-hidden="true">o</span><span class="sr">o not in the word, </span></span><span class="tile tile--near"><span aria-hidden="true">p</span><span class="sr">p in another place, </span></span><span class="tile tile--yes"><span aria-hidden="true">e</span><span class="sr">e in place, </span></span></span></th><td class="num">60</td><td class="num">4.28</td><td class="left"><i style="width:50.6%"></i><span>5.9</span></td></tr><tr><th scope="row"><span class="sr">Guess 3: </span><span class="tiles"><span class="tile tile--yes"><span aria-hidden="true">s</span><span class="sr">s in place, </span></span><span class="tile tile--yes"><span aria-hidden="true">p</span><span class="sr">p in place, </span></span><span class="tile tile--yes"><span aria-hidden="true">i</span><span class="sr">i in place, </span></span><span class="tile tile--no"><span aria-hidden="true">c</span><span class="sr">c not in the word, </span></span><span class="tile tile--yes"><span aria-hidden="true">e</span><span class="sr">e in place, </span></span></span></th><td class="num">3</td><td class="num">0.92</td><td class="left"><i style="width:13.6%"></i><span>1.6</span></td></tr><tr><th scope="row"><span class="sr">Guess 4: </span><span class="tiles"><span class="tile tile--yes"><span aria-hidden="true">s</span><span class="sr">s in place, </span></span><span class="tile tile--yes"><span aria-hidden="true">p</span><span class="sr">p in place, </span></span><span class="tile tile--yes"><span aria-hidden="true">i</span><span class="sr">i in place, </span></span><span class="tile tile--yes"><span aria-hidden="true">k</span><span class="sr">k in place, </span></span><span class="tile tile--yes"><span aria-hidden="true">e</span><span class="sr">e in place, </span></span></span></th><td class="num">2</td><td class="num">1.00</td><td class="left"><i style="width:8.6%"></i><span>1.0</span></td></tr></tbody>
+  </table></div>
+  <p class="keys keys--tiles" aria-hidden="true"><span><span class="tile tile--yes">a</span> in place</span> <span><span class="tile tile--near">a</span> in another place</span> <span><span class="tile tile--no">a</span> not in the word</span></p>
+  <figcaption>A game played by my solver. Gain and uncertainty are in bits: one bit halves the list of words.</figcaption>
+</figure>
+  </article>
+  <article class="row">
+    <div class="row__text">
+      <h3><a href="projects/bayesian-inference/">A delivery arrived late. How likely was a warehouse backlog?</a></h3>
+      <p>I implemented Bayesian inference in NumPy. In this example, the dispatch record is missing. My code accounts for both possible dispatch states to estimate how likely a backlog was.</p>
+      <p class="row__role">Bayesian inference in NumPy. Solo project. Python, NumPy.</p>
+      <p><a class="go" href="projects/bayesian-inference/#example">Change the delivery status</a></p>
+    </div>
+    <figure class="chain chain--still">
+  <div class="chain__row">
+    <div class="node"><b>Backlog</b><span>To be estimated</span></div>
+    <span class="arrow" aria-hidden="true"></span>
+    <div class="node node--missing"><b>Late dispatch</b><span>Record missing</span></div>
+    <span class="arrow" aria-hidden="true"></span>
+    <div class="node"><b>Late delivery</b><span>Yes</span></div>
+    <div class="posterior"><p><span>Chance of a backlog</span> <b>55.6%</b></p></div>
+  </div>
+  <figcaption>A made-up example that my code solves. The estimate is 20.0% before anything is known about the delivery.</figcaption>
+</figure>
+  </article>
+  <ul class="more">
+    <li><h3><a href="projects/gravitational-lens/">Gravitational Lens Mass Estimation (Kaggle)</a></h3><p>Two stages, a U-Net and a ResNet. Mean absolute error of 0.019, and 2nd place on the public leaderboard.</p></li>
+    <li><h3><a href="projects/regression-experiments/">Regression experiments</a></h3><p>I compared a straight line with a degree-4 polynomial on ten noisy points. The polynomial fitted the training points better and predicted new points worse.</p></li>
+    <li><h3><a href="projects/object-detection-educator/">AI Object Detection Framework &amp; Educational Tool</a></h3><p>YOLOv10 in a web app, a desktop app and a language game, funded by a $4,000 grant.</p></li>
+    <li><h3><a href="projects/graduate-coursework/">Graduate ML &amp; Data Science Coursework</a></h3><p>PPO, policy gradients, LIME explanations, and classic classifiers written in NumPy.</p></li>
+    <li><h3><a href="projects/room-scanner/">Raspberry Pi room scanner</a></h3><p>Naming the objects in a room does not tell a blind person where they are. I wrote the rule that turns a detection box into a phrase such as “in front of the camera and at the center of the view”.</p></li>
+  </ul>
+  <p><a class="go" href="projects/">All 19 projects, with my software and games</a></p>
 </section>
 
 <section class="excerpt" id="math">
@@ -124,68 +196,9 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
   <p class="after">My RSA key generator needs a test that does not fall for this. <a href="projects/rsa-encryption/">It uses Miller’s</a>. More questions I worked through: <a href="math/sliding-puzzle/">Can you swap two tiles of a sliding puzzle and leave the rest in place?</a> <a href="math/subset-sum/">Among any n integers, can you always pick some whose sum is a multiple of n?</a> <a href="math/">See all 34</a>.</p>
 </section>
 
-<section class="picks" id="projects">
-  <span id="selected-projects"></span>
-  <h2>Selected projects</h2>
-  <article class="row row--first">
-    <div class="row__text">
-      <h3><a href="projects/nhl-expected-goals/">Estimating how likely a hockey shot is to become a goal</a></h3>
-      <p>Given where a shot was taken, how likely is a goal? I built the features and three logistic regression baselines on 519,000+ shots, and the API that serves the team’s models. My best baseline reached 0.714 ROC AUC on a held-out regular season. The team’s tuned gradient boosting model reached 0.767.</p>
-      <p class="row__role">NHL expected goals. Data, features, baselines and serving. Python, scikit-learn, pandas, Weights &amp; Biases.</p>
-      <p><a class="go" href="projects/nhl-expected-goals/#results">Compare the models</a></p>
-    </div>
-    <figure class="plate" id="home-roc">
-  <img src="assets/img/projects/nhl-roc-curves.svg" alt="ROC curves of the three logistic regression models and a random baseline. Distance and angle together have the highest curve, with an AUC of 0.708." width="507" height="380" loading="lazy" decoding="async">
-  <figcaption>ROC curves of my baseline models on the validation set</figcaption>
-</figure>
-  </article>
-  <article class="row">
-    <div class="row__text">
-      <h3><a href="projects/document-search/">Finding a stored PDF by what it says</a></h3>
-      <p>A file name rarely says what is inside the file. I wrote the search that opens every stored PDF, extracts its text and returns the files that match. In a test run with two documents, the query “warehouse backlog” returned the report that contains those words, although its name does not.</p>
-      <p class="row__role">Document search. Content search, storage layer and technical lead. Java, PostgreSQL, JDBC, PDFBox.</p>
-      <p><a class="go" href="projects/document-search/#path">Follow a query through the code</a></p>
-    </div>
-    <figure class="plate" id="home-search">
-  <img src="assets/img/projects/document-search.jpg" alt="The start screen of the program in a terminal, with options to upload, search and quit." width="638" height="380" loading="lazy" decoding="async">
-  <figcaption>Start screen of the program</figcaption>
-</figure>
-  </article>
-  <article class="row">
-    <div class="row__text">
-      <h3><a href="projects/bayesian-inference/">A delivery arrived late. How likely was a warehouse backlog?</a></h3>
-      <p>I implemented Bayesian inference in NumPy. In this example, the dispatch record is missing. My code accounts for both possible dispatch states to estimate how likely a backlog was.</p>
-      <p class="row__role">Bayesian inference in NumPy. Solo project. Python, NumPy.</p>
-      <p><a class="go" href="projects/bayesian-inference/#example">Change the delivery status</a></p>
-    </div>
-    <figure class="chain chain--still">
-  <div class="chain__row">
-    <div class="node"><b>Backlog</b><span>To be estimated</span></div>
-    <span class="arrow" aria-hidden="true"></span>
-    <div class="node node--missing"><b>Late dispatch</b><span>Record missing</span></div>
-    <span class="arrow" aria-hidden="true"></span>
-    <div class="node"><b>Late delivery</b><span>Yes</span></div>
-    <div class="posterior"><p><span>Chance of a backlog</span> <b>55.6%</b></p></div>
-  </div>
-  <figcaption>A made-up example that my code solves. The estimate is 20.0% before anything is known about the delivery.</figcaption>
-</figure>
-  </article>
-  <p><a class="go" href="projects/">All 20 projects and every public repository</a></p>
-</section>
-
-<section class="shipped" id="work">
-  <h2>Software people use</h2>
-  <p>I led the development of three open source overhauls of the game Mount &amp; Blade: Warband. Together they have <b data-stat="total">247,055</b> current subscribers on Steam.</p>
-  <div class="table-wrap"><table class="stats" data-stats="data/steam-stats.json">
-    <thead><tr><th scope="col">Release</th><th scope="col">My role</th><th scope="col" class="num">Current subscribers</th></tr></thead>
-    <tbody><tr><th scope="row"><a href="projects/floris-evolved/">Floris Evolved</a></th><td>Co-founder and developer</td><td class="num" data-stat="floris.subs">119,336</td></tr><tr><th scope="row"><a href="projects/medieval-conquests/">Medieval Conquests</a></th><td>Founder and lead developer</td><td class="num" data-stat="medieval.subs">96,502</td></tr><tr><th scope="row"><a href="projects/tainted-paths/">Tainted Paths</a></th><td>Lead developer, 50+ volunteers</td><td class="num" data-stat="tainted.subs">31,217</td></tr></tbody>
-  </table></div>
-  <p class="fine">Steam Workshop figures, <span data-stat="updated">23 December 2026</span>. One person can subscribe to more than one release.</p>
-</section>
-
 <section class="background" id="education">
   <h2>Experience and education</h2>
-  <span id="skills"></span><span id="awards"></span>
+  <span id="work"></span><span id="skills"></span><span id="awards"></span>
   <dl class="timeline">
     <div><dt>09 / 2026 - Present</dt><dd>Teaching Assistant — Université de Montréal</dd></div>
     <div><dt>2023 - 2026</dt><dd>Founder &amp; President of the Robotics &amp; AI Society at Mount Allison University</dd></div>
@@ -213,7 +226,7 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
 </section>
 </main>
 <footer class="foot">
-  <p><b>Faycal Kilali</b> <span>Machine learning engineering, Montréal, Canada</span></p>
+  <p><b>Faycal Kilali</b> <span>Computer science and mathematics, Montréal, Canada</span></p>
   <ul>
     <li><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a></li>
     <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>

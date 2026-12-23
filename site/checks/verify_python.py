@@ -2,13 +2,13 @@
 
     python3 site/checks/verify_python.py [--repos DIR] [--nhl DIR]
 
-Clones four public repositories at pinned commits (or reuses DIR), runs the
+Clones five public repositories at pinned commits (or reuses DIR), runs the
 original functions, and writes the results to site/content/verified/*.json.
 The site's build and tests read those files, so a page can't show a number that
-the original code did not produce. Needs Python 3.10+, git and NumPy.
+the original code did not produce. Needs Python 3.11+, git and NumPy.
 
-The NHL repository is private until the course grades are out. Give a copy with --nhl
-to repeat its check, which also needs pandas. Without it, the last recorded result stays.
+The check of the NHL model also needs pandas. Give a clone of faycalki/IFT-6758 with --nhl
+to repeat it. Without it, the last recorded result stays.
 """
 import argparse
 import collections
@@ -35,6 +35,7 @@ REPOS = {
     "VariableEliminationAlgorithm": "3836e3df810ca1264bdab182e776b933db747682",
     "RSA_Encryption_and_decryption": "22c3c76",
     "sliding_puzzle_checker": "88400e35ebda7424b60b80a29011675917cdc5f4",
+    "ai-vs-words": "077d4244fbd239b1350ebafc8ee6f3b92d879310",
 }
 
 
@@ -260,16 +261,76 @@ def puzzle(root):
     return {"cases": cases, "all": {"boards": boards, "solvable": len(reached), "wrong": wrong}}
 
 
+def words(root):
+    """Play the 2024 word solver on every word in its list, with its own scoring, clue and filter
+    functions, and compare it with guessing any word that still fits. Words that have given the same
+    clues so far share one game, which leaves every guess unchanged."""
+    source = root / "ai-vs-words" / "src"
+    with contextlib.chdir(source):       # the project loads its word list from a relative path
+        program = load_module(source / "aivswords_backend.py")
+    every = program.word_list
+    gain = program.simulate_guess_patterns
+    openers = {word: gain(word, every)[1] for word in every}
+    needed, games = {}, {}
+
+    def remaining(candidates, guess, clue):
+        wrong = program.get_wrong_letters(guess, clue)
+        return [word for word in candidates if program.is_consistent(word, clue, wrong)]
+
+    def play(candidates, targets, path):
+        gains = openers if not path else {word: gain(word, candidates)[1] for word in candidates}
+        guess = max(candidates, key=gains.get)     # the first of the best, as in word_ig_solver
+        groups = {}
+        for target in targets:
+            groups.setdefault(program.check_letters(target, guess), []).append(target)
+        for clue, group in groups.items():
+            left = [] if clue == guess.upper() else remaining(candidates, guess, clue)
+            turn = [*path, f"{guess} {clue} {len(candidates)} {len(left)} {gains[guess]:.4f}"]
+            if left:
+                play(left, group, turn)
+            else:
+                needed[guess], games[guess] = len(turn), turn
+
+    def play_randomly(seed):
+        rng = random.Random(seed)
+        for target in every:
+            candidates, turns = every, 0
+            while True:
+                guess = rng.choice(candidates)
+                turns += 1
+                clue = program.check_letters(target, guess)
+                if clue == guess.upper():
+                    break
+                candidates = remaining(candidates, guess, clue)
+            yield turns
+
+    def summary(turns):
+        counts = collections.Counter(turns)
+        return {"games": len(turns), "mean": round(sum(turns) / len(turns), 3),
+                "within_6": round(sum(n for t, n in counts.items() if t <= 6) / len(turns), 4),
+                "by_guesses": {t: counts[t] for t in sorted(counts)}}
+
+    play(every, every, [])
+    ranked = sorted(every, key=openers.get, reverse=True)
+    shown = [*ranked[:5], ranked[len(ranked) // 2], *ranked[-3:]]
+    return {"words": len(every), "openers": {word: round(openers[word], 3) for word in shown},
+            "solver": summary([needed[word] for word in every]),
+            "random": summary([n for seed in range(4) for n in play_randomly(seed)]),
+            "needed": "".join(f"{needed[word]:x}" for word in every),
+            "games": {word: games[word] for word in ["spike", "proof", "model", "wines", *every[::80]]}}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--repos", type=pathlib.Path, help="folder that holds (or gets) the clones")
-    parser.add_argument("--nhl", type=pathlib.Path, help="copy of the private NHL repository")
+    parser.add_argument("--nhl", type=pathlib.Path, help="clone of the NHL repository")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         root = args.repos or pathlib.Path(tmp)
         checkout(root)
         results = {"scanner": {**scanner(root), "program": wiring(root)}, "backlog": backlog(root), "fermat": fermat(root),
-                   "degree": degree(), "puzzle": puzzle(root)}
+                   "degree": degree(), "puzzle": puzzle(root),
+                   "words": words(root)}
         if args.nhl:
             results["shot"] = shot(args.nhl)
             print("shot:   ", len(results["shot"]["cases"]), "shots")
@@ -284,6 +345,7 @@ def main():
           len(results["fermat"]["miller_pass"]), "pass Miller:", results["fermat"]["miller_pass"])
     print("degree: ", results["degree"])
     print("puzzle: ", [c["reachable"] for c in results["puzzle"]["cases"][:3]], "and", len(results["puzzle"]["cases"]) - 3, "more boards; all:", results["puzzle"]["all"])
+    print("words:  ", {k: results["words"][k] for k in ("words", "openers", "solver", "random")})
 
 
 if __name__ == "__main__":

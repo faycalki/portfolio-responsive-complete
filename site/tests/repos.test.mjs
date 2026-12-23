@@ -31,6 +31,12 @@ test('drops private repositories and keeps the fork and archived labels', async 
   assert.deepEqual(got.map((r) => [r.name, r.fork, r.archived]), [['r3', true, true]]);
 });
 
+test('drops the repositories that are hidden on purpose', async () => {
+  const s = server([[repo(1), repo(2)]]);
+  const got = await fetchRepos({ user: 'u', hide: ['r2'], fetcher: s.fetcher });
+  assert.deepEqual(got.map((r) => r.name), ['r1']);
+});
+
 test('a repository that is gone or private disappears after a good refresh', async () => {
   const s = server([[repo(1), repo(99, { private: true })]]);
   const r = await refresh(old, { user: 'u', fetcher: s.fetcher, now: new Date('2026-01-05') });

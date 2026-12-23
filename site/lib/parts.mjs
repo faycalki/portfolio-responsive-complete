@@ -33,6 +33,18 @@ export function figure({ c, src, alt, caption, lead = '', id, contain, lazy, tal
 </figure>`;
 }
 
+// A bar chart that is a table, so every value can be read. One row can be marked as mine.
+export function bars(c, { id, label, head, rows, max, digits, caption, wide }) {
+  const [first, last] = [rows[0], rows.at(-1)];
+  c.figures?.push({ id, caption, alt: `${label}, from ${first.name} with ${first.value.toFixed(digits)} to ${last.name} with ${last.value.toFixed(digits)}.` });
+  return `<figure class="chart" id="${id}">
+  <table class="bars${wide ? ' bars--wide' : ''}"><caption class="sr">${esc(label)}</caption><thead class="sr"><tr><th scope="col">${esc(head[0])}</th><th scope="col">${esc(head[1])}</th></tr></thead><tbody>
+  ${rows.map((r) => `<tr${r.gap ? ' class="gap"' : ''}><th scope="row">${esc(r.name)}</th><td><i class="${r.mine ? 'mine' : 'base'}" style="width:${(72 * r.value / max).toFixed(1)}%"></i><span>${r.value.toFixed(digits)}</span>${r.note ? ` <small>${esc(r.note)}</small>` : ''}</td></tr>`).join('\n  ')}
+  </tbody></table>
+  <figcaption>${esc(caption)}</figcaption>
+</figure>`;
+}
+
 export function code({ text, caption, href }) {
   return `<figure class="code">
   <pre><code>${esc(text)}</code></pre>

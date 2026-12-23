@@ -1,6 +1,7 @@
 // Every project on the site. Order here is the order in the list.
 //
 // summary   two short sentences: what the problem was and what I did, then the result
+// brief     one line for the front page's list, for projects without a summary
 // existing  the description from the earlier site, kept word for word
 // body      optional page content; `c` gives it helpers for links, code and figures
 import { GH, pinned } from './site.mjs';
@@ -120,64 +121,125 @@ export const projects = [
   },
 
   {
-    id: 'document-search',
-    title: 'Document search',
-    headline: 'Finding a stored PDF by what it says',
-    area: 'software',
-    year: '2025',
-    role: 'Content search, storage layer and technical lead',
-    team: 'Team of 3 with Abdullah Elashy and Peter MacAulay, for a software design course.',
-    tools: ['Java', 'PostgreSQL', 'JDBC', 'PDFBox', 'Gradle'],
-    topics: ['information retrieval', 'databases', 'MVC architecture', 'regular expressions'],
-    repo: 'Document-Search-and-Management-System',
-    summary: 'A file name rarely says what is inside the file. I wrote the search that opens every stored PDF, extracts its text and returns the files that match.',
-    result: 'In a test run with two documents, the query “warehouse backlog” returned the report that contains those words, although its name does not.',
-    action: { label: 'Follow a query through the code', href: 'projects/document-search/#path' },
-    image: { src: 'assets/img/projects/document-search.jpg', alt: 'The start screen of the program in a terminal, with options to upload, search and quit.', caption: 'Start screen of the program' },
-    links: [
-      { label: 'searchByContent, lines 247 to 296', href: `${pinned.docsearch}/model/DatabaseConnection.java#L247-L296` },
-      { label: 'Repository', href: `${GH}/Document-Search-and-Management-System` },
-    ],
-    keywords: ['full text search', 'PDF', 'query', 'content search', 'command line', 'BYTEA', 'code review', 'collaboration'],
-    existing: 'Architected a decoupled MVC system using Dependency Injection to orchestrate state management, combined PostgreSQL’s tsvector with a custom Java-based regex engine for deep PDF content analysis. Served as Technical Lead managing Agile/Scrum workflow, Git best practices, and CI/CD pipelines (Gradle).',
+    id: 'llm-refusal-prediction',
+    title: 'LLM Refusal Prediction (Kaggle)',
+    headline: 'Can nine numbers tell whether a language model will refuse a request?',
+    area: 'ml', year: '2026', role: 'Solo, graduate course',
+    tools: ['Python', 'scikit-learn', 'seaborn'], topics: ['classification', 'language models', 'cross-validation', 'feature interactions'],
+    summary: 'I compared classifiers that see only nine numbers about a request and predict whether a language model refuses it.',
+    result: 'Macro F1 rose from 0.61 with the best single number to 0.80 with a neural network.',
+    action: { label: 'Compare the scores', href: 'projects/llm-refusal-prediction/#scores' },
+    existing: 'Solo, graduate course. Predicted whether a language model refuses a request from 9 numeric features; explored interactions with correlation heatmaps and pair plots, then compared single-feature, feature-pair, polynomial, and MLP classifiers under stratified 5-fold cross-validation, raising macro F1 from 0.61 to 0.80.',
+    image: { src: 'assets/img/projects/llm-refusal-groups.webp', alt: 'Two of the nine features, v1 and v2. Plotted against each other they fall into seven separate groups, four mostly answered and three mostly refused.', caption: 'Part of my pair plot. Orange requests were refused, blue ones answered.' },
+    keywords: ['F1 score', 'MLP', 'neural network', 'logistic regression', 'polynomial features', 'overfitting', 'pair plot', 'heatmap', 'correlation', 'safety', 'competition'],
     body: (c) => `
-      <h2 id="path">A query, from the prompt to the matching file</h2>
-      <p>This is a run with two small sample PDFs, <code>shift-report.pdf</code> and <code>safety-checklist.pdf</code>. Only the first one contains the words “warehouse backlog”.</p>
-      ${code({
-        caption: 'Terminal output of the content search, 23 December 2026. Empty lines and log messages are left out.',
-        text: `+----------------------------------------------------------------------+
-|                          === Search Bar ===                          |
-+----------------------------------------------------------------------+
-| Current input = warehouse backlog                                    |
-+----------------------------------------------------------------------+
-+----------------------------------------------------------------------+
-|                           === Results ===                            |
-+----------------------------------------------------------------------+
-| 1. shift-report.pdf                                                  |
-+----------------------------------------------------------------------+`,
+      ${c.bars({
+        id: 'scores', label: 'Macro F1 of each model', head: ['Model', 'Macro F1'], max: 1, digits: 3, wide: true,
+        rows: [
+          { name: 'Always “answered”', value: 0.355 },
+          { name: 'Best pair of three', value: 0.564 },
+          { name: 'Four word counts', value: 0.570 },
+          { name: 'Best single feature', value: 0.605 },
+          { name: 'All nine features', value: 0.607 },
+          { name: 'Degree 4 polynomials', value: 0.787 },
+          { name: 'Neural network', value: 0.803, mine: true },
+        ],
+        caption: 'Macro F1 under stratified 5-fold cross-validation, where 1 is perfect. The four bars after the first are plain logistic regression.',
       })}
-      <ol class="path">
-        <li>The search controller passes the query to <a href="${pinned.docsearch}/model/DatabaseConnection.java#L247">searchByContent</a>.</li>
-        <li>The method reads each stored document from PostgreSQL and turns the bytes back into a file.</li>
-        <li>PDFBox extracts the text, and <a href="${pinned.docsearch}/model/DatabaseConnection.java#L304-L308">regularExpressionMatches</a> looks for the query, ignoring upper and lower case.</li>
-        <li>The names of the matching files go back to the results screen, where they can be downloaded or removed.</li>
-      </ol>
+      <p>The data has 1,800 requests, and the model refused 45% of them. Macro F1 is the average of the F1 scores of the two classes. Always predicting “answered” is right more than half of the time, but scores only 0.355.</p>
+
+      <h2 id="line">Why a straight line is not enough</h2>
+      <p>With a straight boundary, all nine features do hardly better than one: 0.607 against 0.605. Two of the anonymous features show why. Plotted against each other, v1 and v2 fall into seven separate groups. Four are mostly answered and three mostly refused, and one of the answered groups lies inside the triangle formed by the refused ones. No straight line can have a point on one side and a whole triangle around it on the other.</p>
+      ${figure({ c, id: 'pairs', open: true, src: 'assets/img/projects/llm-refusal-groups.webp', alt: 'Two of the nine features, v1 and v2. Plotted against each other they fall into seven separate groups, four mostly answered and three mostly refused.', caption: 'The part of my pair plot with v1 and v2. Orange requests were refused, blue ones answered. The curves show how each feature is spread in the two classes.' })}
+      <p>Polynomial terms up to degree 4 let logistic regression draw a curved boundary, and the score rises to 0.787. The neural network can bend its boundary too, and reaches 0.803.</p>
+
+      <h2 id="features">The nine features</h2>
+      <dl class="facts">
+        <div><dt>Counts in the text</dt><dd>Conditional verbs such as could or would, hypothetical wording, sentences that start with a command, and obligations such as must or should.</dd></div>
+        <div><dt>Share of capitals</dt><dd>How much of the request is in capital letters. It is the best single feature.</dd></div>
+        <div><dt>v1 to v4</dt><dd>Four numbers without a description.</dd></div>
+      </dl>
+      ${figure({ c, id: 'correlation', open: true, src: 'assets/img/projects/llm-refusal-correlation.webp', alt: 'Correlation matrix of the nine features and the target. Almost every value off the diagonal is close to zero.', caption: 'Correlations of the features and the target. The strongest one with the target is the share of capitals, at −0.19. v1 and v2 are close to 0 although the groups above depend on them, because correlation only measures how well a straight line fits.' })}
+      ${figure({ c, id: 'histograms', open: true, src: 'assets/img/projects/llm-refusal-histograms.webp', alt: 'Nine histograms, one per feature, split by answered and refused. The two classes overlap in every one.', caption: 'Each feature on its own, split by answered (0) and refused (1). The two classes overlap in all nine.' })}
+      ${figure({ c, id: 'pair-plot', open: true, src: 'assets/img/projects/llm-refusal-pair-plot.webp', alt: 'Pair plot of all nine features, a grid of 81 panels with answered requests in blue and refused ones in orange.', caption: 'The whole pair plot, with every pair of the nine features. Select it to see it at full size.' })}
+
+      <h2 id="limits">Choice and limit</h2>
+      <dl class="facts">
+        <div><dt>Choice</dt><dd>Every model is scored on the same kind of split: five parts, each with the same share of refusals, and each scored by a model that has not seen it.</dd></div>
+        <div><dt>Limit</dt><dd>The network scores 0.901 on the requests it was trained on and 0.803 on the others, so it overfits.</dd></div>
+        <div><dt>Not public</dt><dd>The data and the notebook belong to a course, so only the figures and the scores are here.</dd></div>
+      </dl>`,
+  },
+
+  {
+    id: 'wordle-solver',
+    title: 'Multi-Paradigm Wordle Puzzle Solver AI Agent',
+    headline: 'Which guess tells you the most about a hidden word?',
+    area: 'ml',
+    year: '2024',
+    role: 'Solo project',
+    team: 'Dr. Michael Cormier wrote the functions that load the words, give the clues and filter the list.',
+    tools: ['Python', 'Streamlit'],
+    topics: ['information theory', 'search', 'decision making', 'entropy'],
+    repo: 'ai-vs-words',
+    summary: 'I built an agent that measures every possible guess in bits of information and plays the best one.',
+    result: 'It needs 3.81 guesses on average over all 3,264 words it knows, and finds 97.9% of them within six.',
+    action: { label: 'Give it a word', href: 'projects/wordle-solver/#try' },
+    image: { src: 'assets/img/projects/ai-vs-words.jpg', alt: 'The solver finding the word spike in 4 guesses, with the information gain of each guess', caption: 'The solver finding “spike” in 4 guesses, with the information gain of each guess' },
+    links: [
+      { label: 'The solver, lines 100 to 163', href: `${pinned.words}/aivswords_backend.py#L100-L163` },
+      { label: 'Information gain, lines 166 to 213', href: `${pinned.words}/aivswords_backend.py#L166-L213` },
+      { label: 'Repository', href: `${GH}/ai-vs-words` },
+    ],
+    keywords: ['entropy', 'information gain', 'Shannon', 'bits', 'word game', 'guess', 'intelligent agent', 'heuristic', 'greedy', 'puzzle solver'],
+    existing: 'Implemented four AI paradigms (Information-Theoretic, Model-Based, Goal-Based, Utility-Based) using entropy calculations and information gain maximization to achieve optimal 3–5 guess performance. Architected a Streamlit visualization dashboard displaying real-time AI decision-making with time complexity of O(W²L).',
+    body: (c) => `
+      ${c.wordGame()}
+
+      <h2 id="idea">What a guess is worth</h2>
+      <p>If <i>n</i> words are still possible and equally likely, the uncertainty is log<sub>2</sub> <i>n</i> bits. For a guess, the solver sorts these words by the clue each of them would give. The expected gain is the uncertainty now, minus the average uncertainty in those groups.</p>
+      ${c.display('\\mathrm{IG}(g) = H(X) - \\sum_{c} \\frac{|X_c|}{|X|}\\, H(X_c), \\qquad H(X) = \\log_2 |X|')}
+      <p>One bit halves the list. As a first guess “rates” is worth ${c.verified.words.openers.rates.toFixed(2)} bits, like halving the list six times. “fuzzy” is worth only ${c.verified.words.openers.fuzzy.toFixed(2)}.</p>
+      ${c.openerChart()}
+      ${code({
+        caption: 'The average over the groups, from simulate_guess_patterns.',
+        href: `${pinned.words}/aivswords_backend.py#L193-L201`,
+        text: `weighted_subset_entropy = 0
+for subset in pattern_counts.values():
+    prob = len(subset) / len(X)
+    subset_entropy = calculate_entropy(subset)
+    weighted_subset_entropy += prob * subset_entropy
+
+information_gained = information_gain(E_initial, weighted_subset_entropy)`,
+      })}
+
+      <h2 id="results">Every word it knows</h2>
+      <p>To see what the choice of guess is worth, the program played all ${c.verified.words.words.toLocaleString('en')} words. The comparison uses the same clues and the same filter, but picks any word that still fits. Choosing by information saves about half a guess per game, and leaves ${((1 - c.verified.words.solver.within_6) * 100).toFixed(1)}% of the words unsolved after six guesses instead of ${((1 - c.verified.words.random.within_6) * 100).toFixed(1)}%.</p>
+      ${c.guessChart()}
+
+      <h2 id="agent">Four views of one agent</h2>
+      <dl class="facts">
+        <div><dt>Information-theoretic</dt><dd>It measures each guess in bits.</dd></div>
+        <div><dt>Model-based</dt><dd>It keeps the list of words that are still possible, and updates it after every clue.</dd></div>
+        <div><dt>Goal-based</dt><dd>It plays until it finds the word.</dd></div>
+        <div><dt>Utility-based</dt><dd>Between two possible guesses, it plays the one with the higher expected gain.</dd></div>
+      </dl>
 
       <h2 id="choice">Choice, trade-off and failure</h2>
       <dl class="facts">
-        <div><dt>Choice</dt><dd>Extract the text at search time. Nothing extra is stored, and the text can never be out of step with the file.</dd></div>
-        <div><dt>Trade-off</dt><dd>Every search reads every PDF again. I noted in the code that extracting the text during upload would be much faster.</dd></div>
-        <div><dt>Failure case</dt><dd>The query is treated as a regular expression. Searching for <code>(draft</code> stops the program with a syntax error, because the bracket is never closed. Escaping the query with <code>Pattern.quote</code> would fix it.</dd></div>
+        <div><dt>Choice</dt><dd>It only guesses words that can still be the answer, so any guess can win.</dd></div>
+        <div><dt>Trade-off</dt><dd>It compares every possible guess with every possible answer, more than ten million pairs on the first turn. The web app looks at the first 100 words only, to stay quick. That is why it opens with “aloes” in the pictures below, and not with “rates”.</dd></div>
+        <div><dt>Failure case</dt><dd>“wines” takes ten guesses, the most of any word. After two guesses, eight words that end in “ines” are left, and each further guess rules out one. A word that contains several of their first letters would rule out more at once, but it cannot be the answer, so the solver never plays it.</dd></div>
+        <div><dt>Not quite Wordle</dt><dd>The clue marks a repeated letter every time it occurs in the word. Wordle marks it only as often as the answer contains it.</dd></div>
       </dl>
 
-      <h2 id="collaboration">Working from a teammate’s review</h2>
-      <p>Abdullah asked for the general <code>Viewable</code> type to be replaced. I changed the main controller to use <a href="${GH}/Document-Search-and-Management-System/commit/e13c7d176e76212a5fb35c501ec84d7f4c42a7b5">the concrete screen classes</a>, and the change was <a href="${GH}/Document-Search-and-Management-System/commit/5351664bae0dfbe4c486038e85ff88a22e265382">merged that day</a>. Later, Peter built on my content search with a check that skips files that are not PDFs. He also wrote the search by file name.</p>
-      ${c.reproduce(`git clone https://github.com/faycalki/Document-Search-and-Management-System
-cd Document-Search-and-Management-System
-javac -cp ".:lib/*" -sourcepath src/main/java -d bin \\
-  src/main/java/com/github/comp4721f25/teamprojectgroup3/ApplicationController.java
-java -cp "bin:lib/*" com.github.comp4721f25.teamprojectgroup3.ApplicationController \\
-  jdbc:postgresql://localhost:5432/ USER PASSWORD`, 'Needs Java 17 or later and a local PostgreSQL server. Tested on Linux on 23 December 2026.')}`,
+      <h2 id="app">The app</h2>
+      <p>The Streamlit app plays one guess at a time and shows how the list shrinks. These are the two pictures in the repository.</p>
+      <div class="pair">
+        ${figure({ c, id: 'app-start', open: true, src: 'assets/img/projects/ai-vs-words-start.webp', alt: 'The app before the first guess. The word is spike, 3,264 words are possible and the entropy is 11.67 bits. A bar chart counts the possible words by first letter, with s far ahead.', caption: 'Before the first guess: 3,264 possible words, or 11.67 bits. More of them begin with s than with any other letter.' })}
+        ${figure({ c, id: 'app-end', open: true, src: 'assets/img/projects/ai-vs-words-end.webp', alt: 'The app after four guesses: aloes, spine, spice and spike. The list shrinks from 3,264 words to 56, 4 and 3. The game is solved and the entropy is 0.', caption: 'Solved in four guesses. The table shows the clue, the words that were left and the information gain of each guess.' })}
+      </div>
+      ${c.reproduce('python3 site/checks/verify_python.py', 'Plays all words with the original Python code and records the results shown here. The tests check that the version on this page makes the same guesses.')}`,
   },
 
   {
@@ -226,6 +288,17 @@ java -cp "bin:lib/*" com.github.comp4721f25.teamprojectgroup3.ApplicationControl
   },
 
   {
+    id: 'gravitational-lens',
+    title: 'Gravitational Lens Mass Estimation (Kaggle)',
+    area: 'ml', year: '2026', role: 'Solo, graduate course',
+    tools: ['Python', 'PyTorch', 'U-Net', 'ResNet'], topics: ['computer vision', 'regression', 'astronomy'],
+    brief: 'Two stages, a U-Net and a ResNet. Mean absolute error of 0.019, and 2nd place on the public leaderboard.',
+    existing: 'Solo, graduate course. Directed AI tools to build a two-stage PyTorch U-Net/ResNet pipeline; ran GPU training and chose approaches, reaching 0.019 MAE vs. 0.129 mean baseline (ranked 2nd on the public leaderboard).',
+    image: { src: 'assets/img/projects/gravitational-lens.svg', alt: 'Illustration of a gravitational lens', caption: 'Illustration of a gravitational lens' },
+    keywords: ['deep learning', 'mean absolute error', 'leaderboard', 'competition'],
+  },
+
+  {
     id: 'regression-experiments',
     title: 'Regression experiments',
     headline: 'With ten data points, does a more flexible model predict better?',
@@ -271,40 +344,26 @@ java -cp "bin:lib/*" com.github.comp4721f25.teamprojectgroup3.ApplicationControl
   },
 
   {
-    id: 'rsa-encryption',
-    title: 'RSA encryption and primality testing',
-    headline: 'Generating RSA keys means finding primes, and that needs a test that is hard to fool',
-    area: 'math',
-    year: '2021',
-    role: 'Solo project',
-    tools: ['Python'],
-    topics: ['cryptography', 'primality testing', 'number theory'],
-    repo: 'RSA_Encryption_and_decryption',
-    summary: 'An RSA key starts from two primes. My key generator draws random odd numbers and keeps the ones that pass Miller’s test, which I wrote from its mathematical description.',
-    action: { label: 'Read the primality test', href: `${pinned.rsa}/Modules/primality_tester_impl.py#L58-L118` },
-    image: { src: 'assets/img/projects/rsa-demo.png', alt: 'The program generating RSA keys and encrypting a message', caption: 'The program generating keys and encrypting a message' },
-    links: [
-      { label: 'Miller’s test, lines 58 to 118', href: `${pinned.rsa}/Modules/primality_tester_impl.py#L58-L118` },
-      { label: 'Where the key generator calls it, lines 30 to 41', href: `${pinned.rsa}/RSA_Encryption_backend.py#L30-L41` },
-      { label: 'Repository', href: `${GH}/RSA_Encryption_and_decryption` },
-      { label: 'Primality checker on its own', href: `${GH}/primality_test_using_millers_test` },
-      { label: 'Euclidean algorithm for several integers', href: `${GH}/Euclidean_Algorithm_for_two_or_more_numbers` },
-    ],
-    keywords: ['public key', 'Miller test', 'Fermat test', '561', 'modular exponentiation', 'totient', 'Bézout', 'Euclidean algorithm', 'greatest common divisor'],
-    existing: 'Implemented RSA cryptographic algorithm from mathematical foundations, including key generation, modular exponentiation, and Euler’s totient function. Supports both file and string encryption/decryption with Unicode numeral representation and configurable security levels.',
-    body: (c) => `
-      <h2 id="fermat">Why Fermat’s test is not enough</h2>
-      <p>Fermat’s test raises a base to the power n − 1 and looks for a remainder of 1. Primes always pass. The composite number 561 passes too, for every base that shares no factor with it. <a href="${c.u('math/fermat-561/')}">I proved that one prime at a time</a>.</p>
-      ${c.fermatFigure({ id: 'fermat-vs-miller' })}
-      <p>Miller’s test also looks at the square roots on the way to that power, and 561 rarely survives that. With each of the 320 possible bases, my code from 2021 accepts 561 for only 10 of them.</p>
-      ${note('The key generator uses Miller’s test. The proof about 561 is a separate piece of work from my notes, and the figure is a new illustration that connects the two.')}
-      <h2 id="choice">Choice, trade-off and failure</h2>
-      <dl class="facts">
-        <div><dt>Choice</dt><dd>A random test. Each random base accepts a composite number at most one time in four, so more bases make a mistake quickly less likely.</dd></div>
-        <div><dt>Trade-off</dt><dd>The answer “prime” is never certain. The answer “not prime” always is.</dd></div>
-        <div><dt>Failure case</dt><dd>The code computes the whole power before taking the remainder, so it is only practical for small primes. Python’s <code>pow(base, exponent, n)</code> reduces at every step and would allow real key sizes. This is a learning project, not a library to protect data with.</dd></div>
-      </dl>
-      ${c.reproduce('python3 site/checks/verify_python.py', 'Runs both tests on 561 for all 320 bases.')}`,
+    id: 'object-detection-educator',
+    title: 'AI Object Detection Framework & Educational Tool',
+    area: 'ml', year: '2024', role: 'Developer, supported by a $4,000 TD Ignite Grant',
+    tools: ['Python', 'YOLOv10', 'Flask', 'Streamlit', 'Tkinter'], topics: ['computer vision', 'education', 'translation'],
+    repo: 'object-detection-educator',
+    brief: 'YOLOv10 in a web app, a desktop app and a language game, funded by a $4,000 grant.',
+    existing: 'Grant-funded entrepreneurial venture supported by Mount Allison University. Implemented YOLOv10 object detection with a Flask backend, Streamlit web interface, and Tkinter GUI. Built image/video detection workflows and a multilingual educational game using translated object names.',
+    image: { src: 'assets/img/projects/object-detection-demo.jpg', alt: 'Annotated detections from the tool: a cell phone and two laptops, each with a confidence score', caption: 'Detections from the tool, each with a confidence score' },
+    keywords: ['language learning', 'web app', 'API', 'video'],
+  },
+
+  {
+    id: 'graduate-coursework',
+    title: 'Graduate ML & Data Science Coursework',
+    area: 'ml', year: '2026', role: 'Graduate coursework',
+    tools: ['Python', 'PyTorch', 'NumPy', 'Gymnasium', 'MuJoCo'], topics: ['reinforcement learning', 'sentiment analysis', 'classification'],
+    brief: 'PPO, policy gradients, LIME explanations, and classic classifiers written in NumPy.',
+    existing: 'Implemented REINFORCE, PPO’s clipped objective, and a learned value baseline in a course framework; PPO reached a return of 1,420 on HalfCheetah where vanilla policy gradient failed to learn. Wrote preprocessing and LIME explanations for a naive Bayes sentiment classifier on 50,000 reviews (87% accuracy). Implemented k-NN, Gaussian Bayes, logistic regression, perceptrons, decision trees, and random forests in NumPy from starter code, and hand-coded single-layer backpropagation without autograd.',
+    image: { src: 'assets/img/projects/graduate-ml-coursework.svg', alt: 'Illustration of a multilayer neural network', caption: 'Illustration of a multilayer neural network' },
+    keywords: ['policy gradient', 'neural network', 'backpropagation', 'LIME', 'NLP'],
   },
 
   {
@@ -367,68 +426,101 @@ horizontal = (
   },
 
   {
-    id: 'gravitational-lens',
-    title: 'Gravitational Lens Mass Estimation (Kaggle)',
-    area: 'ml', year: '2026', role: 'Solo, graduate course',
-    tools: ['Python', 'PyTorch', 'U-Net', 'ResNet'], topics: ['computer vision', 'regression', 'astronomy'],
-    existing: 'Solo, graduate course. Directed AI tools to build a two-stage PyTorch U-Net/ResNet pipeline; ran GPU training and chose approaches, reaching 0.019 MAE vs. 0.129 mean baseline (ranked 2nd on the public leaderboard).',
-    image: { src: 'assets/img/projects/gravitational-lens.svg', alt: 'Illustration of a gravitational lens', caption: 'Illustration of a gravitational lens' },
-    keywords: ['deep learning', 'mean absolute error', 'leaderboard', 'competition'],
+    id: 'document-search',
+    title: 'Document search',
+    headline: 'Finding a stored PDF by what it says',
+    area: 'software',
+    year: '2025',
+    role: 'Content search, storage layer and technical lead',
+    team: 'Team of 3 with Abdullah Elashy and Peter MacAulay, for a software design course.',
+    tools: ['Java', 'PostgreSQL', 'JDBC', 'PDFBox', 'Gradle'],
+    topics: ['information retrieval', 'databases', 'MVC architecture', 'regular expressions'],
+    repo: 'Document-Search-and-Management-System',
+    summary: 'A file name rarely says what is inside the file. I wrote the search that opens every stored PDF, extracts its text and returns the files that match.',
+    result: 'In a test run with two documents, the query “warehouse backlog” returned the report that contains those words, although its name does not.',
+    action: { label: 'Follow a query through the code', href: 'projects/document-search/#path' },
+    image: { src: 'assets/img/projects/document-search.jpg', alt: 'The start screen of the program in a terminal, with options to upload, search and quit.', caption: 'Start screen of the program' },
+    links: [
+      { label: 'searchByContent, lines 247 to 296', href: `${pinned.docsearch}/model/DatabaseConnection.java#L247-L296` },
+      { label: 'Repository', href: `${GH}/Document-Search-and-Management-System` },
+    ],
+    keywords: ['full text search', 'PDF', 'query', 'content search', 'command line', 'BYTEA', 'code review', 'collaboration'],
+    existing: 'Architected a decoupled MVC system using Dependency Injection to orchestrate state management, combined PostgreSQL’s tsvector with a custom Java-based regex engine for deep PDF content analysis. Served as Technical Lead managing Agile/Scrum workflow, Git best practices, and CI/CD pipelines (Gradle).',
+    body: (c) => `
+      <h2 id="path">A query, from the prompt to the matching file</h2>
+      <p>This is a run with two small sample PDFs, <code>shift-report.pdf</code> and <code>safety-checklist.pdf</code>. Only the first one contains the words “warehouse backlog”.</p>
+      ${code({
+        caption: 'Terminal output of the content search, 23 December 2026. Empty lines and log messages are left out.',
+        text: `+----------------------------------------------------------------------+
+|                          === Search Bar ===                          |
++----------------------------------------------------------------------+
+| Current input = warehouse backlog                                    |
++----------------------------------------------------------------------+
++----------------------------------------------------------------------+
+|                           === Results ===                            |
++----------------------------------------------------------------------+
+| 1. shift-report.pdf                                                  |
++----------------------------------------------------------------------+`,
+      })}
+      <ol class="path">
+        <li>The search controller passes the query to <a href="${pinned.docsearch}/model/DatabaseConnection.java#L247">searchByContent</a>.</li>
+        <li>The method reads each stored document from PostgreSQL and turns the bytes back into a file.</li>
+        <li>PDFBox extracts the text, and <a href="${pinned.docsearch}/model/DatabaseConnection.java#L304-L308">regularExpressionMatches</a> looks for the query, ignoring upper and lower case.</li>
+        <li>The names of the matching files go back to the results screen, where they can be downloaded or removed.</li>
+      </ol>
+
+      <h2 id="choice">Choice, trade-off and failure</h2>
+      <dl class="facts">
+        <div><dt>Choice</dt><dd>Extract the text at search time. Nothing extra is stored, and the text can never be out of step with the file.</dd></div>
+        <div><dt>Trade-off</dt><dd>Every search reads every PDF again. I noted in the code that extracting the text during upload would be much faster.</dd></div>
+        <div><dt>Failure case</dt><dd>The query is treated as a regular expression. Searching for <code>(draft</code> stops the program with a syntax error, because the bracket is never closed. Escaping the query with <code>Pattern.quote</code> would fix it.</dd></div>
+      </dl>
+
+      <h2 id="collaboration">Working from a teammate’s review</h2>
+      <p>Abdullah asked for the general <code>Viewable</code> type to be replaced. I changed the main controller to use <a href="${GH}/Document-Search-and-Management-System/commit/e13c7d176e76212a5fb35c501ec84d7f4c42a7b5">the concrete screen classes</a>, and the change was <a href="${GH}/Document-Search-and-Management-System/commit/5351664bae0dfbe4c486038e85ff88a22e265382">merged that day</a>. Later, Peter built on my content search with a check that skips files that are not PDFs. He also wrote the search by file name.</p>
+      ${c.reproduce(`git clone https://github.com/faycalki/Document-Search-and-Management-System
+cd Document-Search-and-Management-System
+javac -cp ".:lib/*" -sourcepath src/main/java -d bin \\
+  src/main/java/com/github/comp4721f25/teamprojectgroup3/ApplicationController.java
+java -cp "bin:lib/*" com.github.comp4721f25.teamprojectgroup3.ApplicationController \\
+  jdbc:postgresql://localhost:5432/ USER PASSWORD`, 'Needs Java 17 or later and a local PostgreSQL server. Tested on Linux on 23 December 2026.')}`,
   },
 
   {
-    id: 'llm-refusal-prediction',
-    title: 'LLM Refusal Prediction (Kaggle)',
-    area: 'data', year: '2026', role: 'Solo, graduate course',
-    tools: ['Python', 'scikit-learn'], topics: ['classification', 'language models', 'cross-validation'],
-    existing: 'Solo, graduate course. Predicted whether a language model refuses a request from 9 numeric features; explored interactions with correlation heatmaps and pair plots, then compared single-feature, feature-pair, polynomial, and MLP classifiers under stratified 5-fold cross-validation, raising macro F1 from 0.61 to 0.80.',
-    image: { src: 'assets/img/projects/llm-refusal-prediction.svg', alt: 'Illustration of a decision boundary between two classes', caption: 'Illustration of a decision boundary between two classes' },
-    keywords: ['F1 score', 'MLP', 'safety', 'competition'],
-  },
-
-  {
-    id: 'object-detection-educator',
-    title: 'AI Object Detection Framework & Educational Tool',
-    area: 'ml', year: '2024', role: 'Developer, supported by a $4,000 TD Ignite Grant',
-    tools: ['Python', 'YOLOv10', 'Flask', 'Streamlit', 'Tkinter'], topics: ['computer vision', 'education', 'translation'],
-    repo: 'object-detection-educator',
-    existing: 'Grant-funded entrepreneurial venture supported by Mount Allison University. Implemented YOLOv10 object detection with a Flask backend, Streamlit web interface, and Tkinter GUI. Built image/video detection workflows and a multilingual educational game using translated object names.',
-    image: { src: 'assets/img/projects/object-detection-demo.jpg', alt: 'Annotated detections from the tool: a cell phone and two laptops, each with a confidence score', caption: 'Detections from the tool, each with a confidence score' },
-    keywords: ['language learning', 'web app', 'API', 'video'],
-  },
-
-  {
-    id: 'graduate-coursework',
-    title: 'Graduate ML & Data Science Coursework',
-    area: 'ml', year: '2026', role: 'Graduate coursework',
-    tools: ['Python', 'PyTorch', 'NumPy', 'Gymnasium', 'MuJoCo'], topics: ['reinforcement learning', 'sentiment analysis', 'classification'],
-    existing: 'Implemented REINFORCE, PPO’s clipped objective, and a learned value baseline in a course framework; PPO reached a return of 1,420 on HalfCheetah where vanilla policy gradient failed to learn. Wrote preprocessing and LIME explanations for a naive Bayes sentiment classifier on 50,000 reviews (87% accuracy). Implemented k-NN, Gaussian Bayes, logistic regression, perceptrons, decision trees, and random forests in NumPy from starter code, and hand-coded single-layer backpropagation without autograd.',
-    image: { src: 'assets/img/projects/graduate-ml-coursework.svg', alt: 'Illustration of a multilayer neural network', caption: 'Illustration of a multilayer neural network' },
-    keywords: ['policy gradient', 'neural network', 'backpropagation', 'LIME', 'NLP'],
-  },
-
-  {
-    id: 'wordle-solver',
-    title: 'Multi-Paradigm Wordle Puzzle Solver AI Agent',
-    area: 'ml', year: '2024', role: 'Solo project',
-    tools: ['Python', 'Streamlit'], topics: ['information theory', 'search', 'decision making'],
-    repo: 'ai-vs-words',
-    existing: 'Implemented four AI paradigms (Information-Theoretic, Model-Based, Goal-Based, Utility-Based) using entropy calculations and information gain maximization to achieve optimal 3–5 guess performance. Architected a Streamlit visualization dashboard displaying real-time AI decision-making with time complexity of O(W²L).',
-    image: { src: 'assets/img/projects/ai-vs-words.jpg', alt: 'The solver finding the word spike in 4 guesses, with the information gain of each guess', caption: 'The solver finding “spike” in 4 guesses, with the information gain of each guess' },
-    keywords: ['entropy', 'information gain', 'word game', 'guess'],
-  },
-
-  {
-    id: 'python-syntax-shelf',
-    title: 'Python Syntax Shelf (VS Code Extension)',
-    area: 'software', year: '2026', role: 'Author of this fork',
-    team: 'Extends Matt Bierner’s open source Docs View.',
-    tools: ['TypeScript', 'VS Code API'], topics: ['developer tools', 'documentation'],
-    repo: 'vscode-docs-view',
-    existing: 'Published VS Code extension that shows the signature, parameters, and examples of the Python function you click, in files and Jupyter notebooks. Works offline with a bundled reference of 35,094 entries across Python, NumPy, pandas, SciPy, scikit-learn, seaborn, Matplotlib, and PyTorch. Extends Matt Bierner’s open source Docs View.',
-    image: { src: 'assets/img/projects/python-syntax-shelf.svg', alt: 'Python Syntax Shelf icon', caption: 'Extension icon', contain: true },
-    links: [{ label: 'VS Code Marketplace', href: 'https://marketplace.visualstudio.com/items?itemName=faycalki.python-syntax-shelf' }],
-    keywords: ['editor', 'plugin', 'offline reference', 'Jupyter'],
+    id: 'rsa-encryption',
+    title: 'RSA encryption and primality testing',
+    headline: 'Generating RSA keys means finding primes, and that needs a test that is hard to fool',
+    area: 'math',
+    year: '2021',
+    role: 'Solo project',
+    tools: ['Python'],
+    topics: ['cryptography', 'primality testing', 'number theory'],
+    repo: 'RSA_Encryption_and_decryption',
+    summary: 'An RSA key starts from two primes. My key generator draws random odd numbers and keeps the ones that pass Miller’s test, which I wrote from its mathematical description.',
+    action: { label: 'Read the primality test', href: `${pinned.rsa}/Modules/primality_tester_impl.py#L58-L118` },
+    image: { src: 'assets/img/projects/rsa-demo.png', alt: 'The program generating RSA keys and encrypting a message', caption: 'The program generating keys and encrypting a message' },
+    links: [
+      { label: 'Miller’s test, lines 58 to 118', href: `${pinned.rsa}/Modules/primality_tester_impl.py#L58-L118` },
+      { label: 'Where the key generator calls it, lines 30 to 41', href: `${pinned.rsa}/RSA_Encryption_backend.py#L30-L41` },
+      { label: 'Repository', href: `${GH}/RSA_Encryption_and_decryption` },
+      { label: 'Primality checker on its own', href: `${GH}/primality_test_using_millers_test` },
+      { label: 'Euclidean algorithm for several integers', href: `${GH}/Euclidean_Algorithm_for_two_or_more_numbers` },
+    ],
+    keywords: ['public key', 'Miller test', 'Fermat test', '561', 'modular exponentiation', 'totient', 'Bézout', 'Euclidean algorithm', 'greatest common divisor'],
+    existing: 'Implemented RSA cryptographic algorithm from mathematical foundations, including key generation, modular exponentiation, and Euler’s totient function. Supports both file and string encryption/decryption with Unicode numeral representation and configurable security levels.',
+    body: (c) => `
+      <h2 id="fermat">Why Fermat’s test is not enough</h2>
+      <p>Fermat’s test raises a base to the power n − 1 and looks for a remainder of 1. Primes always pass. The composite number 561 passes too, for every base that shares no factor with it. <a href="${c.u('math/fermat-561/')}">I proved that one prime at a time</a>.</p>
+      ${c.fermatFigure({ id: 'fermat-vs-miller' })}
+      <p>Miller’s test also looks at the square roots on the way to that power, and 561 rarely survives that. With each of the 320 possible bases, my code from 2021 accepts 561 for only 10 of them.</p>
+      ${note('The key generator uses Miller’s test. The proof about 561 is a separate piece of work from my notes, and the figure is a new illustration that connects the two.')}
+      <h2 id="choice">Choice, trade-off and failure</h2>
+      <dl class="facts">
+        <div><dt>Choice</dt><dd>A random test. Each random base accepts a composite number at most one time in four, so more bases make a mistake quickly less likely.</dd></div>
+        <div><dt>Trade-off</dt><dd>The answer “prime” is never certain. The answer “not prime” always is.</dd></div>
+        <div><dt>Failure case</dt><dd>The code computes the whole power before taking the remainder, so it is only practical for small primes. Python’s <code>pow(base, exponent, n)</code> reduces at every step and would allow real key sizes. This is a learning project, not a library to protect data with.</dd></div>
+      </dl>
+      ${c.reproduce('python3 site/checks/verify_python.py', 'Runs both tests on 561 for all 320 bases.')}`,
   },
 
   {

@@ -22,7 +22,8 @@
   {"q": "strong induction", "ok": ["binet-formula"]},
   {"q": "Cauchy-Schwarz", "ok": ["sum-of-squares"]},
   {"q": "wordle", "ok": ["wordle-solver", "repo:ai-vs-words"]},
-  {"q": "VS Code extension", "ok": ["python-syntax-shelf", "repo:vscode-docs-view"]},
+  {"q": "Wordle entropy", "ok": ["wordle-solver", "repo:ai-vs-words"]},
+  {"q": "will an LLM refuse", "ok": ["llm-refusal-prediction"]},
   {"q": "gcd", "ok": ["packs-of-4-and-9", "rsa-encryption", "repo:Euclidean_Algorithm_for_two_or_more_numbers", "fermat-561"]},
   {"q": "cryptography", "ok": ["crack-rsa", "rsa-encryption"]}
  ],
