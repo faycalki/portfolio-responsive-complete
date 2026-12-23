@@ -1050,3 +1050,20 @@ section[id] {
     text-align: center;
   }
 }
+
+/* ===== PROJECT GROUPS AND DEMOS ===== */
+.selected-projects__group {
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+
+.projects-container + .selected-projects__group {
+  margin-top: 4rem;
+}
+
+.project-image video {
+  display: block;
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}

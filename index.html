@@ -334,9 +334,9 @@ optimization, graph &amp; geometric deep learning, and AI applications in scienc
 
                 <div class="education__item">
                     <h3 class="education__degree"><b>Relevant Coursework</b></h3>
+                    <p><b>Data Science &amp; AI:</b> Fundamentals of Machine Learning, Data Science, Artificial Intelligence, Introduction to Data Science.</p>
                     <p><b>Mathematical:</b> Vector Calculus, Multivariable Calculus, Calculus 2, Applied Calculus, Advanced Linear Algebra, Linear Algebra, Mathematical Modeling, Probability and Statistics, Discrete Structures, Real Analysis, Mathematical Optimization, Modern Algebra, Differential Equations, General Physics I &amp; II.</p>
                     <p><b>Computer Science:</b> Software Design, Operating Systems, Advanced Data Structures &amp; Algorithms, Database Systems, Computer Networks, Algorithm Analysis, Systems Programming, Digital Electronics and Digital Signal Processing, Artificial Intelligence, Simulation and Modeling, Computer Organization &amp; Architecture, Object-Oriented Design, Introduction to Data Science.</p>
-                    <p><b>Data Science &amp; AI:</b> Fundamentals of Machine Learning, Data Science, Artificial Intelligence, Introduction to Data Science.</p>
                 </div>
             </div>
         </section>
@@ -412,6 +412,63 @@ optimization, graph &amp; geometric deep learning, and AI applications in scienc
         </style>
         <section class="selected-projects section" id="selected-projects">
             <h2 class="section-title">Selected Projects</h2>
+
+            <h3 class="selected-projects__group">AI &amp; Machine Learning</h3>
+            <div class="projects-container">
+
+                <!-- NHL Expected Goals -->
+                <div class="project-item">
+                    <div class="project-image">
+                        <img loading="lazy" src="assets/img/projects/nhl-roc-curves.svg" alt="ROC curves of the logistic regression models trained on NHL shots" class="project-img--contain" style="background:#fff">
+                        <div class="project-overlay">
+                            <h3 class="project-title">NHL Expected-Goals Prediction &amp; Model Serving</h3>
+                            <p class="project-description">Team of 4. Engineered distance, angle, and empty-net features from 519,000+ NHL shots and trained logistic regression baselines, tracked and registered in Weights &amp; Biases, reaching 0.71 ROC AUC on a held-out season (team's best model: 0.77). Built the model-as-a-service: a Flask inference API and Python client with live model swapping from the W&amp;B registry, used by the Streamlit app my team containerized with Docker and deployed to Google Cloud Run.</p>
+                        </div>
+                    </div>
+                    <div class="social-icons">
+                        <a href="https://github.com/faycalki/IFT-6758" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
+                    </div>
+                </div>
+
+                <!-- Gravitational Lens Mass Estimation -->
+                <div class="project-item">
+                    <div class="project-image">
+                        <img loading="lazy" src="assets/img/projects/gravitational-lens.svg" alt="Illustration of a gravitational lens">
+                        <div class="project-overlay">
+                            <h3 class="project-title">Gravitational Lens Mass Estimation (Kaggle)</h3>
+                            <p class="project-description">Solo, graduate course. Directed AI tools to build a two-stage PyTorch U-Net/ResNet pipeline; ran GPU training and chose approaches, reaching 0.019 MAE vs. 0.129 mean baseline (ranked 2nd on the public leaderboard).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LLM Refusal Prediction -->
+                <div class="project-item">
+                    <div class="project-image">
+                        <img loading="lazy" src="assets/img/projects/llm-refusal-prediction.svg" alt="Illustration of a decision boundary between two classes">
+                        <div class="project-overlay">
+                            <h3 class="project-title">LLM Refusal Prediction (Kaggle)</h3>
+                            <p class="project-description">Solo, graduate course. Predicted whether a language model refuses a request from 9 numeric features; explored interactions with correlation heatmaps and pair plots, then compared single-feature, feature-pair, polynomial, and MLP classifiers under stratified 5-fold cross-validation, raising macro F1 from 0.61 to 0.80.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Object Detection Framework -->
+                <div class="project-item">
+                    <div class="project-image">
+                        <img loading="lazy" src="assets/img/projects/object-detection-demo.jpg" alt="Annotated detections from the tool: a cell phone and two laptops, each with a confidence score">
+                        <div class="project-overlay">
+                            <h3 class="project-title">AI Object Detection Framework &amp; Educational Tool</h3>
+                            <p class="project-description">Grant-funded entrepreneurial venture supported by Mount Allison University. Implemented YOLOv10 object detection with a Flask backend, Streamlit web interface, and Tkinter GUI, supporting 243 languages. Built image/video detection workflows and a multilingual educational game using translated object names.</p>
+                        </div>
+                    </div>
+                    <div class="social-icons">
+                        <a href="https://github.com/faycalki/object-detection-educator" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <h3 class="selected-projects__group">Open Source Video Games</h3>
             <p class="selected-projects__intro" style="text-align:center; max-width:720px; margin:0 auto 8px; color:var(--second-color);">
                 Live adoption metrics — fetched in real time via a public distribution platform's API — for three large-scale software systems I engineered and led as lead developer, each independently designed, built, and shipped to production.
             </p>
@@ -561,6 +618,72 @@ optimization, graph &amp; geometric deep learning, and AI applications in scienc
                     <p class="skills__text">I have a heavy interest in creating efficient works, proving propositions
                         deductively, and improving upon my skills in whichever way possible.
                     </p>
+
+                    <!-- AI & Machine Learning -->
+                    <h3 class="skills__category">Artificial Intelligence</h3>
+                    <div class="skills__data">
+                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Machine Learning &amp; Deep Learning</span></div>
+                        <div class="skills__bar skills__general"></div>
+                        <div><span class="skills__percentage"></span></div>
+                    </div>
+                    <div class="skills__data">
+                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Computer Vision (Neural Networks)</span></div>
+                        <div class="skills__bar skills__general"></div>
+                        <div><span class="skills__percentage"></span></div>
+                    </div>
+                    <div class="skills__data">
+                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Natural Language Processing (NLP)</span></div>
+                        <div class="skills__bar skills__general"></div>
+                        <div><span class="skills__percentage"></span></div>
+                    </div>
+                    <div class="skills__data">
+                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">LLMs (Transformers, LoRA, RAG, Agents &amp; Tool Calling)</span></div>
+                        <div class="skills__bar skills__general"></div>
+                        <div><span class="skills__percentage"></span></div>
+                    </div>
+                    <div class="skills__data">
+                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Reinforcement Learning (REINFORCE, PPO, Q-Learning)</span></div>
+                        <div class="skills__bar skills__general"></div>
+                        <div><span class="skills__percentage"></span></div>
+                    </div>
+                    <div class="skills__data">
+                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Bayesian Networks &amp; Information Theory</span></div>
+                        <div class="skills__bar skills__general"></div>
+                        <div><span class="skills__percentage"></span></div>
+                    </div>
+                    <div class="skills__data">
+                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">AI Agents (Information-Theoretic, Model-Based, Goal-Based, Utility-Based)</span></div>
+                        <div class="skills__bar skills__general"></div>
+                        <div><span class="skills__percentage"></span></div>
+                    </div>
+                    <div class="skills__data">
+                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Model Serving, Experiment Tracking &amp; Evaluation</span></div>
+                        <div class="skills__bar skills__general"></div>
+                        <div><span class="skills__percentage"></span></div>
+                    </div>
+
+                    <!-- Data Science & Statistics -->
+                    <h3 class="skills__category">Data Science &amp; Statistics</h3>
+                    <div class="skills__data">
+                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Exploratory Data Analysis &amp; Data Visualization</span></div>
+                        <div class="skills__bar skills__general"></div>
+                        <div><span class="skills__percentage"></span></div>
+                    </div>
+                    <div class="skills__data">
+                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Feature Engineering &amp; Selection</span></div>
+                        <div class="skills__bar skills__general"></div>
+                        <div><span class="skills__percentage"></span></div>
+                    </div>
+                    <div class="skills__data">
+                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Hypothesis Testing, Permutation Tests, Bootstrap</span></div>
+                        <div class="skills__bar skills__general"></div>
+                        <div><span class="skills__percentage"></span></div>
+                    </div>
+                    <div class="skills__data">
+                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Time-Series Forecasting (Autoregression, ARIMA)</span></div>
+                        <div class="skills__bar skills__general"></div>
+                        <div><span class="skills__percentage"></span></div>
+                    </div>
 
                     <!-- Programming Languages -->
                     <h3 class="skills__category">Programming Languages</h3>
@@ -781,72 +904,6 @@ optimization, graph &amp; geometric deep learning, and AI applications in scienc
                         <div><span class="skills__percentage"></span></div>
                     </div>
 
-                    <!-- AI & Machine Learning -->
-                    <h3 class="skills__category">Artificial Intelligence</h3>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Machine Learning &amp; Deep Learning</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Computer Vision (Neural Networks)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Natural Language Processing (NLP)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">LLMs (Transformers, LoRA, RAG, Agents &amp; Tool Calling)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Reinforcement Learning (REINFORCE, PPO, Q-Learning)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Bayesian Networks &amp; Information Theory</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">AI Agents (Information-Theoretic, Model-Based, Goal-Based, Utility-Based)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Model Serving, Experiment Tracking &amp; Evaluation</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                    <!-- Data Science & Statistics -->
-                    <h3 class="skills__category">Data Science &amp; Statistics</h3>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Exploratory Data Analysis &amp; Data Visualization</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Feature Engineering &amp; Selection</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Hypothesis Testing, Permutation Tests, Bootstrap</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Time-Series Forecasting (Autoregression, ARIMA)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
                     <!-- Software Engineering -->
                     <h3 class="skills__category">Software Engineering</h3>
                     <div class="skills__data">
@@ -968,42 +1025,6 @@ optimization, graph &amp; geometric deep learning, and AI applications in scienc
             <h2 class="section-title">Projects</h2>
             <div class="projects-container">
 
-                <!-- NHL Expected Goals -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/nhl-roc-curves.svg" alt="ROC curves of the logistic regression models trained on NHL shots" class="project-img--contain" style="background:#fff">
-                        <div class="project-overlay">
-                            <h3 class="project-title">NHL Expected-Goals Prediction &amp; Model Serving</h3>
-                            <p class="project-description">Team of 4. Engineered distance, angle, and empty-net features from 519,000+ NHL shots and trained logistic regression baselines, tracked and registered in Weights &amp; Biases, reaching 0.71 ROC AUC on a held-out season (team's best model: 0.77). Built the model-as-a-service: a Flask inference API and Python client with live model swapping from the W&amp;B registry, used by the Streamlit app my team containerized with Docker and deployed to Google Cloud Run.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/IFT-6758" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- Gravitational Lens Mass Estimation -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/gravitational-lens.svg" alt="Illustration of a gravitational lens">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Gravitational Lens Mass Estimation (Kaggle)</h3>
-                            <p class="project-description">Solo, graduate course. Directed AI tools to build a two-stage PyTorch U-Net/ResNet pipeline; ran GPU training and chose approaches, reaching 0.019 MAE vs. 0.129 mean baseline (ranked 2nd on the public leaderboard).</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- LLM Refusal Prediction -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/llm-refusal-prediction.svg" alt="Illustration of a decision boundary between two classes">
-                        <div class="project-overlay">
-                            <h3 class="project-title">LLM Refusal Prediction (Kaggle)</h3>
-                            <p class="project-description">Solo, graduate course. Predicted whether a language model refuses a request from 9 numeric features; explored interactions with correlation heatmaps and pair plots, then compared single-feature, feature-pair, polynomial, and MLP classifiers under stratified 5-fold cross-validation, raising macro F1 from 0.61 to 0.80.</p>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Graduate ML & Data Science Coursework -->
                 <div class="project-item">
                     <div class="project-image">
@@ -1012,63 +1033,6 @@ optimization, graph &amp; geometric deep learning, and AI applications in scienc
                             <h3 class="project-title">Graduate ML &amp; Data Science Coursework</h3>
                             <p class="project-description">Implemented REINFORCE, PPO's clipped objective, and a learned value baseline in a course framework; PPO reached a return of 1,420 on HalfCheetah where vanilla policy gradient failed to learn. Wrote preprocessing and LIME explanations for a naive Bayes sentiment classifier on 50,000 reviews (87% accuracy). Implemented k-NN, Gaussian Bayes, logistic regression, perceptrons, decision trees, and random forests in NumPy from starter code, and hand-coded single-layer backpropagation without autograd.</p>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Python Syntax Shelf -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/python-syntax-shelf.svg" alt="Python Syntax Shelf icon" class="project-img--contain" style="background:#171121">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Python Syntax Shelf (VS Code Extension)</h3>
-                            <p class="project-description">Published VS Code extension that shows the signature, parameters, and examples of the Python function you click, in files and Jupyter notebooks. Works offline with a bundled reference of 35,094 entries across Python, NumPy, pandas, SciPy, scikit-learn, seaborn, Matplotlib, and PyTorch. Extends Matt Bierner's open source Docs View.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/vscode-docs-view" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                        <a href="https://marketplace.visualstudio.com/items?itemName=faycalki.python-syntax-shelf" target="_blank" class="project-link">Marketplace</a>
-                    </div>
-                </div>
-
-                <!-- Content-Aware Enterprise Document Search (NEW) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/document-search.jpg" alt="Content-Aware Enterprise Document Search" style="object-position:top">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Content-Aware Enterprise Document Search &amp; Management System</h3>
-                            <p class="project-description">Architected a decoupled MVC system using Dependency Injection to orchestrate state management, combined PostgreSQL's tsvector (O(log n) metadata retrieval) with a custom Java-based regex engine for deep PDF content analysis. Served as Technical Lead managing Agile/Scrum workflow, Git best practices, and CI/CD pipelines (Gradle).</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/Document-Search-and-Management-System" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- Conway's Game of Life -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/conways-game-of-life.svg" alt="Illustration of a glider gun in Conway's Game of Life">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Conway's Game of Life (Sparse Matrices)</h3>
-                            <p class="project-description">Implemented Conway's Game of Life in Python using matrix-vector operations and sparse matrices: vectorizes the grid, builds the neighbor matrix in compressed sparse row (CSR) format, and updates each generation from the resulting neighbor counts, with the matrix operations written from scratch and the simulation displayed with Matplotlib.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/conways-game-of-life" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- AI Object Detection Framework -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/object-detection-educator.jpg" alt="AI Object Detection Framework and Educational Tool logo">
-                        <div class="project-overlay">
-                            <h3 class="project-title">AI Object Detection Framework &amp; Educational Tool</h3>
-                            <p class="project-description">Grant-funded entrepreneurial venture supported by Mount Allison University. Implemented YOLOv10 object detection with a Flask backend, Streamlit web interface, and Tkinter GUI, supporting 243 languages. Built image/video detection workflows and a multilingual educational game using translated object names.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/object-detection-educator" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
                     </div>
                 </div>
 
@@ -1089,7 +1053,7 @@ optimization, graph &amp; geometric deep learning, and AI applications in scienc
                 <!-- Wordle AI Agent (NEW) -->
                 <div class="project-item">
                     <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/ai-vs-words.jpg" alt="Multi-Paradigm Wordle Puzzle Solver AI Agent" style="object-position:top">
+                        <img loading="lazy" src="assets/img/projects/ai-vs-words.jpg" alt="The solver finding the word spike in 4 guesses, with the information gain of each guess" style="object-position:top">
                         <div class="project-overlay">
                             <h3 class="project-title">Multi-Paradigm Wordle Puzzle Solver AI Agent</h3>
                             <p class="project-description">Implemented four AI paradigms (Information-Theoretic, Model-Based, Goal-Based, Utility-Based) using entropy calculations and information gain maximization to achieve optimal 3–5 guess performance. Architected a Streamlit visualization dashboard displaying real-time AI decision-making with time complexity of O(W²L).</p>
@@ -1128,6 +1092,51 @@ optimization, graph &amp; geometric deep learning, and AI applications in scienc
                     </div>
                 </div>
 
+                <!-- Python Syntax Shelf -->
+                <div class="project-item">
+                    <div class="project-image">
+                        <img loading="lazy" src="assets/img/projects/python-syntax-shelf.svg" alt="Python Syntax Shelf icon" class="project-img--contain" style="background:#171121">
+                        <div class="project-overlay">
+                            <h3 class="project-title">Python Syntax Shelf (VS Code Extension)</h3>
+                            <p class="project-description">Published VS Code extension that shows the signature, parameters, and examples of the Python function you click, in files and Jupyter notebooks. Works offline with a bundled reference of 35,094 entries across Python, NumPy, pandas, SciPy, scikit-learn, seaborn, Matplotlib, and PyTorch. Extends Matt Bierner's open source Docs View.</p>
+                        </div>
+                    </div>
+                    <div class="social-icons">
+                        <a href="https://github.com/faycalki/vscode-docs-view" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
+                        <a href="https://marketplace.visualstudio.com/items?itemName=faycalki.python-syntax-shelf" target="_blank" class="project-link">Marketplace</a>
+                    </div>
+                </div>
+
+                <!-- Content-Aware Enterprise Document Search (NEW) -->
+                <div class="project-item">
+                    <div class="project-image">
+                        <img loading="lazy" src="assets/img/projects/document-search.jpg" alt="Content-Aware Enterprise Document Search" style="object-position:top">
+                        <div class="project-overlay">
+                            <h3 class="project-title">Content-Aware Enterprise Document Search &amp; Management System</h3>
+                            <p class="project-description">Architected a decoupled MVC system using Dependency Injection to orchestrate state management, combined PostgreSQL's tsvector (O(log n) metadata retrieval) with a custom Java-based regex engine for deep PDF content analysis. Served as Technical Lead managing Agile/Scrum workflow, Git best practices, and CI/CD pipelines (Gradle).</p>
+                        </div>
+                    </div>
+                    <div class="social-icons">
+                        <a href="https://github.com/faycalki/Document-Search-and-Management-System" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
+                    </div>
+                </div>
+
+                <!-- Conway's Game of Life -->
+                <div class="project-item">
+                    <div class="project-image">
+                        <video autoplay muted loop playsinline controls poster="assets/img/projects/conways-game-of-life.jpg" aria-label="The simulation running on a glider gun">
+                            <source src="assets/img/projects/conways-game-of-life.mp4" type="video/mp4">
+                        </video>
+                        <div class="project-overlay">
+                            <h3 class="project-title">Conway's Game of Life (Sparse Matrices)</h3>
+                            <p class="project-description">Implemented Conway's Game of Life in Python using matrix-vector operations and sparse matrices: vectorizes the grid, builds the neighbor matrix in compressed sparse row (CSR) format, and updates each generation from the resulting neighbor counts, with the matrix operations implemented without NumPy or SciPy and the simulation displayed with Matplotlib.</p>
+                        </div>
+                    </div>
+                    <div class="social-icons">
+                        <a href="https://github.com/faycalki/conways-game-of-life" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
+                    </div>
+                </div>
+
                 <!-- Dreamy Pastures (NEW) -->
                 <div class="project-item">
                     <div class="project-image">
@@ -1159,7 +1168,7 @@ optimization, graph &amp; geometric deep learning, and AI applications in scienc
                 <!-- RSA Encryption (NEW) -->
                 <div class="project-item">
                     <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/rsa-encryption.svg" alt="RSA Encryption & Decryption System">
+                        <img loading="lazy" src="assets/img/projects/rsa-demo.png" alt="The program generating RSA keys and encrypting a message">
                         <div class="project-overlay">
                             <h3 class="project-title">RSA Encryption &amp; Decryption System</h3>
                             <p class="project-description">Implemented RSA cryptographic algorithm from mathematical foundations, including key generation via prime number factorization, modular exponentiation, and Euler's totient function. Supports both file and string encryption/decryption with Unicode numeral representation and configurable security levels.</p>
