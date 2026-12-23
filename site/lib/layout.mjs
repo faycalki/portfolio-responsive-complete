@@ -27,7 +27,7 @@ export function page({ path, title, description, body, depth, current, image, ty
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="author" content="${site.name}">${robots ? `\n<meta name="robots" content="${robots}">` : `\n<link rel="canonical" href="${url}">`}
+<meta name="author" content="${site.name}">${robots ? `\n<meta name="robots" content="${robots}">` : `\n<meta name="robots" content="max-image-preview:large">\n<link rel="canonical" href="${url}">`}
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="${site.name}">
 <meta property="og:title" content="${esc(title)}">
@@ -36,6 +36,7 @@ export function page({ path, title, description, body, depth, current, image, ty
 <meta property="og:image" content="${site.url}${og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(`The title “${title.replace(/ \| .*$/, '')}” with a picture, formula or passage from the page`)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="${u('assets/img/favicon.svg')}">
 <script>${theme}</script>

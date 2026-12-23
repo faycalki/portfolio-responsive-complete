@@ -72,22 +72,39 @@ function add(url, options) {
   return depth;
 }
 
-const person = {
+// Facts for search engines. They repeat what the page says, except the email address.
+const school = (name) => ({ '@type': 'CollegeOrUniversity', name });
+const facts = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: site.name,
-  url: site.url,
-  jobTitle: site.role,
-  alumniOf: site.degrees.map((d) => ({ '@type': 'CollegeOrUniversity', name: d.school })),
-  email: `mailto:${site.email}`,
-  sameAs: [site.github, site.linkedin],
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${site.url}#website`, url: site.url, name: site.name, alternateName: 'faycalkilali.com', inLanguage: 'en' },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${site.url}#page`,
+      url: site.url,
+      name: site.name,
+      isPartOf: { '@id': `${site.url}#website` },
+      mainEntity: {
+        '@type': 'Person',
+        '@id': `${site.url}#person`,
+        name: site.name,
+        alternateName: 'faycalki',
+        url: site.url,
+        address: { '@type': 'PostalAddress', addressLocality: 'Montréal', addressRegion: 'QC', addressCountry: 'CA' },
+        affiliation: school(site.degrees[0].school),
+        alumniOf: school(site.degrees[1].school),
+        knowsAbout: ['Machine learning', 'Data science', 'Software engineering', 'Mathematics'],
+        sameAs: [site.github, site.linkedin],
+      },
+    },
+  ],
 };
 
 add('', {
   depth: 0, current: 'home', math: true, scripts: ['shot.js', 'stats.js'],
   title: `${site.name}: ${site.role.toLowerCase()}`,
   description: 'M.Sc. student in Computer Science with an honours degree in computer science and mathematics. Projects in machine learning, data science and software, with annotated math proofs.',
-  head: `\n<script type="application/ld+json">${JSON.stringify(person)}</script>`,
+  head: `\n<script type="application/ld+json">${JSON.stringify(facts)}</script>`,
   body: pages.home(context('', 0), { projects, proofs, stats }),
 });
 
