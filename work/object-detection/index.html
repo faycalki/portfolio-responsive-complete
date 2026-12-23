@@ -4,16 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>AI object detection tool: API, apps and evaluation | Faycal Kilali</title>
-    <meta name="description" content="A Flask API and two apps around pretrained YOLOv10 detectors, with an evaluation on 500 images that tests how the tool picks a model size.">
+    <title>AI object detection tool: API and evaluation | Faycal Kilali</title>
+    <meta name="description" content="A Flask API around pretrained YOLOv10 detectors, with an evaluation on 500 images that tests how it picks a model size.">
     <link rel="canonical" href="https://www.faycalkilali.com/work/object-detection/">
     <!-- Lets Google show a large picture next to the result -->
     <meta name="robots" content="max-image-preview:large">
     <!-- The preview shown when someone shares the link -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Faycal Kilali">
-    <meta property="og:title" content="AI object detection tool: API, apps and evaluation | Faycal Kilali">
-    <meta property="og:description" content="A Flask API and two apps around pretrained YOLOv10 detectors, with an evaluation on 500 images that tests how the tool picks a model size.">
+    <meta property="og:title" content="AI object detection tool: API and evaluation | Faycal Kilali">
+    <meta property="og:description" content="A Flask API around pretrained YOLOv10 detectors, with an evaluation on 500 images that tests how it picks a model size.">
     <meta property="og:url" content="https://www.faycalkilali.com/work/object-detection/">
     <meta property="og:image" content="https://www.faycalkilali.com/assets/img/share.png">
     <meta property="og:image:width" content="1200">
@@ -52,8 +52,8 @@
 
     <main id="main" class="page">
         <h1>AI Object Detection Framework &amp; Educational Tool</h1>
-        <p class="lead">Upload a photo and get back what is in it, named in the language you are learning. I built the API, the web app, the desktop app and the game around object detectors that others trained.</p>
-        <p>Solo project from July to August 2024, funded by a $4,000 TD Ignite Grant through Mount Allison University. Python, Flask, Streamlit, Tkinter, OpenCV, YOLOv10.</p>
+        <p class="lead">Upload a photo and get back what is in it, named in the language you are learning. I built the API and its rule for picking a model size, around object detectors that others trained. An AI coding agent wrote the web app, the desktop app with its game, and the README.</p>
+        <p>Solo project from July to August 2024, funded by a $4,000 TD Ignite Grant through Mount Allison University. Python, Flask, OpenCV, YOLOv10.</p>
         <ul class="links">
             <li><a href="https://github.com/faycalki/object-detection-educator">Code</a></li>
             <li><a href="https://github.com/faycalki/object-detection-educator/blob/01c91ecd1cc0d7ee15e08154f43ce21137401155/resources/API.md">API documentation</a></li>
@@ -64,17 +64,16 @@
             <figcaption><b>Output of the tool.</b> Each box carries a label and the detector’s confidence, from 0 to 1.</figcaption>
         </figure>
 
-        <h2 id="contribution">What I built</h2>
+        <h2 id="contribution">Who built what</h2>
         <ul class="key">
             <li class="mine">Built by me</li>
-            <li>Already existing</li>
+            <li>Not built by me</li>
         </ul>
         <ol class="flow">
-            <li class="mine"><b>Web app and desktop app</b>Streamlit and Tkinter. Upload a photo or video, pick languages, see the result<span class="visually-hidden"> (built by me)</span></li>
+            <li><b>Web app, desktop app and guessing game</b>Streamlit and Tkinter. Written by an AI coding agent</li>
             <li class="mine"><b>Detection API</b>Flask. Accepts a file, picks a model size, returns an annotated image or JSON<span class="visually-hidden"> (built by me)</span></li>
             <li><b>YOLOv10 detectors in six sizes</b>Trained by researchers at Tsinghua University on COCO, a public photo dataset</li>
             <li><b>Translation of the object names</b>Google Translate, through the deep-translator library</li>
-            <li class="mine"><b>Guessing game</b>Name the object in the photo in the other language<span class="visually-hidden"> (built by me)</span></li>
         </ol>
 
         <h2 id="choice">The choice: letting the tool pick a model size</h2>
@@ -157,7 +156,7 @@
             <li>Times are for a CPU. On a GPU the gaps between sizes would differ.</li>
             <li>The evaluation did not test the translations.</li>
         </ul>
-        <p>The evaluation scripts were written and run with an AI coding assistant. The rule and the tool they test are mine.</p>
+        <p>The evaluation scripts were written and run with an AI coding assistant. The rule and the API they test are mine.</p>
 
         <h2 id="next">Next</h2>
         <ul class="links">
