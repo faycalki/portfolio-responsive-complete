@@ -1,0 +1,13 @@
+{
+ "networks": 1000,
+ "variables_per_network": [
+  3,
+  7
+ ],
+ "values_per_variable": [
+  2,
+  3
+ ],
+ "mismatches_over_1e-9": 0,
+ "largest_absolute_error": 3.3306690738754696e-16
+}
