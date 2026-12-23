@@ -95,11 +95,6 @@ function fillBar(id, value, visualMax) {
             if (lifetimeEl) lifetimeEl.textContent = formatCompact(totalLifetime);
             if (currentSubsEl) currentSubsEl.textContent = formatCompact(totalCurrentSubs);
             if (projectsEl) projectsEl.textContent = totalProjects.toString();
-
-            fillRing('ring-views', totalViews, 1500000);
-            fillRing('ring-installs', totalLifetime, 600000);
-            fillRing('ring-subs', totalCurrentSubs, 300000);
-            fillRing('ring-projects', totalProjects, 5);
         } catch (err) {
             console.warn("renderHeroStrip failed:", err);
         }

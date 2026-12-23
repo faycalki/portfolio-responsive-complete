@@ -801,3 +801,252 @@ img {
         min-height: 120px;
     }
 }
+
+/* ===== LAYOUT REFINEMENTS ===== */
+
+/* Nav: keep every item on one line */
+.nav__logo,
+.nav__link {
+  white-space: nowrap;
+}
+
+@media screen and (min-width: 768px) {
+  .nav__list {
+    font-size: .8rem;
+  }
+
+  .nav__item {
+    margin-left: clamp(.7rem, 1.7vw, 1.6rem);
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .nav__list {
+    font-size: .9rem;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .nav__menu {
+    overflow-y: auto;
+  }
+
+  .nav__item {
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* Anchors stop below the fixed header */
+section[id] {
+  scroll-margin-top: var(--header-height);
+}
+
+/* Hero buttons */
+.home__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: var(--mb-4);
+}
+
+/* About, Education and Awards */
+.about__text + .about__text {
+  margin-top: var(--mb-2);
+}
+
+.education__container,
+.awards__container {
+  row-gap: var(--mb-4);
+}
+
+.education__degree,
+.awards__title {
+  margin: 0 0 .25rem;
+}
+
+.education__school,
+.awards__institution {
+  color: var(--first-color);
+  margin-bottom: .5rem;
+}
+
+.education__details {
+  list-style: disc;
+  padding-left: 1.2rem;
+}
+
+.education__details li + li,
+.education__item > p + p {
+  margin-top: .5rem;
+}
+
+/* Work: cards grow with their text */
+.work__item {
+  display: grid;
+  min-height: 220px;
+  border-radius: .5rem;
+}
+
+.work__img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.work__overlay {
+  position: relative;
+  height: auto;
+  background: rgba(0, 0, 0, 0.78);
+}
+
+/* Selected Projects */
+.selected-projects__intro {
+  padding: 0 var(--mb-2);
+}
+
+/* Skills: compact cards beside the picture */
+.skills__container > div:first-child {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  gap: .75rem;
+  align-content: start;
+}
+
+.skills__container .skills__subtitle,
+.skills__container .skills__text,
+.skills__container .skills__category {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.skills__category {
+  margin-top: 1rem;
+}
+
+.skills__data {
+  margin-bottom: 0;
+  overflow: hidden;
+  font-size: .875rem;
+  text-align: left;
+}
+
+.skills__icon {
+  font-size: 1.25rem;
+  margin-right: .75rem;
+}
+
+@media screen and (min-width: 576px) {
+  .skills__container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .skills__container {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    align-items: start;
+  }
+
+  .skills__container > div:last-child {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+/* Projects: equal cards aligned with the rest of the page */
+.projects-container {
+  max-width: 1024px;
+  margin: 0 var(--mb-2);
+  gap: 24px;
+}
+
+.project-item {
+  display: flex;
+  flex-direction: column;
+  border-radius: .5rem;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(14, 36, 49, 0.15);
+}
+
+.project-image {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-image img {
+  object-fit: cover;
+}
+
+.project-image .project-img--contain {
+  object-fit: contain;
+  padding: .5rem;
+}
+
+.project-overlay {
+  flex: 1;
+  height: auto;
+  justify-content: flex-start;
+  padding: 1rem .5rem 1.25rem;
+  background-color: rgba(0, 0, 0, 0.72);
+}
+
+.project-overlay .project-title {
+  margin: 0 0 .5rem;
+  padding: 0 1rem;
+}
+
+.project-overlay .project-description {
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.project-item .social-icons {
+  align-items: center;
+  margin: 0;
+  padding: .75rem;
+}
+
+.project-link {
+  color: #000080;
+  font-size: .875rem;
+  font-weight: var(--font-semi);
+}
+
+@media screen and (min-width: 1056px) {
+  .projects-container {
+    margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 575px) {
+  .home {
+    row-gap: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .home__social {
+    flex-direction: row;
+    gap: var(--mb-4);
+  }
+
+  .skills__container > div:first-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skills__data {
+    padding: .5rem .6rem;
+    font-size: .8rem;
+    overflow-wrap: anywhere;
+  }
+
+  .skills__icon {
+    font-size: 1rem;
+    margin-right: .4rem;
+  }
+
+  .contact__text {
+    padding: 0 var(--mb-2);
+    text-align: center;
+  }
+}
