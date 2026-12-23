@@ -1,0 +1,42 @@
+// Identity, links and navigation shared by every page.
+export const site = {
+  url: 'https://www.faycalkilali.com/',
+  name: 'Faycal Kilali',
+  role: 'Machine learning engineering',
+  degree: 'M.Sc. student in Computer Science, Université de Montréal',
+  place: 'Montréal, Canada',
+  email: 'root@faycalkilali.com',
+  github: 'https://github.com/faycalki',
+  linkedin: 'https://www.linkedin.com/in/faycalkilali/',
+  resumes: [
+    {
+      id: 'ml',
+      label: 'AI/ML résumé',
+      note: 'For machine learning and data science roles',
+      file: 'docs/faycal_kilali_resume_2pager.pdf',
+    },
+    {
+      id: 'software',
+      label: 'Software résumé',
+      note: 'For software engineering roles',
+      file: 'docs/faycal_kilali_resume_2pager_software.pdf',
+    },
+  ],
+  nav: [
+    { id: 'projects', label: 'Projects', href: 'projects/' },
+    { id: 'math', label: 'Math proofs', href: 'math/' },
+    { id: 'resume', label: 'Résumé', href: 'resume/' },
+    { id: 'contact', label: 'Contact', href: '#contact' },
+  ],
+};
+
+export const GH = 'https://github.com/faycalki';
+
+// Every code link points at one commit, so line numbers stay correct.
+export const pinned = {
+  scanner: `${GH}/room-scanner-rpi/blob/51a64e2eb11bd7684d90d8184da71356b162f0e3/src/main.py`,
+  bayes: `${GH}/VariableEliminationAlgorithm/blob/3836e3df810ca1264bdab182e776b933db747682/src/BayesNetBackend.py`,
+  docsearch: `${GH}/Document-Search-and-Management-System/blob/8db8c7c065b700d5c86ef0e2002c6c698d540cf6/src/main/java/com/github/comp4721f25/teamprojectgroup3`,
+  regression: `${GH}/MultivariateRegression/blob/2a772d755d45285861db8dfd3e4048b4717d4e4f`,
+  rsa: `${GH}/RSA_Encryption_and_decryption/blob/22c3c763db84639f1e4f9251215194f2c724e9ff/src`,
+};

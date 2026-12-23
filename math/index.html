@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math proofs by Faycal Kilali</title>
+<meta name="description" content="13 questions in number theory, combinatorics and algebra, each with the deciding step marked.">
+<meta name="author" content="Faycal Kilali">
+<link rel="canonical" href="https://www.faycalkilali.com/math/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Faycal Kilali">
+<meta property="og:title" content="Math proofs by Faycal Kilali">
+<meta property="og:description" content="13 questions in number theory, combinatorics and algebra, each with the deciding step marked.">
+<meta property="og:url" content="https://www.faycalkilali.com/math/">
+<meta property="og:image" content="https://www.faycalkilali.com/assets/og/math.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}
+var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add('js')})()</script>
+<link rel="preload" href="../assets/fonts/cmu-concrete.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/cmu-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script type="module" src="../assets/js/site.js"></script>
+<script type="module" src="../assets/js/filters.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <p class="top__name"><a href="../">Faycal Kilali</a> <span>Machine learning engineering</span></p>
+  <nav aria-label="Main"><ul><li><a href="../projects/">Projects</a></li><li><a href="../math/" aria-current="page">Math proofs</a></li><li><a href="../resume/">Résumé</a></li><li><a href="../#contact">Contact</a></li><li><a href="../search/">Search</a></li></ul></nav>
+  <button type="button" class="theme js-only" data-theme-toggle aria-pressed="false">Dark</button>
+</header>
+<main id="content" tabindex="-1">
+
+<h1>Math proofs</h1>
+<p class="answer">Questions I worked through in LaTeX. Each page marks the step that decides the answer.</p>
+<section class="start" id="start">
+  <h2>Start with one of these</h2>
+  <ul><li><a href="../math/fermat-561/">Can a composite number pass Fermat’s primality test every time?</a><p>Yes. 561 = 3 · 11 · 17 passes for every base that shares no factor with it.</p></li><li><a href="../math/subset-sum/">Among any n integers, can you always pick some whose sum is a multiple of n?</a><p>Yes. Two of the running totals must share a remainder, and their difference is a sum of consecutive numbers from the list.</p></li><li><a href="../math/false-induction/">Where does a “proof” that all positive integers are equal go wrong?</a><p>The inductive step subtracts 1 from both numbers. When one of them is 1, the result is 0, and the hypothesis no longer applies.</p></li></ul>
+</section>
+<section id="all">
+  <h2>All 13</h2>
+  <form class="find" action="../search/" role="search">
+    <label for="q">Search the proofs</label>
+    <div><input id="q" type="search" name="q" placeholder="For example: \forall, remainder, 561" autocomplete="off" autocapitalize="off" spellcheck="false"><input type="hidden" name="kind" value="proof"><button type="submit">Search</button></div>
+  </form>
+  <form class="filters js-only" data-filters="#proof-list">
+    <label>Topic <select name="topic"><option value="">All</option><option value="abstract algebra">Abstract algebra</option><option value="combinatorics">Combinatorics</option><option value="inequalities">Inequalities</option><option value="logic and proof">Logic and proof</option><option value="number theory">Number theory</option><option value="primality testing">Primality testing</option><option value="probability">Probability</option><option value="sequences">Sequences</option></select></label>
+    <label>Technique <select name="technique"><option value="">All</option><option value="algebraic identity">Algebraic identity</option><option value="algebraic manipulation">Algebraic manipulation</option><option value="Bézout’s identity">Bézout’s identity</option><option value="cancellation law">Cancellation law</option><option value="cases by remainder">Cases by remainder</option><option value="Cauchy’s inequality">Cauchy’s inequality</option><option value="checking hypotheses">Checking hypotheses</option><option value="construction">Construction</option><option value="counterexample">Counterexample</option><option value="counting">Counting</option><option value="decimal expansion">Decimal expansion</option><option value="divisibility">Divisibility</option><option value="elimination by cases">Elimination by cases</option><option value="factorials">Factorials</option><option value="Fermat’s little theorem">Fermat’s little theorem</option><option value="induction">Induction</option><option value="modular arithmetic">Modular arithmetic</option><option value="pairing argument">Pairing argument</option><option value="pigeonhole principle">Pigeonhole principle</option><option value="roots of a polynomial">Roots of a polynomial</option><option value="running totals">Running totals</option><option value="squares are never negative">Squares are never negative</option><option value="strong induction">Strong induction</option><option value="working one prime at a time">Working one prime at a time</option></select></label>
+    <label>Type <select name="type"><option value="">All</option><option value="proof">Proof</option><option value="worked exercise">Worked exercise</option></select></label>
+    
+    <output data-count aria-live="polite">13 entries</output>
+  </form>
+  <ul class="entries" id="proof-list" data-noun="entry" data-nouns="entries">
+    <li data-topic="number theory|primality testing" data-technique="modular arithmetic|Fermat’s little theorem|working one prime at a time" data-type="proof">
+      <h3><a href="../math/fermat-561/">Can a composite number pass Fermat’s primality test every time?</a></h3>
+      <p>561 passes Fermat’s test for every base coprime to it.</p>
+      <p class="fine">Proof. Number theory, primality testing. Modular arithmetic, Fermat’s little theorem, working one prime at a time.</p>
+    </li>
+    <li data-topic="combinatorics|number theory" data-technique="pigeonhole principle|running totals|modular arithmetic" data-type="proof">
+      <h3><a href="../math/subset-sum/">Among any n integers, can you always pick some whose sum is a multiple of n?</a></h3>
+      <p>Among any n integers, some of them add up to a multiple of n.</p>
+      <p class="fine">Proof. Combinatorics, number theory. Pigeonhole principle, running totals, modular arithmetic.</p>
+    </li>
+    <li data-topic="logic and proof" data-technique="counterexample|checking hypotheses|induction" data-type="worked exercise">
+      <h3><a href="../math/false-induction/">Where does a “proof” that all positive integers are equal go wrong?</a></h3>
+      <p>Finding the broken step in a proof that all positive integers are equal.</p>
+      <p class="fine">Worked exercise. Logic and proof. Counterexample, checking hypotheses, induction.</p>
+    </li>
+    <li data-topic="number theory" data-technique="modular arithmetic|elimination by cases" data-type="proof">
+      <h3><a href="../math/forty-divides-n/">If 2n + 1 and 3n + 1 are both squares, why must 40 divide n?</a></h3>
+      <p>If 2n + 1 and 3n + 1 are both squares, then 40 divides n.</p>
+      <p class="fine">Proof. Number theory. Modular arithmetic, elimination by cases.</p>
+    </li>
+    <li data-topic="sequences|number theory" data-technique="strong induction|roots of a polynomial" data-type="proof">
+      <h3><a href="../math/binet-formula/">How can a formula full of √5 produce the Fibonacci numbers?</a></h3>
+      <p>A formula for the Fibonacci numbers, by strong induction.</p>
+      <p class="fine">Proof. Sequences, number theory. Strong induction, roots of a polynomial.</p>
+    </li>
+    <li data-topic="abstract algebra" data-technique="pairing argument|counting|cancellation law" data-type="proof">
+      <h3><a href="../math/even-order-group/">Must a group with an even number of elements contain one that undoes itself?</a></h3>
+      <p>Every group with an even number of elements has an element of order 2.</p>
+      <p class="fine">Proof. Abstract algebra. Pairing argument, counting, cancellation law.</p>
+    </li>
+    <li data-topic="number theory|primality testing" data-technique="algebraic manipulation" data-type="proof">
+      <h3><a href="../math/factor-above-the-root/">If one factor of n is larger than √n, how large can the other be?</a></h3>
+      <p>If one factor of n is above √n, the other is below it.</p>
+      <p class="fine">Proof. Number theory, primality testing. Algebraic manipulation.</p>
+    </li>
+    <li data-topic="inequalities" data-technique="algebraic identity|squares are never negative" data-type="proof">
+      <h3><a href="../math/pairwise-products/">If three numbers add up to zero, can their pairwise products add up to something positive?</a></h3>
+      <p>If x + y + z = 0, then xy + yz + zx is never positive.</p>
+      <p class="fine">Proof. Inequalities. Algebraic identity, squares are never negative.</p>
+    </li>
+    <li data-topic="number theory|combinatorics" data-technique="Bézout’s identity|cases by remainder|construction" data-type="proof">
+      <h3><a href="../math/packs-of-4-and-9/">Which totals can you buy in packs of 4 and packs of 9?</a></h3>
+      <p>Packs of 4 and 9 can make every total above 23.</p>
+      <p class="fine">Proof. Number theory, combinatorics. Bézout’s identity, cases by remainder, construction.</p>
+    </li>
+    <li data-topic="combinatorics" data-technique="pigeonhole principle|counting" data-type="proof">
+      <h3><a href="../math/equal-fives/">Can ten different numbers from 1 to 50 avoid two groups of five with the same sum?</a></h3>
+      <p>Ten numbers from 1 to 50 always hold two groups of five with the same sum.</p>
+      <p class="fine">Proof. Combinatorics. Pigeonhole principle, counting.</p>
+    </li>
+    <li data-topic="inequalities|probability" data-technique="Cauchy’s inequality" data-type="proof">
+      <h3><a href="../math/sum-of-squares/">How small can the sum of squared probabilities get?</a></h3>
+      <p>The squares of n probabilities add up to at least 1/n.</p>
+      <p class="fine">Proof. Inequalities, probability. Cauchy’s inequality.</p>
+    </li>
+    <li data-topic="number theory" data-technique="construction|factorials|divisibility" data-type="proof">
+      <h3><a href="../math/prime-gaps/">How long can a run of consecutive numbers go without a prime?</a></h3>
+      <p>There are runs of any length without a prime.</p>
+      <p class="fine">Proof. Number theory. Construction, factorials, divisibility.</p>
+    </li>
+    <li data-topic="number theory" data-technique="modular arithmetic|decimal expansion" data-type="proof">
+      <h3><a href="../math/rules-of-9-and-11/">Why does adding a number’s digits tell you whether 9 divides it?</a></h3>
+      <p>Why digit sums test divisibility by 9 and 11.</p>
+      <p class="fine">Proof. Number theory. Modular arithmetic, decimal expansion.</p>
+    </li>
+  </ul>
+  <p class="fine">All of them are my own solutions to known results and exercises, not new theorems. The originals carry no dates, so none are shown.</p>
+</section>
+</main>
+<footer class="foot">
+  <p><b>Faycal Kilali</b> <span>Machine learning engineering, Montréal, Canada</span></p>
+  <ul>
+    <li><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a></li>
+    <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+    <li><a href="https://github.com/faycalki">GitHub</a></li>
+    <li><a href="../docs/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a></li>
+    <li><a href="../docs/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a></li>
+    <li><a href="../projects/">All projects</a></li>
+    <li><a href="../math/">All math proofs</a></li>
+    <li><a href="../about/">About</a></li>
+  </ul>
+</footer>
+</body>
+</html>

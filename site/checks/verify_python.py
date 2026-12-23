@@ -1,0 +1,177 @@
+"""Check the numbers shown on the site against Faycal's original Python code.
+
+    python3 site/checks/verify_python.py [--repos DIR]
+
+Clones three public repositories at pinned commits (or reuses DIR), runs the
+original functions, and writes the results to site/content/verified/*.json.
+The site's build and tests read those files, so a page can't show a number that
+the original code did not produce. Needs Python 3.10+, git and NumPy.
+"""
+import argparse
+import ast
+import contextlib
+import importlib.util
+import io
+import itertools
+import json
+import pathlib
+import random
+import subprocess
+import tempfile
+
+import numpy as np
+
+HERE = pathlib.Path(__file__).resolve().parent
+OUT = HERE.parent / "content" / "verified"
+
+REPOS = {
+    "room-scanner-rpi": "51a64e2",
+    "VariableEliminationAlgorithm": "3836e3df810ca1264bdab182e776b933db747682",
+    "RSA_Encryption_and_decryption": "22c3c76",
+}
+
+
+def checkout(root):
+    """Clone what is missing, then pin every repository to its commit."""
+    for name, commit in REPOS.items():
+        path = root / name
+        if not path.exists():
+            url = f"https://github.com/faycalki/{name}.git"
+            subprocess.run(["git", "clone", "--quiet", url, str(path)], check=True)
+        head = subprocess.run(["git", "-C", str(path), "rev-parse", "HEAD"],
+                              check=True, capture_output=True, text=True).stdout.strip()
+        if not head.startswith(commit):
+            subprocess.run(["git", "-C", str(path), "checkout", "--quiet", commit], check=True)
+
+
+def load_module(path):
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    module = importlib.util.module_from_spec(spec)
+    with contextlib.redirect_stdout(io.StringIO()):  # some modules print on import
+        spec.loader.exec_module(module)
+    return module
+
+
+def load_function(path, name):
+    """Load one function, without importing a module that needs a Raspberry Pi."""
+    tree = ast.parse(path.read_text())
+    node = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == name)
+    scope = {}
+    exec(compile(ast.Module([node], []), str(path), "exec"), scope)
+    return scope[name], (node.lineno, node.end_lineno)
+
+
+def scanner(root):
+    """Phrases for box centres on, just before and just after each boundary."""
+    position, lines = load_function(root / "room-scanner-rpi/src/main.py", "calculate_position")
+    width, height = 1200, 900          # both divide by 3, so a centre can sit on a boundary
+    step = 1
+    xs = [0, 400 - step, 400, 400 + step, 600, 800 - step, 800, 800 + step, width]
+    ys = [0, 300 - step, 300, 300 + step, 450, 600 - step, 600, 600 + step, height]
+    cases = []
+    for x, y in itertools.product(xs, ys):
+        box = [x - 60, y - 45, x + 60, y + 45]
+        cases.append({"box": box, "centre": [x, y], "phrase": position(box, width, height)})
+
+    # Two boxes with one centre and very different sizes get one phrase: size, the only
+    # hint about distance in a single box, never enters the calculation.
+    small = position([590, 440, 610, 460], width, height)
+    large = position([100, 50, 1100, 850], width, height)
+    assert small == large
+    return {"width": width, "height": height, "lines": lines, "cases": cases,
+            "same_centre_other_size": {"small": small, "large": large}}
+
+
+def backlog(root):
+    """P(backlog | delivery) with the original code, then by listing every outcome."""
+    module = load_module(root / "VariableEliminationAlgorithm/src/BayesNetBackend.py")
+    p_b = np.array([0.80, 0.20])
+    p_d_b = np.array([[0.90, 0.10], [0.10, 0.90]])   # rows: backlog, columns: late dispatch
+    p_l_d = np.array([[0.95, 0.05], [0.45, 0.55]])   # rows: late dispatch, columns: late delivery
+
+    factors = [p_b.reshape(2, 1, 1), p_d_b.reshape(2, 2, 1), p_l_d.reshape(1, 2, 2)]
+    observations = {"unknown": None, "late": 1, "on_time": 0}
+    result = {}
+    for name, seen in observations.items():
+        evidence = None if seen is None else [(2, seen)]
+        order = [1, 2] if seen is None else [1]
+        with contextlib.redirect_stdout(io.StringIO()):
+            posterior = module.variable_elimination(factors, order, evidence).ravel()
+
+        total, backlog_total = 0.0, 0.0
+        terms = {}
+        for b, d, l in itertools.product((0, 1), repeat=3):
+            if seen is not None and l != seen:
+                continue
+            p = p_b[b] * p_d_b[b, d] * p_l_d[d, l]
+            total += p
+            backlog_total += p * b
+            terms[f"b{b}d{d}"] = terms.get(f"b{b}d{d}", 0.0) + p
+        assert np.isclose(posterior[1], backlog_total / total, atol=1e-12), name
+        result[name] = {"posterior": float(posterior[1]),
+                        "terms": {k: round(float(v), 10) for k, v in terms.items()}}
+
+    shown = {k: f"{100 * v['posterior']:.1f}%" for k, v in result.items()}
+    assert shown == {"unknown": "20.0%", "late": "55.6%", "on_time": "12.2%"}, shown
+    return {"cpt": {"p_b": p_b.tolist(), "p_d_given_b": p_d_b.tolist(), "p_l_given_d": p_l_d.tolist()},
+            "observations": result}
+
+
+def fermat(root):
+    """Which bases coprime to 561 pass Fermat's test, and which pass the RSA project's test."""
+    module = load_module(root / "RSA_Encryption_and_decryption/src/Modules/primality_tester_impl.py")
+    n = 561
+    coprime = [a for a in range(1, n) if np.gcd(a, n) == 1]
+    fermat_pass = [a for a in coprime if pow(a, n - 1, n) == 1]
+
+    original = random.sample
+    miller_pass = []
+    for a in coprime:
+        module.random.sample = lambda population, k, a=a: [a]   # force this one base
+        if module.primality_tester("-1", n, 1) == "is prime":
+            miller_pass.append(a)
+    module.random.sample = original
+    assert len(coprime) == 320 and fermat_pass == coprime
+    return {"n": n, "coprime": coprime, "fermat_pass": len(fermat_pass), "miller_pass": miller_pass}
+
+
+def degree(draws=2000, points=10, sigma=2.5):
+    """Line against degree-4 polynomial on fresh draws, in the setting of the repository's
+    fourth plot. This is a new NumPy check, not the original PyTorch code."""
+    rng = np.random.default_rng(0)
+    true = lambda x: 4.2 * x - 6.0
+    wins, line_err, poly_err = 0, [], []
+    for _ in range(draws):
+        x, xt = rng.uniform(0, 10, points), rng.uniform(0, 10, points)
+        y, yt = true(x) + rng.normal(0, sigma, points), true(xt) + rng.normal(0, sigma, points)
+        fit = lambda d: np.linalg.lstsq(np.vander(x, d + 1), y, rcond=None)[0]
+        errs = [float(np.mean((np.polyval(fit(d), xt) - yt) ** 2)) for d in (1, 4)]
+        line_err.append(errs[0]); poly_err.append(errs[1])
+        wins += errs[0] < errs[1]
+    return {"draws": draws, "points": points, "sigma": sigma, "line_better": wins,
+            "median_test_mse": {"line": round(float(np.median(line_err)), 2),
+                                "degree_4": round(float(np.median(poly_err)), 2)}}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repos", type=pathlib.Path, help="folder that holds (or gets) the clones")
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory() as tmp:
+        root = args.repos or pathlib.Path(tmp)
+        checkout(root)
+        results = {"scanner": scanner(root), "backlog": backlog(root), "fermat": fermat(root),
+                   "degree": degree()}
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, data in results.items():
+        (OUT / f"{name}.json").write_text(json.dumps(data, indent=1) + "\n")
+    print("scanner:", len(results["scanner"]["cases"]), "boxes, lines", results["scanner"]["lines"])
+    print("backlog:", {k: round(v["posterior"], 6) for k, v in results["backlog"]["observations"].items()})
+    print("fermat: ", len(results["fermat"]["coprime"]), "coprime bases,",
+          results["fermat"]["fermat_pass"], "pass Fermat,",
+          len(results["fermat"]["miller_pass"]), "pass Miller:", results["fermat"]["miller_pass"])
+    print("degree: ", results["degree"])
+
+
+if __name__ == "__main__":
+    main()

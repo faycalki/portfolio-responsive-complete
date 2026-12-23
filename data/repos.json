@@ -1,0 +1,366 @@
+{
+ "fetched_at": "2026-12-23",
+ "source": "manual list of public repositories, before the first automatic refresh",
+ "repos": [
+  {
+   "name": "portfolio-responsive-complete",
+   "url": "https://github.com/faycalki/portfolio-responsive-complete",
+   "description": null,
+   "language": "HTML",
+   "fork": true,
+   "archived": null,
+   "pushed_at": "2026-12-23"
+  },
+  {
+   "name": "daily-music",
+   "url": "https://github.com/faycalki/daily-music",
+   "description": null,
+   "language": "Python",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2026-12-04"
+  },
+  {
+   "name": "vscode-docs-view",
+   "url": "https://github.com/faycalki/vscode-docs-view",
+   "description": null,
+   "language": "TypeScript",
+   "fork": true,
+   "archived": null,
+   "pushed_at": "2026-11-10"
+  },
+  {
+   "name": "portfolio-gamma",
+   "url": "https://github.com/faycalki/portfolio-gamma",
+   "description": null,
+   "language": null,
+   "fork": true,
+   "archived": null,
+   "pushed_at": "2026-11-09"
+  },
+  {
+   "name": "Document-Search-and-Management-System",
+   "url": "https://github.com/faycalki/Document-Search-and-Management-System",
+   "description": null,
+   "language": "Java",
+   "fork": true,
+   "archived": null,
+   "pushed_at": "2025-12-02"
+  },
+  {
+   "name": "OOP-Design-Patterns",
+   "url": "https://github.com/faycalki/OOP-Design-Patterns",
+   "description": null,
+   "language": "Java",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2025-10-19"
+  },
+  {
+   "name": "Dreamy-Pastures",
+   "url": "https://github.com/faycalki/Dreamy-Pastures",
+   "description": null,
+   "language": "Java",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2025-10-19"
+  },
+  {
+   "name": "airbreak",
+   "url": "https://github.com/faycalki/airbreak",
+   "description": null,
+   "language": "C",
+   "fork": true,
+   "archived": null,
+   "pushed_at": "2025-08-21"
+  },
+  {
+   "name": "conways-game-of-life",
+   "url": "https://github.com/faycalki/conways-game-of-life",
+   "description": null,
+   "language": "Python",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2025-03-11"
+  },
+  {
+   "name": "ai-vs-words",
+   "url": "https://github.com/faycalki/ai-vs-words",
+   "description": null,
+   "language": "Python",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2024-12-30"
+  },
+  {
+   "name": "room-scanner-rpi",
+   "url": "https://github.com/faycalki/room-scanner-rpi",
+   "description": null,
+   "language": "Python",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2024-12-21"
+  },
+  {
+   "name": "MultivariateRegression",
+   "url": "https://github.com/faycalki/MultivariateRegression",
+   "description": null,
+   "language": "Python",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2024-11-09"
+  },
+  {
+   "name": "VariableEliminationAlgorithm",
+   "url": "https://github.com/faycalki/VariableEliminationAlgorithm",
+   "description": null,
+   "language": "Python",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2024-11-07"
+  },
+  {
+   "name": "object-detection-educator",
+   "url": "https://github.com/faycalki/object-detection-educator",
+   "description": null,
+   "language": "Python",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2024-08-16"
+  },
+  {
+   "name": "JavaOOP-ZombieEscape",
+   "url": "https://github.com/faycalki/JavaOOP-ZombieEscape",
+   "description": null,
+   "language": "Java",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2024-04-21"
+  },
+  {
+   "name": "faycalki",
+   "url": "https://github.com/faycalki/faycalki",
+   "description": null,
+   "language": null,
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2024-01-15"
+  },
+  {
+   "name": "seti-research-station",
+   "url": "https://github.com/faycalki/seti-research-station",
+   "description": null,
+   "language": "Java",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2024-01-04"
+  },
+  {
+   "name": "robots-facility",
+   "url": "https://github.com/faycalki/robots-facility",
+   "description": null,
+   "language": "Java",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2023-12-23"
+  },
+  {
+   "name": "note-taking-assistant",
+   "url": "https://github.com/faycalki/note-taking-assistant",
+   "description": null,
+   "language": null,
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2023-12-23"
+  },
+  {
+   "name": "robotics-framework",
+   "url": "https://github.com/faycalki/robotics-framework",
+   "description": null,
+   "language": null,
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2023-12-23"
+  },
+  {
+   "name": "Collections",
+   "url": "https://github.com/faycalki/Collections",
+   "description": null,
+   "language": "Java",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2023-12-19"
+  },
+  {
+   "name": "combo-programming",
+   "url": "https://github.com/faycalki/combo-programming",
+   "description": null,
+   "language": "Java",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2023-11-05"
+  },
+  {
+   "name": "Java-Priority-Based-Scheduler",
+   "url": "https://github.com/faycalki/Java-Priority-Based-Scheduler",
+   "description": null,
+   "language": "Java",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2023-11-05"
+  },
+  {
+   "name": "java-fractals-generator",
+   "url": "https://github.com/faycalki/java-fractals-generator",
+   "description": null,
+   "language": "Java",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2023-11-05"
+  },
+  {
+   "name": "PriorityQueue",
+   "url": "https://github.com/faycalki/PriorityQueue",
+   "description": null,
+   "language": "Java",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2023-10-20"
+  },
+  {
+   "name": "skills-copilot-codespaces-vscode",
+   "url": "https://github.com/faycalki/skills-copilot-codespaces-vscode",
+   "description": null,
+   "language": null,
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2023-10-01"
+  },
+  {
+   "name": "skills-code-with-codespaces",
+   "url": "https://github.com/faycalki/skills-code-with-codespaces",
+   "description": null,
+   "language": "HTML",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2023-10-01"
+  },
+  {
+   "name": "Mosaic-Pattern-Word-Generator",
+   "url": "https://github.com/faycalki/Mosaic-Pattern-Word-Generator",
+   "description": null,
+   "language": "Python",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2023-06-01"
+  },
+  {
+   "name": "Mosaic-Pattern-Generator-by-Shape",
+   "url": "https://github.com/faycalki/Mosaic-Pattern-Generator-by-Shape",
+   "description": null,
+   "language": "Python",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2023-06-01"
+  },
+  {
+   "name": "List-prioritization",
+   "url": "https://github.com/faycalki/List-prioritization",
+   "description": null,
+   "language": "Python",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2023-06-01"
+  },
+  {
+   "name": "CPUs",
+   "url": "https://github.com/faycalki/CPUs",
+   "description": null,
+   "language": "Python",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2023-06-01"
+  },
+  {
+   "name": "EAHI",
+   "url": "https://github.com/faycalki/EAHI",
+   "description": null,
+   "language": null,
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2022-08-13"
+  },
+  {
+   "name": "sliding_puzzle_checker",
+   "url": "https://github.com/faycalki/sliding_puzzle_checker",
+   "description": null,
+   "language": "Python",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2021-06-15"
+  },
+  {
+   "name": "RSA_Encryption_and_decryption",
+   "url": "https://github.com/faycalki/RSA_Encryption_and_decryption",
+   "description": null,
+   "language": "Python",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2021-03-26"
+  },
+  {
+   "name": "Euclidean_Algorithm_for_two_or_more_numbers",
+   "url": "https://github.com/faycalki/Euclidean_Algorithm_for_two_or_more_numbers",
+   "description": null,
+   "language": "Python",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2021-03-23"
+  },
+  {
+   "name": "primality_test_using_millers_test",
+   "url": "https://github.com/faycalki/primality_test_using_millers_test",
+   "description": null,
+   "language": "Python",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2021-03-23"
+  },
+  {
+   "name": "Multiple_temperature_scales_converter",
+   "url": "https://github.com/faycalki/Multiple_temperature_scales_converter",
+   "description": null,
+   "language": "Python",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2021-03-23"
+  },
+  {
+   "name": "master-server-warband",
+   "url": "https://github.com/faycalki/master-server-warband",
+   "description": null,
+   "language": null,
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2019-08-13"
+  },
+  {
+   "name": "tainted-paths",
+   "url": "https://github.com/faycalki/tainted-paths",
+   "description": null,
+   "language": "Python",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2019-08-13"
+  },
+  {
+   "name": "medieval-conquests",
+   "url": "https://github.com/faycalki/medieval-conquests",
+   "description": null,
+   "language": "Python",
+   "fork": false,
+   "archived": null,
+   "pushed_at": "2019-08-13"
+  }
+ ]
+}

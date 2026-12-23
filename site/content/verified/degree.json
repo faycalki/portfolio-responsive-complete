@@ -1,0 +1,10 @@
+{
+ "draws": 2000,
+ "points": 10,
+ "sigma": 2.5,
+ "line_better": 1738,
+ "median_test_mse": {
+  "line": 7.18,
+  "degree_4": 13.18
+ }
+}

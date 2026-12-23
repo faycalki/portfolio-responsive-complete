@@ -1,0 +1,108 @@
+%% title: If 2n + 1 and 3n + 1 are both squares, then 40 divides n
+%% question: If 2n + 1 and 3n + 1 are both squares, why must 40 divide n?
+%% answer: Squares leave very few remainders. Checking them modulo 4, 5 and 8 rules out every n that is not a multiple of both 8 and 5.
+%% kind: proof
+%% claim: My proof of a known result
+%% topics: number theory
+%% techniques: modular arithmetic, elimination by cases
+%% exercise: Chapter 13, Problem 7
+%% featured: 4
+%% keywords: perfect squares, quadratic residues, divisibility, remainders, congruence
+%% statement
+Let \(n\) be a positive integer such that \(2n + 1\) and \(3n + 1\) are both squares. Then \(40 \mid n\).
+%% step: Write n as a product of two factors
+    Let \(n \in \mathbb{Z}^+\) and suppose \(2n+1\), \(3n+1\) are both squares. 
+
+    Assigning \(2n + 1 = k^2\), we have that \((2n+1) + n = 3n +1 = k^2 + n = l^2\). Hence, \begin{align*}
+        k^2 + n &= l^2\\
+        n &= l^2 - k^2\\
+        n &= (l+k)(l-k)
+    \end{align*}
+%% cut
+%% step: List what a square can leave as a remainder
+    We know that \(2n + 1\) and \(3n+1\) are squares, so lets take a look at what they could be mod 4, 5, 8. Mod 4 because it might help us show that n is even, and we want to find factors of 5 and 8 in n, so it makes sense to look at mod 5 and mod 8.
+
+    Lets see;
+
+    The integer squares mod 4 have remainders \(0^2, 1^2, 2^2, 3^2\) all mod 4, those are \(0, 1\).
+
+    The integer squares mod 5 have remainders \(0^2, 1^2, 2^2, 3^2, 4^2\) all mod 5, those are \(0, 1, 4\)
+
+    The integer squares mod 8 have remainders \(0^2, 1^2, 2^2, 3^2, 4^2, 5^2, 6^2, 7^2\), applying mod 8 we get \(0, 1, 4\).
+%% define: mod
+\(x \equiv y \mod m\) means that \(x\) and \(y\) leave the same remainder after division by \(m\).
+%% step: Turn that into limits on 2n and 3n
+    It follows that, for \(2n+1\) square;
+
+    \begin{align*}
+        2n + 1 &\equiv 0 \vee 1 \mod 4\\
+        2n + 1 &\equiv 0 \vee 1 \vee 4 \mod 5\\
+        2n + 1 &\equiv 0 \vee 1 \vee 4 \mod 8
+    \end{align*}
+
+    Therefore: \begin{align*}
+        2n &\equiv 3 \vee 0 \mod 4\\
+        2n &\equiv 4 \vee 0 \vee 3 \mod 5\\
+        2n &\equiv 7 \vee 0 \vee 3 \mod 8
+    \end{align*}
+
+    It follows that, for \(3n + 1\) square; \begin{align*}
+        3n + 1 &\equiv 0 \vee 1 \mod 4\\
+        3n + 1 &\equiv 0 \vee 1 \vee 4 \mod 5\\
+        3n + 1 &\equiv 0 \vee 1 \vee 4 \mod 8
+    \end{align*}
+
+    Therefore; \begin{align*}
+        3n &\equiv 3 \vee 0 \mod 4\\
+        3n &\equiv 4 \vee 0 \vee 3 \mod 5\\
+        3n &\equiv 7 \vee 0 \vee 3 \mod 8
+    \end{align*}
+%% note
+Here \(\vee\) means “or”: the left side leaves one of the listed remainders.
+%% step: Show that 4 divides n
+    Observe, for the \(2n+1\) square, \(2n \equiv 3 \mod 4\) is impossible since 2n is even, and adding an odd number to an even number producse an odd number, hence necessarily \(2n \equiv 0 \mod 4\) as that's the only other possibility. Therefore it follows that \begin{align*}
+        n \equiv 0 \mod 2
+    \end{align*}We know that n is a multiple of two now.
+
+    Furthermore, observe that since n is even, then \(2n \equiv 0 \mod 8\) is the only possibility, since \(2n \equiv 7, 3 \mod 8\) would not give us an even number, and 8 only divides even numbers. This tells us that \begin{align*}
+        n \equiv 0 \mod 4
+    \end{align*}Hence n is a multiple of four.
+%% fix: producse -> produces
+%% cut
+%% step: Show that 8 divides n
+    Lets take a look at \(3n \equiv 7 \vee 0 \vee 3 \mod 8\). We know that n is a multiple of 4, hence \(3n\) is necessarily an even number. Therefore only \(3n \equiv 0 \mod 8\) works, that is, 8 is a divisor of 3n.
+%% cut
+    That is, n is a multiple of 8.
+%% note
+8 divides \(3n\), and 3 shares no factor with 8, so 8 must divide \(n\) itself.
+%% step: Bring in 5 | decisive
+    Now we just need to find out that n is a multiple of 5 too.
+
+    Lets think, this part is pretty tough... recall that since \(2n +1\) and \(3n+1\) are both squares, 2n and 3n have to be either 0, 3, or 4 mod 5 simultaneously.
+%% cut
+    Lets make it easier, since \(6 \equiv 1 \mod 5\), then recall \(2n \equiv 0, 3, 4 \mod 5\), hence multiplying both sides of the congruence by 3 we get \(6n \equiv 0, 4, 2 \mod 5\).
+
+    In \(\mathbb{Z}_5\), \(\overline{6} = \overline{1}\), so we apply this identity of \(\mathbb{Z}_5\) to the left side of the congruence to get \begin{align*}
+        n \equiv 0, 4, 2 \mod 5
+    \end{align*}
+
+    Now, lets take a look at \begin{align*}
+        3n \equiv 0, 3, 4 \mod 5
+    \end{align*}
+
+    We can apply the identity we found in \(\mathbb{Z}_5\) if we have \(6n\) instead of 3n, so lets just multiply both sides of the congruence by 2 \begin{align*}
+        2 \cdot 3 \cdot n \equiv 0 \cdot 2, 3 \cdot 2, 4 \cdot 2 \mod 5\\
+        \Rightarrow n \equiv 0, 1, 3 \mod 5
+    \end{align*}
+
+    We need both of those statements to be true, for some congruence mod 5. Now what's the only possibility here? so far it looks like congruence to 0 is the only possibility since its the only one that can be true for both statements mod 5.
+%% note
+One square allows the remainders 0, 2 and 4. The other allows 0, 1 and 3. Only 0 is on both lists.
+%% step: Combine 8 and 5
+    Any other congruence (1, 3) or (4, 2) will only be true for one statement, giving us a contradiction in the other statement. Therefore, it follows that \begin{align*}
+        n \equiv 0 \mod 5
+    \end{align*}hence, we've shown that both \(8 \vert n\) and \(5 \vert n\). Therefore \(8 \cdot 5 \vert n \Leftrightarrow 40 \vert n\), as required.
+%% step: Check two values
+\(n = 40\) works as the first number since that gives us 81, 121 for \(2n+1, 3n+1\) squares. 
+
+Another value that works is \(3960\), since then \(2n + 1 = 7921 = 89^2\) and \(3n+1  = 11881 = 109^2\).

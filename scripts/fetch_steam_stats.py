@@ -1,6 +1,7 @@
 import json
 import re
 import os
+from datetime import datetime, timezone
 import requests
 
 PROJECTS = {
@@ -82,6 +83,14 @@ def main():
             base["numRatings"] = rating["numRatings"]
 
         output[key] = base
+
+    # The site shows this date beside the numbers. It is written only when Steam answered
+    # for every project, so that fallback numbers are never shown as new.
+    if all(key in core for key in PROJECTS.values()):
+        output["updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    else:
+        print("Steam did not answer for every project, so the last saved file is kept.")
+        return
 
     os.makedirs("data", exist_ok=True)
     with open("data/steam-stats.json", "w") as f:

@@ -1,0 +1,1067 @@
+{
+ "width": 1200,
+ "height": 900,
+ "lines": [
+  10,
+  36
+ ],
+ "cases": [
+  {
+   "box": [
+    -60,
+    -45,
+    60,
+    45
+   ],
+   "centre": [
+    0,
+    0
+   ],
+   "phrase": "to the left of the camera and towards the top of the view"
+  },
+  {
+   "box": [
+    -60,
+    254,
+    60,
+    344
+   ],
+   "centre": [
+    0,
+    299
+   ],
+   "phrase": "to the left of the camera and towards the top of the view"
+  },
+  {
+   "box": [
+    -60,
+    255,
+    60,
+    345
+   ],
+   "centre": [
+    0,
+    300
+   ],
+   "phrase": "to the left of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    -60,
+    256,
+    60,
+    346
+   ],
+   "centre": [
+    0,
+    301
+   ],
+   "phrase": "to the left of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    -60,
+    405,
+    60,
+    495
+   ],
+   "centre": [
+    0,
+    450
+   ],
+   "phrase": "to the left of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    -60,
+    554,
+    60,
+    644
+   ],
+   "centre": [
+    0,
+    599
+   ],
+   "phrase": "to the left of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    -60,
+    555,
+    60,
+    645
+   ],
+   "centre": [
+    0,
+    600
+   ],
+   "phrase": "to the left of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    -60,
+    556,
+    60,
+    646
+   ],
+   "centre": [
+    0,
+    601
+   ],
+   "phrase": "to the left of the camera and towards the bottom of the view"
+  },
+  {
+   "box": [
+    -60,
+    855,
+    60,
+    945
+   ],
+   "centre": [
+    0,
+    900
+   ],
+   "phrase": "to the left of the camera and towards the bottom of the view"
+  },
+  {
+   "box": [
+    339,
+    -45,
+    459,
+    45
+   ],
+   "centre": [
+    399,
+    0
+   ],
+   "phrase": "to the left of the camera and towards the top of the view"
+  },
+  {
+   "box": [
+    339,
+    254,
+    459,
+    344
+   ],
+   "centre": [
+    399,
+    299
+   ],
+   "phrase": "to the left of the camera and towards the top of the view"
+  },
+  {
+   "box": [
+    339,
+    255,
+    459,
+    345
+   ],
+   "centre": [
+    399,
+    300
+   ],
+   "phrase": "to the left of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    339,
+    256,
+    459,
+    346
+   ],
+   "centre": [
+    399,
+    301
+   ],
+   "phrase": "to the left of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    339,
+    405,
+    459,
+    495
+   ],
+   "centre": [
+    399,
+    450
+   ],
+   "phrase": "to the left of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    339,
+    554,
+    459,
+    644
+   ],
+   "centre": [
+    399,
+    599
+   ],
+   "phrase": "to the left of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    339,
+    555,
+    459,
+    645
+   ],
+   "centre": [
+    399,
+    600
+   ],
+   "phrase": "to the left of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    339,
+    556,
+    459,
+    646
+   ],
+   "centre": [
+    399,
+    601
+   ],
+   "phrase": "to the left of the camera and towards the bottom of the view"
+  },
+  {
+   "box": [
+    339,
+    855,
+    459,
+    945
+   ],
+   "centre": [
+    399,
+    900
+   ],
+   "phrase": "to the left of the camera and towards the bottom of the view"
+  },
+  {
+   "box": [
+    340,
+    -45,
+    460,
+    45
+   ],
+   "centre": [
+    400,
+    0
+   ],
+   "phrase": "in front of the camera and towards the top of the view"
+  },
+  {
+   "box": [
+    340,
+    254,
+    460,
+    344
+   ],
+   "centre": [
+    400,
+    299
+   ],
+   "phrase": "in front of the camera and towards the top of the view"
+  },
+  {
+   "box": [
+    340,
+    255,
+    460,
+    345
+   ],
+   "centre": [
+    400,
+    300
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    340,
+    256,
+    460,
+    346
+   ],
+   "centre": [
+    400,
+    301
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    340,
+    405,
+    460,
+    495
+   ],
+   "centre": [
+    400,
+    450
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    340,
+    554,
+    460,
+    644
+   ],
+   "centre": [
+    400,
+    599
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    340,
+    555,
+    460,
+    645
+   ],
+   "centre": [
+    400,
+    600
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    340,
+    556,
+    460,
+    646
+   ],
+   "centre": [
+    400,
+    601
+   ],
+   "phrase": "in front of the camera and towards the bottom of the view"
+  },
+  {
+   "box": [
+    340,
+    855,
+    460,
+    945
+   ],
+   "centre": [
+    400,
+    900
+   ],
+   "phrase": "in front of the camera and towards the bottom of the view"
+  },
+  {
+   "box": [
+    341,
+    -45,
+    461,
+    45
+   ],
+   "centre": [
+    401,
+    0
+   ],
+   "phrase": "in front of the camera and towards the top of the view"
+  },
+  {
+   "box": [
+    341,
+    254,
+    461,
+    344
+   ],
+   "centre": [
+    401,
+    299
+   ],
+   "phrase": "in front of the camera and towards the top of the view"
+  },
+  {
+   "box": [
+    341,
+    255,
+    461,
+    345
+   ],
+   "centre": [
+    401,
+    300
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    341,
+    256,
+    461,
+    346
+   ],
+   "centre": [
+    401,
+    301
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    341,
+    405,
+    461,
+    495
+   ],
+   "centre": [
+    401,
+    450
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    341,
+    554,
+    461,
+    644
+   ],
+   "centre": [
+    401,
+    599
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    341,
+    555,
+    461,
+    645
+   ],
+   "centre": [
+    401,
+    600
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    341,
+    556,
+    461,
+    646
+   ],
+   "centre": [
+    401,
+    601
+   ],
+   "phrase": "in front of the camera and towards the bottom of the view"
+  },
+  {
+   "box": [
+    341,
+    855,
+    461,
+    945
+   ],
+   "centre": [
+    401,
+    900
+   ],
+   "phrase": "in front of the camera and towards the bottom of the view"
+  },
+  {
+   "box": [
+    540,
+    -45,
+    660,
+    45
+   ],
+   "centre": [
+    600,
+    0
+   ],
+   "phrase": "in front of the camera and towards the top of the view"
+  },
+  {
+   "box": [
+    540,
+    254,
+    660,
+    344
+   ],
+   "centre": [
+    600,
+    299
+   ],
+   "phrase": "in front of the camera and towards the top of the view"
+  },
+  {
+   "box": [
+    540,
+    255,
+    660,
+    345
+   ],
+   "centre": [
+    600,
+    300
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    540,
+    256,
+    660,
+    346
+   ],
+   "centre": [
+    600,
+    301
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    540,
+    405,
+    660,
+    495
+   ],
+   "centre": [
+    600,
+    450
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    540,
+    554,
+    660,
+    644
+   ],
+   "centre": [
+    600,
+    599
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    540,
+    555,
+    660,
+    645
+   ],
+   "centre": [
+    600,
+    600
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    540,
+    556,
+    660,
+    646
+   ],
+   "centre": [
+    600,
+    601
+   ],
+   "phrase": "in front of the camera and towards the bottom of the view"
+  },
+  {
+   "box": [
+    540,
+    855,
+    660,
+    945
+   ],
+   "centre": [
+    600,
+    900
+   ],
+   "phrase": "in front of the camera and towards the bottom of the view"
+  },
+  {
+   "box": [
+    739,
+    -45,
+    859,
+    45
+   ],
+   "centre": [
+    799,
+    0
+   ],
+   "phrase": "in front of the camera and towards the top of the view"
+  },
+  {
+   "box": [
+    739,
+    254,
+    859,
+    344
+   ],
+   "centre": [
+    799,
+    299
+   ],
+   "phrase": "in front of the camera and towards the top of the view"
+  },
+  {
+   "box": [
+    739,
+    255,
+    859,
+    345
+   ],
+   "centre": [
+    799,
+    300
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    739,
+    256,
+    859,
+    346
+   ],
+   "centre": [
+    799,
+    301
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    739,
+    405,
+    859,
+    495
+   ],
+   "centre": [
+    799,
+    450
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    739,
+    554,
+    859,
+    644
+   ],
+   "centre": [
+    799,
+    599
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    739,
+    555,
+    859,
+    645
+   ],
+   "centre": [
+    799,
+    600
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    739,
+    556,
+    859,
+    646
+   ],
+   "centre": [
+    799,
+    601
+   ],
+   "phrase": "in front of the camera and towards the bottom of the view"
+  },
+  {
+   "box": [
+    739,
+    855,
+    859,
+    945
+   ],
+   "centre": [
+    799,
+    900
+   ],
+   "phrase": "in front of the camera and towards the bottom of the view"
+  },
+  {
+   "box": [
+    740,
+    -45,
+    860,
+    45
+   ],
+   "centre": [
+    800,
+    0
+   ],
+   "phrase": "in front of the camera and towards the top of the view"
+  },
+  {
+   "box": [
+    740,
+    254,
+    860,
+    344
+   ],
+   "centre": [
+    800,
+    299
+   ],
+   "phrase": "in front of the camera and towards the top of the view"
+  },
+  {
+   "box": [
+    740,
+    255,
+    860,
+    345
+   ],
+   "centre": [
+    800,
+    300
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    740,
+    256,
+    860,
+    346
+   ],
+   "centre": [
+    800,
+    301
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    740,
+    405,
+    860,
+    495
+   ],
+   "centre": [
+    800,
+    450
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    740,
+    554,
+    860,
+    644
+   ],
+   "centre": [
+    800,
+    599
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    740,
+    555,
+    860,
+    645
+   ],
+   "centre": [
+    800,
+    600
+   ],
+   "phrase": "in front of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    740,
+    556,
+    860,
+    646
+   ],
+   "centre": [
+    800,
+    601
+   ],
+   "phrase": "in front of the camera and towards the bottom of the view"
+  },
+  {
+   "box": [
+    740,
+    855,
+    860,
+    945
+   ],
+   "centre": [
+    800,
+    900
+   ],
+   "phrase": "in front of the camera and towards the bottom of the view"
+  },
+  {
+   "box": [
+    741,
+    -45,
+    861,
+    45
+   ],
+   "centre": [
+    801,
+    0
+   ],
+   "phrase": "to the right of the camera and towards the top of the view"
+  },
+  {
+   "box": [
+    741,
+    254,
+    861,
+    344
+   ],
+   "centre": [
+    801,
+    299
+   ],
+   "phrase": "to the right of the camera and towards the top of the view"
+  },
+  {
+   "box": [
+    741,
+    255,
+    861,
+    345
+   ],
+   "centre": [
+    801,
+    300
+   ],
+   "phrase": "to the right of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    741,
+    256,
+    861,
+    346
+   ],
+   "centre": [
+    801,
+    301
+   ],
+   "phrase": "to the right of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    741,
+    405,
+    861,
+    495
+   ],
+   "centre": [
+    801,
+    450
+   ],
+   "phrase": "to the right of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    741,
+    554,
+    861,
+    644
+   ],
+   "centre": [
+    801,
+    599
+   ],
+   "phrase": "to the right of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    741,
+    555,
+    861,
+    645
+   ],
+   "centre": [
+    801,
+    600
+   ],
+   "phrase": "to the right of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    741,
+    556,
+    861,
+    646
+   ],
+   "centre": [
+    801,
+    601
+   ],
+   "phrase": "to the right of the camera and towards the bottom of the view"
+  },
+  {
+   "box": [
+    741,
+    855,
+    861,
+    945
+   ],
+   "centre": [
+    801,
+    900
+   ],
+   "phrase": "to the right of the camera and towards the bottom of the view"
+  },
+  {
+   "box": [
+    1140,
+    -45,
+    1260,
+    45
+   ],
+   "centre": [
+    1200,
+    0
+   ],
+   "phrase": "to the right of the camera and towards the top of the view"
+  },
+  {
+   "box": [
+    1140,
+    254,
+    1260,
+    344
+   ],
+   "centre": [
+    1200,
+    299
+   ],
+   "phrase": "to the right of the camera and towards the top of the view"
+  },
+  {
+   "box": [
+    1140,
+    255,
+    1260,
+    345
+   ],
+   "centre": [
+    1200,
+    300
+   ],
+   "phrase": "to the right of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    1140,
+    256,
+    1260,
+    346
+   ],
+   "centre": [
+    1200,
+    301
+   ],
+   "phrase": "to the right of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    1140,
+    405,
+    1260,
+    495
+   ],
+   "centre": [
+    1200,
+    450
+   ],
+   "phrase": "to the right of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    1140,
+    554,
+    1260,
+    644
+   ],
+   "centre": [
+    1200,
+    599
+   ],
+   "phrase": "to the right of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    1140,
+    555,
+    1260,
+    645
+   ],
+   "centre": [
+    1200,
+    600
+   ],
+   "phrase": "to the right of the camera and at the center of the view"
+  },
+  {
+   "box": [
+    1140,
+    556,
+    1260,
+    646
+   ],
+   "centre": [
+    1200,
+    601
+   ],
+   "phrase": "to the right of the camera and towards the bottom of the view"
+  },
+  {
+   "box": [
+    1140,
+    855,
+    1260,
+    945
+   ],
+   "centre": [
+    1200,
+    900
+   ],
+   "phrase": "to the right of the camera and towards the bottom of the view"
+  }
+ ],
+ "same_centre_other_size": {
+  "small": "in front of the camera and at the center of the view",
+  "large": "in front of the camera and at the center of the view"
+ }
+}

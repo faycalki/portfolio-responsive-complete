@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A detection box becomes a phrase that says where the object is | Faycal Kilali</title>
+<meta name="description" content="Naming the objects in a room does not tell a blind person where they are. I wrote the code that turns each detection box into a phrase such as “in front of the camera and at the center of the view”.">
+<meta name="author" content="Faycal Kilali">
+<link rel="canonical" href="https://www.faycalkilali.com/projects/room-scanner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Faycal Kilali">
+<meta property="og:title" content="A detection box becomes a phrase that says where the object is | Faycal Kilali">
+<meta property="og:description" content="Naming the objects in a room does not tell a blind person where they are. I wrote the code that turns each detection box into a phrase such as “in front of the camera and at the center of the view”.">
+<meta property="og:url" content="https://www.faycalkilali.com/projects/room-scanner/">
+<meta property="og:image" content="https://www.faycalkilali.com/assets/og/room-scanner.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}
+var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add('js')})()</script>
+<link rel="preload" href="../../assets/fonts/cmu-concrete.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/cmu-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<script type="module" src="../../assets/js/scanner.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <p class="top__name"><a href="../../">Faycal Kilali</a> <span>Machine learning engineering</span></p>
+  <nav aria-label="Main"><ul><li><a href="../../projects/" aria-current="page">Projects</a></li><li><a href="../../math/">Math proofs</a></li><li><a href="../../resume/">Résumé</a></li><li><a href="../../#contact">Contact</a></li><li><a href="../../search/">Search</a></li></ul></nav>
+  <button type="button" class="theme js-only" data-theme-toggle aria-pressed="false">Dark</button>
+</header>
+<main id="content" tabindex="-1">
+
+<article class="project">
+  <p class="crumbs"><a href="../../projects/">All projects</a></p>
+  <header class="lede">
+    <h1>A detection box becomes a phrase that says where the object is</h1>
+    <p class="answer">Naming the objects in a room does not tell a blind person where they are. I wrote the code that turns each detection box into a phrase such as “in front of the camera and at the center of the view”.</p>
+  </header>
+  <aside class="meta" aria-label="About the project">
+    <dl><div><dt>My role</dt><dd>Lead developer</dd></div><div><dt>People</dt><dd>Ryan Budd contributed to the software. Ryan Budd and Yuezun Shan worked on the hardware design with me.</dd></div><div><dt>Year</dt><dd>2024</dd></div><div><dt>Tools</dt><dd>Python, YOLOv10, Flask, Raspberry Pi, GPIO</dd></div></dl>
+    <h2>Code and links</h2>
+    <ul class="plain"><li><a href="https://github.com/faycalki/room-scanner-rpi/blob/51a64e2eb11bd7684d90d8184da71356b162f0e3/src/main.py#L10-L36">Position function, lines 10 to 36</a></li><li><a href="https://github.com/faycalki/room-scanner-rpi/blob/51a64e2eb11bd7684d90d8184da71356b162f0e3/src/main.py#L38-L90">Spoken summary, lines 38 to 90</a></li><li><a href="https://github.com/faycalki/room-scanner-rpi">Repository</a></li></ul>
+    
+    
+    
+  </aside>
+  <div class="project__body">
+  
+      <figure class="scanner" id="simulation" data-scanner>
+  <div class="scanner__view">
+    <svg viewBox="0 0 1200 900" role="img" aria-label="A room as the camera sees it, with a chair inside a detection box">
+      <path class="room" d="M0 640H1200M0 640V0M250 640V0M250 640L0 860M930 180h170v190H930zM1015 180v190M930 275h170"/>
+      <g class="bounds"><path d="M400 0V900M800 0V900M0 300H1200M0 600H1200"/></g>
+      <g class="target" data-target transform="translate(500 320)">
+        <rect class="grab" x="-20" y="-20" width="240" height="300"/>
+        <path class="thing" d="M58 26h84l-6 112H64zM52 138h96l10 26H42zM50 164v78M150 164v78M66 164v58M134 164v58M70 60h62M68 92h66"/>
+        <rect class="box" width="200" height="260"/>
+        <path class="centre" d="M100 112v36M82 130h36"/>
+        <g class="tag" transform="translate(0 0)"><circle r="34"/><text y="14" text-anchor="middle">1</text></g>
+      </g>
+    </svg>
+  </div>
+  <p class="phrase"><span class="n" aria-hidden="true">1</span><output aria-live="polite" data-phrase>“1 chair located in front of the camera and at the center of the view.”</output></p>
+  <div class="controls js-only">
+    <label>Left to right <input type="range" min="100" max="1100" step="10" value="600" data-x></label>
+    <label>Top to bottom <input type="range" min="130" max="770" step="10" value="450" data-y></label>
+    <div class="buttons"><button type="button" data-bounds aria-pressed="false">Show boundaries</button> <button type="button" data-reset>Reset</button></div>
+  </div>
+  <p class="working" data-working hidden></p>
+  <figcaption>Simulation of the position rule, with a sample box. No camera, no detector, no sound.</figcaption>
+  <details class="static"><summary>All nine phrases</summary>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Centre of the box</th><th scope="col">Phrase</th></tr></thead><tbody>
+  <tr><th scope="row">Top left</th><td>to the left of the camera and towards the top of the view</td></tr><tr><th scope="row">Top middle</th><td>in front of the camera and towards the top of the view</td></tr><tr><th scope="row">Top right</th><td>to the right of the camera and towards the top of the view</td></tr><tr><th scope="row">Middle left</th><td>to the left of the camera and at the center of the view</td></tr><tr><th scope="row">Middle middle</th><td>in front of the camera and at the center of the view</td></tr><tr><th scope="row">Middle right</th><td>to the right of the camera and at the center of the view</td></tr><tr><th scope="row">Bottom left</th><td>to the left of the camera and towards the bottom of the view</td></tr><tr><th scope="row">Bottom middle</th><td>in front of the camera and towards the bottom of the view</td></tr><tr><th scope="row">Bottom right</th><td>to the right of the camera and towards the bottom of the view</td></tr>
+  </tbody></table></div></details>
+</figure>
+
+      <h2 id="how">How the phrase is chosen</h2>
+      <p>The detector returns a box as four numbers. My function takes the centre of the box, compares it with the lines one third and two thirds of the way across the picture, and does the same from top to bottom. That gives nine possible phrases.</p>
+      <figure class="code">
+  <pre><code>x_center = (bbox[0] + bbox[2]) / 2
+
+horizontal = (
+    &quot;to the left of the camera&quot; if x_center &lt; image_width / 3 else
+    &quot;to the right of the camera&quot; if x_center &gt; 2 * image_width / 3 else
+    &quot;in front of the camera&quot;
+)</code></pre>
+  <figcaption>The horizontal half of calculate_position. The vertical half works the same way. <a href="https://github.com/faycalki/room-scanner-rpi/blob/51a64e2eb11bd7684d90d8184da71356b162f0e3/src/main.py#L18-L26">See it in the file</a></figcaption>
+</figure>
+      <p>Both comparisons are strict, so a centre exactly on a line counts as the middle. An automated test compares this page with the original Python for 81 boxes, on every boundary and one pixel to each side of it.</p>
+
+      <h2 id="distance">Why it cannot measure distance</h2>
+      <p>Only the centre of the box is used. A small box and a box ten times wider get the same phrase if they share a centre, so the phrase says which direction to face and nothing about how far to walk. A single camera image does not contain the distance either, unless the real size of the object is known.</p>
+
+      <h2 id="choice">Choice, trade-off and failure</h2>
+      <dl class="facts">
+        <div><dt>Choice</dt><dd>Three regions each way. A listener can act on “to the left”, while exact coordinates would take longer to hear than to use.</dd></div>
+        <div><dt>Trade-off</dt><dd>An object that sits near a line can switch phrases when the camera moves slightly.</dd></div>
+        <div><dt>Failure case</dt><dd>A wide object is described by its centre alone. A table that fills the picture is “in front of the camera”, even if one end touches the left edge.</dd></div>
+      </dl>
+
+      <h2 id="mine">What I wrote and what I integrated</h2>
+      <p>YOLOv10 is a pretrained model by its authors at Tsinghua University. I did not train it. I integrated its smallest version with a minimum confidence of 0.25, and wrote the camera and button handling, the request to the detector, the position phrases and the spoken summary.</p>
+      <p>The repository has no accuracy measurements for the finished device. The next useful test would be a set of labelled room photos, with the phrase and the detected object scored separately.</p>
+      <h2 id="reproduce">Run it yourself</h2>
+<p>Downloads the original function, runs it on every boundary case and compares the results with this page. Run it from a copy of <a href="https://github.com/faycalki/portfolio-responsive-complete">this site’s repository</a>.</p>
+<div class="command"><pre><code>python3 site/checks/verify_python.py</code></pre><button type="button" class="copy js-only" data-copy="python3 site/checks/verify_python.py">Copy</button></div>
+  
+  <h2 id="overview">Overview</h2>
+  <p>Engineered an embedded room scanning system integrating YOLOv10 computer vision with custom hardware circuits (GPIO, LED indicators, push-button controls) on Raspberry Pi. Developed real-time voice feedback for object detection to provide guidance for blind individuals, with both hardware and software debouncing and full schematic documentation.</p>
+  
+  </div>
+</article>
+</main>
+<footer class="foot">
+  <p><b>Faycal Kilali</b> <span>Machine learning engineering, Montréal, Canada</span></p>
+  <ul>
+    <li><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a></li>
+    <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+    <li><a href="https://github.com/faycalki">GitHub</a></li>
+    <li><a href="../../docs/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a></li>
+    <li><a href="../../docs/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a></li>
+    <li><a href="../../projects/">All projects</a></li>
+    <li><a href="../../math/">All math proofs</a></li>
+    <li><a href="../../about/">About</a></li>
+  </ul>
+</footer>
+</body>
+</html>

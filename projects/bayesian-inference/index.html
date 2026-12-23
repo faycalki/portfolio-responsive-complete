@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A delivery arrived late. How likely was a warehouse backlog? | Faycal Kilali</title>
+<meta name="description" content="I implemented Bayesian inference in NumPy. In this example, the dispatch record is missing. My code accounts for both possible dispatch states to estimate how likely a backlog was.">
+<meta name="author" content="Faycal Kilali">
+<link rel="canonical" href="https://www.faycalkilali.com/projects/bayesian-inference/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Faycal Kilali">
+<meta property="og:title" content="A delivery arrived late. How likely was a warehouse backlog? | Faycal Kilali">
+<meta property="og:description" content="I implemented Bayesian inference in NumPy. In this example, the dispatch record is missing. My code accounts for both possible dispatch states to estimate how likely a backlog was.">
+<meta property="og:url" content="https://www.faycalkilali.com/projects/bayesian-inference/">
+<meta property="og:image" content="https://www.faycalkilali.com/assets/og/bayesian-inference.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}
+var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add('js')})()</script>
+<link rel="preload" href="../../assets/fonts/cmu-concrete.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/cmu-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script type="module" src="../../assets/js/site.js"></script>
+<script type="module" src="../../assets/js/backlog.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <p class="top__name"><a href="../../">Faycal Kilali</a> <span>Machine learning engineering</span></p>
+  <nav aria-label="Main"><ul><li><a href="../../projects/" aria-current="page">Projects</a></li><li><a href="../../math/">Math proofs</a></li><li><a href="../../resume/">Résumé</a></li><li><a href="../../#contact">Contact</a></li><li><a href="../../search/">Search</a></li></ul></nav>
+  <button type="button" class="theme js-only" data-theme-toggle aria-pressed="false">Dark</button>
+</header>
+<main id="content" tabindex="-1">
+
+<article class="project">
+  <p class="crumbs"><a href="../../projects/">All projects</a></p>
+  <header class="lede">
+    <h1>A delivery arrived late. How likely was a warehouse backlog?</h1>
+    <p class="answer">I implemented Bayesian inference in NumPy. In this example, the dispatch record is missing. My code accounts for both possible dispatch states to estimate how likely a backlog was.</p>
+  </header>
+  <aside class="meta" aria-label="About the project">
+    <dl><div><dt>My role</dt><dd>Solo project</dd></div><div><dt>Year</dt><dd>2024</dd></div><div><dt>Tools</dt><dd>Python, NumPy</dd></div></dl>
+    <h2>Code and links</h2>
+    <ul class="plain"><li><a href="https://github.com/faycalki/VariableEliminationAlgorithm/blob/3836e3df810ca1264bdab182e776b933db747682/src/BayesNetBackend.py#L57-L84">Elimination loop, lines 57 to 84</a></li><li><a href="https://github.com/faycalki/VariableEliminationAlgorithm/blob/3836e3df810ca1264bdab182e776b933db747682/src/BayesNetBackend.py#L196">The NumPy sum, line 196</a></li><li><a href="https://github.com/faycalki/VariableEliminationAlgorithm">Repository</a></li></ul>
+    
+    
+    
+  </aside>
+  <div class="project__body">
+  
+      <figure class="chain" id="example" data-backlog>
+  <fieldset class="js-only"><legend>What do you know about the delivery?</legend>
+    <label><input type="radio" name="delivery" value="unknown"> Not known yet</label>
+    <label><input type="radio" name="delivery" value="late" checked> It arrived late</label>
+    <label><input type="radio" name="delivery" value="onTime"> It arrived on time</label>
+  </fieldset>
+  <div class="chain__row">
+    <div class="node" data-link="backlog"><b>Backlog</b><span>To be estimated</span></div>
+    <span class="arrow" aria-hidden="true"></span>
+    <div class="node node--missing" data-link="dispatch"><b>Late dispatch</b><span>Record missing</span></div>
+    <span class="arrow" aria-hidden="true"></span>
+    <div class="node" data-link="delivery"><b>Late delivery</b><span data-delivery>Yes</span></div>
+    <div class="posterior">
+      <p aria-live="polite"><span>Chance of a backlog</span> <output data-posterior>55.6%</output></p>
+      <div class="bar" aria-hidden="true"><i data-bar style="width:55.6%"></i></div>
+    </div>
+  </div>
+  <noscript><p>Before the delivery status is known, the estimate is 20.0%. It rises to 55.6% after a late delivery and falls to 12.2% after one that is on time.</p></noscript>
+  <details class="why" id="why"><summary>Why?</summary>
+    <p>Nobody recorded whether dispatch was late, so both possibilities count. For each one, the code multiplies the probabilities along the chain. Then it adds the two results.</p>
+    <p class="keys js-only">Show in the formula and the diagram:
+      <button type="button" data-link-key="backlog" aria-pressed="false">Backlog</button>
+      <button type="button" data-link-key="dispatch" aria-pressed="false">Dispatch</button>
+      <button type="button" data-link-key="delivery" aria-pressed="false">Delivery</button></p>
+    <div data-when="unknown" hidden>
+    <div class="display wide"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>backlog</mtext><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>=</mo><munder><mo>∑</mo><mi>d</mi></munder><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>backlog</mtext><mo stretchy="false">)</mo></mrow><mtext>  </mtext><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>d</mi><mo>∣</mo><mtext>backlog</mtext><mo stretchy="false">)</mo></mrow></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned} &amp; P(\text{backlog}) \\ &amp; \quad = \sum_{\htmlData{link=dispatch}{d}} \htmlData{link=backlog}{P(\text{backlog})}\;\htmlData{link=dispatch}{P(d \mid \text{backlog})} \end{aligned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:3.8521em;vertical-align:-1.6761em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.1761em;"><span style="top:-4.3861em;"><span class="pstrut" style="height:3.05em;"></span><span class="mord"></span></span><span style="top:-2.6761em;"><span class="pstrut" style="height:3.05em;"></span><span class="mord"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.6761em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.1761em;"><span style="top:-4.3861em;"><span class="pstrut" style="height:3.05em;"></span><span class="mord"><span class="mord"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">backlog</span></span><span class="mclose">)</span></span></span><span style="top:-2.6761em;"><span class="pstrut" style="height:3.05em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="enclosing mtight" data-link="dispatch"><span class="mord mathnormal mtight">d</span></span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3021em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="enclosing" data-link="backlog"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">backlog</span></span><span class="mclose">)</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="enclosing" data-link="dispatch"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord text"><span class="mord">backlog</span></span><span class="mclose">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.6761em;"><span></span></span></span></span></span></span></span></span></span></span></span></div>
+    <div class="table-wrap"><table class="sum">
+      <thead><tr><th scope="col">Dispatch state <i>d</i></th><th scope="col">With a backlog</th><th scope="col">Without a backlog</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Late</th><td>0.2 × 0.9 = <b>0.18</b></td><td>0.8 × 0.1 = <b>0.08</b></td></tr>
+        <tr><th scope="row">On time</th><td>0.2 × 0.1 = <b>0.02</b></td><td>0.8 × 0.9 = <b>0.72</b></td></tr>
+        <tr class="total" data-link="dispatch"><th scope="row">Added over <i>d</i></th><td><b>0.2</b></td><td><b>0.8</b></td></tr>
+      </tbody>
+    </table></div>
+    <p>Backlog share: 0.2 ÷ (0.2 + 0.8) = <b>20.0%</b></p>
+  </div>
+    <div data-when="late">
+    <div class="display wide"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>backlog</mtext><mo separator="true">,</mo><mtext>late</mtext><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>=</mo><munder><mo>∑</mo><mi>d</mi></munder><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>backlog</mtext><mo stretchy="false">)</mo></mrow><mtext>  </mtext><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>d</mi><mo>∣</mo><mtext>backlog</mtext><mo stretchy="false">)</mo></mrow><mtext>  </mtext><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>late</mtext><mo>∣</mo><mi>d</mi><mo stretchy="false">)</mo></mrow></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned} &amp; P(\text{backlog}, \text{late}) \\ &amp; \quad = \sum_{\htmlData{link=dispatch}{d}} \htmlData{link=backlog}{P(\text{backlog})}\;\htmlData{link=dispatch}{P(d \mid \text{backlog})}\;\htmlData{link=delivery}{P(\text{late} \mid d)} \end{aligned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:3.8521em;vertical-align:-1.6761em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.1761em;"><span style="top:-4.3861em;"><span class="pstrut" style="height:3.05em;"></span><span class="mord"></span></span><span style="top:-2.6761em;"><span class="pstrut" style="height:3.05em;"></span><span class="mord"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.6761em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.1761em;"><span style="top:-4.3861em;"><span class="pstrut" style="height:3.05em;"></span><span class="mord"><span class="mord"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">backlog</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">late</span></span><span class="mclose">)</span></span></span><span style="top:-2.6761em;"><span class="pstrut" style="height:3.05em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="enclosing mtight" data-link="dispatch"><span class="mord mathnormal mtight">d</span></span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3021em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="enclosing" data-link="backlog"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">backlog</span></span><span class="mclose">)</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="enclosing" data-link="dispatch"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord text"><span class="mord">backlog</span></span><span class="mclose">)</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="enclosing" data-link="delivery"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">late</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.6761em;"><span></span></span></span></span></span></span></span></span></span></span></span></div>
+    <div class="table-wrap"><table class="sum">
+      <thead><tr><th scope="col">Dispatch state <i>d</i></th><th scope="col">With a backlog</th><th scope="col">Without a backlog</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Late</th><td>0.2 × 0.9 × 0.55 = <b>0.099</b></td><td>0.8 × 0.1 × 0.55 = <b>0.044</b></td></tr>
+        <tr><th scope="row">On time</th><td>0.2 × 0.1 × 0.05 = <b>0.001</b></td><td>0.8 × 0.9 × 0.05 = <b>0.036</b></td></tr>
+        <tr class="total" data-link="dispatch"><th scope="row">Added over <i>d</i></th><td><b>0.1</b></td><td><b>0.08</b></td></tr>
+      </tbody>
+    </table></div>
+    <p>Backlog share: 0.1 ÷ (0.1 + 0.08) = <b>55.6%</b></p>
+  </div>
+    <div data-when="onTime" hidden>
+    <div class="display wide"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>backlog</mtext><mo separator="true">,</mo><mtext>on time</mtext><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mspace width="1em"/><mo>=</mo><munder><mo>∑</mo><mi>d</mi></munder><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>backlog</mtext><mo stretchy="false">)</mo></mrow><mtext>  </mtext><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>d</mi><mo>∣</mo><mtext>backlog</mtext><mo stretchy="false">)</mo></mrow><mtext>  </mtext><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>on time</mtext><mo>∣</mo><mi>d</mi><mo stretchy="false">)</mo></mrow></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned} &amp; P(\text{backlog}, \text{on time}) \\ &amp; \quad = \sum_{\htmlData{link=dispatch}{d}} \htmlData{link=backlog}{P(\text{backlog})}\;\htmlData{link=dispatch}{P(d \mid \text{backlog})}\;\htmlData{link=delivery}{P(\text{on time} \mid d)} \end{aligned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:3.8521em;vertical-align:-1.6761em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.1761em;"><span style="top:-4.3861em;"><span class="pstrut" style="height:3.05em;"></span><span class="mord"></span></span><span style="top:-2.6761em;"><span class="pstrut" style="height:3.05em;"></span><span class="mord"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.6761em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.1761em;"><span style="top:-4.3861em;"><span class="pstrut" style="height:3.05em;"></span><span class="mord"><span class="mord"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">backlog</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">on time</span></span><span class="mclose">)</span></span></span><span style="top:-2.6761em;"><span class="pstrut" style="height:3.05em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="enclosing mtight" data-link="dispatch"><span class="mord mathnormal mtight">d</span></span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3021em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="enclosing" data-link="backlog"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">backlog</span></span><span class="mclose">)</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="enclosing" data-link="dispatch"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord text"><span class="mord">backlog</span></span><span class="mclose">)</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="enclosing" data-link="delivery"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">on time</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.6761em;"><span></span></span></span></span></span></span></span></span></span></span></span></div>
+    <div class="table-wrap"><table class="sum">
+      <thead><tr><th scope="col">Dispatch state <i>d</i></th><th scope="col">With a backlog</th><th scope="col">Without a backlog</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Late</th><td>0.2 × 0.9 × 0.45 = <b>0.081</b></td><td>0.8 × 0.1 × 0.45 = <b>0.036</b></td></tr>
+        <tr><th scope="row">On time</th><td>0.2 × 0.1 × 0.95 = <b>0.019</b></td><td>0.8 × 0.9 × 0.95 = <b>0.684</b></td></tr>
+        <tr class="total" data-link="dispatch"><th scope="row">Added over <i>d</i></th><td><b>0.1</b></td><td><b>0.72</b></td></tr>
+      </tbody>
+    </table></div>
+    <p>Backlog share: 0.1 ÷ (0.1 + 0.72) = <b>12.2%</b></p>
+  </div>
+    <p>The addition over <i>d</i> is <a href="https://github.com/faycalki/VariableEliminationAlgorithm/blob/3836e3df810ca1264bdab182e776b933db747682/src/BayesNetBackend.py#L196">this line of NumPy</a>. The loop around it is described <a href="#code">below</a>.</p>
+  </details>
+  <figcaption>The probabilities are made up for this example: a backlog on 20% of days, late dispatch on 90% of days with a backlog and 10% without, late delivery after 55% of late dispatches and 5% of the others. These are estimates from the inputs, not a measure of accuracy.</figcaption>
+</figure>
+
+      <h2 id="code">The principle in the code</h2>
+      <p>When a variable was not observed, the code multiplies the tables that mention it and adds up over its possible values. That is the sum in the formula above, and it is one line of NumPy.</p>
+      <figure class="code">
+  <pre><code>f_mar = np.sum(factor, axis=dimension_to_marginalize, keepdims=True)</code></pre>
+  <figcaption>From marginalize. The axis is the variable to add over. <a href="https://github.com/faycalki/VariableEliminationAlgorithm/blob/3836e3df810ca1264bdab182e776b933db747682/src/BayesNetBackend.py#L196">See it in the file</a></figcaption>
+</figure>
+      <dl class="facts">
+        <div><dt>Assumption</dt><dd>Late delivery depends on the backlog only through dispatch. That is what the missing arrow from backlog to delivery says.</dd></div>
+        <div><dt>What follows</dt><dd>The dispatch state can be added out on its own, before anything else is multiplied in.</dd></div>
+        <div><dt>In the implementation</dt><dd>The loop multiplies only the tables that contain the variable being removed, so it never builds the full table of every combination.</dd></div>
+      </dl>
+      <p class="aside">The delivery example is a new illustration made for this page. The code is from 2024 and works on any discrete network. The example is not taken from its history.</p>
+
+      <h2 id="choice">Choice, trade-off and failure</h2>
+      <dl class="facts">
+        <div><dt>Choice</dt><dd><code>keepdims=True</code>. A removed variable stays as an axis of size 1, so NumPy can multiply any two tables without extra bookkeeping.</dd></div>
+        <div><dt>Trade-off</dt><dd>Every table must list every variable, even the ones it does not use. That gets clumsy with many variables.</dd></div>
+        <div><dt>Failure case</dt><dd>The caller chooses the elimination order. A poor order gives the same answer but can create very large tables on the way, and the code does not look for a better one.</dd></div>
+      </dl>
+      <h2 id="reproduce">Run it yourself</h2>
+<p>Runs the original code on this example, lists every outcome by hand and checks that both give 20.0%, 55.6% and 12.2%. Run it from a copy of <a href="https://github.com/faycalki/portfolio-responsive-complete">this site’s repository</a>.</p>
+<div class="command"><pre><code>python3 site/checks/verify_python.py</code></pre><button type="button" class="copy js-only" data-copy="python3 site/checks/verify_python.py">Copy</button></div>
+  
+  <h2 id="overview">Overview</h2>
+  <p>Implemented the Variable Elimination Algorithm for Bayesian Networks to compute probability distributions with evidence, enabling efficient probabilistic inference in complex networks.</p>
+  
+  </div>
+</article>
+</main>
+<footer class="foot">
+  <p><b>Faycal Kilali</b> <span>Machine learning engineering, Montréal, Canada</span></p>
+  <ul>
+    <li><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a></li>
+    <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+    <li><a href="https://github.com/faycalki">GitHub</a></li>
+    <li><a href="../../docs/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a></li>
+    <li><a href="../../docs/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a></li>
+    <li><a href="../../projects/">All projects</a></li>
+    <li><a href="../../math/">All math proofs</a></li>
+    <li><a href="../../about/">About</a></li>
+  </ul>
+</footer>
+</body>
+</html>

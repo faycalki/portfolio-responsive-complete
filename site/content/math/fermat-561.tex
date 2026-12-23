@@ -1,0 +1,43 @@
+%% title: 561 passes Fermat’s test for every base coprime to it
+%% question: Can a composite number pass Fermat’s primality test every time?
+%% answer: Yes. 561 = 3 · 11 · 17 passes for every base that shares no factor with it.
+%% kind: proof
+%% claim: My proof of a known result
+%% topics: number theory, primality testing
+%% techniques: modular arithmetic, Fermat’s little theorem, working one prime at a time
+%% exercise: Chapter 14, Exercise 3
+%% featured: 1
+%% figure: fermat-561
+%% keywords: Carmichael number, pseudoprime, RSA, Miller test, Miller–Rabin, prime test, false prime
+%% project: rsa-encryption
+%% statement
+Let \(N = 561 = 3 \cdot 11 \cdot 17\). For every integer \(a\) coprime to \(N\), \(a^{N-1} \equiv 1 \mod N\), although \(N\) is composite.
+%% step: Split 561 into its primes
+    Let \(N = 3 \cdot 11 \cdot 17 = 561\) and \(a \in \mathbb{Z}\) of condition \(hcf(a,N) = 1\), then observe by Fermat's Little Theorem 
+%% define: Fermat’s Little Theorem
+If \(p\) is prime and \(p\) does not divide \(a\), then \(a^{p-1} \equiv 1 \mod p\).
+%% define: hcf(a, N)
+The highest common factor of \(a\) and \(N\). When it is 1, the two numbers are coprime.
+%% step: Raise each congruence to the 560th power | decisive
+    We have in \(\mathbb{Z}_3\),
+    \begin{align*}
+        \overline{a^{3-1}} = \overline{1} \Rightarrow \overline{a^2}^{280} = \overline{a^{560}} = \overline{1}
+    \end{align*}
+
+    in \(\mathbb{Z}_{11}\), \begin{align*}
+        \overline{a^{10}} = \overline{1} \Rightarrow \overline{a^{10}}^{56} = \overline{a^{560}} = \overline{1}
+    \end{align*}
+
+    In \(\mathbb{Z}_{17}\), \begin{align*}
+        \overline{a^{16}} = \overline{1} \Rightarrow \overline{a^{16}}^{35} = \overline{a^{560}} = \overline{1}
+    \end{align*}
+%% note
+This works because 560 is a multiple of 2, 10 and 16 at once: \(560 = 2 \cdot 280 = 10 \cdot 56 = 16 \cdot 35\). Most composite numbers fail here.
+%% define: \(\mathbb{Z}_3\) and the overline
+\(\mathbb{Z}_3\) is arithmetic with remainders after division by 3. The overline marks a remainder class, so \(\overline{a}\) stands for every integer with the same remainder as \(a\).
+%% step: Combine the three primes
+    Hence we know that \(3, 11, 17 \vert a^{560} - 1\), therefore \begin{align*}
+        \overline{a^{560}} = \overline{1}
+    \end{align*}in \(\mathbb{Z}_{561}\), for all coprime a to N, as required.
+%% note
+3, 11 and 17 are different primes, so a number that each of them divides is divisible by their product, 561.

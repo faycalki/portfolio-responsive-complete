@@ -1,0 +1,125 @@
+// Reads the built pages as text. Run npm run build first.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { projects } from '../content/projects.mjs';
+import { hide } from '../content/repos.mjs';
+import { site } from '../content/site.mjs';
+import { loadProofs } from '../lib/math.mjs';
+
+const root = new URL('../../', import.meta.url).pathname;
+const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
+const proofs = loadProofs();
+const urls = ['', 'projects/', 'math/', 'search/', 'resume/', 'about/',
+  ...projects.map((p) => `projects/${p.id}/`), ...proofs.map((e) => `math/${e.id}/`)];
+const pages = new Map(urls.map((u) => [u, read(`${u}index.html`)]));
+const all = (re, s) => [...s.matchAll(re)].map((m) => m[1]);
+const ids = (html) => new Set(all(/\sid="([^"]+)"/g, html));
+const unescape = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+
+test('every internal link and file resolves, with its anchor, from any folder', () => {
+  let count = 0;
+  for (const [u, html] of pages) {
+    const refs = [...all(/\s(?:href|src|poster|action|data-stats|data-index)="([^"]*)"/g, html)].map(unescape);
+    for (const ref of refs) {
+      if (/^(https?:|mailto:|data:)/.test(ref)) continue;
+      assert.ok(!ref.startsWith('/'), `${u}: ${ref} would break in a subfolder`);
+      const target = new URL(ref, `http://x/deep/folder/${u}`);
+      assert.ok(target.pathname.startsWith('/deep/folder/'), `${u}: ${ref} leaves the site`);
+      const p = decodeURIComponent(target.pathname.slice('/deep/folder/'.length));
+      const file = p === '' || p.endsWith('/') ? `${p}index.html` : p;
+      assert.ok(fs.existsSync(path.join(root, file)), `${u}: ${ref} does not exist`);
+      if (target.hash) assert.ok(ids(read(file)).has(decodeURIComponent(target.hash.slice(1))), `${u}: no place called ${target.hash} in ${file}`);
+      count += 1;
+    }
+  }
+  assert.ok(count > pages.size * 10);
+});
+
+test('scripts only import files that exist', () => {
+  for (const f of fs.readdirSync(path.join(root, 'assets/js'))) {
+    for (const ref of all(/from '(\.[^']+)'/g, read(`assets/js/${f}`))) assert.ok(fs.existsSync(path.join(root, 'assets/js', ref)), `${f}: ${ref}`);
+  }
+});
+
+test('each page has its own title and description, one h1 and unique IDs', () => {
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const [u, html] of pages) {
+    const [title] = all(/<title>([^<]*)<\/title>/g, html);
+    const [description] = all(/<meta name="description" content="([^"]*)"/g, html);
+    assert.ok(title && !titles.has(title), `${u}: title`);
+    assert.ok(description?.length > 25 && !descriptions.has(description), `${u}: description`);
+    titles.add(title);
+    descriptions.add(description);
+    assert.equal(all(/<(h1)[\s>]/g, html).length, 1, `${u}: h1`);
+    const list = all(/\sid="([^"]+)"/g, html.replace(/<svg[\s\S]*?<\/svg>/g, ''));
+    assert.equal(new Set(list).size, list.length, `${u}: repeated id`);
+  }
+});
+
+test('each page shows the name, role, résumé, contact and both collections', () => {
+  for (const [u, html] of pages) {
+    for (const text of [site.name, site.role, 'Résumé</a>', 'Contact</a>', 'Projects</a>', 'Math proofs</a>', site.email]) assert.ok(html.includes(text), `${u}: ${text}`);
+  }
+});
+
+test('each project and proof has a share picture of the right size', () => {
+  for (const [u, html] of pages) {
+    const [og] = all(/<meta property="og:image" content="([^"]*)"/g, html);
+    assert.ok(og.startsWith(site.url), `${u}: ${og}`);
+    const b = fs.readFileSync(path.join(root, og.slice(site.url.length)));
+    let i = 2;
+    while (![0xc0, 0xc2].includes(b[i + 1])) i += 2 + b.readUInt16BE(i + 2);
+    assert.deepEqual([b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)], [1200, 630], u);
+    if (/^(projects|math)\/./.test(u)) assert.ok(og.endsWith(`/${u.split('/')[1]}.jpg`), `${u} uses ${og}`);
+  }
+});
+
+test('pictures have alternative text and reserve their space', () => {
+  for (const [u, html] of pages) {
+    for (const [tag] of html.matchAll(/<img[^>]*>/g)) {
+      assert.match(tag, /alt="[^"]+"/, u);
+      assert.match(tag, /width="\d+" height="\d+"/, u);
+    }
+  }
+});
+
+test('links to code name one commit, so line numbers stay right', () => {
+  for (const [u, html] of pages) {
+    for (const href of all(/href="(https:\/\/github\.com\/[^"]*#L\d[^"]*)"/g, html)) assert.match(href, /\/blob\/[0-9a-f]{40}\//, `${u}: ${href}`);
+  }
+});
+
+test('no outside scripts, styles, fonts or trackers', () => {
+  for (const [u, html] of pages) {
+    assert.deepEqual(all(/<(?:script|img|iframe|source|video)[^>]*\ssrc="(https?:[^"]*)"/g, html), [], u);
+    assert.deepEqual(all(/<link rel="(?:stylesheet|preload)" href="(https?:[^"]*)"/g, html), [], u);
+  }
+  for (const f of ['assets/css/site.css', 'assets/vendor/katex/katex.css']) assert.deepEqual(all(/url\((https?:[^)]*)\)/g, read(f)), [], f);
+});
+
+test('hidden repositories and private details stay out of the pages and the search data', () => {
+  const text = [...pages.values(), read('assets/data/search.json'), read('data/repos.json')].join('\n');
+  for (const name of hide) assert.ok(!text.includes(`/${name}"`), name);
+  assert.doesNotMatch(text, /[\w.]+@(?:gmail|outlook|hotmail)\.com/);
+  assert.doesNotMatch(text, /\b\d{3}[-. ]\d{3}[-. ]\d{4}\b/);
+  assert.ok(JSON.parse(read('data/repos.json')).repos.every((r) => !('private' in r) || r.private === false));
+});
+
+test('each proof states its kind, its author’s claim and its source, and marks one decisive step', () => {
+  for (const e of proofs) {
+    const html = pages.get(`math/${e.id}/`);
+    assert.equal(all(/class="step (step--decisive)"/g, html).length, 1, e.id);
+    assert.match(e.claim, /^My (proof of a known result|solution to a known exercise)$/, e.id);
+    assert.ok(html.includes('Martin Liebeck'), e.id);
+    assert.ok(html.includes(e.claim), e.id);
+    for (const s of e.steps) assert.ok(html.includes(`id="tex-${s.n}"`), e.id);
+  }
+});
+
+test('the sitemap lists every page that may be found, and nothing else', () => {
+  const listed = all(/<loc>([^<]*)<\/loc>/g, read('sitemap.xml')).map((l) => l.slice(site.url.length)).sort();
+  assert.deepEqual(listed, urls.filter((u) => u !== 'search/').sort());
+});

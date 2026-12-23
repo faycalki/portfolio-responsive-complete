@@ -1,0 +1,37 @@
+%% title: Among any n integers, some of them add up to a multiple of n
+%% question: Among any n integers, can you always pick some whose sum is a multiple of n?
+%% answer: Yes. Two of the running totals must share a remainder, and their difference is a sum of consecutive numbers from the list.
+%% kind: proof
+%% claim: My proof of a known result
+%% topics: combinatorics, number theory
+%% techniques: pigeonhole principle, running totals, modular arithmetic
+%% exercise: Chapter 19, Exercise 4(c)
+%% featured: 2
+%% figure: subset-sum
+%% keywords: subset sum, prefix sums, partial sums, divisible, remainder, box principle
+%% statement
+Given any \(n\) integers \(a_1, a_2, \dots, a_n\), there is a non-empty choice of them whose sum is divisible by \(n\).
+%% step: Find two numbers with the same remainder
+    Let \(S = \lbrace s_1, \dots, s_{n+1} \rbrace\) such that \(\abs{S} = n + 1\), \(i \in \lbrace 1, \dots, n+1 \rbrace\), \(s_i\in \mathbb{Z}\) for all i.
+
+    Lets check the congruence for each integer \(s_i \in S\). There are n + 1 integers in the set, in the worst case scenario the first n integers we check would have different congruences to each other, and we can only go from 0 to n - 1 congruences for each of them of course before we begin looping.
+
+    But then there is one more integer we need to check the congruence of, and that integer will need to have congruence 0, ... n - 1, so either way it'll have the same congruence as another integer \(s_i\) that we checked, so the difference of those two integers would be divisible by n.
+
+    Hence there is at least two integers whose difference must be divisible by n.
+%% note
+This is part (b) of the same exercise. The main proof uses it below.
+%% define: Pigeonhole principle
+If more than \(n\) objects go into \(n\) boxes, some box holds at least two. Here the objects are integers and the boxes are the \(n\) possible remainders.
+%% step: Build the running totals | decisive
+    The list \(0, a_1, a_1 + a_2, \dots, a_1 + \dots + a_n\) consists of \(n + 1\) integers.
+%% note
+The choice that makes it work. Starting from 0 gives \(n + 1\) totals for only \(n\) remainders, and subtracting one total from a later one leaves a sum of the original numbers.
+%% step: Apply the first step to the totals
+    By (b), we know that list of integers has at least two elements congruent to each other mod n.
+
+    Furthermore, by (b) we know that the difference of those two integers aforementioned will be congruent to 0 mod n.
+%% step: Read the difference as a sum
+    To be precise, the difference will consist of the sum of some integers in the list above subtracted from a list of integers of the same list above. Hence the difference must be a sum of some of the integers in the list \(a_1, \dots, a_n\). Therefore that sum will correspond to a subset of the set \(\lbrace a_1, \dots, a_n \rbrace\), of which those elements are part of said sum.
+
+    Therefore, for any list of n integers, there will always be a subset whose sum of elements is divisible by n.

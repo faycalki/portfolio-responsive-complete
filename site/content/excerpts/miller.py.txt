@@ -1,0 +1,12 @@
+while iterated_over_factors_of_2 <= factors_of_2:
+    iterated_over_factors_of_2 += 1
+    if ((b ** ((n - 1) // (t))) % n) == (n - 1):
+        # ... prints the reason
+        iterated_over_factors_of_2 = factors_of_2 + 1  # Forces a stop
+    elif ((b ** ((n - 1) // (t))) % n) == 1:
+        # ... counts it, and goes on to the square root
+    else:
+        # ... prints the reason
+        g = "not prime"
+        iterated_over_factors_of_2 = factors_of_2 + 1  # Forces a stop
+    t = t * 2

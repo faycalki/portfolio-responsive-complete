@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimating how likely a hockey shot is to become a goal | Faycal Kilali</title>
+<meta name="description" content="Given where a shot was taken, how likely is a goal? I built the features and three logistic regression baselines on 519,000+ shots, and the API that serves the team’s models.">
+<meta name="author" content="Faycal Kilali">
+<link rel="canonical" href="https://www.faycalkilali.com/projects/nhl-expected-goals/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Faycal Kilali">
+<meta property="og:title" content="Estimating how likely a hockey shot is to become a goal | Faycal Kilali">
+<meta property="og:description" content="Given where a shot was taken, how likely is a goal? I built the features and three logistic regression baselines on 519,000+ shots, and the API that serves the team’s models.">
+<meta property="og:url" content="https://www.faycalkilali.com/projects/nhl-expected-goals/">
+<meta property="og:image" content="https://www.faycalkilali.com/assets/og/nhl-expected-goals.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}
+var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add('js')})()</script>
+<link rel="preload" href="../../assets/fonts/cmu-concrete.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/cmu-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script type="module" src="../../assets/js/site.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <p class="top__name"><a href="../../">Faycal Kilali</a> <span>Machine learning engineering</span></p>
+  <nav aria-label="Main"><ul><li><a href="../../projects/" aria-current="page">Projects</a></li><li><a href="../../math/">Math proofs</a></li><li><a href="../../resume/">Résumé</a></li><li><a href="../../#contact">Contact</a></li><li><a href="../../search/">Search</a></li></ul></nav>
+  <button type="button" class="theme js-only" data-theme-toggle aria-pressed="false">Dark</button>
+</header>
+<main id="content" tabindex="-1">
+
+<article class="project">
+  <p class="crumbs"><a href="../../projects/">All projects</a></p>
+  <header class="lede">
+    <h1>Estimating how likely a hockey shot is to become a goal</h1>
+    <p class="answer">Given where a shot was taken, how likely is a goal? I built the features and three logistic regression baselines on 519,000+ shots, and the API that serves the team’s models. My best baseline reached 0.714 ROC AUC on a held-out regular season. The team’s tuned gradient boosting model reached 0.767.</p>
+  </header>
+  <aside class="meta" aria-label="About the project">
+    <dl><div><dt>My role</dt><dd>Data, features, baselines and serving</dd></div><div><dt>People</dt><dd>Team of 4, graduate course at Université de Montréal. A teammate trained the gradient boosting model.</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Tools</dt><dd>Python, scikit-learn, pandas, Weights &amp; Biases, Flask, Docker</dd></div></dl>
+    <h2>Code and links</h2>
+    <ul class="plain"><li><a href="https://github.com/faycalki/IFT-6758">Repository (private until grades are released)</a></li><li><a href="https://github.com/faycalki/IFT-6758/blob/main/Blog%20Post%20Template/_posts/2026-10-19-milestone-1.md">Milestone 1: data and visualizations</a></li><li><a href="https://github.com/faycalki/IFT-6758/blob/main/Blog%20Post%20Template/_posts/2026-11-27-milestone-2.md">Milestone 2: features and models</a></li></ul>
+    <p class="fine">The code is private until our course grades are released. The figures and numbers here come from it.</p>
+    
+    
+  </aside>
+  <div class="project__body">
+  
+      <h2 id="results">How the models compare</h2>
+      <div class="table-wrap"><table>
+  <caption>ROC AUC on the held-out 2023-24 regular season. 0.5 is random guessing and 1 is perfect ranking.</caption>
+  <thead><tr><th scope="col">Model</th><th scope="col">Who</th><th scope="col" class="num">ROC AUC</th></tr></thead>
+  <tbody><tr><th scope="row">Logistic regression on distance and angle</th><td>Faycal</td><td class="num">0.714</td></tr><tr><th scope="row">Tuned gradient boosting</th><td>Team</td><td class="num">0.767</td></tr></tbody>
+</table></div>
+      <div class="pair">
+        <figure class="plate" id="roc">
+  <img src="../../assets/img/projects/nhl-roc-curves.svg" alt="ROC curves of the three logistic regression models and a random baseline. Distance and angle together have the highest curve, with an AUC of 0.708." width="747" height="560" loading="lazy" decoding="async">
+  <figcaption>ROC curves of my baseline models on the validation set. Look at the gap between the angle curve and the distance curve: distance carries most of the signal.</figcaption>
+</figure>
+        <figure class="plate" id="goal-rate">
+  <img src="../../assets/img/projects/nhl-goal-rate-by-distance.svg" alt="Goal rate by shot distance. It falls from about 20% next to the net to about 2.5% at 60 to 75 feet, then rises again for longer shots." width="747" height="560" loading="lazy" decoding="async">
+  <figcaption>Goal rate by distance. The rise at long range is mostly empty-net goals, which is why I added an empty-net feature.</figcaption>
+</figure>
+      </div>
+      <h2 id="mine">My part</h2>
+      <ul>
+        <li><b>Data:</b> corrected which game IDs are downloaded for each season, since the number of games changes with the number of teams.</li>
+        <li><b>Shot visualizations:</b> goal rates by shot type, by distance, and by both together.</li>
+        <li><b>Features:</b> distance, angle, and empty net, from the shot coordinates and the game situation.</li>
+        <li><b>Baselines:</b> three logistic regressions, compared on ROC AUC, goal rate, cumulative goals, and calibration.</li>
+        <li><b>Serving:</b> the Flask API and its Python client. If a new model fails to load, the service keeps the current one.</li>
+      </ul>
+      <h2 id="choice">Choice, trade-off and failure</h2>
+      <dl class="facts">
+        <div><dt>Choice</dt><dd>Start from a model with two inputs. It gives every later model a number to beat, and its coefficients can be read.</dd></div>
+        <div><dt>Trade-off</dt><dd>It misses combinations of features that the team’s gradient boosting model picks up, which is worth 0.053 of AUC here.</dd></div>
+        <div><dt>Failure case</dt><dd>Distance alone treats a long shot at an empty net like any other long shot, although those go in far more often.</dd></div>
+      </dl>
+  
+  <h2 id="overview">Overview</h2>
+  <p>Team of 4. Engineered distance, angle, and empty-net features from 519,000+ NHL shots and trained logistic regression baselines, tracked and registered in Weights &amp; Biases, reaching 0.71 ROC AUC on a held-out season (team’s best model: 0.77). Built the model-as-a-service: a Flask inference API and Python client with live model swapping from the W&amp;B registry, used by the Streamlit app my team containerized with Docker and deployed to Google Cloud Run.</p>
+  
+  </div>
+</article>
+</main>
+<footer class="foot">
+  <p><b>Faycal Kilali</b> <span>Machine learning engineering, Montréal, Canada</span></p>
+  <ul>
+    <li><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a></li>
+    <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+    <li><a href="https://github.com/faycalki">GitHub</a></li>
+    <li><a href="../../docs/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a></li>
+    <li><a href="../../docs/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a></li>
+    <li><a href="../../projects/">All projects</a></li>
+    <li><a href="../../math/">All math proofs</a></li>
+    <li><a href="../../about/">About</a></li>
+  </ul>
+</footer>
+</body>
+</html>

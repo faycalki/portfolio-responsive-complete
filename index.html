@@ -1,1326 +1,211 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Online portfolio of Faycal Kilali">
-    <meta name="author" content="Faycal Kilali">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <meta name="keywords" content="HTML, CSS, JavaScript, Faycal Kilali, Portfolio, Software Developer,
-Computer Scientist, Mathematician, Machine Learning, Artificial Intelligence, Deep Learning,
-AI Developer, ML Developer, AI Specialist, ML Specialist, MILA, Quebec AI Institute, Université de Montréal, University of Montreal, UdeM, Reinforcement Learning,
-Natural Language Processing, Computer Vision, Data Scientist, Yoshua Bengio, Gilles Brassard">
-    <link rel="canonical" href="https://www.faycalkilali.com/">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Faycal Kilali's Portfolio">
-    <meta property="og:description" content="Online portfolio of Faycal Kilali">
-    <meta property="og:url" content="https://www.faycalkilali.com/">
-    <meta property="og:image" content="https://www.faycalkilali.com/assets/img/about.jpg">
-    <meta name="twitter:card" content="summary">
-    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-    <!-- Sets the theme before the page is drawn, so that it does not flash the wrong colours -->
-    <script>
-        (function () {
-            var saved = null;
-            try { saved = localStorage.getItem('theme'); } catch (err) { /* storage is blocked */ }
-            var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-            document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        })();
-    </script>
-    <link rel="stylesheet" href="assets/css/styles.css">
-
-    <!-- =====BOX ICONS===== -->
-    <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
-
-    <title>Faycal Kilali's Portfolio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faycal Kilali: machine learning engineering</title>
+<meta name="description" content="Software lead on a Raspberry Pi scanner that describes objects aloud. Projects in machine learning, data science and software, with annotated math proofs.">
+<meta name="author" content="Faycal Kilali">
+<link rel="canonical" href="https://www.faycalkilali.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Faycal Kilali">
+<meta property="og:title" content="Faycal Kilali: machine learning engineering">
+<meta property="og:description" content="Software lead on a Raspberry Pi scanner that describes objects aloud. Projects in machine learning, data science and software, with annotated math proofs.">
+<meta property="og:url" content="https://www.faycalkilali.com/">
+<meta property="og:image" content="https://www.faycalkilali.com/assets/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}
+var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add('js')})()</script>
+<link rel="preload" href="assets/fonts/cmu-concrete.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cmu-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/vendor/katex/katex.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/scanner.js"></script>
+<script type="module" src="assets/js/stats.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Faycal Kilali","url":"https://www.faycalkilali.com/","jobTitle":"Machine learning engineering","email":"mailto:root@faycalkilali.com","sameAs":["https://github.com/faycalki","https://www.linkedin.com/in/faycalkilali/"]}</script>
 </head>
-
 <body>
-    <!--===== HEADER =====-->
-    <header class="l-header">
-        <nav class="nav bd-grid">
-            <div>
-                <a href="https://www.linkedin.com/in/faycal-kilali-81940a258/" class="nav__logo" target="_blank">Faycal Kilali</a>
-            </div>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <p class="top__name"><a href="./" aria-current="page">Faycal Kilali</a></p>
+  <nav aria-label="Main"><ul><li><a href="projects/">Projects</a></li><li><a href="math/">Math proofs</a></li><li><a href="resume/">Résumé</a></li><li><a href="./#contact">Contact</a></li><li><a href="search/">Search</a></li></ul></nav>
+  <button type="button" class="theme js-only" data-theme-toggle aria-pressed="false">Dark</button>
+</header>
+<main id="content" tabindex="-1">
 
-            <div class="nav__menu" id="nav-menu">
-                <ul class="nav__list">
-                    <li class="nav__item"><a href="#home" class="nav__link active">Home</a></li>
-                    <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
-                    <li class="nav__item"><a href="#education" class="nav__link">Education</a></li>
-                    <li class="nav__item"><a href="#work" class="nav__link">Work</a></li>
-                    <li class="nav__item"><a href="#selected-projects" class="nav__link">Selected Projects</a></li>
-                    <li class="nav__item"><a href="#awards" class="nav__link">Awards</a></li>
-                    <li class="nav__item"><a href="#skills" class="nav__link">Skills</a></li>
-                    <li class="nav__item"><a href="#projects" class="nav__link">Projects</a></li>
-                    <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
-                </ul>
-            </div>
-
-            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
-                <i class='bx bx-moon'></i>
-            </button>
-
-            <div class="nav__toggle" id="nav-toggle" role="button" tabindex="0" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false">
-                <i class='bx bx-menu'></i>
-            </div>
-        </nav>
-    </header>
-
-    <main class="l-main">
-
-        <!--===== HOME =====-->
-<style>
-    .home__title-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 2.5rem;
-        flex-wrap: wrap;
-        width: 100%;
-    }
-
-    .home__title-row .home__title {
-        margin-bottom: 0;
-        flex: 1 1 auto;
-        min-width: 260px;
-    }
-
-    .hero-stats-bar {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        flex-shrink: 0;
-        margin-left: auto;
-    }
-
-    .hero-stat-col {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        min-width: 82px;
-        padding: 14px 10px;
-        border-radius: 12px;
-        background: linear-gradient(135deg, rgba(76,154,255,0.07), rgba(155,89,255,0.07));
-        border: 1px solid rgba(0,0,0,0.06);
-    }
-
-    .hero-stats-bar__value {
-        display: block;
-        font-size: 22px;
-        font-weight: 800;
-        background: linear-gradient(90deg, #4C9AFF, #9B59FF);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        line-height: 1.2;
-    }
-
-    .hero-stats-bar__label {
-        display: block;
-        font-size: 10px;
-        font-weight: 600;
-        color: var(--second-color);
-        text-transform: uppercase;
-        letter-spacing: 0.4px;
-        text-align: center;
-        margin-top: 4px;
-        line-height: 1.3;
-    }
-
-    @media screen and (max-width: 767px) {
-        .home__title-row {
-            flex-direction: column;
-            align-items: flex-start;
-        }
-        .hero-stats-bar {
-            width: 100%;
-            justify-content: space-around;
-            margin-left: 0;
-            margin-top: 1.5rem;
-        }
-        .hero-stat-col {
-            min-width: 70px;
-        }
-    }
-</style>
-
-<section class="home bd-grid" id="home">
-    <div class="home__data">
-        <div class="home__title-row">
-            <h1 class="home__title">Greetings,<br>I'm <span class="home__title-color">Faycal Kilali.</span><br>
-                <span class="profession">Computer Scientist,</span> <br>
-                <span class="profession">AI/ML Developer,</span> <br>
-                <span class="profession">Mathematician,</span> <br>
-                <span class="profession">Software Developer,</span> <br>
-                <span class="profession">Data Scientist</span>
-            </h1>
-
-            <div class="hero-stats-bar" id="hero-stats-strip">
-                <div class="hero-stat-col">
-                    <span class="hero-stats-bar__value" id="hero-stat-views">···</span>
-                    <span class="hero-stats-bar__label">Users<br>Reached</span>
-                </div>
-
-                <div class="hero-stat-col">
-                    <span class="hero-stats-bar__value" id="hero-stat-lifetime">···</span>
-                    <span class="hero-stats-bar__label">Total<br>Installs</span>
-                </div>
-
-                <div class="hero-stat-col">
-                    <span class="hero-stats-bar__value" id="hero-stat-current-subs">···</span>
-                    <span class="hero-stats-bar__label">Current<br>Subs</span>
-                </div>
-
-                <div class="hero-stat-col">
-                    <span class="hero-stats-bar__value" id="hero-stat-projects">···</span>
-                    <span class="hero-stats-bar__label">Flagship<br>Projects</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="home__buttons">
-            <a href="https://faycalki.github.io/portfolio-responsive-complete/faycal_kilali_resume_2pager.pdf"
-                class="button" target="_blank">Resume (AI/ML)</a>
-            <a href="https://faycalki.github.io/portfolio-responsive-complete/faycal_kilali_resume_2pager_software.pdf"
-                class="button" target="_blank">Resume (Software)</a>
-            <a href="#contact" class="button">Contact</a>
-        </div>
-    </div>
-
-    <div class="home__social">
-        <a href="https://www.linkedin.com/in/faycal-kilali-81940a258/" class="home__social-icon" target="_blank" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
-        <a href="https://github.com/faycalki" class="home__social-icon" target="_blank" aria-label="GitHub"><i class='bx bxl-github'></i></a>
-    </div>
+<section class="hero" id="home">
+  <div class="hero__text">
+    <h1>Faycal Kilali</h1>
+    <p class="hero__role">Machine learning engineering<br><span>M.Sc. student in Computer Science, Université de Montréal</span></p>
+    <p class="hero__say">I led software development for a Raspberry Pi scanner that describes objects aloud. My code turns each detection box into a phrase telling the listener where the object appears.</p>
+    <p class="actions"><a class="button button--first" href="projects/room-scanner/">See the scanner work</a> <a class="button" href="docs/faycal_kilali_resume_2pager.pdf">View résumé</a> <a class="button" href="#contact">Contact</a></p>
+    <p class="hero__links"><span class="mail"><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a> <button type="button" class="copy js-only" data-copy="root@faycalkilali.com">Copy</button></span> <a href="https://github.com/faycalki">GitHub</a> <a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></p>
+  </div>
+  <figure class="scanner" id="simulation" data-scanner>
+  <div class="scanner__view">
+    <svg viewBox="0 0 1200 900" role="img" aria-label="A room as the camera sees it, with a chair inside a detection box">
+      <path class="room" d="M0 640H1200M0 640V0M250 640V0M250 640L0 860M930 180h170v190H930zM1015 180v190M930 275h170"/>
+      <g class="bounds"><path d="M400 0V900M800 0V900M0 300H1200M0 600H1200"/></g>
+      <g class="target" data-target transform="translate(500 320)">
+        <rect class="grab" x="-20" y="-20" width="240" height="300"/>
+        <path class="thing" d="M58 26h84l-6 112H64zM52 138h96l10 26H42zM50 164v78M150 164v78M66 164v58M134 164v58M70 60h62M68 92h66"/>
+        <rect class="box" width="200" height="260"/>
+        <path class="centre" d="M100 112v36M82 130h36"/>
+        <g class="tag" transform="translate(0 0)"><circle r="34"/><text y="14" text-anchor="middle">1</text></g>
+      </g>
+    </svg>
+  </div>
+  <p class="phrase"><span class="n" aria-hidden="true">1</span><output aria-live="polite" data-phrase>“1 chair located in front of the camera and at the center of the view.”</output></p>
+  <div class="controls js-only">
+    <label>Left to right <input type="range" min="100" max="1100" step="10" value="600" data-x></label>
+    <label>Top to bottom <input type="range" min="130" max="770" step="10" value="450" data-y></label>
+    <div class="buttons"><button type="button" data-bounds aria-pressed="false">Show boundaries</button> <button type="button" data-reset>Reset</button></div>
+  </div>
+  <p class="working" data-working hidden></p>
+  <figcaption>Simulation of the position rule, with a sample box. No camera, no detector, no sound. It gives a direction, not a distance: <a href="projects/room-scanner/#distance">see why</a>.</figcaption>
+  
+</figure>
 </section>
 
-
-
-    <!--Profile Image
-    <div class="home__img">
-        <svg class="home__blob" viewBox="0 0 479 467" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-            <mask id="mask0" mask-type="alpha">
-                <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z" />
-            </mask>
-            <g mask="url(#mask0)">
-                <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z" />
-                <image class="home__blob-img" x="50" y="60" href="assets/img/perfil.png" />
-            </g>
-        </svg>
+<section class="excerpt" id="math">
+  <h2>Can a composite number pass Fermat’s primality test every time?</h2>
+  <p class="answer">Yes. 561 = 3 · 11 · 17 passes for every base that shares no factor with it. I proved it by checking one prime at a time.</p>
+  <div class="excerpt__sheet">
+    <div class="step step--decisive">
+      <span class="gutter"><span class="n">2</span></span>
+      <div class="step__text">
+        <h3 class="step__title">Raise each congruence to the 560th power <span class="flag">Decisive step</span></h3>
+        <p>We have in <span class="nb"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">Z</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">\mathbb{Z}_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbb">Z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>,</span> <span class="display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right" columnspacing=""><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mover accent="true"><msup><mi>a</mi><mrow><mn>3</mn><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="true">‾</mo></mover><mo>=</mo><mover accent="true"><mn>1</mn><mo stretchy="true">‾</mo></mover><mo>⇒</mo><msup><mover accent="true"><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="true">‾</mo></mover><mn>280</mn></msup><mo>=</mo><mover accent="true"><msup><mi>a</mi><mn>560</mn></msup><mo stretchy="true">‾</mo></mover><mo>=</mo><mover accent="true"><mn>1</mn><mo stretchy="true">‾</mo></mover></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+        \overline{a^{3-1}} = \overline{1} \Rightarrow \overline{a^2}^{280} = \overline{a^{560}} = \overline{1}
+    \end{align*}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.5041em;vertical-align:-0.5021em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0021em;"><span style="top:-3.0021em;"><span class="pstrut" style="height:3.1441em;"></span><span class="mord"><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9401em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.8601em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8444em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span><span style="top:-3.7644em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9401em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.8601em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.1441em;"><span style="top:-3.393em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">280</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9401em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">560</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.8601em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8444em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span><span style="top:-3.7644em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.5021em;"><span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+<p>in <span class="nb"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">Z</mi><mn>11</mn></msub></mrow><annotation encoding="application/x-tex">\mathbb{Z}_{11}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbb">Z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">11</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>,</span> <span class="display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right" columnspacing=""><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mover accent="true"><msup><mi>a</mi><mn>10</mn></msup><mo stretchy="true">‾</mo></mover><mo>=</mo><mover accent="true"><mn>1</mn><mo stretchy="true">‾</mo></mover><mo>⇒</mo><msup><mover accent="true"><msup><mi>a</mi><mn>10</mn></msup><mo stretchy="true">‾</mo></mover><mn>56</mn></msup><mo>=</mo><mover accent="true"><msup><mi>a</mi><mn>560</mn></msup><mo stretchy="true">‾</mo></mover><mo>=</mo><mover accent="true"><mn>1</mn><mo stretchy="true">‾</mo></mover></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+        \overline{a^{10}} = \overline{1} \Rightarrow \overline{a^{10}}^{56} = \overline{a^{560}} = \overline{1}
+    \end{align*}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.5041em;vertical-align:-0.5021em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0021em;"><span style="top:-3.0021em;"><span class="pstrut" style="height:3.1441em;"></span><span class="mord"><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9401em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.8601em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8444em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span><span style="top:-3.7644em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9401em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.8601em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.1441em;"><span style="top:-3.393em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">56</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9401em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">560</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.8601em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8444em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span><span style="top:-3.7644em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.5021em;"><span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+<p>In <span class="nb"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">Z</mi><mn>17</mn></msub></mrow><annotation encoding="application/x-tex">\mathbb{Z}_{17}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbb">Z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">17</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>,</span> <span class="display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right" columnspacing=""><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mover accent="true"><msup><mi>a</mi><mn>16</mn></msup><mo stretchy="true">‾</mo></mover><mo>=</mo><mover accent="true"><mn>1</mn><mo stretchy="true">‾</mo></mover><mo>⇒</mo><msup><mover accent="true"><msup><mi>a</mi><mn>16</mn></msup><mo stretchy="true">‾</mo></mover><mn>35</mn></msup><mo>=</mo><mover accent="true"><msup><mi>a</mi><mn>560</mn></msup><mo stretchy="true">‾</mo></mover><mo>=</mo><mover accent="true"><mn>1</mn><mo stretchy="true">‾</mo></mover></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+        \overline{a^{16}} = \overline{1} \Rightarrow \overline{a^{16}}^{35} = \overline{a^{560}} = \overline{1}
+    \end{align*}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.5041em;vertical-align:-0.5021em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0021em;"><span style="top:-3.0021em;"><span class="pstrut" style="height:3.1441em;"></span><span class="mord"><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9401em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">16</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.8601em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8444em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span><span style="top:-3.7644em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9401em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">16</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.8601em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.1441em;"><span style="top:-3.393em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">35</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9401em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">560</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.8601em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8444em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span><span style="top:-3.7644em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.5021em;"><span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+      </div>
     </div>
-
-    -->
-        <!--Older home
-        <section class="home bd-grid" id="home">
-            <div class="home__data">
-                <h1 class="home__title">Greetings,<br>I'm <span class="home__title-color">Faycal Kilali.</span><br>
-                    <span class="profession">Computer Scientist,</span> <br>
-                    <span class="profession">AI/ML Developer,</span> <br>
-                    <span class="profession">Mathematician,</span> <br>
-                    <span class="profession">Software Developer,</span> <br>
-                    <span class="profession">Data Scientist</span>
-                </h1>
-
-                <a href="https://faycalki.github.io/portfolio-responsive-complete/faycal_kilali_resume_2pager.pdf"
-                    class="button" target="_blank">Resume</a>
-                <a href="#contact" class="button">Contact</a>
-            </div>
-
-            <div class="home__social">
-                <a href="https://www.linkedin.com/in/faycal-kilali-81940a258/" class="home__social-icon" target="_blank"><i class='bx bxl-linkedin'></i></a>
-                <a href="https://github.com/faycalki" class="home__social-icon" target="_blank"><i class='bx bxl-github'></i></a>
-            </div>
-
-        -->
-<!--
-            <div class="home__img">
-                <svg class="home__blob" viewBox="0 0 479 467" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                    <mask id="mask0" mask-type="alpha">
-                        <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z" />
-                    </mask>
-                    <g mask="url(#mask0)">
-                        <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z" />
-                        <image class="home__blob-img" x="50" y="60" href="assets/img/perfil.png" />
-                    </g>
-                </svg>
-            </div>
-
-            
-<div class="hero-stats-bar" id="hero-stats-strip">
-    <div class="hero-stats-bar__item">
-        <span class="hero-stats-bar__value" id="hero-stat-views">···</span>
-        <span class="hero-stats-bar__label">Users Reached</span>
+    <div class="excerpt__side">
+      <aside class="margin"><span class="n">2</span> <p>This works because 560 is a multiple of 2, 10 and 16 at once: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>560</mn><mo>=</mo><mn>2</mn><mo>⋅</mo><mn>280</mn><mo>=</mo><mn>10</mn><mo>⋅</mo><mn>56</mn><mo>=</mo><mn>16</mn><mo>⋅</mo><mn>35</mn></mrow><annotation encoding="application/x-tex">560 = 2 \cdot 280 = 10 \cdot 56 = 16 \cdot 35</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">560</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">280</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">56</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">35</span></span></span></span>⁠. Most composite numbers fail here.</p></aside>
+      <figure class="grids" id="fermat-figure">
+  <div class="grids__pair">
+    <div>
+      <p class="grids__name"><b>Fermat’s test</b> accepts 561 for 320 of 320 bases</p>
+      <svg viewBox="0 0 322 258" role="img" aria-label="Grid of 320 dots, all filled."><path class="yes" d="M3.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M19.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M35.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M51.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M67.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M83.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M99.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M115.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M131.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M147.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M163.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M179.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M195.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M211.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M227.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M243.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M259.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M275.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M291.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M307.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M3.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M19.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M35.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M51.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M67.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M83.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M99.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M115.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M131.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M147.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M163.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M179.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M195.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M211.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M227.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M243.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M259.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M275.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M291.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M307.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M3.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M19.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M35.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M51.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M67.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M83.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M99.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M115.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M131.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M147.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M163.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M179.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M195.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M211.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M227.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M243.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M259.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M275.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M291.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M307.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M3.5 57a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M19.5 57a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M35.5 57a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M51.5 57a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M67.5 57a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M83.5 57a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M99.5 57a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M115.5 57a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M131.5 57a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M147.5 57a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M163.5 57a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M179.5 57a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M195.5 57a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M211.5 57a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M227.5 57a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M243.5 57a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M259.5 57a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M275.5 57a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M291.5 57a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M307.5 57a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M3.5 73a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M19.5 73a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M35.5 73a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M51.5 73a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M67.5 73a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M83.5 73a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M99.5 73a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M115.5 73a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M131.5 73a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M147.5 73a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M163.5 73a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M179.5 73a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M195.5 73a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M211.5 73a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M227.5 73a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M243.5 73a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M259.5 73a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M275.5 73a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M291.5 73a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M307.5 73a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M3.5 89a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M19.5 89a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M35.5 89a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M51.5 89a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M67.5 89a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M83.5 89a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M99.5 89a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M115.5 89a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M131.5 89a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M147.5 89a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M163.5 89a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M179.5 89a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M195.5 89a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M211.5 89a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M227.5 89a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M243.5 89a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M259.5 89a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M275.5 89a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M291.5 89a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M307.5 89a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M3.5 105a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M19.5 105a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M35.5 105a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M51.5 105a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M67.5 105a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M83.5 105a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M99.5 105a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M115.5 105a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M131.5 105a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M147.5 105a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M163.5 105a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M179.5 105a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M195.5 105a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M211.5 105a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M227.5 105a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M243.5 105a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M259.5 105a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M275.5 105a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M291.5 105a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M307.5 105a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M3.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M19.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M35.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M51.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M67.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M83.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M99.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M115.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M131.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M147.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M163.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M179.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M195.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M211.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M227.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M243.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M259.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M275.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M291.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M307.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M3.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M19.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M35.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M51.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M67.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M83.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M99.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M115.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M131.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M147.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M163.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M179.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M195.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M211.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M227.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M243.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M259.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M275.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M291.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M307.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M3.5 153a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M19.5 153a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M35.5 153a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M51.5 153a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M67.5 153a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M83.5 153a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M99.5 153a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M115.5 153a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M131.5 153a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M147.5 153a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M163.5 153a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M179.5 153a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M195.5 153a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M211.5 153a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M227.5 153a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M243.5 153a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M259.5 153a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M275.5 153a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M291.5 153a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M307.5 153a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M3.5 169a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M19.5 169a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M35.5 169a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M51.5 169a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M67.5 169a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M83.5 169a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M99.5 169a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M115.5 169a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M131.5 169a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M147.5 169a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M163.5 169a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M179.5 169a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M195.5 169a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M211.5 169a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M227.5 169a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M243.5 169a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M259.5 169a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M275.5 169a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M291.5 169a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M307.5 169a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M3.5 185a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M19.5 185a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M35.5 185a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M51.5 185a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M67.5 185a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M83.5 185a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M99.5 185a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M115.5 185a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M131.5 185a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M147.5 185a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M163.5 185a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M179.5 185a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M195.5 185a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M211.5 185a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M227.5 185a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M243.5 185a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M259.5 185a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M275.5 185a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M291.5 185a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M307.5 185a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M3.5 201a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M19.5 201a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M35.5 201a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M51.5 201a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M67.5 201a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M83.5 201a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M99.5 201a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M115.5 201a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M131.5 201a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M147.5 201a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M163.5 201a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M179.5 201a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M195.5 201a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M211.5 201a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M227.5 201a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M243.5 201a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M259.5 201a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M275.5 201a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M291.5 201a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M307.5 201a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M3.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M19.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M35.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M51.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M67.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M83.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M99.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M115.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M131.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M147.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M163.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M179.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M195.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M211.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M227.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M243.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M259.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M275.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M291.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M307.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M3.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M19.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M35.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M51.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M67.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M83.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M99.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M115.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M131.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M147.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M163.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M179.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M195.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M211.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M227.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M243.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M259.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M275.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M291.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M307.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M3.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M19.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M35.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M51.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M67.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M83.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M99.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M115.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M131.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M147.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M163.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M179.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M195.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M211.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M227.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M243.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M259.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M275.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M291.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M307.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0"/></svg>
     </div>
-    <div class="hero-stats-bar__divider"></div>
-    <div class="hero-stats-bar__item">
-        <span class="hero-stats-bar__value" id="hero-stat-lifetime">···</span>
-        <span class="hero-stats-bar__label">Total Installs</span>
+    <div>
+      <p class="grids__name"><b>Miller’s test</b> accepts 561 for 10 of 320 bases</p>
+      <svg viewBox="0 0 322 258" role="img" aria-label="Grid of 320 dots, 10 of them filled."><path class="yes" d="M3.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M131.5 25a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M275.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M291.5 41a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M83.5 121a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M227.5 137a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M19.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M35.5 217a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M179.5 233a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M307.5 249a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0"/><path class="no" d="M22 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M38 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M54 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M70 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M86 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M102 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M118 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M134 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M150 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M166 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M182 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M198 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M214 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M230 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M246 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M262 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M278 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M294 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M310 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M6 25a3 3 0 1 0 6 0a3 3 0 1 0-6 0M22 25a3 3 0 1 0 6 0a3 3 0 1 0-6 0M38 25a3 3 0 1 0 6 0a3 3 0 1 0-6 0M54 25a3 3 0 1 0 6 0a3 3 0 1 0-6 0M70 25a3 3 0 1 0 6 0a3 3 0 1 0-6 0M86 25a3 3 0 1 0 6 0a3 3 0 1 0-6 0M102 25a3 3 0 1 0 6 0a3 3 0 1 0-6 0M118 25a3 3 0 1 0 6 0a3 3 0 1 0-6 0M150 25a3 3 0 1 0 6 0a3 3 0 1 0-6 0M166 25a3 3 0 1 0 6 0a3 3 0 1 0-6 0M182 25a3 3 0 1 0 6 0a3 3 0 1 0-6 0M198 25a3 3 0 1 0 6 0a3 3 0 1 0-6 0M214 25a3 3 0 1 0 6 0a3 3 0 1 0-6 0M230 25a3 3 0 1 0 6 0a3 3 0 1 0-6 0M246 25a3 3 0 1 0 6 0a3 3 0 1 0-6 0M262 25a3 3 0 1 0 6 0a3 3 0 1 0-6 0M278 25a3 3 0 1 0 6 0a3 3 0 1 0-6 0M294 25a3 3 0 1 0 6 0a3 3 0 1 0-6 0M310 25a3 3 0 1 0 6 0a3 3 0 1 0-6 0M6 41a3 3 0 1 0 6 0a3 3 0 1 0-6 0M22 41a3 3 0 1 0 6 0a3 3 0 1 0-6 0M38 41a3 3 0 1 0 6 0a3 3 0 1 0-6 0M54 41a3 3 0 1 0 6 0a3 3 0 1 0-6 0M70 41a3 3 0 1 0 6 0a3 3 0 1 0-6 0M86 41a3 3 0 1 0 6 0a3 3 0 1 0-6 0M102 41a3 3 0 1 0 6 0a3 3 0 1 0-6 0M118 41a3 3 0 1 0 6 0a3 3 0 1 0-6 0M134 41a3 3 0 1 0 6 0a3 3 0 1 0-6 0M150 41a3 3 0 1 0 6 0a3 3 0 1 0-6 0M166 41a3 3 0 1 0 6 0a3 3 0 1 0-6 0M182 41a3 3 0 1 0 6 0a3 3 0 1 0-6 0M198 41a3 3 0 1 0 6 0a3 3 0 1 0-6 0M214 41a3 3 0 1 0 6 0a3 3 0 1 0-6 0M230 41a3 3 0 1 0 6 0a3 3 0 1 0-6 0M246 41a3 3 0 1 0 6 0a3 3 0 1 0-6 0M262 41a3 3 0 1 0 6 0a3 3 0 1 0-6 0M310 41a3 3 0 1 0 6 0a3 3 0 1 0-6 0M6 57a3 3 0 1 0 6 0a3 3 0 1 0-6 0M22 57a3 3 0 1 0 6 0a3 3 0 1 0-6 0M38 57a3 3 0 1 0 6 0a3 3 0 1 0-6 0M54 57a3 3 0 1 0 6 0a3 3 0 1 0-6 0M70 57a3 3 0 1 0 6 0a3 3 0 1 0-6 0M86 57a3 3 0 1 0 6 0a3 3 0 1 0-6 0M102 57a3 3 0 1 0 6 0a3 3 0 1 0-6 0M118 57a3 3 0 1 0 6 0a3 3 0 1 0-6 0M134 57a3 3 0 1 0 6 0a3 3 0 1 0-6 0M150 57a3 3 0 1 0 6 0a3 3 0 1 0-6 0M166 57a3 3 0 1 0 6 0a3 3 0 1 0-6 0M182 57a3 3 0 1 0 6 0a3 3 0 1 0-6 0M198 57a3 3 0 1 0 6 0a3 3 0 1 0-6 0M214 57a3 3 0 1 0 6 0a3 3 0 1 0-6 0M230 57a3 3 0 1 0 6 0a3 3 0 1 0-6 0M246 57a3 3 0 1 0 6 0a3 3 0 1 0-6 0M262 57a3 3 0 1 0 6 0a3 3 0 1 0-6 0M278 57a3 3 0 1 0 6 0a3 3 0 1 0-6 0M294 57a3 3 0 1 0 6 0a3 3 0 1 0-6 0M310 57a3 3 0 1 0 6 0a3 3 0 1 0-6 0M6 73a3 3 0 1 0 6 0a3 3 0 1 0-6 0M22 73a3 3 0 1 0 6 0a3 3 0 1 0-6 0M38 73a3 3 0 1 0 6 0a3 3 0 1 0-6 0M54 73a3 3 0 1 0 6 0a3 3 0 1 0-6 0M70 73a3 3 0 1 0 6 0a3 3 0 1 0-6 0M86 73a3 3 0 1 0 6 0a3 3 0 1 0-6 0M102 73a3 3 0 1 0 6 0a3 3 0 1 0-6 0M118 73a3 3 0 1 0 6 0a3 3 0 1 0-6 0M134 73a3 3 0 1 0 6 0a3 3 0 1 0-6 0M150 73a3 3 0 1 0 6 0a3 3 0 1 0-6 0M166 73a3 3 0 1 0 6 0a3 3 0 1 0-6 0M182 73a3 3 0 1 0 6 0a3 3 0 1 0-6 0M198 73a3 3 0 1 0 6 0a3 3 0 1 0-6 0M214 73a3 3 0 1 0 6 0a3 3 0 1 0-6 0M230 73a3 3 0 1 0 6 0a3 3 0 1 0-6 0M246 73a3 3 0 1 0 6 0a3 3 0 1 0-6 0M262 73a3 3 0 1 0 6 0a3 3 0 1 0-6 0M278 73a3 3 0 1 0 6 0a3 3 0 1 0-6 0M294 73a3 3 0 1 0 6 0a3 3 0 1 0-6 0M310 73a3 3 0 1 0 6 0a3 3 0 1 0-6 0M6 89a3 3 0 1 0 6 0a3 3 0 1 0-6 0M22 89a3 3 0 1 0 6 0a3 3 0 1 0-6 0M38 89a3 3 0 1 0 6 0a3 3 0 1 0-6 0M54 89a3 3 0 1 0 6 0a3 3 0 1 0-6 0M70 89a3 3 0 1 0 6 0a3 3 0 1 0-6 0M86 89a3 3 0 1 0 6 0a3 3 0 1 0-6 0M102 89a3 3 0 1 0 6 0a3 3 0 1 0-6 0M118 89a3 3 0 1 0 6 0a3 3 0 1 0-6 0M134 89a3 3 0 1 0 6 0a3 3 0 1 0-6 0M150 89a3 3 0 1 0 6 0a3 3 0 1 0-6 0M166 89a3 3 0 1 0 6 0a3 3 0 1 0-6 0M182 89a3 3 0 1 0 6 0a3 3 0 1 0-6 0M198 89a3 3 0 1 0 6 0a3 3 0 1 0-6 0M214 89a3 3 0 1 0 6 0a3 3 0 1 0-6 0M230 89a3 3 0 1 0 6 0a3 3 0 1 0-6 0M246 89a3 3 0 1 0 6 0a3 3 0 1 0-6 0M262 89a3 3 0 1 0 6 0a3 3 0 1 0-6 0M278 89a3 3 0 1 0 6 0a3 3 0 1 0-6 0M294 89a3 3 0 1 0 6 0a3 3 0 1 0-6 0M310 89a3 3 0 1 0 6 0a3 3 0 1 0-6 0M6 105a3 3 0 1 0 6 0a3 3 0 1 0-6 0M22 105a3 3 0 1 0 6 0a3 3 0 1 0-6 0M38 105a3 3 0 1 0 6 0a3 3 0 1 0-6 0M54 105a3 3 0 1 0 6 0a3 3 0 1 0-6 0M70 105a3 3 0 1 0 6 0a3 3 0 1 0-6 0M86 105a3 3 0 1 0 6 0a3 3 0 1 0-6 0M102 105a3 3 0 1 0 6 0a3 3 0 1 0-6 0M118 105a3 3 0 1 0 6 0a3 3 0 1 0-6 0M134 105a3 3 0 1 0 6 0a3 3 0 1 0-6 0M150 105a3 3 0 1 0 6 0a3 3 0 1 0-6 0M166 105a3 3 0 1 0 6 0a3 3 0 1 0-6 0M182 105a3 3 0 1 0 6 0a3 3 0 1 0-6 0M198 105a3 3 0 1 0 6 0a3 3 0 1 0-6 0M214 105a3 3 0 1 0 6 0a3 3 0 1 0-6 0M230 105a3 3 0 1 0 6 0a3 3 0 1 0-6 0M246 105a3 3 0 1 0 6 0a3 3 0 1 0-6 0M262 105a3 3 0 1 0 6 0a3 3 0 1 0-6 0M278 105a3 3 0 1 0 6 0a3 3 0 1 0-6 0M294 105a3 3 0 1 0 6 0a3 3 0 1 0-6 0M310 105a3 3 0 1 0 6 0a3 3 0 1 0-6 0M6 121a3 3 0 1 0 6 0a3 3 0 1 0-6 0M22 121a3 3 0 1 0 6 0a3 3 0 1 0-6 0M38 121a3 3 0 1 0 6 0a3 3 0 1 0-6 0M54 121a3 3 0 1 0 6 0a3 3 0 1 0-6 0M70 121a3 3 0 1 0 6 0a3 3 0 1 0-6 0M102 121a3 3 0 1 0 6 0a3 3 0 1 0-6 0M118 121a3 3 0 1 0 6 0a3 3 0 1 0-6 0M134 121a3 3 0 1 0 6 0a3 3 0 1 0-6 0M150 121a3 3 0 1 0 6 0a3 3 0 1 0-6 0M166 121a3 3 0 1 0 6 0a3 3 0 1 0-6 0M182 121a3 3 0 1 0 6 0a3 3 0 1 0-6 0M198 121a3 3 0 1 0 6 0a3 3 0 1 0-6 0M214 121a3 3 0 1 0 6 0a3 3 0 1 0-6 0M230 121a3 3 0 1 0 6 0a3 3 0 1 0-6 0M246 121a3 3 0 1 0 6 0a3 3 0 1 0-6 0M262 121a3 3 0 1 0 6 0a3 3 0 1 0-6 0M278 121a3 3 0 1 0 6 0a3 3 0 1 0-6 0M294 121a3 3 0 1 0 6 0a3 3 0 1 0-6 0M310 121a3 3 0 1 0 6 0a3 3 0 1 0-6 0M6 137a3 3 0 1 0 6 0a3 3 0 1 0-6 0M22 137a3 3 0 1 0 6 0a3 3 0 1 0-6 0M38 137a3 3 0 1 0 6 0a3 3 0 1 0-6 0M54 137a3 3 0 1 0 6 0a3 3 0 1 0-6 0M70 137a3 3 0 1 0 6 0a3 3 0 1 0-6 0M86 137a3 3 0 1 0 6 0a3 3 0 1 0-6 0M102 137a3 3 0 1 0 6 0a3 3 0 1 0-6 0M118 137a3 3 0 1 0 6 0a3 3 0 1 0-6 0M134 137a3 3 0 1 0 6 0a3 3 0 1 0-6 0M150 137a3 3 0 1 0 6 0a3 3 0 1 0-6 0M166 137a3 3 0 1 0 6 0a3 3 0 1 0-6 0M182 137a3 3 0 1 0 6 0a3 3 0 1 0-6 0M198 137a3 3 0 1 0 6 0a3 3 0 1 0-6 0M214 137a3 3 0 1 0 6 0a3 3 0 1 0-6 0M246 137a3 3 0 1 0 6 0a3 3 0 1 0-6 0M262 137a3 3 0 1 0 6 0a3 3 0 1 0-6 0M278 137a3 3 0 1 0 6 0a3 3 0 1 0-6 0M294 137a3 3 0 1 0 6 0a3 3 0 1 0-6 0M310 137a3 3 0 1 0 6 0a3 3 0 1 0-6 0M6 153a3 3 0 1 0 6 0a3 3 0 1 0-6 0M22 153a3 3 0 1 0 6 0a3 3 0 1 0-6 0M38 153a3 3 0 1 0 6 0a3 3 0 1 0-6 0M54 153a3 3 0 1 0 6 0a3 3 0 1 0-6 0M70 153a3 3 0 1 0 6 0a3 3 0 1 0-6 0M86 153a3 3 0 1 0 6 0a3 3 0 1 0-6 0M102 153a3 3 0 1 0 6 0a3 3 0 1 0-6 0M118 153a3 3 0 1 0 6 0a3 3 0 1 0-6 0M134 153a3 3 0 1 0 6 0a3 3 0 1 0-6 0M150 153a3 3 0 1 0 6 0a3 3 0 1 0-6 0M166 153a3 3 0 1 0 6 0a3 3 0 1 0-6 0M182 153a3 3 0 1 0 6 0a3 3 0 1 0-6 0M198 153a3 3 0 1 0 6 0a3 3 0 1 0-6 0M214 153a3 3 0 1 0 6 0a3 3 0 1 0-6 0M230 153a3 3 0 1 0 6 0a3 3 0 1 0-6 0M246 153a3 3 0 1 0 6 0a3 3 0 1 0-6 0M262 153a3 3 0 1 0 6 0a3 3 0 1 0-6 0M278 153a3 3 0 1 0 6 0a3 3 0 1 0-6 0M294 153a3 3 0 1 0 6 0a3 3 0 1 0-6 0M310 153a3 3 0 1 0 6 0a3 3 0 1 0-6 0M6 169a3 3 0 1 0 6 0a3 3 0 1 0-6 0M22 169a3 3 0 1 0 6 0a3 3 0 1 0-6 0M38 169a3 3 0 1 0 6 0a3 3 0 1 0-6 0M54 169a3 3 0 1 0 6 0a3 3 0 1 0-6 0M70 169a3 3 0 1 0 6 0a3 3 0 1 0-6 0M86 169a3 3 0 1 0 6 0a3 3 0 1 0-6 0M102 169a3 3 0 1 0 6 0a3 3 0 1 0-6 0M118 169a3 3 0 1 0 6 0a3 3 0 1 0-6 0M134 169a3 3 0 1 0 6 0a3 3 0 1 0-6 0M150 169a3 3 0 1 0 6 0a3 3 0 1 0-6 0M166 169a3 3 0 1 0 6 0a3 3 0 1 0-6 0M182 169a3 3 0 1 0 6 0a3 3 0 1 0-6 0M198 169a3 3 0 1 0 6 0a3 3 0 1 0-6 0M214 169a3 3 0 1 0 6 0a3 3 0 1 0-6 0M230 169a3 3 0 1 0 6 0a3 3 0 1 0-6 0M246 169a3 3 0 1 0 6 0a3 3 0 1 0-6 0M262 169a3 3 0 1 0 6 0a3 3 0 1 0-6 0M278 169a3 3 0 1 0 6 0a3 3 0 1 0-6 0M294 169a3 3 0 1 0 6 0a3 3 0 1 0-6 0M310 169a3 3 0 1 0 6 0a3 3 0 1 0-6 0M6 185a3 3 0 1 0 6 0a3 3 0 1 0-6 0M22 185a3 3 0 1 0 6 0a3 3 0 1 0-6 0M38 185a3 3 0 1 0 6 0a3 3 0 1 0-6 0M54 185a3 3 0 1 0 6 0a3 3 0 1 0-6 0M70 185a3 3 0 1 0 6 0a3 3 0 1 0-6 0M86 185a3 3 0 1 0 6 0a3 3 0 1 0-6 0M102 185a3 3 0 1 0 6 0a3 3 0 1 0-6 0M118 185a3 3 0 1 0 6 0a3 3 0 1 0-6 0M134 185a3 3 0 1 0 6 0a3 3 0 1 0-6 0M150 185a3 3 0 1 0 6 0a3 3 0 1 0-6 0M166 185a3 3 0 1 0 6 0a3 3 0 1 0-6 0M182 185a3 3 0 1 0 6 0a3 3 0 1 0-6 0M198 185a3 3 0 1 0 6 0a3 3 0 1 0-6 0M214 185a3 3 0 1 0 6 0a3 3 0 1 0-6 0M230 185a3 3 0 1 0 6 0a3 3 0 1 0-6 0M246 185a3 3 0 1 0 6 0a3 3 0 1 0-6 0M262 185a3 3 0 1 0 6 0a3 3 0 1 0-6 0M278 185a3 3 0 1 0 6 0a3 3 0 1 0-6 0M294 185a3 3 0 1 0 6 0a3 3 0 1 0-6 0M310 185a3 3 0 1 0 6 0a3 3 0 1 0-6 0M6 201a3 3 0 1 0 6 0a3 3 0 1 0-6 0M22 201a3 3 0 1 0 6 0a3 3 0 1 0-6 0M38 201a3 3 0 1 0 6 0a3 3 0 1 0-6 0M54 201a3 3 0 1 0 6 0a3 3 0 1 0-6 0M70 201a3 3 0 1 0 6 0a3 3 0 1 0-6 0M86 201a3 3 0 1 0 6 0a3 3 0 1 0-6 0M102 201a3 3 0 1 0 6 0a3 3 0 1 0-6 0M118 201a3 3 0 1 0 6 0a3 3 0 1 0-6 0M134 201a3 3 0 1 0 6 0a3 3 0 1 0-6 0M150 201a3 3 0 1 0 6 0a3 3 0 1 0-6 0M166 201a3 3 0 1 0 6 0a3 3 0 1 0-6 0M182 201a3 3 0 1 0 6 0a3 3 0 1 0-6 0M198 201a3 3 0 1 0 6 0a3 3 0 1 0-6 0M214 201a3 3 0 1 0 6 0a3 3 0 1 0-6 0M230 201a3 3 0 1 0 6 0a3 3 0 1 0-6 0M246 201a3 3 0 1 0 6 0a3 3 0 1 0-6 0M262 201a3 3 0 1 0 6 0a3 3 0 1 0-6 0M278 201a3 3 0 1 0 6 0a3 3 0 1 0-6 0M294 201a3 3 0 1 0 6 0a3 3 0 1 0-6 0M310 201a3 3 0 1 0 6 0a3 3 0 1 0-6 0M6 217a3 3 0 1 0 6 0a3 3 0 1 0-6 0M54 217a3 3 0 1 0 6 0a3 3 0 1 0-6 0M70 217a3 3 0 1 0 6 0a3 3 0 1 0-6 0M86 217a3 3 0 1 0 6 0a3 3 0 1 0-6 0M102 217a3 3 0 1 0 6 0a3 3 0 1 0-6 0M118 217a3 3 0 1 0 6 0a3 3 0 1 0-6 0M134 217a3 3 0 1 0 6 0a3 3 0 1 0-6 0M150 217a3 3 0 1 0 6 0a3 3 0 1 0-6 0M166 217a3 3 0 1 0 6 0a3 3 0 1 0-6 0M182 217a3 3 0 1 0 6 0a3 3 0 1 0-6 0M198 217a3 3 0 1 0 6 0a3 3 0 1 0-6 0M214 217a3 3 0 1 0 6 0a3 3 0 1 0-6 0M230 217a3 3 0 1 0 6 0a3 3 0 1 0-6 0M246 217a3 3 0 1 0 6 0a3 3 0 1 0-6 0M262 217a3 3 0 1 0 6 0a3 3 0 1 0-6 0M278 217a3 3 0 1 0 6 0a3 3 0 1 0-6 0M294 217a3 3 0 1 0 6 0a3 3 0 1 0-6 0M310 217a3 3 0 1 0 6 0a3 3 0 1 0-6 0M6 233a3 3 0 1 0 6 0a3 3 0 1 0-6 0M22 233a3 3 0 1 0 6 0a3 3 0 1 0-6 0M38 233a3 3 0 1 0 6 0a3 3 0 1 0-6 0M54 233a3 3 0 1 0 6 0a3 3 0 1 0-6 0M70 233a3 3 0 1 0 6 0a3 3 0 1 0-6 0M86 233a3 3 0 1 0 6 0a3 3 0 1 0-6 0M102 233a3 3 0 1 0 6 0a3 3 0 1 0-6 0M118 233a3 3 0 1 0 6 0a3 3 0 1 0-6 0M134 233a3 3 0 1 0 6 0a3 3 0 1 0-6 0M150 233a3 3 0 1 0 6 0a3 3 0 1 0-6 0M166 233a3 3 0 1 0 6 0a3 3 0 1 0-6 0M198 233a3 3 0 1 0 6 0a3 3 0 1 0-6 0M214 233a3 3 0 1 0 6 0a3 3 0 1 0-6 0M230 233a3 3 0 1 0 6 0a3 3 0 1 0-6 0M246 233a3 3 0 1 0 6 0a3 3 0 1 0-6 0M262 233a3 3 0 1 0 6 0a3 3 0 1 0-6 0M278 233a3 3 0 1 0 6 0a3 3 0 1 0-6 0M294 233a3 3 0 1 0 6 0a3 3 0 1 0-6 0M310 233a3 3 0 1 0 6 0a3 3 0 1 0-6 0M6 249a3 3 0 1 0 6 0a3 3 0 1 0-6 0M22 249a3 3 0 1 0 6 0a3 3 0 1 0-6 0M38 249a3 3 0 1 0 6 0a3 3 0 1 0-6 0M54 249a3 3 0 1 0 6 0a3 3 0 1 0-6 0M70 249a3 3 0 1 0 6 0a3 3 0 1 0-6 0M86 249a3 3 0 1 0 6 0a3 3 0 1 0-6 0M102 249a3 3 0 1 0 6 0a3 3 0 1 0-6 0M118 249a3 3 0 1 0 6 0a3 3 0 1 0-6 0M134 249a3 3 0 1 0 6 0a3 3 0 1 0-6 0M150 249a3 3 0 1 0 6 0a3 3 0 1 0-6 0M166 249a3 3 0 1 0 6 0a3 3 0 1 0-6 0M182 249a3 3 0 1 0 6 0a3 3 0 1 0-6 0M198 249a3 3 0 1 0 6 0a3 3 0 1 0-6 0M214 249a3 3 0 1 0 6 0a3 3 0 1 0-6 0M230 249a3 3 0 1 0 6 0a3 3 0 1 0-6 0M246 249a3 3 0 1 0 6 0a3 3 0 1 0-6 0M262 249a3 3 0 1 0 6 0a3 3 0 1 0-6 0M278 249a3 3 0 1 0 6 0a3 3 0 1 0-6 0M294 249a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>
     </div>
-    <div class="hero-stats-bar__divider"></div>
-    <div class="hero-stats-bar__item">
-        <span class="hero-stats-bar__value" id="hero-stat-current-subs">···</span>
-        <span class="hero-stats-bar__label">Current Subscribers</span>
+  </div>
+  <figcaption>Each dot is one of the 320 bases below 561 that share no factor with it. A large filled dot means the test calls 561 prime. Made for this site by running my code from 2021.</figcaption>
+</figure>
     </div>
-    <div class="hero-stats-bar__divider"></div>
-    <div class="hero-stats-bar__item">
-        <span class="hero-stats-bar__value" id="hero-stat-projects">···</span>
-        <span class="hero-stats-bar__label">Steam Workshop Releases</span>
-    </div>
-</div>
--->
-
-        <!--===== ABOUT =====-->
-        <section class="about section" id="about">
-            <h2 class="section-title">About</h2>
-
-            <div class="about__container bd-grid">
-                <div class="about__img">
-                    <img src="assets/img/about.jpg" alt="Faycal Kilali">
-                </div>
-
-                <div>
-                    <h2 class="about__subtitle">Come get to know me!</h2>
-
-<p class="about__text">
-    I'm based in Montreal, Canada, currently pursuing graduate studies in Computer Science with a focus on <b>AI</b>,
-    while also pursuing my other initiatives and staying active outside of academics.
-</p>
-
-<p class="about__text">
-    My path into Computer Science started long before university: I worked through and documented in <b>LaTeX</b> over
-    <b>600 mathematical propositions</b> as self-study exercises across mathematical proofs textbooks, which
-    furthered my ability to think critically &mdash; a skill I find decently practical in my work &amp; pleasantly useful occasionally in general.
-    I'm especially drawn to knowing the logical and/or mathematical background of algorithms that I may leverage often &mdash; as truly understanding them can help one apply them far more broadly, or even improve upon them, for the efficiency gains may be phenomenal. In particular, I view <b>efficiency</b> as an extremely important attribute to fulfill any form of ambition, and the better the efficiency is towards the start, the more payoff it can possibly give in terms of the particular ambition one applies themselves to. One may argue <i>time is money</i>; more certainly however, time is an ever depleting resource, and to this day, can never be recovered once lost. This further makes efficiency &mdash; a direct attribute that affects productivity towards a particular chosen ambition(s) &mdash; all the more important.
-</p>
-
-<p class="about__text">
-    Beyond the classroom, I've spent several years building and leading community-driven initiatives:
-    founding and leading as <b>President</b> of a university's <b>AI &amp; Robotics Society</b>, co-founding a separate large student club,
-    and leading volunteer teams on large-scale open-source software projects (<b>100s of volunteers</b> managed by me during the development cycles, some of those projects have <b>100K+ active users</b> currently and are published online).
-    Those first-hand, practical experiences further honed my leadership, communication, efficiency, and perseverance.
-</p>
-
-<p class="about__text">
-    I strive to make my daily life as efficient as possible, for I seek my ambitions as if I were a moth to a flame &mdash; whilst aware of the limited lifetimes we have. I also have as an ambition the maximization of my own health, life expectancy, and healthspan. In terms of hobbies, I try to orient myself towards hobbies that have some form of healthy aspect to them: <i>dancing, exercise, swimming, hiking</i>, and so on. One further positive to being efficient is that any leftover time due to my efficiency, I can also spend towards my ambitions and/or hobbies.
-</p>
-
-    
-                </div>
-            </div>
-        </section>
-
-        <!--===== EDUCATION =====-->
-        <section class="education section" id="education">
-            <h2 class="section-title">Education</h2>
-
-            <div class="education__container bd-grid">
-                <div class="education__item">
-                    <h3 class="education__degree"><b>M.Sc. Computer Science (with Internship)</b></h3>
-                    <p class="education__school">Université de Montréal — Montreal, QC &nbsp; <span class="education__date">2026 – 2028</span></p>
-                    <ul class="education__details">
-<li><b>Focus:</b> Artificial Intelligence (Machine Learning).</li>
-
-<li>Ranked <b>#3 for AI Research in Canada &amp; #9 worldwide for AI research</b> (2025 Shanghai Ranking); <b>#3 in Computer Science in Canada &amp; #52 worldwide in CS</b> (2026 Times Higher Education); home to <b>two Turing Award laureates</b> &mdash; Yoshua Bengio (deep learning) &amp; Gilles Brassard (quantum cryptography, 2025 Turing Award).</li>
-
-<li>Graduate program with direct instruction from <b>MILA (Quebec AI Institute)</b>-affiliated
-UdeM &amp; McGill faculty &mdash; <em>one of the world's largest academic AI research &amp;
-teaching centres, founded by Yoshua Bengio</em> &mdash; spanning deep learning, representation
-learning, self-supervised &amp; meta-learning, reinforcement learning, generative models (GANs,
-GFlowNets, diffusion models), NLP &amp; LLMs, computer vision, probabilistic inference,
-optimization, graph &amp; geometric deep learning, and AI applications in science &amp; robotics.</li>
-
-<li>Admitted from a competitive applicant pool for CS, with the department awarding only about <b>~50 graduate degrees per year in Computer Science</b>.</li>
-                    </ul>
-                </div>
-
-                <div class="education__item">
-                    <h3 class="education__degree"><b>B.Sc. (Honours) Computer Science and Mathematics</b></h3>
-                    <p class="education__school">Mount Allison University — Sackville, NB &nbsp; <span class="education__date">2022 – 2026</span></p>
-                    <ul class="education__details">
-                        <li><b>Certifications:</b> <em>Machine Learning with Python</em> (IBM), <em>Object Oriented Design</em> (UAlberta), <em>Microsoft Learn AI Skills</em> (Microsoft Corporation)</li>
-                        <li><b>Founder and President</b> of the AI &amp; Robotics Society (2023–2026)</li>
-                        <li><b>Co-Founder and Vice President</b> of the Mature Students Club (2023–2025)</li>
-                    </ul>
-                </div>
-
-                <div class="education__item">
-                    <h3 class="education__degree"><b>Relevant Coursework</b></h3>
-                    <p><b>Data Science &amp; AI:</b> Fundamentals of Machine Learning, Data Science, Artificial Intelligence, Introduction to Data Science.</p>
-                    <p><b>Mathematical:</b> Vector Calculus, Multivariable Calculus, Calculus 2, Applied Calculus, Advanced Linear Algebra, Linear Algebra, Mathematical Modeling, Probability and Statistics, Discrete Structures, Real Analysis, Mathematical Optimization, Modern Algebra, Differential Equations, General Physics I &amp; II.</p>
-                    <p><b>Computer Science:</b> Software Design, Operating Systems, Advanced Data Structures &amp; Algorithms, Database Systems, Computer Networks, Algorithm Analysis, Systems Programming, Digital Electronics and Digital Signal Processing, Artificial Intelligence, Simulation and Modeling, Computer Organization &amp; Architecture, Object-Oriented Design, Introduction to Data Science.</p>
-                </div>
-            </div>
-        </section>
-
-        <!--===== WORK =====-->
-        <section class="work section" id="work">
-            <h2 class="section-title">Work & Leadership</h2>
-
-
-
-            <div class="work__container bd-grid">
-
-
-            <div class="work__item">
-<img src="assets/img/work4.jpg" alt="" class="work__img">
-<div class="work__overlay">
-<p class="work__description">09 / 2026 - Present<br> Teaching Assistant — Université de Montréal. Run weekly Mathematica/Wolfram Language labs, teaching functional &amp; symbolic programming (expressions, lists, functions, recursion, iteration, differentiation, integration, 2D/3D graphics); present and solve problems live and hold office hours, reinforcing computational thinking and mathematical programming fluency across the class.</p>
-</div>
-</div>
-                
-                                <div class="work__item">
-                    <img src="assets/img/roai.png" alt="" class="work__img">
-                    <div class="work__overlay">
-                        <p class="work__description">2023 - 2026 <br> Founder &amp; President of the Robotics &amp; AI Society at Mount Allison University. Grew to 62 members; recruited 3 faculty advisors and secured hardware resources &amp; funding for projects; organized project plans and coordinated members around hands-on AI &amp; robotics initiatives.</p>
-                    </div>
-                </div>
-
-                                <div class="work__item">
-                    <img src="assets/img/techleadcoop.png" alt="" class="work__img">
-                    <div class="work__overlay">
-                        <p class="work__description">05 / 2024 - 09 / 2024<br> Fullstack Software Developer — AI Object Detection Framework &amp; Educational Tool. Secured $4,000 TD Ignite Grant; implemented YOLOv10 across Flask backend, Streamlit web interface, and Tkinter GUI with support for 243 languages. Built image/video detection workflows and a multilingual educational game using translated object names; integrated REST APIs, multi-platform deployment, and technical documentation.</p>
-                    </div>
-                </div>
-
-                <div class="work__item">
-                    <img src="assets/img/work4.jpg" alt="" class="work__img">
-                    <div class="work__overlay">
-                        <p class="work__description">03 / 2023 - 09 / 2024<br> Peer Tutor (Mathematics &amp; Computer Science) at Mount Allison University. Tutored 50+ students across various mathematical subjects with consistently positive feedback. Authorized tutor for Applied Calculus, Calculus 2, Discrete Structures, and Programming Techniques &amp; Algorithms.</p>
-                    </div>
-                </div>
-
-                                <div class="work__item">
-                    <img src="assets/img/work4.jpg" alt="" class="work__img">
-                    <div class="work__overlay">
-                        <p class="work__description">2023 - 2025<br> Vice President &amp; Co-Founder of the Mature Students Club at Mount Allison University. Led recruitment at club fairs, engaging 50+ prospective members; organized peer tutoring sessions in CS &amp; mathematics.</p>
-                    </div>
-                </div>
-
-                                <div class="work__item">
-                    <img src="assets/img/work4.jpg" alt="" class="work__img">
-                    <div class="work__overlay">
-                        <p class="work__description">01 / 2023 - 08 / 2023<br> Technical Lead for the Dorchester Moving Forward Co-Operative organization. Led data collection, mapping, and software development; collaborated with multiple departments to integrate technical solutions.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SELECTED PROJECTS SECTION -->
-        <style>
-            .selected-project__card { color: #1a1a1a; }
-            .selected-project__card .project-title { color: #1a1a1a !important; font-size: 20px; margin-bottom: 8px; }
-            .selected-project__card .project-description { color: #4a4a4a !important; font-size: 14px; line-height: 1.5; }
-            .selected-project__card .stat-row span { color: #333; }
-            .selected-project__card .stat-label { font-weight: 600; }
-            .selected-project__card .stat-value { font-weight: 700; }
-            .bar-track { background: #e8e8e8; border-radius: 4px; height: 9px; overflow: hidden; }
-            .bar-fill { height: 100%; width: 0%; transition: width 1.2s ease; border-radius: 4px; }
-            .bar-fill--subs { background: #4C9AFF; }
-            .bar-fill--lifetime { background: #9B59FF; }
-            .bar-fill--views { background: #2ECC71; }
-            .favs-pill { display:inline-block; background:#FFF4D6; color:#8a6d00; font-size:12px; font-weight:700; padding:4px 10px; border-radius:20px; margin-top:4px; }
-            .rating-pill { display:inline-block; background:#E6F4EA; color:#1e7e34; font-size:12px; font-weight:700; padding:4px 10px; border-radius:20px; margin-top:4px; }
-        </style>
-        <section class="selected-projects section" id="selected-projects">
-            <h2 class="section-title">Selected Projects</h2>
-
-            <h3 class="selected-projects__group">AI &amp; Machine Learning</h3>
-            <div class="projects-container projects-container--feature">
-
-                <!-- NHL Expected Goals -->
-                <div class="project-item project-item--feature">
-                    <div class="project-image">
-                        <div class="project-figures">
-                            <figure>
-                                <img loading="lazy" src="assets/img/projects/nhl-roc-curves.svg" alt="ROC curves of the three logistic regression models and a random baseline. Distance and angle together have the highest curve, with an AUC of 0.708.">
-                                <figcaption>ROC curves of my baseline models on the validation set</figcaption>
-                            </figure>
-                            <figure>
-                                <img loading="lazy" src="assets/img/projects/nhl-goal-rate-by-distance.svg" alt="Goal rate by shot distance. It falls from about 20% next to the net to about 2.5% at 60 to 75 feet, then rises again for longer shots.">
-                                <figcaption>Goal rate by distance. The rise at long range is mostly empty-net goals</figcaption>
-                            </figure>
-                        </div>
-                        <div class="project-overlay">
-                            <h3 class="project-title">NHL Expected-Goals Prediction &amp; Model Serving</h3>
-                            <p class="project-description">Team of 4. Engineered distance, angle, and empty-net features from 519,000+ NHL shots and trained logistic regression baselines, tracked and registered in Weights &amp; Biases, reaching 0.71 ROC AUC on a held-out season (team's best model: 0.77). Built the model-as-a-service: a Flask inference API and Python client with live model swapping from the W&amp;B registry, used by the Streamlit app my team containerized with Docker and deployed to Google Cloud Run.</p>
-                        </div>
-                    </div>
-                    <div class="project-details">
-                        <h4>My part</h4>
-                        <ul>
-                            <li><b>Data:</b> corrected which game IDs are downloaded for each season, since the number of games changes with the number of teams.</li>
-                            <li><b>Shot visualizations:</b> goal rates by shot type, by distance, and by both together.</li>
-                            <li><b>Features:</b> distance, angle, and empty net, from the shot coordinates and the game situation.</li>
-                            <li><b>Baselines:</b> three logistic regressions, compared on ROC AUC, goal rate, cumulative goals, and calibration.</li>
-                            <li><b>Serving:</b> the Flask API and its Python client. If a new model fails to load, the service keeps the current one.</li>
-                        </ul>
-                        <h4>Team result</h4>
-                        <p>On the held-out 2023-24 regular season, the team's tuned gradient boosting model reached 0.767 ROC AUC, against 0.714 for my best baseline (distance and angle).</p>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/IFT-6758" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                        <a class="project-link" href="https://github.com/faycalki/IFT-6758/blob/main/Blog%20Post%20Template/_posts/2026-10-19-milestone-1.md" target="_blank">Milestone 1: data and visualizations</a>
-                        <a class="project-link" href="https://github.com/faycalki/IFT-6758/blob/main/Blog%20Post%20Template/_posts/2026-11-27-milestone-2.md" target="_blank">Milestone 2: features and models</a>
-                    </div>
-                </div>
-
-                <!-- Gravitational Lens Mass Estimation -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/gravitational-lens.svg" alt="Illustration of a gravitational lens">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Gravitational Lens Mass Estimation (Kaggle)</h3>
-                            <p class="project-description">Solo, graduate course. Directed AI tools to build a two-stage PyTorch U-Net/ResNet pipeline; ran GPU training and chose approaches, reaching 0.019 MAE vs. 0.129 mean baseline (ranked 2nd on the public leaderboard).</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- LLM Refusal Prediction -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/llm-refusal-prediction.svg" alt="Illustration of a decision boundary between two classes">
-                        <div class="project-overlay">
-                            <h3 class="project-title">LLM Refusal Prediction (Kaggle)</h3>
-                            <p class="project-description">Solo, graduate course. Predicted whether a language model refuses a request from 9 numeric features; explored interactions with correlation heatmaps and pair plots, then compared single-feature, feature-pair, polynomial, and MLP classifiers under stratified 5-fold cross-validation, raising macro F1 from 0.61 to 0.80.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- AI Object Detection Framework -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/object-detection-demo.jpg" style="object-position:left top" alt="Annotated detections from the tool: a cell phone and two laptops, each with a confidence score">
-                        <div class="project-overlay">
-                            <h3 class="project-title">AI Object Detection Framework &amp; Educational Tool</h3>
-                            <p class="project-description">Grant-funded entrepreneurial venture supported by Mount Allison University. Implemented YOLOv10 object detection with a Flask backend, Streamlit web interface, and Tkinter GUI, supporting 243 languages. Built image/video detection workflows and a multilingual educational game using translated object names.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/object-detection-educator" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-            </div>
-
-            <h3 class="selected-projects__group">Open Source Video Games</h3>
-            <p class="selected-projects__intro" style="text-align:center; max-width:720px; margin:0 auto 8px; color:var(--second-color);">
-                Live adoption metrics — fetched in real time via a public distribution platform's API — for three large-scale software systems I engineered and led as lead developer, each independently designed, built, and shipped to production.
-            </p>
-            <p id="steam-stats-badge" style="text-align:center; font-size:13px; margin:0 auto 40px; color:var(--first-color); font-weight:600;">● Loading live adoption data…</p>
-
-            <div class="selected-projects__legend" style="display:flex; justify-content:center; gap:24px; margin-bottom:32px; font-size:13px; color:#444;">
-                <span><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#4C9AFF; margin-right:6px;"></span>Active Users</span>
-                <span><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#9B59FF; margin-right:6px;"></span>Total Installs</span>
-                <span><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#2ECC71; margin-right:6px;"></span>Page Views</span>
-            </div>
-
-            <div class="selected-projects__container bd-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:32px;">
-
-                <!-- Floris Evolved -->
-                <div class="selected-project__card" style="border:1px solid rgba(0,0,0,0.08); border-radius:10px; padding:24px; box-shadow:0 2px 8px rgba(0,0,0,0.06); background:#fff;">
-                    <h3 class="project-title">Floris Evolved</h3>
-                    <p class="project-description">Co-founder &amp; developer of a full-scale software system overhaul, with extremely positive reception from the users. Also involves networking changes to implement co-operative play</p>
-
-                    <div class="selected-project__bars" style="margin:18px 0;">
-                        <div class="stat-row" style="margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Active Users</span><span class="stat-value" id="stat-floris-subs">…</span></div>
-                            <div class="bar-track"><div class="bar-fill bar-fill--subs" id="bar-floris-subs"></div></div>
-                        </div>
-                        <div class="stat-row" style="margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Total Installs</span><span class="stat-value" id="stat-floris-lifetime">…</span></div>
-                            <div class="bar-track"><div class="bar-fill bar-fill--lifetime" id="bar-floris-lifetimeSubs"></div></div>
-                        </div>
-                        <div class="stat-row">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Page Views</span><span class="stat-value" id="stat-floris-views">…</span></div>
-                            <div class="bar-track"><div class="bar-fill bar-fill--views" id="bar-floris-views"></div></div>
-                        </div>
-                    </div>
-                    <span class="favs-pill">★ <b id="stat-floris-favs">…</b> favorites</span> <span class="rating-pill" id="rating-floris">…</span>
-
-                    <div class="social-icons" style="margin-top:16px;">
-                        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=582428582" target="_blank"><img src="assets/img/Steam_icon_logo.png" alt="Steam Workshop"></a>
-                        <a href="https://www.moddb.com/mods/floris-evolved" target="_blank"><img src="assets/img/ModDB_Logo.png" alt="Mod Db"></a>
-                        <a href="https://www.nexusmods.com/mbwarband/mods/6019/" target="_blank"><img src="assets/img/NexusModManagerIcon.png" alt="Nexus Mods"></a>
-                    </div>
-                </div>
-
-                <!-- Medieval Conquests -->
-                <div class="selected-project__card" style="border:1px solid rgba(0,0,0,0.08); border-radius:10px; padding:24px; box-shadow:0 2px 8px rgba(0,0,0,0.06); background:#fff;">
-                    <h3 class="project-title">Medieval Conquests</h3>
-                    <p class="project-description">Founder &amp; lead developer of a massive open source project -- spanning the medieval ages, involving tens of thousands of custom code and assets, including networking code. </p>
-
-                    <div class="selected-project__bars" style="margin:18px 0;">
-                        <div class="stat-row" style="margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Active Users</span><span class="stat-value" id="stat-medieval-subs">…</span></div>
-                            <div class="bar-track"><div class="bar-fill bar-fill--subs" id="bar-medieval-subs"></div></div>
-                        </div>
-                        <div class="stat-row" style="margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Total Installs</span><span class="stat-value" id="stat-medieval-lifetime">…</span></div>
-                            <div class="bar-track"><div class="bar-fill bar-fill--lifetime" id="bar-medieval-lifetimeSubs"></div></div>
-                        </div>
-                        <div class="stat-row">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Page Views</span><span class="stat-value" id="stat-medieval-views">…</span></div>
-                            <div class="bar-track"><div class="bar-fill bar-fill--views" id="bar-medieval-views"></div></div>
-                        </div>
-                    </div>
-                    <span class="favs-pill">★ <b id="stat-medieval-favs">…</b> favorites</span> <span class="rating-pill" id="rating-medieval">…</span>
-
-                    <div class="social-icons" style="margin-top:16px;">
-                        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=770266833&searchtext=medieval+conquest" target="_blank"><img src="assets/img/Steam_icon_logo.png" alt="Steam Workshop"></a>
-                        <a href="https://github.com/faycalki/medieval-conquests" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                        <a href="https://www.moddb.com/mods/medieval-conquests" target="_blank"><img src="assets/img/ModDB_Logo.png" alt="Mod Db"></a>
-                        <a href="https://www.nexusmods.com/mbwarband/mods/6128" target="_blank"><img src="assets/img/NexusModManagerIcon.png" alt="Nexus Mods"></a>
-                    </div>
-                </div>
-
-                <!-- Tainted Paths -->
-                <div class="selected-project__card" style="border:1px solid rgba(0,0,0,0.08); border-radius:10px; padding:24px; box-shadow:0 2px 8px rgba(0,0,0,0.06); background:#fff;">
-                    <h3 class="project-title">Tainted Paths</h3>
-                    <p class="project-description">Built an open source video game overhaul (modification): spanning over 100,000 lines of custom code with custom assets and managing 50+ volunteers to develop the software, custom assets, delivering a large-scale, with extensive branching logic and content pipelines.</p>
-
-                    <div class="selected-project__bars" style="margin:18px 0;">
-                        <div class="stat-row" style="margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Active Users</span><span class="stat-value" id="stat-tainted-subs">…</span></div>
-                            <div class="bar-track"><div class="bar-fill bar-fill--subs" id="bar-tainted-subs"></div></div>
-                        </div>
-                        <div class="stat-row" style="margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Total Installs</span><span class="stat-value" id="stat-tainted-lifetime">…</span></div>
-                            <div class="bar-track"><div class="bar-fill bar-fill--lifetime" id="bar-tainted-lifetimeSubs"></div></div>
-                        </div>
-                        <div class="stat-row">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Page Views</span><span class="stat-value" id="stat-tainted-views">…</span></div>
-                            <div class="bar-track"><div class="bar-fill bar-fill--views" id="bar-tainted-views"></div></div>
-                        </div>
-                    </div>
-                    <span class="favs-pill">★ <b id="stat-tainted-favs">…</b> favorites</span> <span class="rating-pill" id="rating-tainted">…</span>
-
-                    <div class="social-icons" style="margin-top:16px;">
-                        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1302156823" target="_blank"><img src="assets/img/Steam_icon_logo.png" alt="Steam Workshop"></a>
-                        <a href="https://github.com/faycalki/tainted-paths" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                        <a href="https://www.moddb.com/mods/tainted-paths" target="_blank"><img src="assets/img/ModDB_Logo.png" alt="Mod Db"></a>
-                        <a href="https://www.nexusmods.com/mbwarband/mods/6206/" target="_blank"><img src="assets/img/NexusModManagerIcon.png" alt="Nexus Mods"></a>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!--===== AWARDS & ACCOMPLISHMENTS =====-->
-<section class="awards section" id="awards">
-    <h2 class="section-title">Awards &amp; Accomplishments</h2>
-
-    <div class="awards__container bd-grid">
-
-        <div class="awards__item">
-    <h3 class="awards__title">🏅 UdeM Exemption Scholarship — $11,004 CAD/year</h3>
-    <p class="awards__institution">Université de Montréal &nbsp; <span class="awards__date">2026 – 2028</span></p>
-    <p class="awards__description">Awarded full exemption scholarship upon evaluation following admission to the M.Sc. Computer Science program, offsetting tuition surcharges for the full duration of the degree.</p>
-</div>
-
-        <div class="awards__item">
-            <h3 class="awards__title">🥈 2nd on the Public Leaderboard — Gravitational Lens Mass Estimation (Kaggle)</h3>
-            <p class="awards__institution">Université de Montréal &nbsp; <span class="awards__date">2026</span></p>
-            <p class="awards__description">Solo entry in a graduate course Kaggle competition. Directed AI tools to build a two-stage PyTorch U-Net/ResNet pipeline, reaching 0.019 MAE vs. 0.129 mean baseline.</p>
-        </div>
-
-        <div class="awards__item">
-            <h3 class="awards__title">🏆 TD Ignite Grant Recipient — $4,000</h3>
-            <p class="awards__institution">Mount Allison University &nbsp; <span class="awards__date">2024</span></p>
-            <p class="awards__description">Awarded competitive grant for developing an AI-based educational tool featuring real-time object detection and multilingual support across 243 languages.</p>
-        </div>
-
-        <div class="awards__item">
-            <h3 class="awards__title">🥉 3rd Place — The Pitch Competition ($1,000)</h3>
-            <p class="awards__institution">Mount Allison University</p>
-            <p class="awards__description">Secured recognition for presenting a scalable solution bridging AI and healthcare, showcasing hardware-software integration and algorithm design for medical assistance devices.</p>
-        </div>
-
-        <div class="awards__item">
-            <h3 class="awards__title">🏆 Top 100 Global Ranking — League of Legends (EUW), Season 3</h3>
-            <p class="awards__description">Ranked top 100 among 70M+ active players globally (top ~0.000014%), demonstrating exceptional strategic decision-making and performance under high-stakes competitive pressure.</p>
-        </div>
-    </div>
+  </div>
+  <p><a class="go" href="math/fermat-561/#step-2">Read the proof from this step</a></p>
+  <p class="after">My RSA key generator needs a test that does not fall for this. <a href="projects/rsa-encryption/">It uses Miller’s</a>. More questions I worked through: <a href="math/subset-sum/">Among any n integers, can you always pick some whose sum is a multiple of n?</a> <a href="math/false-induction/">Where does a “proof” that all positive integers are equal go wrong?</a> <a href="math/">See all 13</a>.</p>
 </section>
 
-        <!--===== SKILLS =====-->
-        <section class="skills section" id="skills">
-            <h2 class="section-title">Skills</h2>
+<section class="picks" id="projects">
+  <span id="selected-projects"></span>
+  <h2>Selected projects</h2>
+  <article class="row row--first">
+    <div class="row__text">
+      <h3><a href="projects/room-scanner/">A detection box becomes a phrase that says where the object is</a></h3>
+      <p>Naming the objects in a room does not tell a blind person where they are. I wrote the code that turns each detection box into a phrase such as “in front of the camera and at the center of the view”.</p>
+      <p class="row__role">Raspberry Pi room scanner. Lead developer. Python, YOLOv10, Flask, Raspberry Pi.</p>
+      <p><a class="go" href="https://github.com/faycalki/room-scanner-rpi/blob/51a64e2eb11bd7684d90d8184da71356b162f0e3/src/main.py#L10-L36">Inspect the position code</a></p>
+    </div>
+    <figure class="thirds"><div class="table-wrap"><table>
+    <thead><tr><td></td><th scope="col">to the left of the camera</th><th scope="col" class="on">in front of the camera</th><th scope="col">to the right of the camera</th></tr></thead>
+    <tbody><tr><th scope="row">towards the top of the view</th><td></td><td></td><td></td></tr><tr><th scope="row" class="on">at the center of the view</th><td></td><td><svg viewBox="-14 -14 228 288" role="img" aria-label="The chair from the example"><rect class="box" width="200" height="260"/>
+        <path class="thing" d="M58 26h84l-6 112H64zM52 138h96l10 26H42zM50 164v78M150 164v78M66 164v58M134 164v58M70 60h62M68 92h66"/></svg></td><td></td></tr><tr><th scope="row">towards the bottom of the view</th><td></td><td></td><td></td></tr></tbody>
+  </table></div><figcaption>The position rule. The centre of the box picks one column and one row, and the two labels make the phrase.</figcaption></figure>
+  </article>
+  <article class="row">
+    <div class="row__text">
+      <h3><a href="projects/nhl-expected-goals/">Estimating how likely a hockey shot is to become a goal</a></h3>
+      <p>Given where a shot was taken, how likely is a goal? I built the features and three logistic regression baselines on 519,000+ shots, and the API that serves the team’s models. My best baseline reached 0.714 ROC AUC on a held-out regular season. The team’s tuned gradient boosting model reached 0.767.</p>
+      <p class="row__role">NHL expected goals. Data, features, baselines and serving. Python, scikit-learn, pandas, Weights &amp; Biases.</p>
+      <p><a class="go" href="projects/nhl-expected-goals/#results">Compare the models</a></p>
+    </div>
+    <figure class="plate" id="home-roc">
+  <img src="assets/img/projects/nhl-roc-curves.svg" alt="ROC curves of the three logistic regression models and a random baseline. Distance and angle together have the highest curve, with an AUC of 0.708." width="507" height="380" loading="lazy" decoding="async">
+  <figcaption>ROC curves of my baseline models on the validation set</figcaption>
+</figure>
+  </article>
+  <article class="row">
+    <div class="row__text">
+      <h3><a href="projects/document-search/">Finding a stored PDF by what it says</a></h3>
+      <p>A file name rarely says what is inside the file. I wrote the search that opens every stored PDF, extracts its text and returns the files that match. In a test run with two documents, the query “warehouse backlog” returned the report that contains those words, although its name does not.</p>
+      <p class="row__role">Document search. Content search, storage layer and technical lead. Java, PostgreSQL, JDBC, PDFBox.</p>
+      <p><a class="go" href="projects/document-search/#path">Follow a query through the code</a></p>
+    </div>
+    <figure class="plate" id="home-search">
+  <img src="assets/img/projects/document-search.jpg" alt="The start screen of the program in a terminal, with options to upload, search and quit." width="638" height="380" loading="lazy" decoding="async">
+  <figcaption>Start screen of the program</figcaption>
+</figure>
+  </article>
+  <p><a class="go" href="projects/">All 20 projects and every public repository</a></p>
+</section>
 
-            <div class="skills__container bd-grid">
-                <div>
-                    <h2 class="skills__subtitle">Professional Skills</h2>
-                    <p class="skills__text">I have a heavy interest in creating efficient works, proving propositions
-                        deductively, and improving upon my skills in whichever way possible.
-                    </p>
+<section class="shipped" id="work">
+  <h2>Software people use</h2>
+  <p>I led the development of three open source overhauls of the game Mount &amp; Blade: Warband. Together they have <b data-stat="total">247,047</b> current subscribers on Steam.</p>
+  <div class="table-wrap"><table class="stats" data-stats="data/steam-stats.json">
+    <thead><tr><th scope="col">Release</th><th scope="col">My role</th><th scope="col" class="num">Current subscribers</th></tr></thead>
+    <tbody><tr><th scope="row"><a href="projects/floris-evolved/">Floris Evolved</a></th><td>Co-founder and developer</td><td class="num" data-stat="floris.subs">119,333</td></tr><tr><th scope="row"><a href="projects/medieval-conquests/">Medieval Conquests</a></th><td>Founder and lead developer</td><td class="num" data-stat="medieval.subs">96,499</td></tr><tr><th scope="row"><a href="projects/tainted-paths/">Tainted Paths</a></th><td>Lead developer, 50+ volunteers</td><td class="num" data-stat="tainted.subs">31,215</td></tr></tbody>
+  </table></div>
+  <p class="fine">Steam Workshop figures, <span data-stat="updated">22 December 2026</span>. One person can subscribe to more than one release.</p>
+</section>
 
-                    <!-- AI & Machine Learning -->
-                    <h3 class="skills__category">Artificial Intelligence</h3>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Machine Learning &amp; Deep Learning</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Computer Vision (Neural Networks)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Natural Language Processing (NLP)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">LLMs (Transformers, LoRA, RAG, Agents &amp; Tool Calling)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Reinforcement Learning (REINFORCE, PPO, Q-Learning)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Bayesian Networks &amp; Information Theory</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">AI Agents (Information-Theoretic, Model-Based, Goal-Based, Utility-Based)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Model Serving, Experiment Tracking &amp; Evaluation</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
+<section class="background" id="education">
+  <h2>Experience and education</h2>
+  <span id="skills"></span><span id="awards"></span>
+  <dl class="timeline">
+    <div><dt>09 / 2026 - Present</dt><dd>Teaching Assistant — Université de Montréal</dd></div>
+    <div><dt>2023 - 2026</dt><dd>Founder &amp; President of the Robotics &amp; AI Society at Mount Allison University</dd></div>
+    <div><dt>05 / 2024 - 09 / 2024</dt><dd>Fullstack Software Developer — AI Object Detection Framework &amp; Educational Tool</dd></div>
+    <div><dt>03 / 2023 - 09 / 2024</dt><dd>Peer Tutor (Mathematics &amp; Computer Science) at Mount Allison University</dd></div>
+    <div><dt>2023 - 2025</dt><dd>Vice President &amp; Co-Founder of the Mature Students Club at Mount Allison University</dd></div>
+    <div><dt>01 / 2023 - 08 / 2023</dt><dd>Technical Lead for the Dorchester Moving Forward Co-Operative organization</dd></div>
+    <div><dt>2026 – 2028</dt><dd>M.Sc. Computer Science (with Internship), Université de Montréal — Montreal, QC</dd></div>
+    <div><dt>2022 – 2026</dt><dd>B.Sc. (Honours) Computer Science and Mathematics, Mount Allison University — Sackville, NB</dd></div>
+  </dl>
+  <p><a class="go" href="resume/">Details, coursework, awards and skills</a></p>
+</section>
 
-                    <!-- Data Science & Statistics -->
-                    <h3 class="skills__category">Data Science &amp; Statistics</h3>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Exploratory Data Analysis &amp; Data Visualization</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Feature Engineering &amp; Selection</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Hypothesis Testing, Permutation Tests, Bootstrap</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Time-Series Forecasting (Autoregression, ARIMA)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                    <!-- Programming Languages -->
-                    <h3 class="skills__category">Programming Languages</h3>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Python</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Java</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">C</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">C++</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">BASH / Shell Scripting</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">SQL</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">LaTeX</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Assembly (MIPS, RISC-V)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">MBScript</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Wolfram Language</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                    <!-- Frameworks & Libraries -->
-                    <h3 class="skills__category">Frameworks &amp; Libraries</h3>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">PyTorch</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">TensorFlow</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Keras</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">scikit-learn</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">XGBoost</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">NumPy</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">SciPy &amp; pandas</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Matplotlib &amp; Seaborn</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">OpenCV</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">NLTK &amp; LIME</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Gymnasium / MuJoCo</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Flask</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Streamlit</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Tkinter</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">YOLOv10</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">REST API</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">JDBC &amp; PDFBox</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                    <!-- Tools & Platforms -->
-                    <h3 class="skills__category">Tools &amp; Platforms</h3>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Git</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">GitHub</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Docker</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Gradle</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Weights &amp; Biases</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Jupyter, Conda, uv</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Hydra &amp; CUDA</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">PostgreSQL</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Figma</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Linux &amp; Unix</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Windows</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">AWS &amp; Azure</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Raspberry Pi &amp; Arduino</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Unity</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Mathematica</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                    <!-- Software Engineering -->
-                    <h3 class="skills__category">Software Engineering</h3>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">OOP, MVC Architecture, System Design</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Design Patterns, Dependency Injection, UML</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">CI/CD &amp; Code Review</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Parallel, Procedural &amp; Logic Programming</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Agile, Scrum, DevOps</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Abstract Data Types &amp; Data Structures</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Algorithmic Paradigms (Divide &amp; Conquer, Greedy, DP, Decrease &amp; Conquer)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                    <!-- Embedded Systems -->
-                    <h3 class="skills__category">Embedded Systems &amp; Hardware</h3>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Embedded Systems Design &amp; Implementation</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Hardware Schematics, Debouncing, Automation</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                    <!-- Domain Expertise -->
-                    <h3 class="skills__category">Domain Expertise</h3>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Security / Cryptography</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Computer Networks &amp; Server Infrastructure</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Formal Logic</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Game Engines, VR/AR, GPU/CPU, GIS, DSP, Computer Graphics, Haptics</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                    <!-- Languages -->
-                    <h3 class="skills__category">Languages</h3>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">English (Native)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                                        <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">French</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                                        <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Standard Arabic (Professional)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                                        <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Saudi Arabic (Professional)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                                        <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Darija (Native)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-
-
-                </div>
-
-                <div>
-                    <img src="assets/img/skillpic.jpg" alt="Laptop with code on its screen" class="skills__img">
-                </div>
-            </div>
-        </section>
-
-        <!-- PROJECTS SECTION -->
-        <section class="projects section" id="projects">
-            <h2 class="section-title">Projects</h2>
-            <div class="projects-container">
-
-                <!-- Graduate ML & Data Science Coursework -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/graduate-ml-coursework.svg" alt="Illustration of a multilayer neural network">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Graduate ML &amp; Data Science Coursework</h3>
-                            <p class="project-description">Implemented REINFORCE, PPO's clipped objective, and a learned value baseline in a course framework; PPO reached a return of 1,420 on HalfCheetah where vanilla policy gradient failed to learn. Wrote preprocessing and LIME explanations for a naive Bayes sentiment classifier on 50,000 reviews (87% accuracy). Implemented k-NN, Gaussian Bayes, logistic regression, perceptrons, decision trees, and random forests in NumPy from starter code, and hand-coded single-layer backpropagation without autograd.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Room Scanner & Voice Guidance (NEW) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/room-scanner.svg" alt="Room Scanner & Voice Guidance System" class="project-img--contain" style="background:#1f1f1f">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Room Scanner &amp; Voice Guidance System</h3>
-                            <p class="project-description">Engineered an embedded room scanning system integrating YOLOv10 computer vision with custom hardware circuits (GPIO, LED indicators, push-button controls) on Raspberry Pi. Developed real-time voice feedback for object detection to provide guidance for blind individuals, with both hardware and software debouncing and full schematic documentation.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/room-scanner-rpi" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- Wordle AI Agent (NEW) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/ai-vs-words.jpg" alt="The solver finding the word spike in 4 guesses, with the information gain of each guess" style="object-position:top">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Multi-Paradigm Wordle Puzzle Solver AI Agent</h3>
-                            <p class="project-description">Implemented four AI paradigms (Information-Theoretic, Model-Based, Goal-Based, Utility-Based) using entropy calculations and information gain maximization to achieve optimal 3–5 guess performance. Architected a Streamlit visualization dashboard displaying real-time AI decision-making with time complexity of O(W²L).</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/ai-vs-words" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- Multivariate Regression (NEW) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/multivariate-regression.jpg" alt="Multivariate Regression Framework" class="project-img--contain" style="background:#fff">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Multivariate Regression Framework</h3>
-                            <p class="project-description">Developed a machine learning framework from mathematical foundations, implementing gradient descent optimization, L2 regularization (Ridge), and closed-form solutions using PyTorch and NumPy. Conducted systematic experimental analysis across 5 dimensions demonstrating theoretical ML concepts in practice.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/MultivariateRegression" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- Variable Elimination (NEW) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/variable-elimination.svg" alt="Variable Elimination for Bayesian Networks">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Variable Elimination for Bayesian Networks</h3>
-                            <p class="project-description">Implemented the Variable Elimination Algorithm for Bayesian Networks to compute probability distributions with evidence, enabling efficient probabilistic inference in complex networks.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/VariableEliminationAlgorithm" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- Python Syntax Shelf -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/python-syntax-shelf.svg" alt="Python Syntax Shelf icon" class="project-img--contain" style="background:#171121">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Python Syntax Shelf (VS Code Extension)</h3>
-                            <p class="project-description">Published VS Code extension that shows the signature, parameters, and examples of the Python function you click, in files and Jupyter notebooks. Works offline with a bundled reference of 35,094 entries across Python, NumPy, pandas, SciPy, scikit-learn, seaborn, Matplotlib, and PyTorch. Extends Matt Bierner's open source Docs View.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/vscode-docs-view" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                        <a href="https://marketplace.visualstudio.com/items?itemName=faycalki.python-syntax-shelf" target="_blank" class="project-link">Marketplace</a>
-                    </div>
-                </div>
-
-                <!-- Content-Aware Enterprise Document Search (NEW) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/document-search.jpg" alt="Content-Aware Enterprise Document Search" style="object-position:top">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Content-Aware Enterprise Document Search &amp; Management System</h3>
-                            <p class="project-description">Architected a decoupled MVC system using Dependency Injection to orchestrate state management, combined PostgreSQL's tsvector (O(log n) metadata retrieval) with a custom Java-based regex engine for deep PDF content analysis. Served as Technical Lead managing Agile/Scrum workflow, Git best practices, and CI/CD pipelines (Gradle).</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/Document-Search-and-Management-System" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- Conway's Game of Life -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <video autoplay muted loop playsinline controls poster="assets/img/projects/conways-game-of-life.jpg" aria-label="The simulation running on a glider gun">
-                            <source src="assets/img/projects/conways-game-of-life.mp4" type="video/mp4">
-                        </video>
-                        <div class="project-overlay">
-                            <h3 class="project-title">Conway's Game of Life (Sparse Matrices)</h3>
-                            <p class="project-description">Implemented Conway's Game of Life in Python using matrix-vector operations and sparse matrices: vectorizes the grid, builds the neighbor matrix in compressed sparse row (CSR) format, and updates each generation from the resulting neighbor counts, with the matrix operations implemented without NumPy or SciPy and the simulation displayed with Matplotlib.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/conways-game-of-life" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- Dreamy Pastures (NEW) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/dreamy-pastures.jpg" alt="Dreamy Pastures Board Game Engine" class="project-img--contain" style="background:#fff">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Dreamy Pastures (Multiplayer Board Game Engine)</h3>
-                            <p class="project-description">Collaboratively developed a local multiplayer board game in Java supporting up to 4 concurrent players with real-time state synchronization and turn-based game logic, demonstrating OOP Design Patterns and extensive UML Documentation.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/Dreamy-Pastures" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- Design Patterns Library -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/oop-design-patterns.svg" alt="UML class diagram of the Composite pattern">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Design Patterns Library</h3>
-                            <p class="project-description">Created detailed library of OOP design patterns with UML diagrams and implementations, aligning with best practices.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/OOP-Design-Patterns" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- RSA Encryption (NEW) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/rsa-demo.png" alt="The program generating RSA keys and encrypting a message" style="object-position:left">
-                        <div class="project-overlay">
-                            <h3 class="project-title">RSA Encryption &amp; Decryption System</h3>
-                            <p class="project-description">Implemented RSA cryptographic algorithm from mathematical foundations, including key generation via prime number factorization, modular exponentiation, and Euler's totient function. Supports both file and string encryption/decryption with Unicode numeral representation and configurable security levels.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/RSA_Encryption_and_decryption" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- Medieval Conquests (existing) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/mc.png" alt="Medieval Conquests" class="project-img--contain" style="background:#e4d9bf">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Medieval Conquests</h3>
-                            <p class="project-description">Medieval Conquests is a Medieval Ages complete overhaul for Mount &amp; Blade: Warband, taking players back to the 13th century with a fresh new campaign and an improved networking code re-structure for viable co-operative gaming.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=770266833&searchtext=medieval+conquest" target="_blank"><img src="assets/img/Steam_icon_logo.png" alt="Steam Workshop"></a>
-                        <a href="https://github.com/faycalki/medieval-conquests" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                        <a href="https://www.moddb.com/mods/medieval-conquests" target="_blank"><img src="assets/img/ModDB_Logo.png" alt="Mod Db"></a>
-                        <a href="https://www.nexusmods.com/mbwarband/mods/6128" target="_blank"><img src="assets/img/NexusModManagerIcon.png" alt="Nexus Mods"></a>
-                    </div>
-                </div>
-
-                <!-- Floris Evolved (existing) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/project2.jpg" alt="Floris Evolved" style="object-position:bottom">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Floris Evolved</h3>
-                            <p class="project-description">As co-founder and developer of Floris Evolved, a major overhaul for Mount &amp; Blade: Warband, I played a critical role in transforming the original game into a new and exciting experience. With <span id="floris-active-subs">119,000+</span> active unique subscribers on Steam and 600,000 distinct visitors and overwhelmingly positive ratings, the project was a resounding success.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=582428582" target="_blank"><img src="assets/img/Steam_icon_logo.png" alt="Steam Workshop"></a>
-                        <a href="https://www.moddb.com/mods/floris-evolved" target="_blank"><img src="assets/img/ModDB_Logo.png" alt="Mod Db"></a>
-                        <a href="https://www.nexusmods.com/mbwarband/mods/6019/" target="_blank"><img src="assets/img/NexusModManagerIcon.png" alt="Nexus Mods"></a>
-                    </div>
-                </div>
-
-                <!-- Tainted Paths (existing) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/tp.jpg" alt="Tainted Paths">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Tainted Paths</h3>
-                            <p class="project-description">Tainted Paths is a full game modification of Mount &amp; Blade: Warband written with over 100,000 lines of custom code and custom assets, providing a large-scale experience across multiple time periods and continents shaped by player choices.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1302156823" target="_blank"><img src="assets/img/Steam_icon_logo.png" alt="Steam Workshop"></a>
-                        <a href="https://github.com/faycalki/tainted-paths" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                        <a href="https://www.moddb.com/mods/tainted-paths" target="_blank"><img src="assets/img/ModDB_Logo.png" alt="Mod Db"></a>
-                        <a href="https://www.nexusmods.com/mbwarband/mods/6206/" target="_blank"><img src="assets/img/NexusModManagerIcon.png" alt="Nexus Mods"></a>
-                    </div>
-                </div>
-
-                <!-- Centralized Master Server -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/master-server.svg" alt="Illustration of a server connected to players">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Centralized Master Server</h3>
-                            <p class="project-description">Architected first-of-its-kind centralized master server for Mount &amp; Blade: Warband, enabling real-time notifications to players without requiring client-side code updates.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/master-server-warband" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- EAHI (existing) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/EAHI.png" alt="EAHI" class="project-img--contain" style="background:#fff">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Expanded Avatar Hand Interactions (EAHI)</h3>
-                            <p class="project-description">EAHI is a framework established by Faycal Kilali with the goal of expanding the functionality of avatars within Virtual Reality software.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/EAHI" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-<!--===== CONTACT =====-->
-        <section class="contact section" id="contact">
-            <h2 class="section-title">Contact</h2>
-            <p class="contact__text">To get in touch, please email me at <a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a>.</p>
-        </section>
-
-    </main>
-
-    <!--===== FOOTER =====-->
-    <footer class="footer">
-        <p class="footer__title">Faycal Kilali</p>
-        <div class="footer__social">
-            <a href="https://www.linkedin.com/in/faycal-kilali-81940a258/" target="_blank" class="footer__icon" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
-            <a href="https://github.com/faycalki" target="_blank" class="footer__icon" aria-label="GitHub"><i class='bx bxl-github'></i></a>
-        </div>
-        <p class="footer__copy">&copy; Faycal Kilali, All Rights Reserved.</p>
-    </footer>
-
-    <!--===== SCROLL REVEAL =====-->
-    <script src="https://unpkg.com/scrollreveal"></script>
-
-    <!--===== MAIN JS =====-->
-<script src="assets/js/main.js"></script>
-<script src="assets/js/steam-stats.js"></script>
-
+<section class="contact" id="contact">
+  <span id="about"></span>
+  <h2>Contact</h2>
+  <p>To get in touch, please email me at <span class="mail"><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a> <button type="button" class="copy js-only" data-copy="root@faycalkilali.com">Copy</button></span></p>
+  <ul class="plain">
+    <li><a href="docs/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a> <span>For machine learning and data science roles</span></li>
+    <li><a href="docs/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a> <span>For software engineering roles</span></li>
+    <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+    <li><a href="https://github.com/faycalki">GitHub</a></li>
+    <li><a href="about/">About me</a></li>
+  </ul>
+</section>
+</main>
+<footer class="foot">
+  <p><b>Faycal Kilali</b> <span>Machine learning engineering, Montréal, Canada</span></p>
+  <ul>
+    <li><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a></li>
+    <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+    <li><a href="https://github.com/faycalki">GitHub</a></li>
+    <li><a href="docs/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a></li>
+    <li><a href="docs/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a></li>
+    <li><a href="projects/">All projects</a></li>
+    <li><a href="math/">All math proofs</a></li>
+    <li><a href="about/">About</a></li>
+  </ul>
+</footer>
 </body>
-
 </html>

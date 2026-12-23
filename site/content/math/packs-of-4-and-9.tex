@@ -1,0 +1,37 @@
+%% title: Packs of 4 and 9 can make every total above 23
+%% question: Which totals can you buy in packs of 4 and packs of 9?
+%% answer: Every whole number above 23. Four totals in a row are enough to reach all the rest.
+%% kind: proof
+%% claim: My proof of a known result
+%% topics: number theory, combinatorics
+%% techniques: Bézout’s identity, cases by remainder, construction
+%% exercise: Chapter 10, Problem 10 (first part)
+%% keywords: Frobenius coin problem, chicken nugget theorem, linear combination, non-negative solutions, coins, postage
+%% statement
+For every integer \(n > 23\) there are integers \(s, t \geq 0\) with \(n = 4s + 9t\).
+%% step: Get every integer, with signs allowed
+    \(hcf(4,9) = 1\), then there exists integers \(x,y\) such that \(1 = 4x + 9y\) by proposition 10.3. 
+
+    Therefore, multiplying both sides by integer n, we attain \(n = n(4x + 9y)\).Let \(nx = s\), \(ny = t\), then s,t are integers since multiplying an integer by another integer results in an integer.
+%% fix: \(n = n(4x + 9y)\).Let -> \(n = n(4x + 9y)\). Let
+%% define: Proposition 10.3
+Bézout’s identity: for integers \(a\) and \(b\) there are integers \(x\) and \(y\) with \(ax + by = hcf(a,b)\).
+%% step: Ask for no negative packs
+    We now have that \(n = 4s + 9t\), therefore there exists infinite integer combinations of s and t that satisfy the equality due to s and t being dependent on each other. However, we want to buy positive amounts of chicken O'nuggets, hence \(n \geq 0\). Therefore we need both that \(s \geq 0\) and \(t \geq 0\), as it wouldn't make sense to "buy" negative packs of Chicken O'Nuggets.
+%% step: Find four totals in a row | decisive
+    We can obtain 24, 25, 26 and 27 with \(s = 6, t = 0\), \(s = 4, t = 1\), \(s = 2, t = 2\), \(s = 0, t = 3\) respectfully. We now think to ourselves "what other numbers can we get from those?"
+%% fix: respectfully -> respectively
+%% note
+Four consecutive totals cover all four remainders after division by 4. Adding packs of 4 then reaches everything above them.
+%% step: Add packs of four
+    Well, every number is either 0, 1 ,2 or 3 more than a multiple of 4. So let \(n > 23\). If it falls into the first grup, then we can write it as a multiple of 4 more than 24, that is \begin{align*}
+        n = 24 + 4k = 4(6+k)
+    \end{align*}
+    if n falls in the second group of numbers, then \(n = 25 + 4k = 4(4 + k) + 9\).
+
+    If n falls in the third group of numbers, then \(n = 26 + 4k = 4(2 + k) + 9 \cdot 2\)
+
+    If n falls in the fourth group of numbers, then \(n = 27 + 4k  = 4( 0 + k) + 9 \cdot 3\). 
+
+    Hence we are able to obtain n for any \(n > 23\) of \(n = 4s + 9t\).
+%% fix: grup -> group

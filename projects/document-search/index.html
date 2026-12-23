@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding a stored PDF by what it says | Faycal Kilali</title>
+<meta name="description" content="A file name rarely says what is inside the file. I wrote the search that opens every stored PDF, extracts its text and returns the files that match.">
+<meta name="author" content="Faycal Kilali">
+<link rel="canonical" href="https://www.faycalkilali.com/projects/document-search/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Faycal Kilali">
+<meta property="og:title" content="Finding a stored PDF by what it says | Faycal Kilali">
+<meta property="og:description" content="A file name rarely says what is inside the file. I wrote the search that opens every stored PDF, extracts its text and returns the files that match.">
+<meta property="og:url" content="https://www.faycalkilali.com/projects/document-search/">
+<meta property="og:image" content="https://www.faycalkilali.com/assets/og/document-search.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}
+var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add('js')})()</script>
+<link rel="preload" href="../../assets/fonts/cmu-concrete.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/cmu-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script type="module" src="../../assets/js/site.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <p class="top__name"><a href="../../">Faycal Kilali</a> <span>Machine learning engineering</span></p>
+  <nav aria-label="Main"><ul><li><a href="../../projects/" aria-current="page">Projects</a></li><li><a href="../../math/">Math proofs</a></li><li><a href="../../resume/">Résumé</a></li><li><a href="../../#contact">Contact</a></li><li><a href="../../search/">Search</a></li></ul></nav>
+  <button type="button" class="theme js-only" data-theme-toggle aria-pressed="false">Dark</button>
+</header>
+<main id="content" tabindex="-1">
+
+<article class="project">
+  <p class="crumbs"><a href="../../projects/">All projects</a></p>
+  <header class="lede">
+    <h1>Finding a stored PDF by what it says</h1>
+    <p class="answer">A file name rarely says what is inside the file. I wrote the search that opens every stored PDF, extracts its text and returns the files that match. In a test run with two documents, the query “warehouse backlog” returned the report that contains those words, although its name does not.</p>
+  </header>
+  <aside class="meta" aria-label="About the project">
+    <dl><div><dt>My role</dt><dd>Content search, storage layer and technical lead</dd></div><div><dt>People</dt><dd>Team of 3 with Abdullah Elashy and Peter MacAulay, for a software design course.</dd></div><div><dt>Year</dt><dd>2025</dd></div><div><dt>Tools</dt><dd>Java, PostgreSQL, JDBC, PDFBox, Gradle</dd></div></dl>
+    <h2>Code and links</h2>
+    <ul class="plain"><li><a href="https://github.com/faycalki/Document-Search-and-Management-System/blob/8db8c7c065b700d5c86ef0e2002c6c698d540cf6/src/main/java/com/github/comp4721f25/teamprojectgroup3/model/DatabaseConnection.java#L247-L296">searchByContent, lines 247 to 296</a></li><li><a href="https://github.com/faycalki/Document-Search-and-Management-System">Repository</a></li></ul>
+    
+    <p class="fine">The repository is a fork on GitHub.</p>
+    
+  </aside>
+  <div class="project__body">
+  
+      <h2 id="path">A query, from the prompt to the matching file</h2>
+      <p>This is a run with two small sample PDFs, <code>shift-report.pdf</code> and <code>safety-checklist.pdf</code>. Only the first one contains the words “warehouse backlog”.</p>
+      <figure class="code">
+  <pre><code>+----------------------------------------------------------------------+
+|                          === Search Bar ===                          |
++----------------------------------------------------------------------+
+| Current input = warehouse backlog                                    |
++----------------------------------------------------------------------+
++----------------------------------------------------------------------+
+|                           === Results ===                            |
++----------------------------------------------------------------------+
+| 1. shift-report.pdf                                                  |
++----------------------------------------------------------------------+</code></pre>
+  <figcaption>Terminal output of the content search, 23 December 2026. Empty lines and log messages are left out.</figcaption>
+</figure>
+      <ol class="path">
+        <li>The search controller passes the query to <a href="https://github.com/faycalki/Document-Search-and-Management-System/blob/8db8c7c065b700d5c86ef0e2002c6c698d540cf6/src/main/java/com/github/comp4721f25/teamprojectgroup3/model/DatabaseConnection.java#L247">searchByContent</a>.</li>
+        <li>The method reads each stored document from PostgreSQL and turns the bytes back into a file.</li>
+        <li>PDFBox extracts the text, and <a href="https://github.com/faycalki/Document-Search-and-Management-System/blob/8db8c7c065b700d5c86ef0e2002c6c698d540cf6/src/main/java/com/github/comp4721f25/teamprojectgroup3/model/DatabaseConnection.java#L304-L308">regularExpressionMatches</a> looks for the query, ignoring upper and lower case.</li>
+        <li>The names of the matching files go back to the results screen, where they can be downloaded or removed.</li>
+      </ol>
+
+      <h2 id="choice">Choice, trade-off and failure</h2>
+      <dl class="facts">
+        <div><dt>Choice</dt><dd>Extract the text at search time. Nothing extra is stored, and the text can never be out of step with the file.</dd></div>
+        <div><dt>Trade-off</dt><dd>Every search reads every PDF again. I noted in the code that extracting the text during upload would be much faster.</dd></div>
+        <div><dt>Failure case</dt><dd>The query is treated as a regular expression. Searching for <code>(draft</code> stops the program with a syntax error, because the bracket is never closed. Escaping the query with <code>Pattern.quote</code> would fix it.</dd></div>
+      </dl>
+
+      <h2 id="collaboration">Working from a teammate’s review</h2>
+      <p>Abdullah asked for the general <code>Viewable</code> type to be replaced. I changed the main controller to use <a href="https://github.com/faycalki/Document-Search-and-Management-System/commit/e13c7d176e76212a5fb35c501ec84d7f4c42a7b5">the concrete screen classes</a>, and the change was <a href="https://github.com/faycalki/Document-Search-and-Management-System/commit/5351664bae0dfbe4c486038e85ff88a22e265382">merged that day</a>. Later, Peter built on my content search with a check that skips files that are not PDFs. He also wrote the search by file name.</p>
+      <h2 id="reproduce">Run it yourself</h2>
+<p>Needs Java 17 or later and a local PostgreSQL server. Tested on Linux on 23 December 2026.</p>
+<div class="command"><pre><code>git clone https://github.com/faycalki/Document-Search-and-Management-System
+cd Document-Search-and-Management-System
+javac -cp &quot;.:lib/*&quot; -sourcepath src/main/java -d bin \
+  src/main/java/com/github/comp4721f25/teamprojectgroup3/ApplicationController.java
+java -cp &quot;bin:lib/*&quot; com.github.comp4721f25.teamprojectgroup3.ApplicationController \
+  jdbc:postgresql://localhost:5432/ USER PASSWORD</code></pre><button type="button" class="copy js-only" data-copy="git clone https://github.com/faycalki/Document-Search-and-Management-System
+cd Document-Search-and-Management-System
+javac -cp &quot;.:lib/*&quot; -sourcepath src/main/java -d bin \
+  src/main/java/com/github/comp4721f25/teamprojectgroup3/ApplicationController.java
+java -cp &quot;bin:lib/*&quot; com.github.comp4721f25.teamprojectgroup3.ApplicationController \
+  jdbc:postgresql://localhost:5432/ USER PASSWORD">Copy</button></div>
+  
+  <h2 id="overview">Overview</h2>
+  <p>Architected a decoupled MVC system using Dependency Injection to orchestrate state management, combined PostgreSQL’s tsvector with a custom Java-based regex engine for deep PDF content analysis. Served as Technical Lead managing Agile/Scrum workflow, Git best practices, and CI/CD pipelines (Gradle).</p>
+  
+  </div>
+</article>
+</main>
+<footer class="foot">
+  <p><b>Faycal Kilali</b> <span>Machine learning engineering, Montréal, Canada</span></p>
+  <ul>
+    <li><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a></li>
+    <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+    <li><a href="https://github.com/faycalki">GitHub</a></li>
+    <li><a href="../../docs/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a></li>
+    <li><a href="../../docs/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a></li>
+    <li><a href="../../projects/">All projects</a></li>
+    <li><a href="../../math/">All math proofs</a></li>
+    <li><a href="../../about/">About</a></li>
+  </ul>
+</footer>
+</body>
+</html>
