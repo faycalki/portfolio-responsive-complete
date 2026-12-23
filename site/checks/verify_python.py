@@ -1,11 +1,14 @@
 """Check the numbers shown on the site against Faycal's original Python code.
 
-    python3 site/checks/verify_python.py [--repos DIR]
+    python3 site/checks/verify_python.py [--repos DIR] [--nhl DIR]
 
 Clones three public repositories at pinned commits (or reuses DIR), runs the
 original functions, and writes the results to site/content/verified/*.json.
 The site's build and tests read those files, so a page can't show a number that
 the original code did not produce. Needs Python 3.10+, git and NumPy.
+
+The NHL repository is private until the course grades are out. Give a copy with --nhl
+to repeat its check, which also needs pandas. Without it, the last recorded result stays.
 """
 import argparse
 import ast
@@ -160,6 +163,32 @@ def backlog(root):
             "observations": result}
 
 
+def shot(nhl):
+    """Distance, angle and chance of a goal from the project's own functions, at both nets."""
+    import pandas as pd
+    features, serving = nhl / "ift6758/features/feature_engineering.py", nhl / "serving/app.py"
+    scope = {"np": np, "pd": pd}
+    for path, name in ((features, "distance_from_net"), (features, "angle_from_net"), (serving, "predict_proba")):
+        load_function(path, name, scope)
+
+    # Intercept and coefficients as printed in the milestone 2 write-up.
+    bias, weights = np.array([-0.791]), np.array([[-0.0344, -0.0142]])
+    rows = [{"x": x, "y": y, "team": "A", "home_team": "A", "home_team_side": side}
+            for x in (39, 50, 60, 69, 74, 79, 84, 88) for y in (-36, -22, -9, 0, 1, 10, 22, 36)
+            for side in ("left", "right")]
+    df = pd.DataFrame(rows)
+    df.loc[df["home_team_side"] == "right", ["x", "y"]] *= -1    # the same shot at the other net
+    df = scope["angle_from_net"](scope["distance_from_net"](df))
+    scope.update(W=weights, b=bias)     # the server keeps its model in these two names
+    chance = scope["predict_proba"](df[["distance_from_net", "angle_from_net"]].to_numpy())
+    left = df["home_team_side"] == "left"
+    assert np.allclose(chance[left], chance[~left])
+    return {"bias": bias.tolist(), "weights": weights[0].tolist(), "cases": [
+        {"x": int(r.x), "y": int(r.y), "distance": float(r.distance_from_net),
+         "angle": float(r.angle_from_net), "chance": float(p)}
+        for r, p in zip(df[left].itertuples(), chance[left])]}
+
+
 def fermat(root):
     """Which bases coprime to 561 pass Fermat's test, and which pass the RSA project's test."""
     module = load_module(root / "RSA_Encryption_and_decryption/src/Modules/primality_tester_impl.py")
@@ -199,12 +228,16 @@ def degree(draws=2000, points=10, sigma=2.5):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--repos", type=pathlib.Path, help="folder that holds (or gets) the clones")
+    parser.add_argument("--nhl", type=pathlib.Path, help="copy of the private NHL repository")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         root = args.repos or pathlib.Path(tmp)
         checkout(root)
         results = {"scanner": {**scanner(root), "program": wiring(root)}, "backlog": backlog(root), "fermat": fermat(root),
                    "degree": degree()}
+        if args.nhl:
+            results["shot"] = shot(args.nhl)
+            print("shot:   ", len(results["shot"]["cases"]), "shots")
     OUT.mkdir(parents=True, exist_ok=True)
     for name, data in results.items():
         (OUT / f"{name}.json").write_text(json.dumps(data, indent=1) + "\n")

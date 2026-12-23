@@ -49,5 +49,6 @@ export const notes = {
   'skills-copilot-codespaces-vscode': { about: 'Guided GitHub course on Copilot in Codespaces.', labels: ['exercise'] },
   'skills-code-with-codespaces': { about: 'Guided GitHub course on Codespaces.', labels: ['exercise'] },
   'portfolio-gamma': { about: 'Fork of another developer’s personal website. No commits by Faycal.' },
+  'resume': { about: 'LaTeX sources of my two résumés.' },
   'airbreak': { about: 'Fork of an open-source firmware project.' },
 };

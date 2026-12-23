@@ -12,6 +12,15 @@
    "pushed_at": "2026-12-23"
   },
   {
+   "name": "resume",
+   "url": "https://github.com/faycalki/resume",
+   "description": "Personal Resume Repo",
+   "language": "TeX",
+   "fork": false,
+   "archived": false,
+   "pushed_at": "2026-12-23"
+  },
+  {
    "name": "daily-music",
    "url": "https://github.com/faycalki/daily-music",
    "description": null,

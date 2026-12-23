@@ -23,13 +23,15 @@ npm test           # checks links, search, both examples and the importer
 | A proof | `content/math/<name>.tex` |
 | Look | `../assets/css/site.css` |
 
-The first three projects in `projects.mjs` are the ones on the home page. A project with a `summary` and a `body` gets a full page. A project with only `existing` text gets a short one.
+The home page shows the shot model and three projects, chosen in `home()` in `lib/pages.mjs`. The project list follows the order of `projects.mjs`. A project with a `summary` and a `body` gets a full page. A project with only `existing` text gets a short one.
 
 After a change to a title, a summary or a figure, run `npm run previews` to redraw the pictures shown when a page is shared. This needs Playwright with Chromium.
 
 ## Résumés
 
 The buttons open the two PDF files in `../docs/`. Replace a file under the same name to update it. A new name goes in `content/site.mjs`.
+
+They are built from the LaTeX files in [faycalki/resume](https://github.com/faycalki/resume). When those change, run `pdflatex` twice on each file and copy the two PDFs to `../docs/`. On Debian or Ubuntu this needs `texlive-latex-extra` and `texlive-fonts-extra`. The last build used commit `9000245`.
 
 ## Repository list
 

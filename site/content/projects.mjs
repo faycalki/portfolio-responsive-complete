@@ -18,69 +18,10 @@ const IFT = `${GH}/IFT-6758`;
 
 export const projects = [
   {
-    id: 'room-scanner',
-    title: 'Raspberry Pi room scanner',
-    headline: 'A detection box becomes a phrase that says where the object is',
-    area: 'ml',
-    year: '2024',
-    role: 'Lead developer',
-    team: 'Ryan Budd contributed to the software. Ryan Budd and Yuezun Shan worked on the hardware design with me.',
-    tools: ['Python', 'YOLOv10', 'Flask', 'Raspberry Pi', 'GPIO'],
-    topics: ['computer vision', 'embedded systems', 'accessibility', 'text to speech'],
-    repo: 'room-scanner-rpi',
-    summary: 'Naming the objects in a room does not tell a blind person where they are. I wrote the rule that turns a detection box into a phrase such as “in front of the camera and at the center of the view”.',
-    action: { label: 'Inspect the position code', href: `${pinned.scanner}#L10-L36` },
-    links: [
-      { label: 'Position function, lines 10 to 36', href: `${pinned.scanner}#L10-L36` },
-      { label: 'Spoken summary, lines 38 to 90', href: `${pinned.scanner}#L38-L90` },
-      { label: 'What the detector sends, lines 169 to 174', href: `${pinned.detector}#L169-L174` },
-      { label: 'Repository', href: `${GH}/room-scanner-rpi` },
-    ],
-    keywords: ['bounding box', 'position', 'thirds', 'spoken', 'voice', 'blind', 'distance', 'speech', 'sound', 'object location'],
-    existing: 'Engineered an embedded room scanning system integrating YOLOv10 computer vision with custom hardware circuits (GPIO, LED indicators, push-button controls) on Raspberry Pi. Developed real-time voice feedback for object detection to provide guidance for blind individuals, with both hardware and software debouncing and full schematic documentation.',
-    body: (c) => `
-      ${c.scanner({ full: true })}
-
-      <h2 id="fault">What the published program still gets wrong</h2>
-      <p>The rule is right, but the real box never reaches it. The detector sends each box under the name <code>box</code> and leaves out the size of the picture. The main program <a href="${pinned.scanner}#L59-L65">looks for</a> <code>bounding_box</code>, <code>image_width</code> and <code>image_height</code>, finds none of them, and falls back to zeros.</p>
-      <p>So the device names each object and then always says “to the left of the camera and towards the top of the view”. For a chair at the bottom right, the rule gives “${c.verified.scanner.program.rule}”. The check below runs both original files together and records the two sentences. The repair is to use one name for the box, unpack it, and send the picture size with it.</p>
-
-      <h2 id="how">How the phrase is chosen</h2>
-      <p>A detection box is four numbers. My function takes the centre of the box, compares it with the lines one third and two thirds of the way across the picture, and does the same from top to bottom. That gives nine possible phrases.</p>
-      ${code({
-        caption: 'The horizontal half of calculate_position. The vertical half works the same way.',
-        href: `${pinned.scanner}#L18-L26`,
-        text: `x_center = (bbox[0] + bbox[2]) / 2
-
-horizontal = (
-    "to the left of the camera" if x_center < image_width / 3 else
-    "to the right of the camera" if x_center > 2 * image_width / 3 else
-    "in front of the camera"
-)`,
-      })}
-      <p>Both comparisons are strict, so a centre exactly on a line counts as the middle. An automated test compares this page with the original Python for ${c.verified.scanner.cases.length} boxes, on every boundary and one pixel to each side of it.</p>
-
-      <h2 id="distance">Why it cannot measure distance</h2>
-      <p>Only the centre of the box is used. A small box and a box ten times wider get the same phrase if they share a centre, so the phrase says which direction to face and nothing about how far to walk. A single camera image does not contain the distance either, unless the real size of the object is known.</p>
-
-      <h2 id="choice">Choice, trade-off and failure</h2>
-      <dl class="facts">
-        <div><dt>Choice</dt><dd>Three regions each way. A listener can act on “to the left”, while exact coordinates would take longer to hear than to use.</dd></div>
-        <div><dt>Trade-off</dt><dd>An object that sits near a line can switch phrases when the camera moves slightly.</dd></div>
-        <div><dt>Failure case</dt><dd>A wide object is described by its centre alone. A table that fills the picture is “in front of the camera”, even if one end touches the left edge.</dd></div>
-      </dl>
-
-      <h2 id="mine">What I wrote and what I integrated</h2>
-      <p>YOLOv10 is a pretrained model by its authors at Tsinghua University. I did not train it. I integrated it so that the scanner starts with the smallest version and moves to a larger one only when a detection falls below a confidence of 0.25. I also wrote the camera and button handling, the request to the detector, the position phrases and the spoken summary.</p>
-      <p>The repository has no accuracy measurements for the finished device. The next useful test would be a set of labelled room photos, with the phrase and the detected object scored separately.</p>
-      ${c.reproduce('python3 site/checks/verify_python.py', 'Downloads the original code, runs the rule on every boundary case, runs the detector’s reply through the main program, and records the results this page must match.')}`,
-  },
-
-  {
     id: 'nhl-expected-goals',
     title: 'NHL expected goals',
     headline: 'Estimating how likely a hockey shot is to become a goal',
-    area: 'data',
+    area: 'ml',
     year: '2026',
     role: 'Data, features, baselines and serving',
     team: 'Team of 4, graduate course at Université de Montréal. A teammate trained the gradient boosting model.',
@@ -97,10 +38,17 @@ horizontal = (
       { label: 'Milestone 1: data and visualizations', href: `${IFT}/blob/main/Blog%20Post%20Template/_posts/2026-10-19-milestone-1.md` },
       { label: 'Milestone 2: features and models', href: `${IFT}/blob/main/Blog%20Post%20Template/_posts/2026-11-27-milestone-2.md` },
     ],
-    keywords: ['hockey', 'xG', 'AUC', 'shot distance', 'shot angle', 'empty net', 'gradient boosting', 'model registry'],
+    keywords: ['simulation', 'probability', 'sigmoid', 'hockey', 'xG', 'AUC', 'shot distance', 'shot angle', 'empty net', 'gradient boosting', 'model registry'],
     existing: 'Team of 4. Engineered distance, angle, and empty-net features from 519,000+ NHL shots and trained logistic regression baselines, tracked and registered in Weights & Biases, reaching 0.71 ROC AUC on a held-out season (team’s best model: 0.77). Built the model-as-a-service: a Flask inference API and Python client with live model swapping from the W&B registry, used by the Streamlit app my team containerized with Docker and deployed to Google Cloud Run.',
     body: (c) => `
+      ${c.shot({ full: true })}
+
+      <h2 id="model">What the estimate is made of</h2>
+      <p>My baseline is a logistic regression with two inputs. Each foot away from the net and each degree away from straight on lowers the score by a fixed amount, and the logistic function turns the score into a chance. This page uses the three fitted numbers from our write-up. An automated test compares it with my original feature and prediction code for ${c.verified.shot.cases.length} shots.</p>
+      <p>The model gives no shot more than about a 30% chance, so at the usual cut-off of 50% it always answers “no goal”. That answer is right 90.3% of the time, because 90.3% of the shots were not goals. Accuracy says nothing here, so the models are compared by how well they rank the shots.</p>
+
       <h2 id="results">How the models compare</h2>
+      <p>ROC AUC is the chance that a goal gets a higher score than a shot that was saved. For my baseline that is about 71 times in 100.</p>
       ${table({
         caption: 'ROC AUC on the held-out 2023-24 regular season. 0.5 is random guessing and 1 is perfect ranking.',
         head: ['Model', 'Who', 'ROC AUC'],
@@ -127,7 +75,9 @@ horizontal = (
         <div><dt>Choice</dt><dd>Start from a model with two inputs. It gives every later model a number to beat, and its coefficients can be read.</dd></div>
         <div><dt>Trade-off</dt><dd>It misses combinations of features that the team’s gradient boosting model picks up, which is worth 0.053 of AUC here.</dd></div>
         <div><dt>Failure case</dt><dd>Distance alone treats a long shot at an empty net like any other long shot, although those go in far more often.</dd></div>
-      </dl>`,
+      </dl>
+      <h2 id="limits">What the baseline misses</h2>
+      <p>It sees one point on the ice. It does not know the shot type, a rebound, a pass across the net or who is in goal, so all shots from the same spot get the same estimate. It was fitted on regular seasons from 2016-17 to 2022-23, and its AUC fell to 0.689 in the 2023-24 playoffs.</p>`,
   },
 
   {
@@ -319,6 +269,65 @@ java -cp "bin:lib/*" com.github.comp4721f25.teamprojectgroup3.ApplicationControl
   },
 
   {
+    id: 'room-scanner',
+    title: 'Raspberry Pi room scanner',
+    headline: 'A detection box becomes a phrase that says where the object is',
+    area: 'ml',
+    year: '2024',
+    role: 'Lead developer',
+    team: 'Ryan Budd contributed to the software. Ryan Budd and Yuezun Shan worked on the hardware design with me.',
+    tools: ['Python', 'YOLOv10', 'Flask', 'Raspberry Pi', 'GPIO'],
+    topics: ['computer vision', 'embedded systems', 'accessibility', 'text to speech'],
+    repo: 'room-scanner-rpi',
+    summary: 'Naming the objects in a room does not tell a blind person where they are. I wrote the rule that turns a detection box into a phrase such as “in front of the camera and at the center of the view”.',
+    action: { label: 'Inspect the position code', href: `${pinned.scanner}#L10-L36` },
+    links: [
+      { label: 'Position function, lines 10 to 36', href: `${pinned.scanner}#L10-L36` },
+      { label: 'Spoken summary, lines 38 to 90', href: `${pinned.scanner}#L38-L90` },
+      { label: 'What the detector sends, lines 169 to 174', href: `${pinned.detector}#L169-L174` },
+      { label: 'Repository', href: `${GH}/room-scanner-rpi` },
+    ],
+    keywords: ['bounding box', 'position', 'thirds', 'spoken', 'voice', 'blind', 'distance', 'speech', 'sound', 'object location'],
+    existing: 'Engineered an embedded room scanning system integrating YOLOv10 computer vision with custom hardware circuits (GPIO, LED indicators, push-button controls) on Raspberry Pi. Developed real-time voice feedback for object detection to provide guidance for blind individuals, with both hardware and software debouncing and full schematic documentation.',
+    body: (c) => `
+      ${c.scanner()}
+
+      <h2 id="fault">What the published program still gets wrong</h2>
+      <p>The rule is right, but the real box never reaches it. The detector sends each box under the name <code>box</code> and leaves out the size of the picture. The main program <a href="${pinned.scanner}#L59-L65">looks for</a> <code>bounding_box</code>, <code>image_width</code> and <code>image_height</code>, finds none of them, and falls back to zeros.</p>
+      <p>So the device names each object and then always says “to the left of the camera and towards the top of the view”. For a chair at the bottom right, the rule gives “${c.verified.scanner.program.rule}”. The check below runs both original files together and records the two sentences. The repair is to use one name for the box, unpack it, and send the picture size with it.</p>
+
+      <h2 id="how">How the phrase is chosen</h2>
+      <p>A detection box is four numbers. My function takes the centre of the box, compares it with the lines one third and two thirds of the way across the picture, and does the same from top to bottom. That gives nine possible phrases.</p>
+      ${code({
+        caption: 'The horizontal half of calculate_position. The vertical half works the same way.',
+        href: `${pinned.scanner}#L18-L26`,
+        text: `x_center = (bbox[0] + bbox[2]) / 2
+
+horizontal = (
+    "to the left of the camera" if x_center < image_width / 3 else
+    "to the right of the camera" if x_center > 2 * image_width / 3 else
+    "in front of the camera"
+)`,
+      })}
+      <p>Both comparisons are strict, so a centre exactly on a line counts as the middle. An automated test compares this page with the original Python for ${c.verified.scanner.cases.length} boxes, on every boundary and one pixel to each side of it.</p>
+
+      <h2 id="distance">Why it cannot measure distance</h2>
+      <p>Only the centre of the box is used. A small box and a box ten times wider get the same phrase if they share a centre, so the phrase says which direction to face and nothing about how far to walk. A single camera image does not contain the distance either, unless the real size of the object is known.</p>
+
+      <h2 id="choice">Choice, trade-off and failure</h2>
+      <dl class="facts">
+        <div><dt>Choice</dt><dd>Three regions each way. A listener can act on “to the left”, while exact coordinates would take longer to hear than to use.</dd></div>
+        <div><dt>Trade-off</dt><dd>An object that sits near a line can switch phrases when the camera moves slightly.</dd></div>
+        <div><dt>Failure case</dt><dd>A wide object is described by its centre alone. A table that fills the picture is “in front of the camera”, even if one end touches the left edge.</dd></div>
+      </dl>
+
+      <h2 id="mine">What I wrote and what I integrated</h2>
+      <p>YOLOv10 is a pretrained model by its authors at Tsinghua University. I did not train it. I integrated it so that the scanner starts with the smallest version and moves to a larger one only when a detection falls below a confidence of 0.25. I also wrote the camera and button handling, the request to the detector, the position phrases and the spoken summary.</p>
+      <p>The repository has no accuracy measurements for the finished device. The next useful test would be a set of labelled room photos, with the phrase and the detected object scored separately.</p>
+      ${c.reproduce('python3 site/checks/verify_python.py', 'Downloads the original code, runs the rule on every boundary case, runs the detector’s reply through the main program, and records the results this page must match.')}`,
+  },
+
+  {
     id: 'gravitational-lens',
     title: 'Gravitational Lens Mass Estimation (Kaggle)',
     area: 'ml', year: '2026', role: 'Solo, graduate course',
@@ -327,6 +336,7 @@ java -cp "bin:lib/*" com.github.comp4721f25.teamprojectgroup3.ApplicationControl
     image: { src: 'assets/img/projects/gravitational-lens.svg', alt: 'Illustration of a gravitational lens', caption: 'Illustration of a gravitational lens' },
     keywords: ['deep learning', 'mean absolute error', 'leaderboard', 'competition'],
   },
+
   {
     id: 'llm-refusal-prediction',
     title: 'LLM Refusal Prediction (Kaggle)',
@@ -336,6 +346,7 @@ java -cp "bin:lib/*" com.github.comp4721f25.teamprojectgroup3.ApplicationControl
     image: { src: 'assets/img/projects/llm-refusal-prediction.svg', alt: 'Illustration of a decision boundary between two classes', caption: 'Illustration of a decision boundary between two classes' },
     keywords: ['F1 score', 'MLP', 'safety', 'competition'],
   },
+
   {
     id: 'object-detection-educator',
     title: 'AI Object Detection Framework & Educational Tool',
@@ -346,6 +357,7 @@ java -cp "bin:lib/*" com.github.comp4721f25.teamprojectgroup3.ApplicationControl
     image: { src: 'assets/img/projects/object-detection-demo.jpg', alt: 'Annotated detections from the tool: a cell phone and two laptops, each with a confidence score', caption: 'Detections from the tool, each with a confidence score' },
     keywords: ['language learning', 'web app', 'API', 'video'],
   },
+
   {
     id: 'graduate-coursework',
     title: 'Graduate ML & Data Science Coursework',
@@ -355,6 +367,7 @@ java -cp "bin:lib/*" com.github.comp4721f25.teamprojectgroup3.ApplicationControl
     image: { src: 'assets/img/projects/graduate-ml-coursework.svg', alt: 'Illustration of a multilayer neural network', caption: 'Illustration of a multilayer neural network' },
     keywords: ['policy gradient', 'neural network', 'backpropagation', 'LIME', 'NLP'],
   },
+
   {
     id: 'wordle-solver',
     title: 'Multi-Paradigm Wordle Puzzle Solver AI Agent',
@@ -365,6 +378,7 @@ java -cp "bin:lib/*" com.github.comp4721f25.teamprojectgroup3.ApplicationControl
     image: { src: 'assets/img/projects/ai-vs-words.jpg', alt: 'The solver finding the word spike in 4 guesses, with the information gain of each guess', caption: 'The solver finding “spike” in 4 guesses, with the information gain of each guess' },
     keywords: ['entropy', 'information gain', 'word game', 'guess'],
   },
+
   {
     id: 'python-syntax-shelf',
     title: 'Python Syntax Shelf (VS Code Extension)',
@@ -377,6 +391,7 @@ java -cp "bin:lib/*" com.github.comp4721f25.teamprojectgroup3.ApplicationControl
     links: [{ label: 'VS Code Marketplace', href: 'https://marketplace.visualstudio.com/items?itemName=faycalki.python-syntax-shelf' }],
     keywords: ['editor', 'plugin', 'offline reference', 'Jupyter'],
   },
+
   {
     id: 'game-of-life',
     title: 'Conway’s Game of Life (Sparse Matrices)',
@@ -388,6 +403,7 @@ java -cp "bin:lib/*" com.github.comp4721f25.teamprojectgroup3.ApplicationControl
     video: 'assets/img/projects/conways-game-of-life.mp4',
     keywords: ['CSR', 'cellular automaton', 'glider gun', 'matrix vector'],
   },
+
   {
     id: 'dreamy-pastures',
     title: 'Dreamy Pastures (Multiplayer Board Game Engine)',
@@ -399,6 +415,7 @@ java -cp "bin:lib/*" com.github.comp4721f25.teamprojectgroup3.ApplicationControl
     image: { src: 'assets/img/projects/dreamy-pastures.jpg', alt: 'Dreamy Pastures Board Game Engine', caption: 'The game board', contain: true },
     keywords: ['turn-based', 'local multiplayer'],
   },
+
   {
     id: 'design-patterns',
     title: 'Design Patterns Library',
@@ -409,6 +426,7 @@ java -cp "bin:lib/*" com.github.comp4721f25.teamprojectgroup3.ApplicationControl
     image: { src: 'assets/img/projects/oop-design-patterns.svg', alt: 'UML class diagram of the Composite pattern', caption: 'UML class diagram of the Composite pattern' },
     keywords: ['composite', 'builder', 'class diagram'],
   },
+
   {
     id: 'floris-evolved',
     title: 'Floris Evolved',
@@ -425,6 +443,7 @@ java -cp "bin:lib/*" com.github.comp4721f25.teamprojectgroup3.ApplicationControl
     ],
     keywords: ['Mount & Blade', 'Warband', 'mod', 'video game', 'co-operative'],
   },
+
   {
     id: 'medieval-conquests',
     title: 'Medieval Conquests',
@@ -441,6 +460,7 @@ java -cp "bin:lib/*" com.github.comp4721f25.teamprojectgroup3.ApplicationControl
     ],
     keywords: ['Mount & Blade', 'Warband', 'mod', 'video game', 'co-operative'],
   },
+
   {
     id: 'tainted-paths',
     title: 'Tainted Paths',
@@ -457,6 +477,7 @@ java -cp "bin:lib/*" com.github.comp4721f25.teamprojectgroup3.ApplicationControl
     ],
     keywords: ['Mount & Blade', 'Warband', 'mod', 'video game', 'volunteers', 'management'],
   },
+
   {
     id: 'master-server',
     title: 'Centralized Master Server',
@@ -467,6 +488,7 @@ java -cp "bin:lib/*" com.github.comp4721f25.teamprojectgroup3.ApplicationControl
     image: { src: 'assets/img/projects/master-server.svg', alt: 'Illustration of a server connected to players', caption: 'Illustration of a server connected to players' },
     keywords: ['notifications', 'Mount & Blade'],
   },
+
   {
     id: 'eahi',
     title: 'Expanded Avatar Hand Interactions (EAHI)',

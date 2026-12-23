@@ -24,7 +24,7 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
 <link rel="preload" href="../../assets/fonts/cmu-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/site.css">
 <script type="module" src="../../assets/js/site.js"></script>
-
+<script type="module" src="../../assets/js/shot.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to the content</a>
@@ -51,7 +51,43 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
   </aside>
   <div class="project__body">
   
+      <figure class="shot" id="shot" data-shot>
+  <div class="shot__view">
+    <svg viewBox="0 0 850 640" role="img" aria-label="The attacking end of a hockey rink seen from above. A line joins the shot to the net.">
+      <g class="rink">
+        <path d="M0 640V280A280 280 0 0 1 280 0H570A280 280 0 0 1 850 280V640"/>
+        <path d="M57 110H793M365 110A60 60 0 0 0 485 110M395 110V77H455V110"/>
+        <circle cx="205" cy="310" r="150"/><circle cx="645" cy="310" r="150"/>
+        <circle class="dot" cx="205" cy="310" r="9"/><circle class="dot" cx="645" cy="310" r="9"/>
+      </g>
+      <path class="axis" d="M425 110V640"/>
+      <path class="aim" d="M425 110L525 300" data-line/>
+      <g class="target" data-puck transform="translate(525 300)">
+        <circle class="grab" r="62"/>
+        <g class="tag"><circle r="27"/><text y="12" text-anchor="middle">1</text></g>
+      </g>
+    </svg>
+  </div>
+  <p class="shot__out"><span class="n" aria-hidden="true">1</span><output aria-live="polite"><b data-chance>13%</b> <span>chance of a goal <span class="shot__where" data-where>21 ft from the net, 28° from straight on</span></span></output></p>
+  <div class="controls js-only">
+    <label>Side to side <input type="range" min="-36" max="36" step="1" value="10" data-side></label>
+    <label>Out from the goal line <input type="range" min="1" max="50" step="1" value="19" data-out></label>
+    <div class="buttons"><button type="button" data-formula aria-pressed="false">Show the sum</button> <button type="button" data-reset>Reset</button></div>
+  </div>
+  <p class="working" data-working hidden>−0.791 − 0.0344 × 21.5 ft − 0.0142 × 27.8° = −1.92. The logistic function turns −1.92 into 12.7%.</p>
+  <figcaption>My baseline model, with a shot you place. It knows only the distance and the angle, not the goalie or the pass before the shot. Of all the shots in the data, 9.7% were goals.</figcaption>
+  <details class="static"><summary>Estimates by distance and angle</summary>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Distance</th><th scope="col" class="num">Straight on</th><th scope="col" class="num">30°</th><th scope="col" class="num">60°</th></tr></thead><tbody>
+  <tr><th scope="row">10 ft</th><td class="num">24%</td><td class="num">17%</td><td class="num">12%</td></tr><tr><th scope="row">20 ft</th><td class="num">19%</td><td class="num">13%</td><td class="num">9%</td></tr><tr><th scope="row">30 ft</th><td class="num">14%</td><td class="num">10%</td><td class="num">6%</td></tr><tr><th scope="row">40 ft</th><td class="num">10%</td><td class="num">7%</td><td class="num">5%</td></tr><tr><th scope="row">50 ft</th><td class="num">8%</td><td class="num">5%</td><td class="num">3%</td></tr>
+  </tbody></table></div></details>
+</figure>
+
+      <h2 id="model">What the estimate is made of</h2>
+      <p>My baseline is a logistic regression with two inputs. Each foot away from the net and each degree away from straight on lowers the score by a fixed amount, and the logistic function turns the score into a chance. This page uses the three fitted numbers from our write-up. An automated test compares it with my original feature and prediction code for 64 shots.</p>
+      <p>The model gives no shot more than about a 30% chance, so at the usual cut-off of 50% it always answers “no goal”. That answer is right 90.3% of the time, because 90.3% of the shots were not goals. Accuracy says nothing here, so the models are compared by how well they rank the shots.</p>
+
       <h2 id="results">How the models compare</h2>
+      <p>ROC AUC is the chance that a goal gets a higher score than a shot that was saved. For my baseline that is about 71 times in 100.</p>
       <div class="table-wrap"><table>
   <caption>ROC AUC on the held-out 2023-24 regular season. 0.5 is random guessing and 1 is perfect ranking.</caption>
   <thead><tr><th scope="col">Model</th><th scope="col">Who</th><th scope="col" class="num">ROC AUC</th></tr></thead>
@@ -81,6 +117,8 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
         <div><dt>Trade-off</dt><dd>It misses combinations of features that the team’s gradient boosting model picks up, which is worth 0.053 of AUC here.</dd></div>
         <div><dt>Failure case</dt><dd>Distance alone treats a long shot at an empty net like any other long shot, although those go in far more often.</dd></div>
       </dl>
+      <h2 id="limits">What the baseline misses</h2>
+      <p>It sees one point on the ice. It does not know the shot type, a rebound, a pass across the net or who is in goal, so all shots from the same spot get the same estimate. It was fitted on regular seasons from 2016-17 to 2022-23, and its AUC fell to 0.689 in the 2023-24 playoffs.</p>
   
   <h2 id="overview">Overview</h2>
   <p>Team of 4. Engineered distance, angle, and empty-net features from 519,000+ NHL shots and trained logistic regression baselines, tracked and registered in Weights &amp; Biases, reaching 0.71 ROC AUC on a held-out season (team’s best model: 0.77). Built the model-as-a-service: a Flask inference API and Python client with live model swapping from the W&amp;B registry, used by the Streamlit app my team containerized with Docker and deployed to Google Cloud Run.</p>

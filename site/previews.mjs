@@ -51,7 +51,7 @@ function compose() {
   const what = document.createElement('div');
   what.className = 'what';
   let wide = false;
-  const pick = ['.scanner__view svg', '.chain__row', '.grids__pair', '.totals svg', '.step--decisive .own', '.project__body .plate img', '.project__body video', '.project__body .code pre', '.start'].find((s) => q(s));
+  const pick = ['.shot__view svg', '.scanner__view svg', '.chain__row', '.grids__pair', '.totals svg', '.step--decisive .own', '.project__body .plate img', '.project__body video', '.project__body .code pre', '.start'].find((s) => q(s));
   if (pick === '.start') {
     q('.start').querySelectorAll('li p, h2').forEach((e) => e.remove());
     wide = true;
@@ -71,6 +71,7 @@ function compose() {
     if (pick === '.chain__row') { what.classList.add('chain'); wide = true; }
     const node = q(pick);
     if (node.tagName === 'VIDEO') { const i = new Image(); i.src = node.poster; what.append(i); } else what.append(node.cloneNode(true));
+    if (pick === '.shot__view svg') { what.classList.add('shot'); what.append(q('.shot__out').cloneNode(true)); }
     if (node.tagName === 'IMG') { const i = what.firstChild; i.loading = 'eager'; if (i.width / i.height > 2.4) wide = true; }
   } else {
     const list = [...document.querySelectorAll('.entries h2')].slice(0, 5).map((h) => h.textContent);

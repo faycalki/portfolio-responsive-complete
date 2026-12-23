@@ -10,7 +10,7 @@ import { page, relative } from './lib/layout.mjs';
 import * as parts from './lib/parts.mjs';
 import * as pages from './lib/pages.mjs';
 import { fermatFigure } from './lib/figures.mjs';
-import { scanner, backlog } from './lib/widgets.mjs';
+import { scanner, backlog, shot } from './lib/widgets.mjs';
 import { buildIndex } from './lib/search-index.mjs';
 import { inline } from './lib/tex.mjs';
 import { strip } from './lib/html.mjs';
@@ -26,7 +26,7 @@ const write = (p, text) => {
 
 // --- Data ------------------------------------------------------------------
 
-const verified = Object.fromEntries(['scanner', 'backlog', 'fermat', 'degree'].map((n) => [n, read(`site/content/verified/${n}.json`)]));
+const verified = Object.fromEntries(['scanner', 'backlog', 'fermat', 'degree', 'shot'].map((n) => [n, read(`site/content/verified/${n}.json`)]));
 const proofs = loadProofs();
 
 const steam = read('data/steam-stats.json');
@@ -56,7 +56,8 @@ const context = (url, depth) => {
     figures: { push: (f) => figureList.push({ ...f, page: url }) },
     reproduce: parts.reproduce,
   };
-  c.scanner = (o) => scanner(c, o);
+  c.scanner = () => scanner(c);
+  c.shot = (o) => shot(c, o);
   c.backlog = () => backlog(c, `${pinned.bayes}#L196`);
   c.fermatFigure = (o) => fermatFigure(c, verified.fermat, o);
   return c;
@@ -82,9 +83,9 @@ const person = {
 };
 
 add('', {
-  depth: 0, current: 'home', math: true, scripts: ['scanner.js', 'stats.js'],
+  depth: 0, current: 'home', math: true, scripts: ['shot.js', 'stats.js'],
   title: `${site.name}: ${site.role.toLowerCase()}`,
-  description: 'Software lead on a Raspberry Pi scanner that describes objects aloud. Projects in machine learning, data science and software, with annotated math proofs.',
+  description: 'I built the features, baselines and prediction API of a hockey shot model. Projects in machine learning, data science and software, with annotated math proofs.',
   head: `\n<script type="application/ld+json">${JSON.stringify(person)}</script>`,
   body: pages.home(context('', 0), { projects, proofs, stats }),
 });
@@ -97,7 +98,7 @@ add('projects/', {
   body: pages.projectsPage(context('projects/', 1), { projects, repos, notes, fetched: repoData.fetched_at }),
 });
 
-const scripts = { 'room-scanner': ['scanner.js'], 'bayesian-inference': ['backlog.js'] };
+const scripts = { 'nhl-expected-goals': ['shot.js'], 'room-scanner': ['scanner.js'], 'bayesian-inference': ['backlog.js'] };
 for (const p of projects) {
   const url = `projects/${p.id}/`;
   add(url, {

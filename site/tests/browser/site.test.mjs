@@ -69,7 +69,7 @@ test('no accessibility violations in axe, light and dark, desktop and phone', as
 });
 
 test('home: the first screen shows the name, the statement, the actions and the simulation', async () => {
-  for (const [size, wanted] of [[{ viewport: { width: 1366, height: 768 } }, ['h1', '.hero__say', '.actions', '.scanner svg', '.phrase']], [phone, ['h1', '.hero__say', '.actions .button:last-child']]]) {
+  for (const [size, wanted] of [[{ viewport: { width: 1366, height: 768 } }, ['h1', '.hero__say', '.actions', '.shot svg', '.shot__out']], [phone, ['h1', '.hero__say', '.actions .button:last-child']]]) {
     const page = await open('', size);
     for (const s of wanted) {
       const box = await page.locator(s).first().boundingBox();
@@ -77,6 +77,28 @@ test('home: the first screen shows the name, the statement, the actions and the 
     }
     await done(page);
   }
+});
+
+test('shot model: sliders, dragging, the sum and reset', async () => {
+  const page = await open('');
+  const read = () => page.locator('.shot__out output').innerText();
+  assert.match(await read(), /^13%\s+chance of a goal\s+21 ft from the net, 28° from straight on$/);
+  await page.locator('[data-side]').focus();
+  for (let i = 0; i < 10; i += 1) await page.keyboard.press('ArrowLeft');
+  assert.match(await read(), /^19%[^]*19 ft from the net, 0° from straight on$/);
+  await page.getByRole('button', { name: 'Show the sum' }).click();
+  assert.match(await page.locator('[data-working]').textContent(), /−0\.791 − 0\.0344 × 19\.0 ft − 0\.0142 × 0\.0° = −1\.44\./);
+  const view = await page.locator('.shot svg').boundingBox();
+  const puck = await page.locator('[data-puck] .tag').boundingBox();
+  await page.mouse.move(puck.x + puck.width / 2, puck.y + puck.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(view.x + view.width * 0.2, view.y + view.height * 0.9, { steps: 6 });
+  await page.mouse.up();
+  assert.match(await read(), /^5%[^]*53 ft from the net, 2[89]° from straight on$/);
+  await page.getByRole('button', { name: 'Reset' }).click();
+  assert.match(await read(), /^13%/);
+  assert.equal(await page.locator('[data-working]').isVisible(), false);
+  await done(page);
 });
 
 test('scanner: sliders, dragging, boundaries and reset', async () => {
@@ -258,7 +280,7 @@ test('keyboard: the skip link comes first, focus is visible, and the theme is re
   await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'content');
   await page.keyboard.press('Tab');
-  assert.equal(await focused(page), 'See the scanner project');
+  assert.equal(await focused(page), 'See the shot model');
   assert.notEqual(await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle), 'none');
   await page.getByRole('button', { name: 'Dark' }).click();
   await page.goto(`${site.url}math/`);

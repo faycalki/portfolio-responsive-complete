@@ -36,7 +36,7 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
 <main id="content" tabindex="-1">
 
 <h1>Projects</h1>
-<p class="answer">Start with the first three. They cover machine learning, data science and software engineering.</p>
+<p class="answer">Start with the first three. They cover machine learning, software engineering and mathematics in code.</p>
 <form class="find" action="../search/" role="search">
     <label for="q">Search projects, code topics and proofs</label>
     <div><input id="q" type="search" name="q" placeholder="For example: overfitting" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit">Search</button></div>
@@ -47,15 +47,10 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
   <output data-count aria-live="polite">20 projects</output>
 </form>
 <ul class="entries" id="project-list" data-noun="project">
-  <li data-area="ml" data-tool="Python|YOLOv10|Flask|Raspberry Pi|GPIO">
-    <h2><a href="../projects/room-scanner/">A detection box becomes a phrase that says where the object is</a></h2>
-    <p>Naming the objects in a room does not tell a blind person where they are. I wrote the rule that turns a detection box into a phrase such as “in front of the camera and at the center of the view”.</p>
-    <p class="fine">Raspberry Pi room scanner. Machine learning, 2024. Lead developer.</p>
-  </li>
-  <li data-area="data" data-tool="Python|scikit-learn|pandas|Weights &amp; Biases|Flask|Docker">
+  <li data-area="ml" data-tool="Python|scikit-learn|pandas|Weights &amp; Biases|Flask|Docker">
     <h2><a href="../projects/nhl-expected-goals/">Estimating how likely a hockey shot is to become a goal</a></h2>
     <p>Given where a shot was taken, how likely is a goal? I built the features and three logistic regression baselines on 519,000+ shots, and the API that serves the team’s models.</p>
-    <p class="fine">NHL expected goals. Data science, 2026. Data, features, baselines and serving.</p>
+    <p class="fine">NHL expected goals. Machine learning, 2026. Data, features, baselines and serving.</p>
   </li>
   <li data-area="software" data-tool="Java|PostgreSQL|JDBC|PDFBox|Gradle">
     <h2><a href="../projects/document-search/">Finding a stored PDF by what it says</a></h2>
@@ -76,6 +71,11 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
     <h2><a href="../projects/rsa-encryption/">Generating RSA keys means finding primes, and that needs a test that is hard to fool</a></h2>
     <p>An RSA key starts from two primes. My key generator draws random odd numbers and keeps the ones that pass Miller’s test, which I wrote from its mathematical description.</p>
     <p class="fine">RSA encryption and primality testing. Mathematics in code, 2021. Solo project.</p>
+  </li>
+  <li data-area="ml" data-tool="Python|YOLOv10|Flask|Raspberry Pi|GPIO">
+    <h2><a href="../projects/room-scanner/">A detection box becomes a phrase that says where the object is</a></h2>
+    <p>Naming the objects in a room does not tell a blind person where they are. I wrote the rule that turns a detection box into a phrase such as “in front of the camera and at the center of the view”.</p>
+    <p class="fine">Raspberry Pi room scanner. Machine learning, 2024. Lead developer.</p>
   </li>
   <li data-area="ml" data-tool="Python|PyTorch|U-Net|ResNet">
     <h2><a href="../projects/gravitational-lens/">Gravitational Lens Mass Estimation (Kaggle)</a></h2>
@@ -151,9 +151,10 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
 
 <section id="repositories">
   <h2>Every public repository</h2>
-  <p>All 40 public repositories on <a href="https://github.com/faycalki">my GitHub account</a>, newest activity first. List updated 23 December 2026.</p>
+  <p>All 41 public repositories on <a href="https://github.com/faycalki">my GitHub account</a>, newest activity first. List updated 23 December 2026.</p>
   <ul class="repos">
     <li id="repo-portfolio-responsive-complete"><a href="https://github.com/faycalki/portfolio-responsive-complete">portfolio-responsive-complete</a> <span class="tag">Fork</span><br>The source of this website.</li>
+    <li id="repo-resume"><a href="https://github.com/faycalki/resume">resume</a><br>LaTeX sources of my two résumés.</li>
     <li id="repo-daily-music"><a href="https://github.com/faycalki/daily-music">daily-music</a><br>Plays a folder of music on a daily schedule on Linux.</li>
     <li id="repo-vscode-docs-view"><a href="https://github.com/faycalki/vscode-docs-view">vscode-docs-view</a> <span class="tag">Fork</span><br>VS Code extension that shows Python documentation beside the code. <a href="../projects/python-syntax-shelf/">Project page</a></li>
     <li id="repo-portfolio-gamma"><a href="https://github.com/faycalki/portfolio-gamma">portfolio-gamma</a> <span class="tag">Fork</span><br>Fork of another developer’s personal website. No commits by Faycal.</li>

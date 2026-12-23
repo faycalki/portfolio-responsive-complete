@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faycal Kilali: machine learning engineering</title>
-<meta name="description" content="Software lead on a Raspberry Pi scanner that describes objects aloud. Projects in machine learning, data science and software, with annotated math proofs.">
+<meta name="description" content="I built the features, baselines and prediction API of a hockey shot model. Projects in machine learning, data science and software, with annotated math proofs.">
 <meta name="author" content="Faycal Kilali">
 <link rel="canonical" href="https://www.faycalkilali.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Faycal Kilali">
 <meta property="og:title" content="Faycal Kilali: machine learning engineering">
-<meta property="og:description" content="Software lead on a Raspberry Pi scanner that describes objects aloud. Projects in machine learning, data science and software, with annotated math proofs.">
+<meta property="og:description" content="I built the features, baselines and prediction API of a hockey shot model. Projects in machine learning, data science and software, with annotated math proofs.">
 <meta property="og:url" content="https://www.faycalkilali.com/">
 <meta property="og:image" content="https://www.faycalkilali.com/assets/og/home.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
 <link rel="stylesheet" href="assets/vendor/katex/katex.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="module" src="assets/js/site.js"></script>
-<script type="module" src="assets/js/scanner.js"></script>
+<script type="module" src="assets/js/shot.js"></script>
 <script type="module" src="assets/js/stats.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Faycal Kilali","url":"https://www.faycalkilali.com/","jobTitle":"Machine learning engineering","email":"mailto:root@faycalkilali.com","sameAs":["https://github.com/faycalki","https://www.linkedin.com/in/faycalkilali/"]}</script>
 </head>
@@ -42,32 +42,35 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
   <div class="hero__text">
     <h1>Faycal Kilali</h1>
     <p class="hero__role">Machine learning engineering<br><span>M.Sc. student in Computer Science, Université de Montréal</span></p>
-    <p class="hero__say">I led software development for a Raspberry Pi scanner that describes objects aloud. I wrote the rule that turns a detection box into a phrase telling the listener where the object appears.</p>
-    <p class="actions"><a class="button button--first" href="projects/room-scanner/">See the scanner project</a> <a class="button" href="docs/faycal_kilali_resume_2pager.pdf">View résumé</a> <a class="button" href="#contact">Contact</a></p>
+    <p class="hero__say">I built the features, baseline models and prediction API for a team project that estimates how likely a hockey shot is to become a goal. My best baseline reached 0.714 ROC AUC on a season it had never seen.</p>
+    <p class="actions"><a class="button button--first" href="projects/nhl-expected-goals/">See the shot model</a> <a class="button" href="docs/faycal_kilali_resume_2pager.pdf">View résumé</a> <a class="button" href="#contact">Contact</a></p>
     <p class="hero__links"><span class="mail"><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a> <button type="button" class="copy js-only" data-copy="root@faycalkilali.com">Copy</button></span> <a href="https://github.com/faycalki">GitHub</a> <a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></p>
   </div>
-  <figure class="scanner" id="simulation" data-scanner>
-  <div class="scanner__view">
-    <svg viewBox="0 0 1200 900" role="img" aria-label="A room as the camera sees it, with a chair inside a detection box">
-      <path class="room" d="M0 640H1200M0 640V0M250 640V0M250 640L0 860M930 180h170v190H930zM1015 180v190M930 275h170"/>
-      <g class="bounds"><path d="M400 0V900M800 0V900M0 300H1200M0 600H1200"/></g>
-      <g class="target" data-target transform="translate(500 320)">
-        <rect class="grab" x="-20" y="-20" width="240" height="300"/>
-        <path class="thing" d="M58 26h84l-6 112H64zM52 138h96l10 26H42zM50 164v78M150 164v78M66 164v58M134 164v58M70 60h62M68 92h66"/>
-        <rect class="box" width="200" height="260"/>
-        <path class="centre" d="M100 112v36M82 130h36"/>
-        <g class="tag" transform="translate(0 0)"><circle r="34"/><text y="14" text-anchor="middle">1</text></g>
+  <figure class="shot" id="shot" data-shot>
+  <div class="shot__view">
+    <svg viewBox="0 0 850 640" role="img" aria-label="The attacking end of a hockey rink seen from above. A line joins the shot to the net.">
+      <g class="rink">
+        <path d="M0 640V280A280 280 0 0 1 280 0H570A280 280 0 0 1 850 280V640"/>
+        <path d="M57 110H793M365 110A60 60 0 0 0 485 110M395 110V77H455V110"/>
+        <circle cx="205" cy="310" r="150"/><circle cx="645" cy="310" r="150"/>
+        <circle class="dot" cx="205" cy="310" r="9"/><circle class="dot" cx="645" cy="310" r="9"/>
+      </g>
+      <path class="axis" d="M425 110V640"/>
+      <path class="aim" d="M425 110L525 300" data-line/>
+      <g class="target" data-puck transform="translate(525 300)">
+        <circle class="grab" r="62"/>
+        <g class="tag"><circle r="27"/><text y="12" text-anchor="middle">1</text></g>
       </g>
     </svg>
   </div>
-  <p class="phrase"><span class="n" aria-hidden="true">1</span><output aria-live="polite" data-phrase>“1 chair located in front of the camera and at the center of the view.”</output></p>
+  <p class="shot__out"><span class="n" aria-hidden="true">1</span><output aria-live="polite"><b data-chance>13%</b> <span>chance of a goal <span class="shot__where" data-where>21 ft from the net, 28° from straight on</span></span></output></p>
   <div class="controls js-only">
-    <label>Left to right <input type="range" min="100" max="1100" step="10" value="600" data-x></label>
-    <label>Top to bottom <input type="range" min="130" max="770" step="10" value="450" data-y></label>
-    <div class="buttons"><button type="button" data-bounds aria-pressed="false">Show boundaries</button> <button type="button" data-reset>Reset</button></div>
+    <label>Side to side <input type="range" min="-36" max="36" step="1" value="10" data-side></label>
+    <label>Out from the goal line <input type="range" min="1" max="50" step="1" value="19" data-out></label>
+    <div class="buttons"><button type="button" data-formula aria-pressed="false">Show the sum</button> <button type="button" data-reset>Reset</button></div>
   </div>
-  <p class="working" data-working hidden></p>
-  <figcaption>Simulation of the position rule, with a sample box. No camera, no detector, no sound. It gives a direction, not a distance: <a href="projects/room-scanner/#distance">see why</a>. The published program does not pass the detector’s box to this rule yet: <a href="projects/room-scanner/#fault">what is missing</a>.</figcaption>
+  <p class="working" data-working hidden>−0.791 − 0.0344 × 21.5 ft − 0.0142 × 27.8° = −1.92. The logistic function turns −1.92 into 12.7%.</p>
+  <figcaption>My baseline model, with a shot you place. It knows only the distance and the angle, not the goalie or the pass before the shot. <a href="projects/nhl-expected-goals/#limits">What that misses</a>.</figcaption>
   
 </figure>
 </section>
@@ -117,19 +120,6 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
   <h2>Selected projects</h2>
   <article class="row row--first">
     <div class="row__text">
-      <h3><a href="projects/room-scanner/">A detection box becomes a phrase that says where the object is</a></h3>
-      <p>Naming the objects in a room does not tell a blind person where they are. I wrote the rule that turns a detection box into a phrase such as “in front of the camera and at the center of the view”.</p>
-      <p class="row__role">Raspberry Pi room scanner. Lead developer. Python, YOLOv10, Flask, Raspberry Pi.</p>
-      <p><a class="go" href="https://github.com/faycalki/room-scanner-rpi/blob/51a64e2eb11bd7684d90d8184da71356b162f0e3/src/main.py#L10-L36">Inspect the position code</a></p>
-    </div>
-    <figure class="thirds"><div class="table-wrap"><table>
-    <thead><tr><td></td><th scope="col">to the left of the camera</th><th scope="col" class="on">in front of the camera</th><th scope="col">to the right of the camera</th></tr></thead>
-    <tbody><tr><th scope="row">towards the top of the view</th><td></td><td></td><td></td></tr><tr><th scope="row" class="on">at the center of the view</th><td></td><td><svg viewBox="-14 -14 228 288" role="img" aria-label="The chair from the example"><rect class="box" width="200" height="260"/>
-        <path class="thing" d="M58 26h84l-6 112H64zM52 138h96l10 26H42zM50 164v78M150 164v78M66 164v58M134 164v58M70 60h62M68 92h66"/></svg></td><td></td></tr><tr><th scope="row">towards the bottom of the view</th><td></td><td></td><td></td></tr></tbody>
-  </table></div><figcaption>The position rule. The centre of the box picks one column and one row, and the two labels make the phrase.</figcaption></figure>
-  </article>
-  <article class="row">
-    <div class="row__text">
       <h3><a href="projects/nhl-expected-goals/">Estimating how likely a hockey shot is to become a goal</a></h3>
       <p>Given where a shot was taken, how likely is a goal? I built the features and three logistic regression baselines on 519,000+ shots, and the API that serves the team’s models. My best baseline reached 0.714 ROC AUC on a held-out regular season. The team’s tuned gradient boosting model reached 0.767.</p>
       <p class="row__role">NHL expected goals. Data, features, baselines and serving. Python, scikit-learn, pandas, Weights &amp; Biases.</p>
@@ -150,6 +140,25 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
     <figure class="plate" id="home-search">
   <img src="assets/img/projects/document-search.jpg" alt="The start screen of the program in a terminal, with options to upload, search and quit." width="638" height="380" loading="lazy" decoding="async">
   <figcaption>Start screen of the program</figcaption>
+</figure>
+  </article>
+  <article class="row">
+    <div class="row__text">
+      <h3><a href="projects/bayesian-inference/">A delivery arrived late. How likely was a warehouse backlog?</a></h3>
+      <p>I implemented Bayesian inference in NumPy. In this example, the dispatch record is missing. My code accounts for both possible dispatch states to estimate how likely a backlog was.</p>
+      <p class="row__role">Bayesian inference in NumPy. Solo project. Python, NumPy.</p>
+      <p><a class="go" href="projects/bayesian-inference/#example">Change the delivery status</a></p>
+    </div>
+    <figure class="chain chain--still">
+  <div class="chain__row">
+    <div class="node"><b>Backlog</b><span>To be estimated</span></div>
+    <span class="arrow" aria-hidden="true"></span>
+    <div class="node node--missing"><b>Late dispatch</b><span>Record missing</span></div>
+    <span class="arrow" aria-hidden="true"></span>
+    <div class="node"><b>Late delivery</b><span>Yes</span></div>
+    <div class="posterior"><p><span>Chance of a backlog</span> <b>55.6%</b></p></div>
+  </div>
+  <figcaption>A made-up example that my code solves. The estimate is 20.0% before anything is known about the delivery.</figcaption>
 </figure>
   </article>
   <p><a class="go" href="projects/">All 20 projects and every public repository</a></p>

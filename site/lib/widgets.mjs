@@ -1,6 +1,7 @@
 // The two interactive examples, written so that they read correctly before any script runs.
 import { calculatePosition } from '../../assets/js/position.js';
 import { inputs, posterior } from '../../assets/js/posterior.js';
+import { describe, shot as estimate, working as sum } from '../../assets/js/shot-model.js';
 import { esc } from './html.mjs';
 import { formula } from './tex.mjs';
 
@@ -11,7 +12,7 @@ const BOX = [200, 260];
 const chair = `
         <path class="thing" d="M58 26h84l-6 112H64zM52 138h96l10 26H42zM50 164v78M150 164v78M66 164v58M134 164v58M70 60h62M68 92h66"/>`;
 
-export function scanner(c, { full = false } = {}) {
+export function scanner(c) {
   const [x, y] = [600, 450];
   const phrase = calculatePosition([x - 100, y - 130, x + 100, y + 130], W, H);
   const caption = 'Simulation of the position rule, with a sample box. No camera, no detector, no sound.';
@@ -41,23 +42,74 @@ export function scanner(c, { full = false } = {}) {
     <div class="buttons"><button type="button" data-bounds aria-pressed="false">Show boundaries</button> <button type="button" data-reset>Reset</button></div>
   </div>
   <p class="working" data-working hidden></p>
-  <figcaption>${esc(caption)}${full ? '' : ` It gives a direction, not a distance: <a href="${c.u('projects/room-scanner/#distance')}">see why</a>. The published program does not pass the detector’s box to this rule yet: <a href="${c.u('projects/room-scanner/#fault')}">what is missing</a>.`}</figcaption>
-  ${full ? `<details class="static"><summary>All nine phrases</summary>
+  <figcaption>${esc(caption)}</figcaption>
+  <details class="static"><summary>All nine phrases</summary>
   <div class="table-wrap"><table><thead><tr><th scope="col">Centre of the box</th><th scope="col">Phrase</th></tr></thead><tbody>
   ${nine.map((p, i) => `<tr><th scope="row">${['Top', 'Middle', 'Bottom'][Math.floor(i / 3)]} ${['left', 'middle', 'right'][i % 3]}</th><td>${esc(p)}</td></tr>`).join('')}
+  </tbody></table></div></details>
+</figure>`;
+}
+
+// The attacking end of a rink, ten units per foot, with the net at the top.
+const rink = `<g class="rink">
+        <path d="M0 640V280A280 280 0 0 1 280 0H570A280 280 0 0 1 850 280V640"/>
+        <path d="M57 110H793M365 110A60 60 0 0 0 485 110M395 110V77H455V110"/>
+        <circle cx="205" cy="310" r="150"/><circle cx="645" cy="310" r="150"/>
+        <circle class="dot" cx="205" cy="310" r="9"/><circle class="dot" cx="645" cy="310" r="9"/>
+      </g>`;
+
+export function shot(c, { full = false } = {}) {
+  const [side, out] = [10, 19];
+  const [cx, cy] = [425 + side * 10, 110 + out * 10];
+  const result = estimate(89 - out, side);
+  const text = describe(result);
+  const caption = 'My baseline model, with a shot you place. It knows only the distance and the angle, not the goalie or the pass before the shot.';
+  c.figures?.push({ id: 'shot', caption: `Move a hockey shot on the rink and read the chance of a goal. ${caption}`, alt: '' });
+  const angles = [0, 30, 60];
+  const at = (distance, angle) => {
+    const r = (angle * Math.PI) / 180;
+    return describe(estimate(89 - distance * Math.cos(r), distance * Math.sin(r))).chance;
+  };
+  return `<figure class="shot" id="shot" data-shot>
+  <div class="shot__view">
+    <svg viewBox="0 0 850 640" role="img" aria-label="The attacking end of a hockey rink seen from above. A line joins the shot to the net.">
+      ${rink}
+      <path class="axis" d="M425 110V640"/>
+      <path class="aim" d="M425 110L${cx} ${cy}" data-line/>
+      <g class="target" data-puck transform="translate(${cx} ${cy})">
+        <circle class="grab" r="62"/>
+        <g class="tag"><circle r="27"/><text y="12" text-anchor="middle">1</text></g>
+      </g>
+    </svg>
+  </div>
+  <p class="shot__out"><span class="n" aria-hidden="true">1</span><output aria-live="polite"><b data-chance>${text.chance}</b> <span>chance of a goal <span class="shot__where" data-where>${text.where}</span></span></output></p>
+  <div class="controls js-only">
+    <label>Side to side <input type="range" min="-36" max="36" step="1" value="${side}" data-side></label>
+    <label>Out from the goal line <input type="range" min="1" max="50" step="1" value="${out}" data-out></label>
+    <div class="buttons"><button type="button" data-formula aria-pressed="false">Show the sum</button> <button type="button" data-reset>Reset</button></div>
+  </div>
+  <p class="working" data-working hidden>${sum(result)}</p>
+  <figcaption>${esc(caption)}${full ? ' Of all the shots in the data, 9.7% were goals.' : ` <a href="${c.u('projects/nhl-expected-goals/#limits')}">What that misses</a>.`}</figcaption>
+  ${full ? `<details class="static"><summary>Estimates by distance and angle</summary>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Distance</th>${angles.map((a) => `<th scope="col" class="num">${a ? `${a}°` : 'Straight on'}</th>`).join('')}</tr></thead><tbody>
+  ${[10, 20, 30, 40, 50].map((d) => `<tr><th scope="row">${d} ft</th>${angles.map((a) => `<td class="num">${at(d, a)}</td>`).join('')}</tr>`).join('')}
   </tbody></table></div></details>` : ''}
 </figure>`;
 }
 
-// The nine regions of the picture, with the sample chair in its place.
-export function thirds(c) {
-  const across = ['to the left of the camera', 'in front of the camera', 'to the right of the camera'];
-  const down = ['towards the top of the view', 'at the center of the view', 'towards the bottom of the view'];
-  const caption = 'The position rule. The centre of the box picks one column and one row, and the two labels make the phrase.';
-  return `<figure class="thirds"><div class="table-wrap"><table>
-    <thead><tr><td></td>${across.map((t, i) => `<th scope="col"${i === 1 ? ' class="on"' : ''}>${t}</th>`).join('')}</tr></thead>
-    <tbody>${down.map((t, r) => `<tr><th scope="row"${r === 1 ? ' class="on"' : ''}>${t}</th>${across.map((_, i) => `<td>${r === 1 && i === 1 ? `<svg viewBox="-14 -14 228 288" role="img" aria-label="The chair from the example"><rect class="box" width="200" height="260"/>${chair}</svg>` : ''}</td>`).join('')}</tr>`).join('')}</tbody>
-  </table></div><figcaption>${caption}</figcaption></figure>`;
+// The delivery example as a still picture, for the home page.
+export function chainStill(c) {
+  return `<figure class="chain chain--still">
+  <div class="chain__row">
+    <div class="node"><b>Backlog</b><span>To be estimated</span></div>
+    <span class="arrow" aria-hidden="true"></span>
+    <div class="node node--missing"><b>Late dispatch</b><span>Record missing</span></div>
+    <span class="arrow" aria-hidden="true"></span>
+    <div class="node"><b>Late delivery</b><span>Yes</span></div>
+    <div class="posterior"><p><span>Chance of a backlog</span> <b>${pct(posterior('late').value)}</b></p></div>
+  </div>
+  <figcaption>A made-up example that my code solves. The estimate is ${pct(posterior('unknown').value)} before anything is known about the delivery.</figcaption>
+</figure>`;
 }
 
 const pct = (v) => `${(v * 100).toFixed(1)}%`;

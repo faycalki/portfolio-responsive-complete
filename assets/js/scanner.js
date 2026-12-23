@@ -1,4 +1,5 @@
 // The position simulation: move the box, read the phrase.
+import { drag } from './drag.js';
 import { calculatePosition } from './position.js';
 
 const WIDTH = 1200;
@@ -43,25 +44,7 @@ for (const figure of document.querySelectorAll('[data-scanner]')) {
   });
 
   // Dragging: the box follows the pointer in steps of 10, as the sliders do.
-  let grip = null;
-  const at = (event) => {
-    const r = svg.getBoundingClientRect();
-    return [((event.clientX - r.left) / r.width) * WIDTH, ((event.clientY - r.top) / r.height) * HEIGHT];
-  };
-  target.addEventListener('pointerdown', (event) => {
-    const [px, py] = at(event);
-    grip = [px - x.value, py - y.value];
-    target.setPointerCapture(event.pointerId);
-    event.preventDefault();
-  });
-  target.addEventListener('pointermove', (event) => {
-    if (!grip) return;
-    const [px, py] = at(event);
-    x.value = px - grip[0];
-    y.value = py - grip[1];
-    draw();
-  });
-  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) target.addEventListener(name, () => { grip = null; });
+  drag(svg, target, () => [Number(x.value), Number(y.value)], (px, py) => { x.value = px; y.value = py; draw(); });
 
   draw();
 }

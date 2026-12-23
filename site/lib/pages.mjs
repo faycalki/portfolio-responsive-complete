@@ -6,7 +6,7 @@ import { esc, list, longDate, number, slug } from './html.mjs';
 import { figure, image, link } from './parts.mjs';
 import { blocks, inline, renderStep } from './tex.mjs';
 import { fermatFigure, subsetSumFigure } from './figures.mjs';
-import { scanner, thirds } from './widgets.mjs';
+import { chainStill, shot } from './widgets.mjs';
 
 const mail = `<span class="mail"><a href="mailto:${site.email}">${site.email}</a> <button type="button" class="copy js-only" data-copy="${site.email}">Copy</button></span>`;
 
@@ -35,11 +35,11 @@ export function home(c, { projects, proofs, stats }) {
   <div class="hero__text">
     <h1>${site.name}</h1>
     <p class="hero__role">${site.role}<br><span>${site.degree}</span></p>
-    <p class="hero__say">I led software development for a Raspberry Pi scanner that describes objects aloud. I wrote the rule that turns a detection box into a phrase telling the listener where the object appears.</p>
-    <p class="actions"><a class="button button--first" href="${c.u('projects/room-scanner/')}">See the scanner project</a> <a class="button" href="${c.u(resume.file)}">View résumé</a> <a class="button" href="#contact">Contact</a></p>
+    <p class="hero__say">I built the features, baseline models and prediction API for a team project that estimates how likely a hockey shot is to become a goal. My best baseline reached 0.714 ROC AUC on a season it had never seen.</p>
+    <p class="actions"><a class="button button--first" href="${c.u('projects/nhl-expected-goals/')}">See the shot model</a> <a class="button" href="${c.u(resume.file)}">View résumé</a> <a class="button" href="#contact">Contact</a></p>
     <p class="hero__links">${mail} <a href="${site.github}">GitHub</a> <a href="${site.linkedin}">LinkedIn</a></p>
   </div>
-  ${scanner(c)}
+  ${shot(c)}
 </section>
 
 <section class="excerpt" id="math">
@@ -65,9 +65,9 @@ export function home(c, { projects, proofs, stats }) {
 <section class="picks" id="projects">
   <span id="selected-projects"></span>
   <h2>Selected projects</h2>
-  ${row(by['room-scanner'], thirds(c), true)}
-  ${row(by['nhl-expected-goals'], figure({ c, id: 'home-roc', tall: 380, ...pick(by['nhl-expected-goals'].image) }))}
+  ${row(by['nhl-expected-goals'], figure({ c, id: 'home-roc', tall: 380, ...pick(by['nhl-expected-goals'].image) }), true)}
   ${row(by['document-search'], figure({ c, id: 'home-search', tall: 380, ...pick(by['document-search'].image) }))}
+  ${row(by['bayesian-inference'], chainStill(c))}
   <p><a class="go" href="${c.u('projects/')}">All ${projects.length} projects and every public repository</a></p>
 </section>
 
@@ -176,7 +176,7 @@ export function projectsPage(c, { projects, repos, notes, fetched }) {
   const names = { coursework: 'Coursework', team: 'Team', exercise: 'Guided exercise' };
   return `
 <h1>Projects</h1>
-<p class="answer">Start with the first three. They cover machine learning, data science and software engineering.</p>
+<p class="answer">Start with the first three. They cover machine learning, software engineering and mathematics in code.</p>
 ${searchForm(c, { kind: '', label: 'Search projects, code topics and proofs', placeholder: 'For example: overfitting' })}
 <form class="filters js-only" data-filters="#project-list">
   ${select('area', 'Area', Object.entries(areas))}
