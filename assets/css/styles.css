@@ -398,6 +398,274 @@ img {
   color: var(--on-panel-muted);
 }
 
+/* ===== The rink: move the puck, read the model's estimate ===== */
+html:not(.js) .js-only {
+  display: none;
+}
+
+.panel.rink {
+  padding-block: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.rink h2 {
+  max-width: none;
+  font-size: clamp(1.375rem, 2.1vw, 1.625rem);
+}
+
+.rink__models {
+  min-width: 0;
+  margin: 1rem 0 0;
+  padding: 0;
+  border: 0;
+  font-size: .9375rem;
+}
+
+.rink__models legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.rink__models div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .4rem;
+}
+
+.rink__models label {
+  position: relative;
+  cursor: pointer;
+}
+
+/* The radio button lies over its label, so the whole label can be pressed */
+.rink__models input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.rink__models span {
+  display: block;
+  padding: .4rem .8rem;
+  border: 1px solid var(--on-panel);
+  border-radius: 4px;
+}
+
+.rink__models input:hover + span {
+  background: var(--panel-hover);
+}
+
+.rink__models input:checked + span {
+  background: var(--on-panel);
+  color: var(--panel);
+  font-weight: 600;
+}
+
+.rink__models input:focus-visible + span {
+  outline: 3px solid var(--on-panel);
+  outline-offset: 3px;
+}
+
+/* The centre line shows where the angle is measured from */
+[data-shot="distance"] .rink__middle {
+  visibility: hidden;
+}
+
+.rink__ice {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  margin-top: 1.1rem;
+  touch-action: pan-y;
+}
+
+.rink__lines {
+  fill: none;
+  stroke: var(--on-panel-muted);
+  stroke-width: 3;
+  stroke-opacity: .7;
+}
+
+.rink__lines .rink__dot {
+  fill: var(--on-panel-muted);
+  stroke: none;
+}
+
+.rink__lines .rink__middle {
+  stroke-dasharray: 10 12;
+  stroke-width: 2;
+}
+
+.rink__aim {
+  fill: none;
+  stroke: var(--on-panel);
+  stroke-width: 6;
+}
+
+/* The ring is a wide area to grab, which matters on a phone */
+.rink__puck {
+  fill: var(--on-panel);
+  cursor: grab;
+  touch-action: none;
+}
+
+.rink__puck:active {
+  cursor: grabbing;
+}
+
+.rink__puck .rink__grab {
+  fill-opacity: .16;
+  stroke: var(--on-panel);
+  stroke-width: 2;
+}
+
+.rink__puck:hover .rink__grab {
+  fill-opacity: .28;
+}
+
+.rink__out output {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  line-height: 1.35;
+}
+
+.rink__out b {
+  min-width: 2.1em;
+  font-size: clamp(2.75rem, 5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1;
+}
+
+.rink__where {
+  display: block;
+  color: var(--on-panel-muted);
+  font-size: .9375rem;
+}
+
+.rink__controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: .25rem 1.5rem;
+  max-width: 34rem;
+  margin-top: .75rem;
+  font-size: .9375rem;
+}
+
+.rink__controls input {
+  display: block;
+  width: 100%;
+  height: 2.25rem;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Browsers drop a rule that names another browser's slider part, so each part is written twice */
+.rink__controls input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--on-panel-muted);
+}
+
+.rink__controls input::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--on-panel-muted);
+}
+
+.rink__controls input::-webkit-slider-thumb {
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-top: calc(2px - .6875rem);
+  border: 0;
+  border-radius: 50%;
+  background: var(--on-panel);
+  -webkit-appearance: none;
+}
+
+.rink__controls input::-moz-range-thumb {
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--on-panel);
+}
+
+.rink__controls p {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: .5rem;
+}
+
+.rink button {
+  padding: .4rem .9rem;
+  border: 1px solid var(--on-panel);
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rink button:hover {
+  background: var(--panel-hover);
+}
+
+.rink button[aria-pressed="true"] {
+  background: var(--on-panel);
+  color: var(--panel);
+}
+
+.rink :focus-visible {
+  outline-color: var(--on-panel);
+}
+
+.rink__controls input:focus-visible {
+  outline-offset: -3px;
+  border-radius: 4px;
+}
+
+.rink__sum {
+  max-width: 34rem;
+  margin-top: .75rem;
+  font-size: .9375rem;
+}
+
+.rink a {
+  color: inherit;
+}
+
+/* On a case study page the ice sits beside the numbers */
+.page > .rink {
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.page > .rink .rink__ice {
+  margin-top: 0;
+}
+
+@media (min-width: 60rem) {
+  .page > .rink {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2.5rem;
+  }
+}
+
 /* ===== Sections ===== */
 .section {
   padding: clamp(2.75rem, 6vw, 5rem) var(--edge);
@@ -899,6 +1167,7 @@ tbody th {
 @media (forced-colors: active) {
   .key li::before,
   .flow .mine,
+  .rink,
   .bars__bar {
     forced-color-adjust: none;
   }
