@@ -96,6 +96,7 @@ const facts = {
         '@type': 'Person',
         '@id': `${site.url}#person`,
         name: site.name,
+        jobTitle: site.role,
         alternateName: 'faycalki',
         url: site.url,
         address: { '@type': 'PostalAddress', addressLocality: 'Montréal', addressRegion: 'QC', addressCountry: 'CA' },
@@ -111,7 +112,7 @@ const facts = {
 add('', {
   depth: 0, current: 'home', math: true, scripts: ['shot.js'],
   title: `${site.name} | ${site.role}`,
-  description: 'Seeking AI/ML and data science roles. M.Sc. student in Computer Science with an honours degree in computer science and mathematics. Projects in machine learning, data science and software, with annotated math proofs.',
+  description: 'Computer Scientist and Mathematician, seeking AI/ML and data science roles. M.Sc. student with an honours degree in both fields. Projects in machine learning, data science and software, with annotated math proofs.',
   head: `\n<script type="application/ld+json">${JSON.stringify(facts)}</script>`,
   body: pages.home(context('', 0), { projects, proofs }),
 });

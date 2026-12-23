@@ -79,9 +79,10 @@ test('home: the first screen shows the name, the statement, the actions and the 
   }
 });
 
-test('home: AI and machine learning projects come first, and no job title is claimed', async () => {
+test('home: AI and machine learning projects come first, and the chosen title is shown', async () => {
   const page = await open('');
   assert.match(await page.locator('main > section').nth(1).locator('h2').textContent(), /AI and machine learning/);
+  assert.equal(await page.locator('.hero__title').textContent(), 'Computer Scientist and Mathematician');
   assert.match(await page.locator('.hero__role').textContent(), /Seeking AI\/ML and data science roles/);
   for (const id of ['nhl-expected-goals', 'wordle-solver', 'llm-refusal-prediction', 'gravitational-lens']) assert.ok(await page.locator(`#projects a[href*="projects/${id}/"]`).count(), id);
   assert.doesNotMatch(await page.content(), /machine learning engineer/i);

@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import { site } from './content/site.mjs';
 import { serve } from './serve.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
@@ -36,7 +37,7 @@ const css = `
   .share .game .left { display: none; }
   .share pre { font-size: 19px; border: 1px solid var(--rule); background: var(--wash); padding: 20px; overflow: hidden; }`;
 
-function compose() {
+function compose(role) {
   const q = (s) => document.querySelector(s);
   const main = q('main');
   const title = (q('.hero') ? 'Faycal Kilali' : q('main h1').textContent);
@@ -91,7 +92,8 @@ function compose() {
   head.append(h1, p);
   const who = document.createElement('p');
   who.className = 'who';
-  who.innerHTML = '<b>Faycal Kilali</b> Computer science and mathematics';
+  who.innerHTML = '<b>Faycal Kilali</b> ';
+  who.append(role);
   share.append(head, what, who);
   document.body.replaceChildren(share);
   main.remove();
@@ -107,7 +109,7 @@ const work = async () => {
   while (wanted.length) {
     const [name, p] = wanted.shift();
     await page.goto(url + p, { waitUntil: 'load' });
-    await page.evaluate(compose);
+    await page.evaluate(compose, site.role);
     await page.addStyleTag({ content: css });
     await page.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => {}))); });
     const over = await page.evaluate(() => {

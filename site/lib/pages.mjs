@@ -38,6 +38,7 @@ export function home(c, { projects, proofs }) {
 <section class="hero" id="home">
   <div class="hero__text">
     <h1>${site.name}</h1>
+    <p class="hero__title">${site.role}</p>
     <ul class="hero__degrees">
       ${site.degrees.map((d) => `<li><b>${d.name}</b> <span>${d.school}, ${d.years}</span></li>`).join('\n      ')}
     </ul>

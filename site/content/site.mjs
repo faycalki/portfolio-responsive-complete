@@ -2,8 +2,8 @@
 export const site = {
   url: 'https://www.faycalkilali.com/',
   name: 'Faycal Kilali',
-  // Fields, not a job title. The goal stands under the degrees on the home page.
-  role: 'Computer science and mathematics',
+  // Faycal's own choice of title. The roles sought stand under the degrees on the home page.
+  role: 'Computer Scientist and Mathematician',
   seeking: 'Seeking AI/ML and data science roles',
   degree: 'M.Sc. student in Computer Science, Université de Montréal',
   // Shown first on the home page, with the names used on the résumés.
