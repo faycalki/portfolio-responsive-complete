@@ -1,0 +1,42 @@
+name: Update sitemap and notify search engines
+
+on:
+  push:
+    branches: [master]
+    paths: ['**.html']
+
+permissions:
+  contents: write
+
+concurrency: update-sitemap   # one run at a time, so that quick edits in a row do not clash
+
+jobs:
+  update-sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+        with:
+          ref: master      # the newest version, also when this run had to wait for another
+          fetch-depth: 0   # the sitemap dates come from the git history
+
+      - name: Rebuild sitemap.xml
+        run: python3 scripts/update_sitemap.py > "$RUNNER_TEMP/changed.txt"
+
+      - name: Commit updated sitemap
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          git diff --staged --quiet || git commit -m "Update sitemap [automated]"
+          git pull --rebase origin master
+          git push origin master
+
+      # IndexNow passes the addresses on to Bing (which DuckDuckGo also uses), Yandex, Naver, Seznam and Yep.
+      # The key is public by design: they check it against the file with the same name in this repo.
+      - name: Notify search engines
+        run: |
+          [ -s "$RUNNER_TEMP/changed.txt" ] || exit 0
+          sleep 60   # Cloudflare publishes a push in about 20 seconds
+          jq -Rn '{host: "www.faycalkilali.com", key: "74271dbfe8844e7e7e9fca2722867f30", urlList: [inputs]}' "$RUNNER_TEMP/changed.txt" |
+            curl --fail-with-body --retry 3 -H "Content-Type: application/json; charset=utf-8" -d @- https://api.indexnow.org/indexnow

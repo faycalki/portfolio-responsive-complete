@@ -1,0 +1,4 @@
+# Cloudflare also serves the site at its own address. This keeps that copy out of search results,
+# so that only www.faycalkilali.com shows up. Previews of other branches are kept out by default.
+https://portfolio-responsive-complete.pages.dev/*
+  X-Robots-Tag: noindex
