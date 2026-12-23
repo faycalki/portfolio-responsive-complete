@@ -69,7 +69,7 @@ test('no accessibility violations in axe, light and dark, desktop and phone', as
 });
 
 test('home: the first screen shows the name, the statement, the actions and the simulation', async () => {
-  for (const [size, wanted] of [[{ viewport: { width: 1366, height: 768 } }, ['h1', '.hero__say', '.actions', '.shot svg', '.shot__out']], [phone, ['h1', '.hero__say', '.actions .button:last-child']]]) {
+  for (const [size, wanted] of [[{ viewport: { width: 1366, height: 768 } }, ['h1', '.hero__say', '.actions', '.shot__models', '.shot svg', '.shot__out']], [phone, ['h1', '.hero__say', '.actions .button:last-child']]]) {
     const page = await open('', size);
     for (const s of wanted) {
       const box = await page.locator(s).first().boundingBox();
@@ -124,6 +124,30 @@ test('shot model: sliders, dragging, the sum and reset', async () => {
   assert.match(await read(), /^13%/);
   assert.equal(await page.locator('[data-working]').isVisible(), false);
   await done(page);
+});
+
+test('shot model: choosing a model changes the chance, the sum and what it knows', async () => {
+  for (const [p, size] of [['', desktop], ['projects/nhl-expected-goals/', phone]]) {
+    const page = await open(p, size);
+    const read = () => page.locator('.shot__out output').innerText();
+    const both = page.getByRole('radio', { name: 'Distance and angle ROC AUC 0.714' });
+    assert.ok(await both.isChecked());
+    assert.match(await page.locator('[data-knows]').textContent(), /only the distance and the angle/);
+    await page.getByRole('button', { name: 'Show the sum' }).click();
+    await page.getByRole('radio', { name: 'Distance only ROC AUC 0.689' }).check();
+    assert.match(await read(), /^12%\s+chance of a goal\s+21 ft from the net$/);
+    assert.match(await page.locator('[data-working]').textContent(), /^−1\.255 − 0\.0327 × 21\.5 ft = −1\.96\./);
+    assert.match(await page.locator('[data-knows]').textContent(), /only the distance, not the angle/);
+    await page.keyboard.press('ArrowDown');
+    assert.ok(await page.getByRole('radio', { name: 'Angle only ROC AUC 0.561' }).isChecked());
+    assert.match(await read(), /^10%\s+chance of a goal\s+28° from straight on$/);
+    assert.match(await page.locator('[data-working]').textContent(), /^−1\.944 − 0\.0099 × 27\.8° = −2\.22\./);
+    assert.match(await page.locator('[data-knows]').textContent(), /only the angle, not the distance/);
+    await page.getByRole('button', { name: 'Reset' }).click();
+    assert.ok(await both.isChecked());
+    assert.match(await read(), /^13%[^]*21 ft from the net, 28° from straight on$/);
+    await done(page);
+  }
 });
 
 test('scanner: sliders, dragging, boundaries and reset', async () => {

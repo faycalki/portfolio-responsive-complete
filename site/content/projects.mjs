@@ -46,11 +46,21 @@ export const projects = [
       ${c.shot({ full: true })}
 
       <h2 id="model">What the estimate is made of</h2>
-      <p>My baseline is a logistic regression with two inputs. Each foot away from the net and each degree away from straight on lowers the score by a fixed amount, and the logistic function turns the score into a chance. This page uses the three fitted numbers from our write-up. An automated test compares it with my original feature and prediction code for ${c.verified.shot.cases.length} shots.</p>
-      <p>The model gives no shot more than about a 30% chance, so at the usual cut-off of 50% it always answers “no goal”. That answer is right 90.3% of the time, because 90.3% of the shots were not goals. Accuracy says nothing here, so the models are compared by how well they rank the shots.</p>
+      <p>My best baseline is a logistic regression with two inputs. Each foot away from the net and each degree away from straight on lowers the score by a fixed amount, and the logistic function turns the score into a chance. The other two work the same way with one input each: only the distance, or only the angle. This page uses the fitted numbers from our write-up. An automated test compares all three models with my original feature and prediction code for ${c.verified.shot.cases.length} shots.</p>
+      ${table({
+        caption: 'The fitted numbers of my three baselines. The score starts at the first number and changes by the others.',
+        head: ['Model', 'Start', 'Per foot', 'Per degree'],
+        numeric: [1, 2, 3],
+        rows: [['angle', 'Angle only'], ['distance', 'Distance only'], ['both', 'Distance and angle']].map(([id, name]) => {
+          const { bias, weights } = c.verified.shot.models[id];
+          const [foot, degree] = id === 'angle' ? ['–', weights[0]] : [weights[0], weights[1] ?? '–'];
+          return [name, bias, foot, degree].map((v) => String(v).replace('-', '−'));
+        }),
+      })}
+      <p>The best one gives no shot more than about a 30% chance, so at the usual cut-off of 50% it always answers “no goal”. That answer is right 90.3% of the time, because 90.3% of the shots were not goals. Accuracy says nothing here, so the models are compared by how well they rank the shots.</p>
 
       <h2 id="results">How the models compare</h2>
-      <p>ROC AUC is the chance that a goal gets a higher score than a shot that was saved. For my baseline that is about 71 times in 100.</p>
+      <p>ROC AUC is the chance that a goal gets a higher score than a shot that was saved. For my best baseline that is about 71 times in 100.</p>
       ${table({
         caption: 'ROC AUC on the held-out 2023-24 season. 0.5 is random guessing and 1 is perfect ranking.',
         head: ['Model', 'Who', 'Regular season', 'Playoffs'],

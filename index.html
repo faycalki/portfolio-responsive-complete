@@ -55,7 +55,12 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
     <p class="actions"><a class="button button--first" href="projects/nhl-expected-goals/">See the shot model</a> <a class="button" href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">View résumé</a> <a class="button" href="#contact">Contact</a></p>
     <p class="hero__links"><span class="mail"><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a> <button type="button" class="copy js-only" data-copy="root@faycalkilali.com">Copy</button></span> <a href="https://github.com/faycalki">GitHub</a> <a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></p>
   </div>
-  <figure class="shot" id="shot" data-shot>
+  <figure class="shot" id="shot" data-shot="both">
+  <fieldset class="shot__models js-only"><legend>Model</legend>
+    <label><input type="radio" name="shot-model" value="distance"> <span>Distance only <span class="shot__auc">ROC AUC 0.689</span></span></label>
+    <label><input type="radio" name="shot-model" value="angle"> <span>Angle only <span class="shot__auc">ROC AUC 0.561</span></span></label>
+    <label><input type="radio" name="shot-model" value="both" checked> <span>Distance and angle <span class="shot__auc">ROC AUC 0.714</span></span></label>
+  </fieldset>
   <div class="shot__view">
     <svg viewBox="0 0 850 640" role="img" aria-label="The attacking end of a hockey rink seen from above. A line joins the shot to the net.">
       <g class="rink">
@@ -79,7 +84,7 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
     <div class="buttons"><button type="button" data-formula aria-pressed="false">Show the sum</button> <button type="button" data-reset>Reset</button></div>
   </div>
   <p class="working" data-working hidden>−0.791 − 0.0344 × 21.5 ft − 0.0142 × 27.8° = −1.92. The logistic function turns −1.92 into 12.7%.</p>
-  <figcaption>My baseline model, with a shot you place. It knows only the distance and the angle, not the goalie or the pass before the shot. <a href="projects/nhl-expected-goals/#limits">What that misses</a>.</figcaption>
+  <figcaption>One of my three baseline models, with a shot you place. <span data-knows>It knows only the distance and the angle, not the goalie or the pass before the shot.</span> <span class="js-only">ROC AUC is for the 2023-24 regular season, which none of the three had seen.</span> <a href="projects/nhl-expected-goals/#limits">What they miss</a>.</figcaption>
   
 </figure>
 </section>

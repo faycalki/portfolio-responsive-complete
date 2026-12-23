@@ -144,7 +144,8 @@ main > section, main > article { scroll-margin-top: 1rem; }
 .hero__links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1.3rem; margin-top: 1.3rem; }
 .mail { white-space: nowrap; }
 @media (min-width: 60rem) {
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); align-items: center; padding-block: 1.8rem 4.5rem; }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); align-items: start; padding-block: 1.8rem 4.5rem; }
+  .hero__text { padding-top: 2.4rem; }
 }
 
 .excerpt, .picks, .shipped, .background, .contact { border-top: 1px solid var(--rule); padding-block: 2.6rem 3.4rem; }
@@ -244,6 +245,9 @@ th:last-child, td:last-child { padding-right: 0; }
 
 /* --- Shot model -------------------------------------------------------- */
 
+.shot .shot__models { margin-bottom: 0.7rem; gap: 0.1rem 1.1rem; line-height: 1.25; }
+.shot__auc { display: block; color: var(--ink-2); font-size: 0.88em; }
+[data-shot="distance"] .axis { visibility: hidden; }
 .shot__view { border: 1px solid var(--edge); background: var(--paper); }
 .shot svg { width: 100%; touch-action: pan-y; }
 .rink { fill: none; stroke: var(--rule); stroke-width: 4; }
@@ -292,9 +296,9 @@ th:last-child, td:last-child { padding-right: 0; }
 .pair { display: grid; gap: 1.6rem; }
 @media (min-width: 46rem) { .pair { grid-template-columns: 1fr 1fr; } }
 
-.chain fieldset, .kinds { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; }
-.chain legend, .kinds legend { padding: 0; margin-bottom: 0.3rem; font-weight: 700; }
-.chain label, .kinds label { display: inline-flex; align-items: center; gap: 0.45em; padding-block: 0.25rem; }
+.chain fieldset, .kinds, .shot__models { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; }
+.chain legend, .kinds legend, .shot__models legend { padding: 0; margin-bottom: 0.3rem; font-weight: 700; }
+.chain label, .kinds label, .shot__models label { display: inline-flex; align-items: center; gap: 0.45em; padding-block: 0.25rem; }
 input[type="radio"] { width: 1.1em; height: 1.1em; margin: 0; accent-color: var(--ink); }
 .chain { max-width: 54rem; }
 .chain__row { display: grid; grid-template-columns: 1fr 1.6rem 1fr 1.6rem 1fr; align-items: center; margin-top: 1.2rem; gap: 0.3rem; }

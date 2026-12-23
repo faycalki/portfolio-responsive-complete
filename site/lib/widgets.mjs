@@ -1,7 +1,7 @@
 // The two interactive examples, written so that they read correctly before any script runs.
 import { calculatePosition } from '../../assets/js/position.js';
 import { inputs, posterior } from '../../assets/js/posterior.js';
-import { describe, shot as estimate, working as sum } from '../../assets/js/shot-model.js';
+import { describe, knows, models, shot as estimate, working as sum } from '../../assets/js/shot-model.js';
 import { esc } from './html.mjs';
 import { formula } from './tex.mjs';
 
@@ -63,14 +63,18 @@ export function shot(c, { full = false } = {}) {
   const [cx, cy] = [425 + side * 10, 110 + out * 10];
   const result = estimate(89 - out, side);
   const text = describe(result);
-  const caption = 'My baseline model, with a shot you place. It knows only the distance and the angle, not the goalie or the pass before the shot.';
-  c.figures?.push({ id: 'shot', caption: `Move a hockey shot on the rink and read the chance of a goal. ${caption}`, alt: '' });
+  const intro = 'One of my three baseline models, with a shot you place.';
+  const scores = 'ROC AUC is for the 2023-24 regular season, which none of the three had seen.';
+  c.figures?.push({ id: 'shot', caption: `Choose a model that knows the distance, the angle or both, move a hockey shot on the rink and read the chance of a goal. ${intro} ${scores}`, alt: '' });
   const angles = [0, 30, 60];
-  const at = (distance, angle) => {
+  const at = (distance, angle, model) => {
     const r = (angle * Math.PI) / 180;
-    return describe(estimate(89 - distance * Math.cos(r), distance * Math.sin(r))).chance;
+    return describe(estimate(89 - distance * Math.cos(r), distance * Math.sin(r), model)).chance;
   };
-  return `<figure class="shot" id="shot" data-shot>
+  return `<figure class="shot" id="shot" data-shot="both">
+  <fieldset class="shot__models js-only"><legend>Model</legend>
+    ${Object.entries(models).map(([id, m]) => `<label><input type="radio" name="shot-model" value="${id}"${m === result.model ? ' checked' : ''}> <span>${m.name} <span class="shot__auc">ROC AUC ${m.auc.toFixed(3)}</span></span></label>`).join('\n    ')}
+  </fieldset>
   <div class="shot__view">
     <svg viewBox="0 0 850 640" role="img" aria-label="The attacking end of a hockey rink seen from above. A line joins the shot to the net.">
       ${rink}
@@ -89,10 +93,11 @@ export function shot(c, { full = false } = {}) {
     <div class="buttons"><button type="button" data-formula aria-pressed="false">Show the sum</button> <button type="button" data-reset>Reset</button></div>
   </div>
   <p class="working" data-working hidden>${sum(result)}</p>
-  <figcaption>${esc(caption)}${full ? ' Of all the shots in the data, 9.7% were goals.' : ` <a href="${c.u('projects/nhl-expected-goals/#limits')}">What that misses</a>.`}</figcaption>
+  <figcaption>${intro} <span data-knows>${knows(result.model)}</span> <span class="js-only">${scores}</span>${full ? ' Of all the shots in the data, 9.7% were goals.' : ` <a href="${c.u('projects/nhl-expected-goals/#limits')}">What they miss</a>.`}</figcaption>
   ${full ? `<details class="static"><summary>Estimates by distance and angle</summary>
-  <div class="table-wrap"><table><thead><tr><th scope="col">Distance</th>${angles.map((a) => `<th scope="col" class="num">${a ? `${a}°` : 'Straight on'}</th>`).join('')}</tr></thead><tbody>
-  ${[10, 20, 30, 40, 50].map((d) => `<tr><th scope="row">${d} ft</th>${angles.map((a) => `<td class="num">${at(d, a)}</td>`).join('')}</tr>`).join('')}
+  <div class="table-wrap"><table><caption>All models at a few places. The last column and the last row are the two models with one input.</caption><thead><tr><th scope="col">Distance</th>${angles.map((a) => `<th scope="col" class="num">${a ? `${a}°` : 'Straight on'}</th>`).join('')}<th scope="col" class="num">Distance only</th></tr></thead><tbody>
+  ${[10, 20, 30, 40, 50].map((d) => `<tr><th scope="row">${d} ft</th>${angles.map((a) => `<td class="num">${at(d, a)}</td>`).join('')}<td class="num">${at(d, 0, models.distance)}</td></tr>`).join('')}
+  <tr><th scope="row">Angle only</th>${angles.map((a) => `<td class="num">${at(20, a, models.angle)}</td>`).join('')}<td></td></tr>
   </tbody></table></div></details>` : ''}
 </figure>`;
 }

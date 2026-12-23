@@ -167,29 +167,48 @@ def backlog(root):
 
 
 def shot(nhl):
-    """Distance, angle and chance of a goal from the project's own functions, at both nets."""
+    """Distance, angle and each baseline's chance of a goal from the project's own functions, at
+    both nets. The fitted numbers and the ROC AUC are read from the tables of the write-up."""
     import pandas as pd
     features, serving = nhl / "ift6758/features/feature_engineering.py", nhl / "serving/app.py"
     scope = {"np": np, "pd": pd}
     for path, name in ((features, "distance_from_net"), (features, "angle_from_net"), (serving, "predict_proba")):
         load_function(path, name, scope)
 
-    # Intercept and coefficients as printed in the milestone 2 write-up.
-    bias, weights = np.array([-0.791]), np.array([[-0.0344, -0.0142]])
+    post = (nhl / "Blog Post Template/_posts/2026-11-27-milestone-2.md").read_text()
+
+    def row(label, header):
+        """Cells of the row that starts with this label, in the first table with this header."""
+        lines = post[post.index(header):].splitlines()
+        return next([c.strip().replace("\u2212", "-") for c in line.strip("| ").split("|")][1:]
+                    for line in lines if line.startswith(f"| {label} |"))
+
+    baselines = {"distance": ("distance", "Distance", ["distance_from_net"]),
+                 "angle": ("angle", "Angle", ["angle_from_net"]),
+                 "both": ("distance + angle", "Distance + Angle", ["distance_from_net", "angle_from_net"])}
     rows = [{"x": x, "y": y, "team": "A", "home_team": "A", "home_team_side": side}
             for x in (39, 50, 60, 69, 74, 79, 84, 88) for y in (-36, -22, -9, 0, 1, 10, 22, 36)
             for side in ("left", "right")]
     df = pd.DataFrame(rows)
     df.loc[df["home_team_side"] == "right", ["x", "y"]] *= -1    # the same shot at the other net
     df = scope["angle_from_net"](scope["distance_from_net"](df))
-    scope.update(W=weights, b=bias)     # the server keeps its model in these two names
-    chance = scope["predict_proba"](df[["distance_from_net", "angle_from_net"]].to_numpy())
     left = df["home_team_side"] == "left"
-    assert np.allclose(chance[left], chance[~left])
-    return {"bias": bias.tolist(), "weights": weights[0].tolist(), "cases": [
-        {"x": int(r.x), "y": int(r.y), "distance": float(r.distance_from_net),
-         "angle": float(r.angle_from_net), "chance": float(p)}
-        for r, p in zip(df[left].itertuples(), chance[left])]}
+    cases = [{"x": int(r.x), "y": int(r.y), "distance": float(r.distance_from_net),
+              "angle": float(r.angle_from_net), "chance": {}} for r in df[left].itertuples()]
+    models = {}
+    for name, (fitted, tested, columns) in baselines.items():
+        intercept, coefficients = row(f"LR, {fitted}", "| Model | Intercept | Coefficients |")[:2]
+        weights = [float(c.split(" per ")[0]) for c in coefficients.split(", ")]
+        units = ["ft" if c == "distance_from_net" else "degree" for c in columns]
+        assert [c.split(" per ")[1] for c in coefficients.split(", ")] == units, coefficients
+        auc = float(row(f"LogReg - {tested}", "| Model | Validation AUC | Test AUC (2023/24 regular season) |")[1])
+        models[name] = {"bias": float(intercept), "weights": weights, "auc": auc}
+        scope.update(W=np.array([weights]), b=np.array([float(intercept)]))     # the server's names for its model
+        chance = scope["predict_proba"](df[columns].to_numpy())
+        assert np.allclose(chance[left], chance[~left])
+        for case, p in zip(cases, chance[left]):
+            case["chance"][name] = float(p)
+    return {"models": models, "cases": cases}
 
 
 def fermat(root):
@@ -333,7 +352,7 @@ def main():
                    "words": words(root)}
         if args.nhl:
             results["shot"] = shot(args.nhl)
-            print("shot:   ", len(results["shot"]["cases"]), "shots")
+            print("shot:   ", len(results["shot"]["cases"]), "shots,", results["shot"]["models"])
     OUT.mkdir(parents=True, exist_ok=True)
     for name, data in results.items():
         (OUT / f"{name}.json").write_text(json.dumps(data, indent=1) + "\n")

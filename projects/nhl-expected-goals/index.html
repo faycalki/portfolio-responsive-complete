@@ -58,7 +58,12 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
   </aside>
   <div class="project__body">
   
-      <figure class="shot" id="shot" data-shot>
+      <figure class="shot" id="shot" data-shot="both">
+  <fieldset class="shot__models js-only"><legend>Model</legend>
+    <label><input type="radio" name="shot-model" value="distance"> <span>Distance only <span class="shot__auc">ROC AUC 0.689</span></span></label>
+    <label><input type="radio" name="shot-model" value="angle"> <span>Angle only <span class="shot__auc">ROC AUC 0.561</span></span></label>
+    <label><input type="radio" name="shot-model" value="both" checked> <span>Distance and angle <span class="shot__auc">ROC AUC 0.714</span></span></label>
+  </fieldset>
   <div class="shot__view">
     <svg viewBox="0 0 850 640" role="img" aria-label="The attacking end of a hockey rink seen from above. A line joins the shot to the net.">
       <g class="rink">
@@ -82,19 +87,25 @@ var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.add(
     <div class="buttons"><button type="button" data-formula aria-pressed="false">Show the sum</button> <button type="button" data-reset>Reset</button></div>
   </div>
   <p class="working" data-working hidden>−0.791 − 0.0344 × 21.5 ft − 0.0142 × 27.8° = −1.92. The logistic function turns −1.92 into 12.7%.</p>
-  <figcaption>My baseline model, with a shot you place. It knows only the distance and the angle, not the goalie or the pass before the shot. Of all the shots in the data, 9.7% were goals.</figcaption>
+  <figcaption>One of my three baseline models, with a shot you place. <span data-knows>It knows only the distance and the angle, not the goalie or the pass before the shot.</span> <span class="js-only">ROC AUC is for the 2023-24 regular season, which none of the three had seen.</span> Of all the shots in the data, 9.7% were goals.</figcaption>
   <details class="static"><summary>Estimates by distance and angle</summary>
-  <div class="table-wrap"><table><thead><tr><th scope="col">Distance</th><th scope="col" class="num">Straight on</th><th scope="col" class="num">30°</th><th scope="col" class="num">60°</th></tr></thead><tbody>
-  <tr><th scope="row">10 ft</th><td class="num">24%</td><td class="num">17%</td><td class="num">12%</td></tr><tr><th scope="row">20 ft</th><td class="num">19%</td><td class="num">13%</td><td class="num">9%</td></tr><tr><th scope="row">30 ft</th><td class="num">14%</td><td class="num">10%</td><td class="num">6%</td></tr><tr><th scope="row">40 ft</th><td class="num">10%</td><td class="num">7%</td><td class="num">5%</td></tr><tr><th scope="row">50 ft</th><td class="num">8%</td><td class="num">5%</td><td class="num">3%</td></tr>
+  <div class="table-wrap"><table><caption>All models at a few places. The last column and the last row are the two models with one input.</caption><thead><tr><th scope="col">Distance</th><th scope="col" class="num">Straight on</th><th scope="col" class="num">30°</th><th scope="col" class="num">60°</th><th scope="col" class="num">Distance only</th></tr></thead><tbody>
+  <tr><th scope="row">10 ft</th><td class="num">24%</td><td class="num">17%</td><td class="num">12%</td><td class="num">17%</td></tr><tr><th scope="row">20 ft</th><td class="num">19%</td><td class="num">13%</td><td class="num">9%</td><td class="num">13%</td></tr><tr><th scope="row">30 ft</th><td class="num">14%</td><td class="num">10%</td><td class="num">6%</td><td class="num">10%</td></tr><tr><th scope="row">40 ft</th><td class="num">10%</td><td class="num">7%</td><td class="num">5%</td><td class="num">7%</td></tr><tr><th scope="row">50 ft</th><td class="num">8%</td><td class="num">5%</td><td class="num">3%</td><td class="num">5%</td></tr>
+  <tr><th scope="row">Angle only</th><td class="num">13%</td><td class="num">10%</td><td class="num">7%</td><td></td></tr>
   </tbody></table></div></details>
 </figure>
 
       <h2 id="model">What the estimate is made of</h2>
-      <p>My baseline is a logistic regression with two inputs. Each foot away from the net and each degree away from straight on lowers the score by a fixed amount, and the logistic function turns the score into a chance. This page uses the three fitted numbers from our write-up. An automated test compares it with my original feature and prediction code for 64 shots.</p>
-      <p>The model gives no shot more than about a 30% chance, so at the usual cut-off of 50% it always answers “no goal”. That answer is right 90.3% of the time, because 90.3% of the shots were not goals. Accuracy says nothing here, so the models are compared by how well they rank the shots.</p>
+      <p>My best baseline is a logistic regression with two inputs. Each foot away from the net and each degree away from straight on lowers the score by a fixed amount, and the logistic function turns the score into a chance. The other two work the same way with one input each: only the distance, or only the angle. This page uses the fitted numbers from our write-up. An automated test compares all three models with my original feature and prediction code for 64 shots.</p>
+      <div class="table-wrap"><table>
+  <caption>The fitted numbers of my three baselines. The score starts at the first number and changes by the others.</caption>
+  <thead><tr><th scope="col">Model</th><th scope="col" class="num">Start</th><th scope="col" class="num">Per foot</th><th scope="col" class="num">Per degree</th></tr></thead>
+  <tbody><tr><th scope="row">Angle only</th><td class="num">−1.944</td><td class="num">–</td><td class="num">−0.0099</td></tr><tr><th scope="row">Distance only</th><td class="num">−1.255</td><td class="num">−0.0327</td><td class="num">–</td></tr><tr><th scope="row">Distance and angle</th><td class="num">−0.791</td><td class="num">−0.0344</td><td class="num">−0.0142</td></tr></tbody>
+</table></div>
+      <p>The best one gives no shot more than about a 30% chance, so at the usual cut-off of 50% it always answers “no goal”. That answer is right 90.3% of the time, because 90.3% of the shots were not goals. Accuracy says nothing here, so the models are compared by how well they rank the shots.</p>
 
       <h2 id="results">How the models compare</h2>
-      <p>ROC AUC is the chance that a goal gets a higher score than a shot that was saved. For my baseline that is about 71 times in 100.</p>
+      <p>ROC AUC is the chance that a goal gets a higher score than a shot that was saved. For my best baseline that is about 71 times in 100.</p>
       <div class="table-wrap"><table>
   <caption>ROC AUC on the held-out 2023-24 season. 0.5 is random guessing and 1 is perfect ranking.</caption>
   <thead><tr><th scope="col">Model</th><th scope="col">Who</th><th scope="col" class="num">Regular season</th><th scope="col" class="num">Playoffs</th></tr></thead>
