@@ -74,11 +74,46 @@ test('home: the name, both degrees, the roles and the rink are on the first scre
     const box = await page.locator(q).boundingBox();
     assert.ok(box.y >= 0 && box.y + box.height <= 768, q);
   }
-  assert.match(await page.locator('.hero__role').textContent(), /Seeking AI\/ML and data science roles/);
+  // AI/ML comes first and software second, in the text, the résumés and the order of the projects.
+  assert.match(await page.locator('.hero__role').textContent(), /Seeking AI\/ML and data science roles.*Also seeking software development roles/s);
+  assert.deepEqual(await page.locator('.hero .actions a').allTextContents(), ['NHL case study', 'AI/ML résumé', 'Software résumé']);
   assert.equal(await page.locator('main > section').nth(1).locator('h2').textContent(), 'Where the shot was taken does most of the work');
   assert.equal(await page.locator('main > section').nth(2).locator('h2').textContent(), 'Selected work');
+  assert.deepEqual((await page.locator('main h2').allTextContents()).slice(2, 5), ['Selected work', 'More machine learning work', 'Software projects']);
   assert.doesNotMatch(await page.content(), /machine learning engineer/i);
   await done(page);
+});
+
+test('résumé menu: opens by mouse, keyboard or finger, links both résumés and closes again', async () => {
+  const list = (page) => page.locator('.menu ul');
+  const page = await open('projects/');
+  await page.locator('.menu summary').click();
+  assert.deepEqual(await list(page).locator('a').evaluateAll((all) => all.map((a) => [a.textContent, a.href.split('/').pop()])), [
+    ['AI/ML résumé (PDF)', 'faycal_kilali_resume_2pager.pdf'],
+    ['Software résumé (PDF)', 'faycal_kilali_resume_2pager_software.pdf'],
+  ]);
+  await page.locator('h1').click();
+  assert.equal(await list(page).isVisible(), false, 'a click beside it closes it');
+  await page.locator('.menu summary').focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  assert.equal(await focused(page), 'AI/ML résumé (PDF)');
+  await page.keyboard.press('Escape');
+  assert.equal(await list(page).isVisible(), false);
+  assert.equal(await focused(page), 'Résumés');
+  await page.keyboard.press('Enter');
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press('Tab');
+  assert.equal(await focused(page), 'Contact');
+  assert.equal(await list(page).isVisible(), false, 'leaving it closes it');
+  await done(page);
+
+  for (const width of [320, 390, 520, 700]) {
+    const small = await open('', { ...phone, viewport: { width, height: 844 } });
+    await small.locator('.menu summary').tap();
+    const box = await list(small).boundingBox();
+    assert.ok(box.x >= 0 && box.x + box.width <= width, `the list fits at ${width}px`);
+    await done(small);
+  }
 });
 
 test('rink on a phone: the puck follows a finger, and the page still scrolls beside it', async () => {
@@ -425,7 +460,7 @@ test('keyboard: the skip link comes first, focus is visible, and the theme is re
   await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(() => document.activeElement.id || location.hash.slice(1)), 'main');
   await page.keyboard.press('Tab');
-  assert.equal(await focused(page), 'Read the NHL case study');
+  assert.equal(await focused(page), 'my software projects');
   assert.notEqual(await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle), 'none');
   await page.getByRole('button', { name: 'Dark mode' }).click();
   await page.goto(`${site.url}math/`);

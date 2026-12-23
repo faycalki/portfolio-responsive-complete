@@ -84,7 +84,7 @@ The original notes stay outside this repository.
 
 ## Privacy
 
-The site has no analytics, no cookies and no outside scripts or fonts. The browser keeps the colour theme, the annotation setting and, until the tab closes, the last search result opened.
+The pages set no cookies and load no outside scripts or fonts. When it serves them, Cloudflare adds its Web Analytics script, which counts visits without cookies. The browser keeps the colour theme, the annotation setting and, until the tab closes, the last search result opened.
 
 ## Licences
 

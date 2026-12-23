@@ -7,8 +7,9 @@ export const site = {
   email: 'root@faycalkilali.com',
   github: 'https://github.com/faycalki',
   linkedin: 'https://www.linkedin.com/in/faycalkilali/',
-  // The résumé repository builds this PDF itself whenever its LaTeX changes.
+  // The résumé repository builds these PDFs itself whenever its LaTeX changes.
   resume: 'https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf',
+  softwareResume: 'https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager_software.pdf',
 };
 
 const GH = 'https://github.com/faycalki';

@@ -40,10 +40,10 @@ ${robots ? `    <meta name="robots" content="${robots}">` : `    <link rel="cano
     </script>
     <link rel="preload" href="${u('assets/fonts/schibsted-grotesk-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="${u('assets/vendor/katex/katex.css')}">
-    <link rel="stylesheet" href="${u('assets/css/styles.css?v=1')}">
-    <link rel="stylesheet" href="${u('assets/css/math.css?v=1')}">
-    <script src="${u('assets/js/main.js?v=1')}" defer></script>
-${['math.js', ...scripts].map((s) => `    <script type="module" src="${u(`assets/js/${s}?v=1`)}"></script>`).join('\n')}
+    <link rel="stylesheet" href="${u('assets/css/styles.css?v=2')}">
+    <link rel="stylesheet" href="${u('assets/css/math.css?v=2')}">
+    <script src="${u('assets/js/main.js?v=2')}" defer></script>
+${['math.js', ...scripts].map((s) => `    <script type="module" src="${u(`assets/js/${s}?v=2`)}"></script>`).join('\n')}
 </head>
 
 <body>
@@ -55,7 +55,13 @@ ${['math.js', ...scripts].map((s) => `    <script type="module" src="${u(`assets
             <a href="${u('')}#experience">Experience</a>
             <a href="${u('projects/')}">All projects</a>
             <a href="${u('math/')}"${current ? ' aria-current="page"' : ''}>Math</a>
-            <a href="${site.resume}">Résumé</a>
+            <details class="menu">
+                <summary>Résumés</summary>
+                <ul>
+                    <li><a href="${site.resume}">AI/ML résumé (PDF)</a></li>
+                    <li><a href="${site.softwareResume}">Software résumé (PDF)</a></li>
+                </ul>
+            </details>
             <a href="${u('')}#contact">Contact</a>
             <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
                 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
@@ -73,7 +79,8 @@ ${body.trim()}
             <li>${mail}</li>
             <li><a href="${site.linkedin}">LinkedIn</a></li>
             <li><a href="${site.github}">GitHub</a></li>
-            <li><a href="${site.resume}">Résumé (PDF)</a></li>
+            <li><a href="${site.resume}">AI/ML résumé (PDF)</a></li>
+            <li><a href="${site.softwareResume}">Software résumé (PDF)</a></li>
         </ul>
     </footer>
 </body>

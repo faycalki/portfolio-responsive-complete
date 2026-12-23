@@ -14,6 +14,6 @@ Plain HTML, CSS and JavaScript, served as is. Only the pages in `math/` are gene
 - `docs/`: older copies of the resumes, kept so that existing links still work. The site links to the PDFs in [faycalki/resume](https://github.com/faycalki/resume).
 - `data/steam-stats.json`: Steam figures, updated every six hours by a GitHub Actions workflow
 
-Browsers keep the CSS and JavaScript files for four hours. After changing one, raise the number in `?v=1` where the pages load it (for `math/`, in `site/lib/layout.mjs`), so that visitors get the new file at once.
+Browsers keep the CSS and JavaScript files for four hours. After changing one, raise the number after `?v=` where the pages load it (for `math/`, in `site/lib/layout.mjs`), so that visitors get the new file at once.
 
 To preview it, run `python3 -m http.server` in this folder and open http://localhost:8000.
