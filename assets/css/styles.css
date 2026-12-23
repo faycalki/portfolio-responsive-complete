@@ -713,6 +713,11 @@ img {
   background: #fff;
 }
 
+.rows .figure {
+  max-width: 27rem;
+  margin-top: 1.25rem;
+}
+
 .figure--screen img {
   padding: 0;
 }
