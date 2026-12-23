@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NHL expected goals: features, baselines and model serving | Faycal Kilali</title>
+    <meta name="description" content="Shot features, logistic regression baselines and a Flask prediction API for NHL shots, tested on a full held-out season. My part of a four-person team project.">
+    <link rel="canonical" href="https://www.faycalkilali.com/work/nhl-expected-goals/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="NHL expected goals: features, baselines and model serving | Faycal Kilali">
+    <meta property="og:description" content="Shot features, logistic regression baselines and a Flask prediction API for NHL shots, tested on a full held-out season. My part of a four-person team project.">
+    <meta property="og:url" content="https://www.faycalkilali.com/work/nhl-expected-goals/">
+    <meta property="og:image" content="https://www.faycalkilali.com/assets/img/share.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    <!-- A theme picked with the toggle applies before the page is drawn, so that it does not flash -->
+    <script>
+        try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (err) { /* storage is blocked */ }
+    </script>
+    <link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <script src="../../assets/js/main.js" defer></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <a class="header__name" href="../../">Faycal Kilali</a>
+        <nav class="nav" aria-label="Main">
+            <a href="../../#work">Work</a>
+            <a href="../../#experience">Experience</a>
+            <a href="../../projects/">All projects</a>
+            <a href="../../docs/faycal_kilali_resume_2pager.pdf">Résumé</a>
+            <a href="../../#contact">Contact</a>
+            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main" class="page">
+        <h1>NHL Expected-Goals Prediction &amp; Model Serving</h1>
+        <p class="lead">How likely is an NHL shot to become a goal? I built the shot features, the baseline models and the prediction API for a team project that answers this, and we tested every model on a season none of them had seen.</p>
+        <p>Team of 4 in a graduate data science course at Université de Montréal, autumn 2026. Python, pandas, scikit-learn, Flask, Weights &amp; Biases.</p>
+        <ul class="links">
+            <li><a href="https://github.com/faycalki/IFT-6758">Code</a></li>
+            <li><a href="https://github.com/faycalki/IFT-6758/blob/main/Blog%20Post%20Template/_posts/2026-10-19-milestone-1.md">Write-up: data and visualizations</a></li>
+            <li><a href="https://github.com/faycalki/IFT-6758/blob/main/Blog%20Post%20Template/_posts/2026-11-27-milestone-2.md">Write-up: features and models</a></li>
+        </ul>
+        <p>These three links stay private while the course is being graded. The results they support are on this page.</p>
+
+        <h2 id="contribution">Who built what</h2>
+        <ul class="key">
+            <li class="mine">Built by me</li>
+            <li>Built by teammates or already existing</li>
+        </ul>
+        <ol class="flow">
+            <li><b>Download and clean seven seasons of NHL data</b>Teammate. I corrected which game IDs are requested, because the number of games changes with the number of teams.</li>
+            <li class="mine"><b>Shot features</b>Distance, angle and empty net, from the shot coordinates and the game situation<span class="visually-hidden"> (built by me)</span></li>
+            <li class="mine"><b>Baseline models</b>Three logistic regressions, tracked and registered in Weights &amp; Biases<span class="visually-hidden"> (built by me)</span></li>
+            <li><b>Stronger models and the final test run</b>Teammates. XGBoost, then tuned gradient boosting</li>
+            <li class="mine"><b>Prediction API and Python client</b>Flask, loads models from the registry<span class="visually-hidden"> (built by me)</span></li>
+            <li><b>Live game web app and deployment</b>Teammates. Streamlit, Docker, Google Cloud Run</li>
+        </ol>
+
+        <h2 id="results">Results on a held-out season</h2>
+        <p>The 2023-24 season was set aside at the start and not touched until the models were chosen. My two-feature baseline reached 0.714 ROC AUC. The team’s best model, which uses many more features, reached 0.767.</p>
+        <div class="scroll" tabindex="0" role="region" aria-labelledby="auc-caption">
+            <table>
+                <caption id="auc-caption">ROC AUC on the 2023-24 season. It is the chance that a model ranks a random goal above a random saved shot: 0.5 is guessing, 1.0 is perfect.</caption>
+                <thead>
+                    <tr><th scope="col">Model</th><th scope="col">Built by</th><th scope="col" class="num">Regular season</th><th scope="col" class="num">Playoffs</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Logistic regression, angle</th><td>Me</td><td class="num">0.561</td><td class="num">0.576</td></tr>
+                    <tr><th scope="row">Logistic regression, distance</th><td>Me</td><td class="num">0.689</td><td class="num">0.661</td></tr>
+                    <tr><th scope="row">Logistic regression, distance and angle</th><td>Me</td><td class="num">0.714</td><td class="num">0.689</td></tr>
+                    <tr><th scope="row">XGBoost</th><td>Teammate</td><td class="num">0.744</td><td class="num">0.733</td></tr>
+                    <tr><th scope="row">Tuned gradient boosting</th><td>Teammate</td><td class="num">0.767</td><td class="num">0.758</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <h3>Data and split</h3>
+        <ul class="list">
+            <li>519,122 shots on goal from the 2016-17 to 2022-23 regular seasons, of which 9.7% were goals. I dropped 17 without coordinates.</li>
+            <li>My baselines trained on a random 75% of those shots and were compared on the other 25%.</li>
+            <li>Playoff games were left out of training and are reported separately. Shootout attempts were left out of the test.</li>
+            <li>Shots from one game can fall on both sides of a random split, so I treat the held-out season as the result that counts. The baselines moved by at most 0.006 between the two.</li>
+        </ul>
+
+        <h2 id="choice">Why I did not use accuracy</h2>
+        <p>My first model was right 90.3% of the time. It never predicted a single goal. Since 90.3% of shots are saved, always answering “no goal” gets the same score, and all three of my baselines did exactly that.</p>
+        <p>I compared the models on how well they rank shots and how well their probabilities match what happened: ROC AUC, goal rate by predicted rank, share of goals captured, and calibration. The 20% of shots that the distance and angle model rated highest contained 43% of all goals in the validation data.</p>
+        <figure class="figure">
+            <img src="../../assets/img/projects/nhl-roc-curves.svg" width="461" height="346" alt="ROC curves on validation shots for four models. Distance and angle together have the highest curve, with an AUC of 0.708. Distance alone reaches 0.691, angle alone 0.564 and uniform random scores 0.497.">
+            <figcaption><b>Distance carries most of the signal, and angle adds a little.</b> Validation shots, 2016-17 to 2022-23 regular seasons.</figcaption>
+        </figure>
+
+        <h2 id="failure">The error I found in our own data</h2>
+        <p>The goal rate falls with distance, as expected, and then rises again for very long shots. Most of those long goals were shots at an empty net. But 215 were recorded from more than 114 feet away with a goalie in the net, which is hard to believe.</p>
+        <figure class="figure">
+            <img src="../../assets/img/projects/nhl-goal-rate-by-distance.svg" width="461" height="346" alt="Goal rate by distance from the net in feet. It falls from about 20% next to the net to about 2.5% at 60 to 75 feet, then rises again for longer shots.">
+            <figcaption><b>The rise on the right is what I went looking into.</b> Goals divided by shots, by distance from the net in feet, 2016-17 to 2022-23 regular seasons.</figcaption>
+        </figure>
+        <p>I checked suspicious goals against the league’s play-by-play. Our pipeline works out which net each team is shooting at from where the home team shoots in that period. Overtime often ends before the home team has taken a shot, so the pipeline falls back to a default side, which is wrong about half the time. One overtime goal scored from 9.5 feet had been recorded at 169 feet.</p>
+        <p>Overtime and shootouts are about 2% of the shots, so the effect on the models is small. We documented the error in the write-up. The pipeline still has it.</p>
+
+        <h2 id="serving">Serving the models</h2>
+        <p>The Flask API takes shot features and returns goal probabilities. It can switch to another registered model while it runs. A new model is downloaded and loaded before it replaces the current one, so a failed download leaves the service answering with the model it already had. Clearing the old model first would have been simpler, but predictions would stop whenever the registry could not be reached.</p>
+
+        <h2 id="limits">Limits</h2>
+        <ul class="list">
+            <li>The API serves my logistic regressions. The team’s best model scores higher but is not the one in the live app.</li>
+            <li>A logistic regression that is linear in distance cannot follow the rise in goal rate for empty-net shots.</li>
+            <li>The features ignore rebounds, shot type and shooter. The team’s best model adds rebounds and shot type.</li>
+            <li>I used AI tools for implementation guidance, debugging and code review, as the code states.</li>
+        </ul>
+
+        <h2 id="next">Next</h2>
+        <ul class="links">
+            <li><a href="../../docs/faycal_kilali_resume_2pager.pdf">My résumé (PDF)</a></li>
+            <li><!--email_off--><a href="mailto:root@faycalkilali.com">Email me</a><!--/email_off--></li>
+            <li><a href="../object-detection/">Object detection case study</a></li>
+        </ul>
+    </main>
+
+    <footer class="footer">
+        <p>© Faycal Kilali, All Rights Reserved.</p>
+        <ul class="links">
+            <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
+            <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+            <li><a href="https://github.com/faycalki">GitHub</a></li>
+            <li><a href="../../docs/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a></li>
+        </ul>
+    </footer>
+</body>
+
+</html>

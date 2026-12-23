@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Evaluations: data, method, results and scripts | Faycal Kilali</title>
+    <meta name="description" content="Three evaluations of my public projects from December 2026, each with its data, baseline, results, limits and scripts.">
+    <link rel="canonical" href="https://www.faycalkilali.com/evaluations/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Evaluations: data, method, results and scripts | Faycal Kilali">
+    <meta property="og:description" content="Three evaluations of my public projects from December 2026, each with its data, baseline, results, limits and scripts.">
+    <meta property="og:url" content="https://www.faycalkilali.com/evaluations/">
+    <meta property="og:image" content="https://www.faycalkilali.com/assets/img/share.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+    <!-- A theme picked with the toggle applies before the page is drawn, so that it does not flash -->
+    <script>
+        try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (err) { /* storage is blocked */ }
+    </script>
+    <link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script src="../assets/js/main.js" defer></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <a class="header__name" href="../">Faycal Kilali</a>
+        <nav class="nav" aria-label="Main">
+            <a href="../#work">Work</a>
+            <a href="../#experience">Experience</a>
+            <a href="../projects/">All projects</a>
+            <a href="../docs/faycal_kilali_resume_2pager.pdf">Résumé</a>
+            <a href="../#contact">Contact</a>
+            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main" class="page">
+        <h1>Evaluations</h1>
+        <p class="lead">Three checks of my public projects, made in December 2026. Each one says what was tested, against what, and where it stops being informative.</p>
+        <p>The projects are from 2024 and are tested as published, without changes. The evaluation scripts are new and were written and run with an AI coding assistant. Every result can be reproduced from the linked files.</p>
+
+        <h2 id="object-detection">Does picking a model size automatically pay off?</h2>
+        <p><strong>No.</strong> At its default setting, the rule in my <a href="../work/object-detection/">object detection tool</a> takes 2.5 times as long as always running the largest model and is slightly less accurate.</p>
+        <ul class="list">
+            <li><b>Data:</b> 500 random photos from the COCO 2017 validation set with 3,764 labelled objects. The detectors were trained on COCO’s training photos, not on these.</li>
+            <li><b>Compared:</b> the rule at eight confidence settings, against always running each of the six YOLOv10 sizes.</li>
+            <li><b>Measured:</b> precision, recall and F1. A detection is correct when its label matches and its box overlaps the labelled one by at least half (IoU 0.5). Time per photo is the mean over 40 photos on a 4-core Intel Xeon CPU.</li>
+            <li><b>Result:</b> F1 0.684 at 965 ms for the rule at its default, 0.688 at 387 ms for the largest model. The 95% interval for the difference in F1 is 0.001 to 0.007 in favour of the largest model.</li>
+            <li><b>Limits:</b> CPU times only, still photos only, and translations were switched off.</li>
+        </ul>
+        <ul class="links">
+            <li><a href="../work/object-detection/#results">Chart and full table</a></li>
+            <li><a href="https://github.com/faycalki/portfolio-responsive-complete/blob/545a36dacf5fce1c25692a8975515ee8ce8d8bbe/evaluations/object-detection/detect.py">Detection script</a></li>
+            <li><a href="https://github.com/faycalki/portfolio-responsive-complete/blob/545a36dacf5fce1c25692a8975515ee8ce8d8bbe/evaluations/object-detection/compare.py">Comparison script</a></li>
+            <li><a href="https://github.com/faycalki/portfolio-responsive-complete/blob/545a36dacf5fce1c25692a8975515ee8ce8d8bbe/evaluations/object-detection/results.json">Results (JSON)</a></li>
+        </ul>
+
+        <h2 id="word-solver">How good is the word solver?</h2>
+        <p><strong>Better than guessing any word that fits, but not perfect.</strong> <a href="https://github.com/faycalki/ai-vs-words">The solver</a> needs 3.81 guesses on average and finds 97.9% of words within six.</p>
+        <ul class="list">
+            <li><b>Data:</b> all 3,264 five-letter words in the solver’s own list, each played once.</li>
+            <li><b>Baseline:</b> guessing a random word that still fits every clue, repeated with four seeds.</li>
+            <li><b>Failure case:</b> words that differ by one letter. Once the solver knows a word ends in “ines”, each guess rules out little more than itself, and “wines” takes ten guesses.</li>
+            <li><b>Limits:</b> the solver knows the list that the answers come from, so an unknown word would always fail. Clues for repeated letters differ slightly from the official Wordle rules. The web app looks at only the first 100 candidates to stay fast, so it can do worse.</li>
+        </ul>
+        <div class="scroll" tabindex="0" role="region" aria-labelledby="word-caption">
+            <table>
+                <caption id="word-caption">Guesses needed, solver against baseline</caption>
+                <thead>
+                    <tr><th scope="col">Strategy</th><th scope="col" class="num">Games</th><th scope="col" class="num">Mean guesses</th><th scope="col" class="num">Within 6</th><th scope="col" class="num">Within 3 to 5</th><th scope="col" class="num">Worst</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Solver</th><td class="num">3,264</td><td class="num">3.81</td><td class="num">97.9%</td><td class="num">88.9%</td><td class="num">10</td></tr>
+                    <tr><th scope="row">Random word that fits</th><td class="num">13,056</td><td class="num">4.35</td><td class="num">94.8%</td><td class="num">82.0%</td><td class="num">11</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <ul class="links">
+            <li><a href="https://github.com/faycalki/portfolio-responsive-complete/blob/545a36dacf5fce1c25692a8975515ee8ce8d8bbe/evaluations/word-solver/play.py">Script</a></li>
+            <li><a href="https://github.com/faycalki/portfolio-responsive-complete/blob/545a36dacf5fce1c25692a8975515ee8ce8d8bbe/evaluations/word-solver/results.json">Results (JSON)</a></li>
+        </ul>
+
+        <h2 id="variable-elimination">Does variable elimination give the right probabilities?</h2>
+        <p><strong>Yes, on every network tested.</strong> <a href="https://github.com/faycalki/VariableEliminationAlgorithm">My implementation</a> agreed with adding up every possible outcome on all 1,000 networks. The largest difference was 3 × 10<sup>−16</sup>, which is rounding error.</p>
+        <ul class="list">
+            <li><b>Data:</b> 1,000 random Bayesian networks with 3 to 7 variables, 2 or 3 values each, and up to 3 parents per variable. The question, the evidence and the elimination order were random too.</li>
+            <li><b>Compared with:</b> brute-force enumeration, written separately. It is slow and simple, which makes it a good reference.</li>
+            <li><b>Limits:</b> the networks are small because enumeration grows exponentially. This checks correctness, not speed.</li>
+        </ul>
+        <ul class="links">
+            <li><a href="https://github.com/faycalki/portfolio-responsive-complete/blob/545a36dacf5fce1c25692a8975515ee8ce8d8bbe/evaluations/variable-elimination/check.py">Script</a></li>
+            <li><a href="https://github.com/faycalki/portfolio-responsive-complete/blob/545a36dacf5fce1c25692a8975515ee8ce8d8bbe/evaluations/variable-elimination/results.json">Results (JSON)</a></li>
+        </ul>
+        <p>Object labels are from the <a href="https://cocodataset.org/">COCO dataset</a> (CC BY 4.0).</p>
+    </main>
+
+    <footer class="footer">
+        <p>© Faycal Kilali, All Rights Reserved.</p>
+        <ul class="links">
+            <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
+            <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+            <li><a href="https://github.com/faycalki">GitHub</a></li>
+            <li><a href="../docs/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a></li>
+        </ul>
+    </footer>
+</body>
+
+</html>

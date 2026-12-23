@@ -1,6 +1,8 @@
 import json
 import re
 import os
+from datetime import datetime, timezone
+
 import requests
 
 PROJECTS = {
@@ -82,6 +84,10 @@ def main():
             base["numRatings"] = rating["numRatings"]
 
         output[key] = base
+
+    # Dates the subscriber counts shown on the site, so it is left out when any of them is a fallback
+    if len(core) == len(PROJECTS):
+        output["updated"] = datetime.now(timezone.utc).date().isoformat()
 
     os.makedirs("data", exist_ok=True)
     with open("data/steam-stats.json", "w") as f:

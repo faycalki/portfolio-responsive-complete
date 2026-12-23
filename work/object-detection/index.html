@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI object detection tool: API, apps and evaluation | Faycal Kilali</title>
+    <meta name="description" content="A Flask API and two apps around pretrained YOLOv10 detectors, with an evaluation on 500 images that tests how the tool picks a model size.">
+    <link rel="canonical" href="https://www.faycalkilali.com/work/object-detection/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AI object detection tool: API, apps and evaluation | Faycal Kilali">
+    <meta property="og:description" content="A Flask API and two apps around pretrained YOLOv10 detectors, with an evaluation on 500 images that tests how the tool picks a model size.">
+    <meta property="og:url" content="https://www.faycalkilali.com/work/object-detection/">
+    <meta property="og:image" content="https://www.faycalkilali.com/assets/img/share.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    <!-- A theme picked with the toggle applies before the page is drawn, so that it does not flash -->
+    <script>
+        try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (err) { /* storage is blocked */ }
+    </script>
+    <link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <script src="../../assets/js/main.js" defer></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <a class="header__name" href="../../">Faycal Kilali</a>
+        <nav class="nav" aria-label="Main">
+            <a href="../../#work">Work</a>
+            <a href="../../#experience">Experience</a>
+            <a href="../../projects/">All projects</a>
+            <a href="../../docs/faycal_kilali_resume_2pager.pdf">Résumé</a>
+            <a href="../../#contact">Contact</a>
+            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main" class="page">
+        <h1>AI Object Detection Framework &amp; Educational Tool</h1>
+        <p class="lead">Upload a photo and get back what is in it, named in the language you are learning. I built the API, the web app, the desktop app and the game around object detectors that others trained.</p>
+        <p>Solo project from July to August 2024, funded by a $4,000 TD Ignite Grant through Mount Allison University. Python, Flask, Streamlit, Tkinter, OpenCV, YOLOv10.</p>
+        <ul class="links">
+            <li><a href="https://github.com/faycalki/object-detection-educator">Code</a></li>
+            <li><a href="https://github.com/faycalki/object-detection-educator/blob/01c91ecd1cc0d7ee15e08154f43ce21137401155/resources/API.md">API documentation</a></li>
+            <li><a href="../../evaluations/#object-detection">Evaluation scripts and data</a></li>
+        </ul>
+        <figure class="figure">
+            <img src="../../assets/img/projects/object-detection-demo.jpg" width="868" height="434" alt="A photo annotated by the tool. Boxes mark a cell phone and two laptops, each with a confidence score.">
+            <figcaption><b>Output of the tool.</b> Each box carries a label and the detector’s confidence, from 0 to 1.</figcaption>
+        </figure>
+
+        <h2 id="contribution">What I built</h2>
+        <ul class="key">
+            <li class="mine">Built by me</li>
+            <li>Already existing</li>
+        </ul>
+        <ol class="flow">
+            <li class="mine"><b>Web app and desktop app</b>Streamlit and Tkinter. Upload a photo or video, pick languages, see the result<span class="visually-hidden"> (built by me)</span></li>
+            <li class="mine"><b>Detection API</b>Flask. Accepts a file, picks a model size, returns an annotated image or JSON<span class="visually-hidden"> (built by me)</span></li>
+            <li><b>YOLOv10 detectors in six sizes</b>Trained by researchers at Tsinghua University on COCO, a public photo dataset</li>
+            <li><b>Translation of the object names</b>Google Translate, through the deep-translator library</li>
+            <li class="mine"><b>Guessing game</b>Name the object in the photo in the other language<span class="visually-hidden"> (built by me)</span></li>
+        </ol>
+
+        <h2 id="choice">The choice: letting the tool pick a model size</h2>
+        <p>Small YOLOv10 models are fast and miss more. Large ones find more and are slow. People learning a language should not have to know that, so I made the API decide. It runs the smallest model first and <a href="https://github.com/faycalki/object-detection-educator/blob/01c91ecd1cc0d7ee15e08154f43ce21137401155/src/backend.py#L208-L230">moves up a size</a> until every detection is at least 90% confident. The simpler alternative is to always run one size.</p>
+        <p>The project had no measurement of whether the rule is worth it, so in December 2026 it was tested on 500 random photos from COCO’s validation set, with 3,764 labelled objects.</p>
+
+        <h2 id="results">What the evaluation found</h2>
+        <p><strong>The rule does not pay off.</strong> At its default setting it takes 965 ms per photo and scores 0.684. Always running the largest model takes 387 ms and scores 0.688. No other setting does better: for each one, some fixed size is at least as accurate and faster.</p>
+        <figure class="figure">
+            <svg class="chart" viewBox="0 0 440 310" role="img" aria-labelledby="chart-title">
+                <title id="chart-title">F1 against milliseconds per photo. Always running one size rises from 0.564 at 61 ms to 0.688 at 387 ms. The automatic rule rises from 0.623 at 217 ms to 0.685 at 1,151 ms, always below and to the right. The table below has every number.</title>
+                <line class="grid" x1="44" x2="426" y1="266.0" y2="266.0"/><text class="axis" x="36" y="270.0" text-anchor="end">0.55</text>
+                <line class="grid" x1="44" x2="426" y1="182.7" y2="182.7"/><text class="axis" x="36" y="186.7" text-anchor="end">0.60</text>
+                <line class="grid" x1="44" x2="426" y1="99.3" y2="99.3"/><text class="axis" x="36" y="103.3" text-anchor="end">0.65</text>
+                <line class="grid" x1="44" x2="426" y1="16.0" y2="16.0"/><text class="axis" x="36" y="20.0" text-anchor="end">0.70</text>
+                <text class="axis" x="44.0" y="284" text-anchor="middle">0</text>
+                <text class="axis" x="171.3" y="284" text-anchor="middle">400</text>
+                <text class="axis" x="298.7" y="284" text-anchor="middle">800</text>
+                <text class="axis" x="426.0" y="284" text-anchor="end">1,200</text>
+                <text class="axis" x="235" y="304" text-anchor="middle">Milliseconds per photo</text>
+                <text class="axis" x="50" y="32">F1</text>
+                <polyline class="path" points="63.4,242.2 76.4,143.0 103.2,71.8 122.0,53.2 138.6,43.0 167.2,36.8"/>
+                <polyline class="path" points="113.0,144.0 180.2,86.3 216.4,74.5 241.7,60.3 268.7,57.2 298.1,52.2 351.0,43.2 410.5,41.0"/>
+                <circle class="own" cx="113.0" cy="144.0" r="7"><title>Rule at 30% confidence: F1 0.623, 217 ms</title></circle>
+                <text x="113.0" y="166.0" text-anchor="middle">30%</text>
+                <circle class="own" cx="180.2" cy="86.3" r="7"><title>Rule at 40% confidence: F1 0.658, 428 ms</title></circle>
+                <circle class="own" cx="216.4" cy="74.5" r="7"><title>Rule at 50% confidence: F1 0.665, 542 ms</title></circle>
+                <text x="216.4" y="96.5" text-anchor="middle">50%</text>
+                <circle class="own" cx="241.7" cy="60.3" r="7"><title>Rule at 60% confidence: F1 0.673, 621 ms</title></circle>
+                <circle class="own" cx="268.7" cy="57.2" r="7"><title>Rule at 70% confidence: F1 0.675, 706 ms</title></circle>
+                <text x="268.7" y="79.2" text-anchor="middle">70%</text>
+                <circle class="own" cx="298.1" cy="52.2" r="7"><title>Rule at 80% confidence: F1 0.678, 798 ms</title></circle>
+                <circle class="own" cx="351.0" cy="43.2" r="7"><title>Rule at 90% confidence: F1 0.684, 965 ms</title></circle>
+                <text x="351.0" y="65.2" text-anchor="middle">90%</text>
+                <circle class="own" cx="410.5" cy="41.0" r="7"><title>Rule at 95% confidence: F1 0.685, 1,151 ms</title></circle>
+                <circle class="other" cx="63.4" cy="242.2" r="5"><title>Always nano: F1 0.564, 61 ms</title></circle>
+                <circle class="other" cx="76.4" cy="143.0" r="5"><title>Always small: F1 0.624, 102 ms</title></circle>
+                <circle class="other" cx="103.2" cy="71.8" r="5"><title>Always medium: F1 0.666, 186 ms</title></circle>
+                <circle class="other" cx="122.0" cy="53.2" r="5"><title>Always balanced: F1 0.678, 245 ms</title></circle>
+                <circle class="other" cx="138.6" cy="43.0" r="5"><title>Always large: F1 0.684, 297 ms</title></circle>
+                <circle class="other" cx="167.2" cy="36.8" r="5"><title>Always extra large: F1 0.688, 387 ms</title></circle>
+                <text x="74.4" y="247.2">Always nano</text>
+                <text x="167.2" y="25.8" text-anchor="middle">Always extra large</text>
+            </svg>
+            <figcaption><b>Always running one size (outlined) beats letting the rule decide (filled).</b> F1 at IoU 0.5 against average time per photo on a 4-core CPU without a GPU. The vertical axis starts at 0.55. Numbers beside the filled points are the confidence the rule asks for.</figcaption>
+        </figure>
+        <p>The time adds up because the rule runs every smaller model before the one it keeps. At 90% confidence, 351 of the 500 photos went through all six.</p>
+        <div class="scroll" tabindex="0" role="region" aria-labelledby="od-caption">
+            <table>
+                <caption id="od-caption">Accuracy and speed on 500 COCO photos. F1 combines precision and recall, and 95% intervals come from resampling the photos.</caption>
+                <thead>
+                    <tr><th scope="col">Setting</th><th scope="col" class="num">Precision</th><th scope="col" class="num">Recall</th><th scope="col" class="num">F1 (95% interval)</th><th scope="col" class="num">ms per photo</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Always nano</th><td class="num">0.777</td><td class="num">0.443</td><td class="num">0.564 (0.540 to 0.589)</td><td class="num">61</td></tr>
+                    <tr><th scope="row">Always small</th><td class="num">0.739</td><td class="num">0.540</td><td class="num">0.624 (0.603 to 0.645)</td><td class="num">102</td></tr>
+                    <tr><th scope="row">Always medium</th><td class="num">0.768</td><td class="num">0.589</td><td class="num">0.666 (0.643 to 0.688)</td><td class="num">186</td></tr>
+                    <tr><th scope="row">Always balanced</th><td class="num">0.757</td><td class="num">0.614</td><td class="num">0.678 (0.657 to 0.700)</td><td class="num">245</td></tr>
+                    <tr><th scope="row">Always large</th><td class="num">0.770</td><td class="num">0.615</td><td class="num">0.684 (0.662 to 0.705)</td><td class="num">297</td></tr>
+                    <tr><th scope="row">Always extra large</th><td class="num">0.756</td><td class="num">0.630</td><td class="num">0.688 (0.666 to 0.708)</td><td class="num">387</td></tr>
+                    <tr><th scope="row">Rule at 30%</th><td class="num">0.772</td><td class="num">0.522</td><td class="num">0.623 (0.599 to 0.648)</td><td class="num">217</td></tr>
+                    <tr><th scope="row">Rule at 40%</th><td class="num">0.781</td><td class="num">0.568</td><td class="num">0.658 (0.635 to 0.679)</td><td class="num">428</td></tr>
+                    <tr><th scope="row">Rule at 50%</th><td class="num">0.781</td><td class="num">0.579</td><td class="num">0.665 (0.643 to 0.686)</td><td class="num">542</td></tr>
+                    <tr><th scope="row">Rule at 60%</th><td class="num">0.777</td><td class="num">0.594</td><td class="num">0.673 (0.650 to 0.694)</td><td class="num">621</td></tr>
+                    <tr><th scope="row">Rule at 70%</th><td class="num">0.772</td><td class="num">0.600</td><td class="num">0.675 (0.652 to 0.696)</td><td class="num">706</td></tr>
+                    <tr><th scope="row">Rule at 80%</th><td class="num">0.767</td><td class="num">0.608</td><td class="num">0.678 (0.656 to 0.699)</td><td class="num">798</td></tr>
+                    <tr><th scope="row">Rule at 90% (default)</th><td class="num">0.764</td><td class="num">0.619</td><td class="num">0.684 (0.662 to 0.704)</td><td class="num">965</td></tr>
+                    <tr><th scope="row">Rule at 95%</th><td class="num">0.759</td><td class="num">0.624</td><td class="num">0.685 (0.663 to 0.706)</td><td class="num">1,151</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 id="failure">A failure case</h2>
+        <p>If the smallest model finds nothing, the rule stops there. It asks whether every detection is confident enough, and with no detections the answer is yes. That happened on 17 of the 495 photos that contain objects. In 12 of them the largest model found something correct.</p>
+
+        <h2 id="limits">Limits</h2>
+        <ul class="list">
+            <li>Choosing a model size by hand currently returns an error from the API. The automatic mode works.</li>
+            <li>The detectors know COCO’s 80 everyday objects and nothing else. COCO is also the dataset they were trained on, although not on these photos, so scores on other photos may be lower.</li>
+            <li>Times are for a CPU. On a GPU the gaps between sizes would differ.</li>
+            <li>The evaluation did not test the translations.</li>
+        </ul>
+        <p>The evaluation scripts were written and run with an AI coding assistant. The rule and the tool they test are mine.</p>
+
+        <h2 id="next">Next</h2>
+        <ul class="links">
+            <li><a href="../../docs/faycal_kilali_resume_2pager.pdf">My résumé (PDF)</a></li>
+            <li><!--email_off--><a href="mailto:root@faycalkilali.com">Email me</a><!--/email_off--></li>
+            <li><a href="../nhl-expected-goals/">NHL case study</a></li>
+        </ul>
+    </main>
+
+    <footer class="footer">
+        <p>© Faycal Kilali, All Rights Reserved.</p>
+        <ul class="links">
+            <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
+            <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+            <li><a href="https://github.com/faycalki">GitHub</a></li>
+            <li><a href="../../docs/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a></li>
+        </ul>
+    </footer>
+</body>
+
+</html>
