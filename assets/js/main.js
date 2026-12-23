@@ -52,6 +52,38 @@ function scrollActive(){
 }
 window.addEventListener('scroll', scrollActive)
 
+/*===== THEME =====*/
+// Follows the system setting until the visitor picks the other theme with the toggle
+const themeToggle = document.getElementById('theme-toggle')
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)')
+
+function savedTheme(){
+    try{ return localStorage.getItem('theme') }catch(err){ return null }
+}
+
+function applyTheme(theme){
+    const dark = theme === 'dark'
+    document.documentElement.dataset.theme = theme
+    themeToggle.setAttribute('aria-pressed', dark)
+    themeToggle.querySelector('i').className = dark ? 'bx bx-sun' : 'bx bx-moon'
+}
+
+const systemTheme = () => systemDark.matches ? 'dark' : 'light'
+
+themeToggle.addEventListener('click', () =>{
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+    applyTheme(theme)
+    try{
+        // Picking the theme the system already uses goes back to following the system
+        if(theme === systemTheme()) localStorage.removeItem('theme')
+        else localStorage.setItem('theme', theme)
+    }catch(err){ /* storage is blocked, so the choice lasts for this page only */ }
+})
+systemDark.addEventListener('change', () =>{
+    if(!savedTheme()) applyTheme(systemTheme())
+})
+applyTheme(document.documentElement.dataset.theme)
+
 /*===== PROJECT VIDEOS =====*/
 // Visitors who prefer reduced motion start the videos themselves
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){

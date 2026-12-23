@@ -1051,6 +1051,145 @@ section[id] {
   }
 }
 
+/* ===== THEME TOGGLE ===== */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-left: auto;
+  margin-right: .5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--second-color);
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background-color: rgba(128, 128, 128, 0.2);
+}
+
+@media screen and (min-width: 768px) {
+  .nav__menu {
+    margin-left: auto;
+  }
+
+  .theme-toggle {
+    margin: 0 0 0 clamp(.4rem, 1.2vw, 1rem);
+  }
+}
+
+/* ===== DARK THEME ===== */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --first-color: hsl(220, 10%, 70%);
+  --second-color: hsl(220, 15%, 90%);
+  --page: #14171d;
+  --surface: #1e222b;
+  --line: #323846;
+  --accent: #8ab4ff;
+}
+
+[data-theme="dark"] body {
+  background-color: var(--page);
+}
+
+[data-theme="dark"] .l-header {
+  background-color: var(--surface);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+[data-theme="dark"] .profession,
+[data-theme="dark"] .project-link,
+[data-theme="dark"] .contact__text a {
+  color: var(--accent);
+}
+
+/* These use the text colours as a background in the light theme */
+[data-theme="dark"] .button {
+  background-color: #3b4252;
+}
+
+[data-theme="dark"] .footer {
+  background-color: #0d0f13;
+}
+
+@media screen and (max-width: 767px) {
+  [data-theme="dark"] .nav__menu {
+    background-color: var(--surface);
+  }
+}
+
+[data-theme="dark"] .hero-stat-col {
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .skills__data,
+[data-theme="dark"] .project-item {
+  background-color: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+/* Keeps the bar above the card's own background */
+[data-theme="dark"] .skills__data {
+  isolation: isolate;
+}
+
+[data-theme="dark"] .project-overlay {
+  background-color: var(--surface);
+}
+
+[data-theme="dark"] .project-item .social-icons {
+  border-top: 1px solid var(--line);
+}
+
+/* Selected Projects sets its colours in the page itself, so these need !important */
+[data-theme="dark"] .selected-project__card {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+}
+
+[data-theme="dark"] .selected-project__card .project-title {
+  color: var(--second-color) !important;
+}
+
+[data-theme="dark"] .selected-project__card .project-description,
+[data-theme="dark"] .selected-projects__legend {
+  color: var(--first-color) !important;
+}
+
+[data-theme="dark"] .selected-project__card .stat-row span {
+  color: var(--second-color);
+}
+
+[data-theme="dark"] .bar-track {
+  background: var(--line);
+}
+
+[data-theme="dark"] .favs-pill {
+  background: #3a3215;
+  color: #f2d675;
+}
+
+[data-theme="dark"] .rating-pill {
+  background: #17351f;
+  color: #7fd696;
+}
+
+/* Black logos */
+[data-theme="dark"] .social-icons img[src$="github-mark.png"],
+[data-theme="dark"] .social-icons img[src$="ModDB_Logo.png"] {
+  filter: invert(1);
+}
+
 /* ===== PROJECT GROUPS AND DEMOS ===== */
 .selected-projects__group {
   margin: 0 0 1.5rem;
