@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Without this file, Cloudflare answers every wrong address with the home page, robots.txt included.
+         It can be shown at any address, so every path here starts with a slash -->
+    <meta name="robots" content="noindex">
+    <title>Page not found | Faycal Kilali's Portfolio</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (err) { /* storage is blocked */ }
+            var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        })();
+    </script>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+
+<body>
+    <header class="l-header">
+        <nav class="nav bd-grid">
+            <a href="/" class="nav__logo">Faycal Kilali</a>
+        </nav>
+    </header>
+
+    <main class="l-main">
+        <section class="home bd-grid">
+            <div class="home__data">
+                <h1 class="home__title">Page not found</h1>
+                <a href="/" class="button">Home</a>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
