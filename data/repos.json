@@ -3,6 +3,15 @@
  "source": "manual list of public repositories, before the first automatic refresh",
  "repos": [
   {
+   "name": "IFT-6758",
+   "url": "https://github.com/faycalki/IFT-6758",
+   "description": "Milestones for group work",
+   "language": "HTML",
+   "fork": false,
+   "archived": false,
+   "pushed_at": "2026-12-23"
+  },
+  {
    "name": "portfolio-responsive-complete",
    "url": "https://github.com/faycalki/portfolio-responsive-complete",
    "description": null,

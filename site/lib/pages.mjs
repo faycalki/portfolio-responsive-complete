@@ -125,9 +125,8 @@ export function projectPage(c, p, { proofs, stats, repos }) {
   ].filter(Boolean);
   const repo = p.repo && repos.find((r) => r.name === p.repo);
   const repoUrl = `${site.github}/${p.repo}`;
-  // A repository that is no longer public keeps its page but loses its links, unless the
-  // page explains why it is private.
-  const closed = p.repo && !repo && !p.repoNote;
+  // A repository that is no longer public keeps its page but loses its links.
+  const closed = p.repo && !repo;
   const links = (p.links || []).filter((l) => !closed || !l.href.startsWith(repoUrl));
   if (p.repo && !closed && !links.some((l) => l.href === repoUrl)) links.unshift({ label: 'Repository', href: repoUrl });
   const math = proofs.filter((e) => e.project === p.id);
@@ -152,7 +151,7 @@ export function projectPage(c, p, { proofs, stats, repos }) {
     <ul class="plain">${parts.map(([, id, title]) => `<li><a href="#${id}">${title}</a></li>`).join('')}</ul></nav>` : ''}
     ${links.length ? `<h2>Code and links</h2>
     <ul class="plain">${links.map((l) => `<li>${link(c, l)}</li>`).join('')}</ul>` : ''}
-    ${p.repoNote || closed ? `<p class="fine">${esc(p.repoNote || 'The repository is not public at the moment.')}</p>` : ''}
+    ${closed ? '<p class="fine">The repository is not public at the moment.</p>' : ''}
     ${repo && repo.fork ? '<p class="fine">The repository is a fork on GitHub.</p>' : ''}
     ${math.length ? `<h2>Related ${math.length === 1 ? 'proof' : 'proofs'}</h2>
     <ul class="plain">${math.map((e) => `<li><a href="${c.u(`math/${e.id}/`)}">${esc(e.question)}</a></li>`).join('')}</ul>` : ''}

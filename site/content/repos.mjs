@@ -2,7 +2,7 @@
 // (data/repos.json, written by refresh-repos.mjs). A repository with no note here still
 // appears, with the description it has on GitHub.
 //
-// about:  one plain line, used when GitHub has no description
+// about:  one plain line, shown instead of the description on GitHub
 // labels: 'coursework', 'team', 'exercise' (a guided GitHub course). Forks and archived
 //         repositories are labelled from GitHub's own data.
 // project: the project page that covers this repository
@@ -11,6 +11,7 @@
 export const hide = [];
 
 export const notes = {
+  'IFT-6758': { about: 'NHL shot data, features, goal models and the service that runs them.', labels: ['coursework', 'team'], project: 'nhl-expected-goals' },
   'room-scanner-rpi': { about: 'Raspberry Pi device that detects objects and says where they are.', labels: ['team'], project: 'room-scanner' },
   'VariableEliminationAlgorithm': { about: 'Variable elimination for Bayesian networks in NumPy.', project: 'bayesian-inference' },
   'MultivariateRegression': { about: 'Regression experiments with gradient descent, ridge and closed-form solutions.', project: 'regression-experiments' },
