@@ -1,0 +1,29 @@
+%% title: For different primes p and q, p^(q − 1) + q^(p − 1) leaves remainder 1 after division by pq
+%% question: Two primes, each raised to one less than the other. What is special about the sum?
+%% answer: It always leaves remainder 1 after division by the product of the two primes.
+%% kind: proof
+%% claim: My proof of a known result
+%% topics: number theory
+%% techniques: Fermat’s little theorem, modular arithmetic, multiplying two divisibilities
+%% exercise: Chapter 14, Exercise 5(a)
+%% keywords: distinct primes, congruence, product of primes, Fermat
+%% statement
+If \(p\) and \(q\) are different primes, then \(p^{q-1} + q^{p-1} \equiv 1 \mod pq\).
+%% step: Multiply two facts from Fermat’s theorem | decisive
+    Let p,q be distinct prime numbers, then by Fermat's Little Theorem we know that \(q \vert p^{q-1} - 1\) and \(p \vert q^{p-1} - 1\), hence \begin{align*}
+        pq \vert (p^{q-1} - 1)(q^{p-1} - 1) = p^{(q-1)} q^{(p-1)} -p^{(q-1)} - q^{(p-1)} + 1
+    \end{align*}
+%% note
+If \(q\) divides one number and \(p\) divides another, then \(pq\) divides their product. That is all this step uses.
+%% define: Fermat’s Little Theorem
+If \(q\) is prime and \(q\) does not divide \(p\), then \(q\) divides \(p^{q-1} - 1\).
+%% step: Drop the term that pq already divides
+    Therefore, we can clearly see that the term divisible by pq is \(p^{q-1} q^{p-1}\), hence we are left with the congruence \begin{align*}
+        -p^{q-1} -q^{p-1} \equiv -1 \mod pq
+    \end{align*}Multiplying with the congruence \(-1 \equiv -1 \mod pq\), we get \begin{align*}
+        p^{q-1} + q^{p-1} \equiv 1 \mod pq
+    \end{align*}
+
+    We've proven the congruence holds true for distinct primes p,q, as required.
+%% note
+For \(p = 3\) and \(q = 5\): \(3^4 + 5^2 = 81 + 25 = 106 = 7 \cdot 15 + 1\).

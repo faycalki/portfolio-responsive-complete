@@ -1,0 +1,52 @@
+%% title: Breaking an RSA message whose public key is too small
+%% question: How do you read an RSA message without the private key?
+%% answer: Factor the public number. Here 1081 = 23 · 47, and from there the private key is a few lines of arithmetic.
+%% kind: worked exercise
+%% claim: My solution to a known exercise
+%% topics: number theory, cryptography
+%% techniques: Euclid’s algorithm, modular arithmetic, factoring, repeated squaring
+%% exercise: Chapter 15, Exercise 3
+%% featured: 5
+%% project: rsa-encryption
+%% keywords: RSA, crack, decrypt, private key, public key, factorisation, Bézout, modular inverse, security, small key, cipher
+%% statement
+A message was encrypted with the RSA public key \((N, e) = (1081, 25)\). The intercepted blocks are \(23, 930, 228, 632\). The private key is \(d = 81\), and the message says PSYCHO.
+%% step: Factor the public number | decisive
+By brute forcing in a clever way, we are able to quickly find that \((p-1)(q-1) + p + q = 1082\), with \(p, q = 47, 23\), hence \((47-1)(23-1) = 1012\)
+
+Now we know p, q, as well as (p-1)(q-1).
+%% note
+This is the only hard part, and only for large numbers. A real key uses primes hundreds of digits long, and nobody knows a fast way to find them from \(N\).
+%% define: RSA
+A message block \(x\) is sent as \(x^e\), with only the remainder after division by \(N\) kept. Raising that to the power \(d\) gives \(x\) back, if \(de\) leaves remainder 1 after division by \((p-1)(q-1)\).
+%% step: Run Euclid’s algorithm on 1012 and 25
+Working out \(hcf(1012, 25)\), we get \begin{align*}
+    1012 - 40 \cdot 25 &= 12\\
+    25 - 12 \cdot 2 &= 1\\
+\end{align*}
+%% step: Work backwards to the private key
+So working backwards, we find bezout's identity \begin{align*}
+    1 &= 25 - 12 \cdot 2\\
+    &= 25 - (1012 - 40 \cdot 25)\cdot 2\\
+    &= 81 \cdot 25 - 1012 \cdot 2
+\end{align*}
+%% cut
+So the decryption key is 81, since its positive in this case.
+%% note
+The last line says that \(81 \cdot 25\) is one more than a multiple of 1012. That is what makes 81 undo 25.
+%% step: Decrypt the four blocks
+Through succesive squares and working in \(\mathbb{Z}_{1081}\) \begin{align*}
+    \overline{23^{81}} &= \overline{161}\\
+    \overline{930}^{81} = \overline{925}\\
+    \overline{228}^{81} = \overline{30}\\
+    \overline{632^{81}} = \overline{815}
+\end{align*}
+
+Using the alphabetical numeral substitution we've been using for this chapter's exercises, (with A = 01, and so on), we can see that \begin{align*}
+    16192530815
+\end{align*}
+
+reads as PSYCHO, which was the encrypted message.
+%% fix: 16192530815 -> 161925030815
+%% note
+The blocks are \(161, 925, 030, 815\), three digits each. Read two digits at a time, they are \(16, 19, 25, 03, 08, 15\): P, S, Y, C, H, O.

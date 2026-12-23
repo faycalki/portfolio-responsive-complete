@@ -1,0 +1,22 @@
+%% title: There are runs of any length without a prime
+%% question: How long can a run of consecutive numbers go without a prime?
+%% answer: As long as you like. The n numbers after (n + 1)! + 1 are all composite.
+%% kind: proof
+%% claim: My proof of a known result
+%% topics: number theory
+%% techniques: construction, factorials, divisibility
+%% exercise: Chapter 12, Problem 6
+%% keywords: prime gaps, composite numbers, consecutive composites, factorial
+%% statement
+For every integer \(n > 1\) there are \(n\) consecutive positive integers, none of which is prime.
+%% step: Pick numbers just above a factorial
+    Let \(n, g \in \mathbb{Z^{+}}\), \(n > 1\) and \(1 < g \leq (n+1)\). 
+%% step: Find a divisor for each one | decisive
+    We have seen in \Autoref{property:divisibility} that if \(x \vert a,b\), then \(x \vert a + b\) and \(x \vert a -b\). Therefore, since \(g \vert (n+1)!\), then g divides \((n+1)! + g\).
+%% ref: property:divisibility | an earlier proposition
+%% note
+\((n+1)!\) is the product of every number up to \(n+1\), so each \(g\) in the range divides it. Adding \(g\) keeps it divisible by \(g\).
+%% step: Let g run through n consecutive values
+    Here, g takes consecutive n integer values, and the sum is a composite number, as required.
+%% define: (n + 1)!
+The factorial: \(1 \cdot 2 \cdot 3 \cdots (n+1)\).

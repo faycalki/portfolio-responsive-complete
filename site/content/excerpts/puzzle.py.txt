@@ -1,0 +1,14 @@
+# Sum the differences as per the constraint laid above.
+
+num_of_blank_space_swaps = row_difference + column_difference
+if num_of_blank_space_swaps % 2 == 0:
+    permutation_type_required = 0  # even permutation required
+else:
+    permutation_type_required = 1  # odd permutation required
+
+# If the required permutation type is a match with the image's permutation type, then a solution exists.
+
+if permutation_type_required == image_permutation_type:
+    solution_exists = 1
+else:
+    solution_exists = 0

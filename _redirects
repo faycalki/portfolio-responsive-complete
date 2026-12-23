@@ -3,3 +3,5 @@
 /index_old.html   /  301
 /m                /  301
 /m/*              /  301
+# The picture that links shared before the redesign point to
+/assets/img/social-card.jpg  /assets/img/share.png  301

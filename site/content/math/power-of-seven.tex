@@ -1,0 +1,25 @@
+%% title: 7 to the power 137 leaves remainder 6 after division by 11
+%% question: What remainder does 7 to the power 137 leave after division by 11?
+%% answer: 6. The fifth power of 7 leaves remainder −1, and after that the huge exponent collapses.
+%% kind: worked exercise
+%% claim: My solution to a known exercise
+%% topics: number theory
+%% techniques: modular arithmetic, repeated squaring
+%% exercise: Chapter 13, Problem 1(a)
+%% keywords: modular exponentiation, large power, last digit, remainder, fast power, congruence
+%% statement
+\(7^{137} \equiv 6 \mod 11\).
+%% step: Say what is wanted
+Notice we need to find \(\overline{b} \in \mathbb{Z}_{11}\) of the congruence \(7^{137} \equiv b \mod 11\) which are its corresponding integers.
+%% define: Congruence
+\(a \equiv b \mod 11\) means that \(a\) and \(b\) leave the same remainder after division by 11.
+%% step: Square until something small appears | decisive
+Well, \(7 \equiv -4 \mod 11\), hence \(7^2 \equiv (-4)^2 \mod 11 \Leftrightarrow 7^2 \equiv 5 \mod 11 \), therefore \( (7^2)^2 \equiv 5^2 \mod 11 \Leftrightarrow 7^4 \equiv 3 \mod 11\), now notice very carefully \( (7^2)^2 \cdot 7 \equiv 3 \cdot 7 \mod 11 \Leftrightarrow 7^5 \equiv -1 \mod 11\), we have STRUCK GOLD!
+%% note
+A power that leaves remainder \(-1\) is as good as it gets: raising \(-1\) to any power only flips its sign.
+%% step: Spend the exponent
+now its easy to state \begin{align*}
+    (7^5)^{27} \cdot 7^2 \equiv (-1)^{27} \cdot 5 \mod 11 \Leftrightarrow 7^{137} \equiv -5 \mod 11 \Leftrightarrow 7^{137} \equiv 6 \mod 11
+\end{align*}hence \(\overline{b} = \overline{6}\), since \(b = 6\)
+%% note
+\(137 = 5 \cdot 27 + 2\), so \(7^{137}\) is 27 copies of \(7^5\) and two more sevens.

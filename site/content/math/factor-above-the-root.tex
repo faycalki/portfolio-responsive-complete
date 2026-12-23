@@ -1,0 +1,27 @@
+%% title: If one factor of n is above √n, the other is below it
+%% question: If one factor of n is larger than √n, how large can the other be?
+%% answer: Smaller than √n. That is why a search for factors can stop at the square root.
+%% kind: proof
+%% claim: My proof of a known result
+%% topics: number theory, primality testing
+%% techniques: algebraic manipulation
+%% exercise: Chapter 12, labelled “Custom problem” in the notes
+%% keywords: trial division, factor pairs, square root bound, search limit
+%% statement
+Let \(n = pq\) for positive numbers \(p\) and \(q\). If \(p > \sqrt{n}\), then \(q < \sqrt{n}\).
+%% step: Replace p by n/q
+    By the given implication, \begin{align*}
+        p = \frac{n}{q}
+    \end{align*}
+%% step: Rearrange the inequality | decisive
+    substituting to the first equation in the given implication, \begin{align*}
+        \frac{n}{q} &> \sqrt{n}\\
+        n &> \sqrt{n} q\\
+        \frac{n}{\sqrt{n}} &> q\\
+        (\frac{n^2}{n})^\frac{1}{2} &> q\\
+        \sqrt{n} &> q
+    \end{align*}
+%% note
+Every factor above \(\sqrt{n}\) is paired with one below it. Checking divisors up to \(\sqrt{n}\) therefore finds them all.
+%% step: State what was proved
+    We've proven that if a factor of n is larger than \(\sqrt{n}\), then the other factor that satisfies \(n = qt\) is necessarily smaller than \(\sqrt{n}\), as required.

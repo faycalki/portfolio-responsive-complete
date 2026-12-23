@@ -3,33 +3,38 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Online portfolio of Faycal Kilali, AI/ML Developer and M.Sc. Computer Science student at Université de Montréal: machine learning projects, software and games.">
-    <meta name="author" content="Faycal Kilali">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <meta name="keywords" content="HTML, CSS, JavaScript, Faycal Kilali, Portfolio, Software Developer,
-Computer Scientist, Mathematician, Machine Learning, Artificial Intelligence, Deep Learning,
-AI Developer, ML Developer, AI Specialist, ML Specialist, MILA, Quebec AI Institute, Université de Montréal, University of Montreal, UdeM, Reinforcement Learning,
-Natural Language Processing, Computer Vision, Data Scientist, Yoshua Bengio, Gilles Brassard">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Faycal Kilali | Computer Scientist and Mathematician</title>
+    <meta name="description" content="Computer Scientist and Mathematician seeking AI/ML and data science roles. M.Sc. student at Université de Montréal, honours degree in computer science and mathematics.">
     <link rel="canonical" href="https://www.faycalkilali.com/">
     <!-- Lets Google show a large picture next to the result -->
     <meta name="robots" content="max-image-preview:large">
     <!-- The preview shown when someone shares the link -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Faycal Kilali">
-    <meta property="og:title" content="Faycal Kilali's Portfolio | Computer Scientist, AI/ML Developer">
-    <meta property="og:description" content="Online portfolio of Faycal Kilali, AI/ML Developer and M.Sc. Computer Science student at Université de Montréal: machine learning projects, software and games.">
+    <meta property="og:title" content="Faycal Kilali | Computer Scientist and Mathematician">
+    <meta property="og:description" content="Computer Scientist and Mathematician seeking AI/ML and data science roles. M.Sc. student at Université de Montréal, honours degree in computer science and mathematics.">
     <meta property="og:url" content="https://www.faycalkilali.com/">
-    <meta property="og:image" content="https://www.faycalkilali.com/assets/img/social-card.jpg">
+    <meta property="og:image" content="https://www.faycalkilali.com/assets/img/share.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Faycal Kilali, Computer Scientist, AI/ML Developer, Mathematician">
+    <meta property="og:image:alt" content="Faycal Kilali, Computer Scientist and Mathematician. M.Sc. Computer Science, B.Sc. (Honours) Computer Science and Mathematics, and the test results of the NHL goal prediction models">
     <meta name="twitter:card" content="summary_large_image">
     <!-- Google does not support SVG icons in search results, so there are PNG and ICO copies -->
     <link rel="icon" href="favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon-96.png">
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <!-- A theme picked with the toggle applies before the page is drawn, so that it does not flash -->
+    <script>
+        try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (err) { /* storage is blocked */ }
+    </script>
+    <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/styles.css?v=1">
+    <script src="assets/js/main.js?v=1" defer></script>
+    <script>document.documentElement.classList.add('js')</script>
+    <script type="module" src="assets/js/shot.js?v=1"></script>
+    <script src="assets/js/steam-stats.js?v=1" defer></script>
     <!-- Facts from this page in the format search engines read. Update them when the page changes -->
     <script type="application/ld+json">
     {
@@ -40,28 +45,31 @@ Natural Language Processing, Computer Vision, Data Scientist, Yoshua Bengio, Gil
                 "@id": "https://www.faycalkilali.com/#website",
                 "url": "https://www.faycalkilali.com/",
                 "name": "Faycal Kilali",
-                "alternateName": ["Faycal Kilali's Portfolio", "faycalkilali.com"],
+                "alternateName": [
+                    "Faycal Kilali's Portfolio",
+                    "faycalkilali.com"
+                ],
                 "inLanguage": "en"
             },
             {
                 "@type": "ProfilePage",
                 "@id": "https://www.faycalkilali.com/#page",
                 "url": "https://www.faycalkilali.com/",
-                "name": "Faycal Kilali's Portfolio",
-                "isPartOf": { "@id": "https://www.faycalkilali.com/#website" },
+                "name": "Faycal Kilali",
+                "isPartOf": {
+                    "@id": "https://www.faycalkilali.com/#website"
+                },
                 "mainEntity": {
                     "@type": "Person",
                     "@id": "https://www.faycalkilali.com/#person",
                     "name": "Faycal Kilali",
                     "alternateName": "faycalki",
                     "url": "https://www.faycalkilali.com/",
-                    "image": "https://www.faycalkilali.com/assets/img/about.jpg",
-                    "description": "Computer Scientist, AI/ML Developer, Mathematician, Software Developer, Data Scientist",
-                    "jobTitle": ["Computer Scientist", "AI/ML Developer", "Mathematician", "Software Developer", "Data Scientist"],
+                    "jobTitle": "Computer Scientist and Mathematician",
+                    "description": "Computer Scientist and Mathematician seeking AI/ML and data science roles. M.Sc. Computer Science student at Université de Montréal with an honours B.Sc. in Computer Science and Mathematics.",
                     "address": {
                         "@type": "PostalAddress",
-                        "addressLocality": "Montreal",
-                        "addressRegion": "QC",
+                        "addressLocality": "Montréal",
                         "addressCountry": "CA"
                     },
                     "affiliation": {
@@ -74,1369 +82,688 @@ Natural Language Processing, Computer Vision, Data Scientist, Yoshua Bengio, Gil
                         "name": "Mount Allison University",
                         "url": "https://mta.ca/"
                     },
+                    "hasCredential": {
+                        "@type": "EducationalOccupationalCredential",
+                        "credentialCategory": "degree",
+                        "name": "B.Sc. (Honours) Computer Science and Mathematics"
+                    },
                     "knowsAbout": [
-                        "Artificial Intelligence", "Machine Learning", "Deep Learning", "Reinforcement Learning",
-                        "Natural Language Processing", "Computer Vision", "Data Science", "Software Engineering", "Mathematics"
+                        "Machine Learning",
+                        "Artificial Intelligence",
+                        "Computer Science",
+                        "Mathematics",
+                        "Computer vision",
+                        "Reinforcement learning",
+                        "NLP"
                     ],
-                    "sameAs": ["https://www.linkedin.com/in/faycalkilali/", "https://github.com/faycalki"]
+                    "sameAs": [
+                        "https://www.linkedin.com/in/faycalkilali/",
+                        "https://github.com/faycalki"
+                    ]
                 },
                 "hasPart": [
                     {
                         "@type": "SoftwareSourceCode",
                         "name": "NHL Expected-Goals Prediction & Model Serving",
+                        "url": "https://www.faycalkilali.com/work/nhl-expected-goals/",
                         "codeRepository": "https://github.com/faycalki/IFT-6758",
                         "programmingLanguage": "Python",
-                        "contributor": { "@id": "https://www.faycalkilali.com/#person" }
+                        "contributor": {
+                            "@id": "https://www.faycalkilali.com/#person"
+                        }
+                    },
+                    {
+                        "@type": "CreativeWork",
+                        "name": "LLM Refusal Prediction (Kaggle)",
+                        "url": "https://www.faycalkilali.com/work/llm-refusal-prediction/",
+                        "author": {
+                            "@id": "https://www.faycalkilali.com/#person"
+                        }
                     },
                     {
                         "@type": "SoftwareSourceCode",
                         "name": "AI Object Detection Framework & Educational Tool",
+                        "url": "https://www.faycalkilali.com/work/object-detection/",
                         "codeRepository": "https://github.com/faycalki/object-detection-educator",
                         "programmingLanguage": "Python",
-                        "author": { "@id": "https://www.faycalkilali.com/#person" }
+                        "author": {
+                            "@id": "https://www.faycalkilali.com/#person"
+                        }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "Multi-Paradigm Wordle Puzzle Solver AI Agent",
+                        "url": "https://www.faycalkilali.com/work/word-solver/",
+                        "codeRepository": "https://github.com/faycalki/ai-vs-words",
+                        "programmingLanguage": "Python",
+                        "author": {
+                            "@id": "https://www.faycalkilali.com/#person"
+                        }
                     },
                     {
                         "@type": "VideoGame",
                         "name": "Floris Evolved",
-                        "isBasedOn": { "@type": "VideoGame", "name": "Mount & Blade: Warband" },
-                        "author": { "@id": "https://www.faycalkilali.com/#person" },
-                        "sameAs": [
-                            "https://steamcommunity.com/sharedfiles/filedetails/?id=582428582",
-                            "https://www.moddb.com/mods/floris-evolved",
-                            "https://www.nexusmods.com/mbwarband/mods/6019/"
-                        ]
+                        "isBasedOn": {
+                            "@type": "VideoGame",
+                            "name": "Mount & Blade: Warband"
+                        },
+                        "author": {
+                            "@id": "https://www.faycalkilali.com/#person"
+                        },
+                        "sameAs": "https://steamcommunity.com/sharedfiles/filedetails/?id=582428582"
                     },
                     {
                         "@type": "VideoGame",
                         "name": "Medieval Conquests",
-                        "isBasedOn": { "@type": "VideoGame", "name": "Mount & Blade: Warband" },
-                        "author": { "@id": "https://www.faycalkilali.com/#person" },
-                        "sameAs": [
-                            "https://steamcommunity.com/sharedfiles/filedetails/?id=770266833",
-                            "https://www.moddb.com/mods/medieval-conquests",
-                            "https://www.nexusmods.com/mbwarband/mods/6128"
-                        ]
+                        "isBasedOn": {
+                            "@type": "VideoGame",
+                            "name": "Mount & Blade: Warband"
+                        },
+                        "author": {
+                            "@id": "https://www.faycalkilali.com/#person"
+                        },
+                        "sameAs": "https://steamcommunity.com/sharedfiles/filedetails/?id=770266833"
                     },
                     {
                         "@type": "VideoGame",
                         "name": "Tainted Paths",
-                        "isBasedOn": { "@type": "VideoGame", "name": "Mount & Blade: Warband" },
-                        "author": { "@id": "https://www.faycalkilali.com/#person" },
-                        "sameAs": [
-                            "https://steamcommunity.com/sharedfiles/filedetails/?id=1302156823",
-                            "https://www.moddb.com/mods/tainted-paths",
-                            "https://www.nexusmods.com/mbwarband/mods/6206/"
-                        ]
+                        "isBasedOn": {
+                            "@type": "VideoGame",
+                            "name": "Mount & Blade: Warband"
+                        },
+                        "author": {
+                            "@id": "https://www.faycalkilali.com/#person"
+                        },
+                        "sameAs": "https://steamcommunity.com/sharedfiles/filedetails/?id=1302156823"
                     }
                 ]
             }
         ]
     }
     </script>
-    <!-- Sets the theme before the page is drawn, so that it does not flash the wrong colours -->
-    <script>
-        (function () {
-            var saved = null;
-            try { saved = localStorage.getItem('theme'); } catch (err) { /* storage is blocked */ }
-            var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-            document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        })();
-    </script>
-    <link rel="stylesheet" href="assets/css/styles.css">
-
-    <!-- =====BOX ICONS===== -->
-    <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
-
-    <title>Faycal Kilali's Portfolio | Computer Scientist, AI/ML Developer</title>
 </head>
 
 <body>
-    <!--===== HEADER =====-->
-    <header class="l-header">
-        <nav class="nav bd-grid">
-            <div>
-                <a href="https://www.linkedin.com/in/faycalkilali/" class="nav__logo" target="_blank">Faycal Kilali</a>
-            </div>
-
-            <div class="nav__menu" id="nav-menu">
-                <ul class="nav__list">
-                    <li class="nav__item"><a href="#home" class="nav__link active">Home</a></li>
-                    <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
-                    <li class="nav__item"><a href="#education" class="nav__link">Education</a></li>
-                    <li class="nav__item"><a href="#work" class="nav__link">Work</a></li>
-                    <li class="nav__item"><a href="#selected-projects" class="nav__link">Selected Projects</a></li>
-                    <li class="nav__item"><a href="#awards" class="nav__link">Awards</a></li>
-                    <li class="nav__item"><a href="#skills" class="nav__link">Skills</a></li>
-                    <li class="nav__item"><a href="#projects" class="nav__link">Projects</a></li>
-                    <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
-                </ul>
-            </div>
-
-            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
-                <i class='bx bx-moon'></i>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <p class="header__who"><a class="header__name" href="./">Faycal Kilali</a> <span>Computer Scientist and Mathematician</span></p>
+        <nav class="nav" aria-label="Main">
+            <a href="#work">Work</a>
+            <a href="#experience">Experience</a>
+            <a href="projects/">All projects</a>
+            <a href="math/">Math</a>
+            <a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé</a>
+            <a href="#contact">Contact</a>
+            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
             </button>
-
-            <div class="nav__toggle" id="nav-toggle" role="button" tabindex="0" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false">
-                <i class='bx bx-menu'></i>
-            </div>
         </nav>
     </header>
 
-    <main class="l-main">
-
-        <!--===== HOME =====-->
-<style>
-    .home__title-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 2.5rem;
-        flex-wrap: wrap;
-        width: 100%;
-    }
-
-    .home__title-row .home__title {
-        margin-bottom: 0;
-        flex: 1 1 auto;
-        min-width: 260px;
-    }
-
-    .hero-stats-bar {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        flex-shrink: 0;
-        margin-left: auto;
-    }
-
-    .hero-stat-col {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        min-width: 82px;
-        padding: 14px 10px;
-        border-radius: 12px;
-        background: linear-gradient(135deg, rgba(76,154,255,0.07), rgba(155,89,255,0.07));
-        border: 1px solid rgba(0,0,0,0.06);
-    }
-
-    .hero-stats-bar__value {
-        display: block;
-        font-size: 22px;
-        font-weight: 800;
-        background: linear-gradient(90deg, #4C9AFF, #9B59FF);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        line-height: 1.2;
-    }
-
-    .hero-stats-bar__label {
-        display: block;
-        font-size: 10px;
-        font-weight: 600;
-        color: var(--second-color);
-        text-transform: uppercase;
-        letter-spacing: 0.4px;
-        text-align: center;
-        margin-top: 4px;
-        line-height: 1.3;
-    }
-
-    @media screen and (max-width: 767px) {
-        .home__title-row {
-            flex-direction: column;
-            align-items: flex-start;
-        }
-        .hero-stats-bar {
-            width: 100%;
-            justify-content: space-around;
-            margin-left: 0;
-            margin-top: 1.5rem;
-        }
-        .hero-stat-col {
-            min-width: 70px;
-        }
-    }
-</style>
-
-<section class="home bd-grid" id="home">
-    <div class="home__data">
-        <div class="home__title-row">
-            <h1 class="home__title">Greetings,<br>I'm <span class="home__title-color">Faycal Kilali.</span><br>
-                <span class="profession">Computer Scientist,</span> <br>
-                <span class="profession">AI/ML Developer,</span> <br>
-                <span class="profession">Mathematician,</span> <br>
-                <span class="profession">Software Developer,</span> <br>
-                <span class="profession">Data Scientist</span>
-            </h1>
-
-            <!-- The numbers here and in Selected Projects are a snapshot for crawlers that do not run scripts.
-                 steam-stats.js replaces them with the current ones -->
-            <div class="hero-stats-bar" id="hero-stats-strip">
-                <div class="hero-stat-col">
-                    <span class="hero-stats-bar__value" id="hero-stat-views">1.4M+</span>
-                    <span class="hero-stats-bar__label">Users<br>Reached</span>
+    <main id="main">
+        <section class="hero" aria-label="Introduction">
+            <div class="hero__text">
+                <h1>Faycal Kilali</h1>
+                <ul class="hero__degrees">
+                    <li><b>M.Sc. Computer Science (with Internship)</b>Université de Montréal, 2026&nbsp;–&nbsp;2028<br>Focus: Artificial Intelligence (Machine Learning)</li>
+                    <li><b>B.Sc. (Honours) Computer Science and Mathematics</b>Mount Allison University, 2022&nbsp;–&nbsp;2026</li>
+                </ul>
+                <p class="hero__role">Seeking AI/ML and data science roles<br>Montréal, Canada</p>
+                <p class="hero__lead">I made the shot charts, features, baseline models and prediction API for a team project that estimates how likely an NHL shot is to become a goal.</p>
+                <div class="actions">
+                    <a class="button" href="work/nhl-expected-goals/">Read the NHL case study</a>
+                    <a class="button button--plain" href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a>
                 </div>
-
-                <div class="hero-stat-col">
-                    <span class="hero-stats-bar__value" id="hero-stat-lifetime">549K+</span>
-                    <span class="hero-stats-bar__label">Total<br>Installs</span>
-                </div>
-
-                <div class="hero-stat-col">
-                    <span class="hero-stats-bar__value" id="hero-stat-current-subs">247K+</span>
-                    <span class="hero-stats-bar__label">Current<br>Subs</span>
-                </div>
-
-                <div class="hero-stat-col">
-                    <span class="hero-stats-bar__value" id="hero-stat-projects">3</span>
-                    <span class="hero-stats-bar__label">Flagship<br>Projects</span>
-                </div>
+                <ul class="links">
+                    <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
+                    <li><a href="https://github.com/faycalki">GitHub</a></li>
+                    <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+                </ul>
             </div>
-        </div>
-
-        <div class="home__buttons">
-            <a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf"
-                class="button" target="_blank">Resume (AI/ML)</a>
-            <a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager_software.pdf"
-                class="button" target="_blank">Resume (Software)</a>
-            <a href="#contact" class="button">Contact</a>
-        </div>
-    </div>
-
-    <div class="home__social">
-        <a href="https://www.linkedin.com/in/faycalkilali/" class="home__social-icon" target="_blank" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
-        <a href="https://github.com/faycalki" class="home__social-icon" target="_blank" aria-label="GitHub"><i class='bx bxl-github'></i></a>
-    </div>
-</section>
-
-
-
-    <!--Profile Image
-    <div class="home__img">
-        <svg class="home__blob" viewBox="0 0 479 467" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-            <mask id="mask0" mask-type="alpha">
-                <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z" />
-            </mask>
-            <g mask="url(#mask0)">
-                <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z" />
-                <image class="home__blob-img" x="50" y="60" href="assets/img/perfil.png" />
-            </g>
-        </svg>
-    </div>
-
-    -->
-        <!--Older home
-        <section class="home bd-grid" id="home">
-            <div class="home__data">
-                <h1 class="home__title">Greetings,<br>I'm <span class="home__title-color">Faycal Kilali.</span><br>
-                    <span class="profession">Computer Scientist,</span> <br>
-                    <span class="profession">AI/ML Developer,</span> <br>
-                    <span class="profession">Mathematician,</span> <br>
-                    <span class="profession">Software Developer,</span> <br>
-                    <span class="profession">Data Scientist</span>
-                </h1>
-
-                <a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf"
-                    class="button" target="_blank">Resume</a>
-                <a href="#contact" class="button">Contact</a>
-            </div>
-
-            <div class="home__social">
-                <a href="https://www.linkedin.com/in/faycalkilali/" class="home__social-icon" target="_blank"><i class='bx bxl-linkedin'></i></a>
-                <a href="https://github.com/faycalki" class="home__social-icon" target="_blank"><i class='bx bxl-github'></i></a>
-            </div>
-
-        -->
-<!--
-            <div class="home__img">
-                <svg class="home__blob" viewBox="0 0 479 467" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                    <mask id="mask0" mask-type="alpha">
-                        <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z" />
-                    </mask>
-                    <g mask="url(#mask0)">
-                        <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z" />
-                        <image class="home__blob-img" x="50" y="60" href="assets/img/perfil.png" />
+            <figure class="panel rink" data-shot="both">
+                <h2>Move the puck to see the chance of a goal</h2>
+                <fieldset class="rink__models js-only">
+                    <legend>Choose one of my models</legend>
+                    <div>
+                        <label><input type="radio" name="shot-model" value="distance"><span>Distance only</span></label>
+                        <label><input type="radio" name="shot-model" value="angle"><span>Angle only</span></label>
+                        <label><input type="radio" name="shot-model" value="both" checked><span>Distance and angle</span></label>
+                    </div>
+                </fieldset>
+                <svg class="rink__ice" viewBox="0 0 850 640" role="img" aria-label="The attacking end of a hockey rink seen from above. A line joins the puck to the net.">
+                    <g class="rink__lines">
+                        <path d="M0 640V280A280 280 0 0 1 280 2H570A280 280 0 0 1 850 280V640"/>
+                        <path d="M57 110H793M365 110A60 60 0 0 0 485 110M395 110V77H455V110"/>
+                        <circle cx="205" cy="310" r="150"/><circle cx="645" cy="310" r="150"/>
+                        <circle class="rink__dot" cx="205" cy="310" r="9"/><circle class="rink__dot" cx="645" cy="310" r="9"/>
+                        <path class="rink__middle" d="M425 110V640"/>
                     </g>
+                    <path class="rink__aim" d="M425 110L525 300" data-line/>
+                    <g class="rink__puck" data-puck transform="translate(525 300)"><circle class="rink__grab" r="66"/><circle r="26"/></g>
                 </svg>
-            </div>
-
-            
-<div class="hero-stats-bar" id="hero-stats-strip">
-    <div class="hero-stats-bar__item">
-        <span class="hero-stats-bar__value" id="hero-stat-views">···</span>
-        <span class="hero-stats-bar__label">Users Reached</span>
-    </div>
-    <div class="hero-stats-bar__divider"></div>
-    <div class="hero-stats-bar__item">
-        <span class="hero-stats-bar__value" id="hero-stat-lifetime">···</span>
-        <span class="hero-stats-bar__label">Total Installs</span>
-    </div>
-    <div class="hero-stats-bar__divider"></div>
-    <div class="hero-stats-bar__item">
-        <span class="hero-stats-bar__value" id="hero-stat-current-subs">···</span>
-        <span class="hero-stats-bar__label">Current Subscribers</span>
-    </div>
-    <div class="hero-stats-bar__divider"></div>
-    <div class="hero-stats-bar__item">
-        <span class="hero-stats-bar__value" id="hero-stat-projects">···</span>
-        <span class="hero-stats-bar__label">Steam Workshop Releases</span>
-    </div>
-</div>
--->
-
-        <!--===== ABOUT =====-->
-        <section class="about section" id="about">
-            <h2 class="section-title">About</h2>
-
-            <div class="about__container bd-grid">
-                <div class="about__img">
-                    <img src="assets/img/about.jpg" alt="Faycal Kilali">
+                <p class="rink__out"><output aria-live="polite"><b data-chance>13%</b> <span>chance of a goal <span class="rink__where" data-where>21 ft from the net, 28° from straight on</span></span></output></p>
+                <div class="rink__controls js-only">
+                    <label>Side to side <input type="range" min="-36" max="36" step="1" value="10" data-side></label>
+                    <label>Out from the goal line <input type="range" min="1" max="50" step="1" value="19" data-out></label>
+                    <p><button type="button" data-formula aria-pressed="false">Show the sum</button> <button type="button" data-reset>Reset</button></p>
                 </div>
+                <p class="rink__sum" data-working hidden>−0.791 − 0.0344 × 21.5 ft − 0.0142 × 27.8° = −1.92. The logistic function turns −1.92 into 12.7%.</p>
+                <figcaption>One of my three baseline models, with a shot you place. <span data-knows>It knows only the distance and the angle, not the goalie or the pass before the shot.</span> <a href="work/nhl-expected-goals/#limits">What they miss</a>.</figcaption>
+            </figure>
+        </section>
 
+        <section class="section scores" aria-labelledby="scores-title">
+            <div>
+                <h2 id="scores-title">Where the shot was taken does most of the work</h2>
+                <p class="section__intro">On a season the models had never seen, the model above ranked a random goal above a random saved shot <span data-share>71%</span> of the time.</p>
+            </div>
+            <figure>
+                <ul class="bars">
+                    <li class="bars__row"><span>Angle only<span data-for-model="angle" hidden>, <strong>the model above</strong></span></span><b>0.561</b><span class="bars__track"><span class="bars__bar" style="width:12.2%"></span></span></li>
+                    <li class="bars__row"><span>Distance only<span data-for-model="distance" hidden>, <strong>the model above</strong></span></span><b>0.689</b><span class="bars__track"><span class="bars__bar" style="width:37.8%"></span></span></li>
+                    <li class="bars__row"><span>Distance and angle<span data-for-model="both">, <strong>the model above</strong></span></span><b>0.714</b><span class="bars__track"><span class="bars__bar" style="width:42.8%"></span></span></li>
+                    <li class="bars__row"><span>Team’s best model</span><b>0.767</b><span class="bars__track"><span class="bars__bar bars__bar--other" style="width:53.4%"></span></span></li>
+                </ul>
+                <p class="bars__scale"><span>0.5, random guessing</span><span>1.0, perfect ranking</span></p>
+                <figcaption>ROC AUC on the 2023-24 NHL regular season, held out from training and tuning. Filled bars are my models. The outlined bar is a teammate’s tuned gradient boosting model.</figcaption>
+            </figure>
+        </section>
+
+        <section class="section" id="work">
+            <h2>Selected work</h2>
+            <ul class="key">
+                <li class="mine">Built by me</li>
+                <li>Not built by me</li>
+            </ul>
+
+            <article class="work">
                 <div>
-                    <h2 class="about__subtitle">Come get to know me!</h2>
-
-<p class="about__text">
-    I'm based in Montreal, Canada, currently pursuing graduate studies in Computer Science with a focus on <b>AI</b>,
-    while also pursuing my other initiatives and staying active outside of academics.
-</p>
-
-<p class="about__text">
-    My path into Computer Science started long before university: I worked through and documented in <b>LaTeX</b> over
-    <b>600 mathematical propositions</b> as self-study exercises across mathematical proofs textbooks, which
-    furthered my ability to think critically &mdash; a skill I find decently practical in my work &amp; pleasantly useful occasionally in general.
-    I'm especially drawn to knowing the logical and/or mathematical background of algorithms that I may leverage often &mdash; as truly understanding them can help one apply them far more broadly, or even improve upon them, for the efficiency gains may be phenomenal. In particular, I view <b>efficiency</b> as an extremely important attribute to fulfill any form of ambition, and the better the efficiency is towards the start, the more payoff it can possibly give in terms of the particular ambition one applies themselves to. One may argue <i>time is money</i>; more certainly however, time is an ever depleting resource, and to this day, can never be recovered once lost. This further makes efficiency &mdash; a direct attribute that affects productivity towards a particular chosen ambition(s) &mdash; all the more important.
-</p>
-
-<p class="about__text">
-    Beyond the classroom, I've spent several years building and leading community-driven initiatives:
-    founding and leading as <b>President</b> of a university's <b>AI &amp; Robotics Society</b>, co-founding a separate large student club,
-    and leading volunteer teams on large-scale open-source software projects (<b>100s of volunteers</b> managed by me during the development cycles, some of those projects have <b>100K+ active users</b> currently and are published online).
-    Those first-hand, practical experiences further honed my leadership, communication, efficiency, and perseverance.
-</p>
-
-<p class="about__text">
-    I strive to make my daily life as efficient as possible, for I seek my ambitions as if I were a moth to a flame &mdash; whilst aware of the limited lifetimes we have. I also have as an ambition the maximization of my own health, life expectancy, and healthspan. In terms of hobbies, I try to orient myself towards hobbies that have some form of healthy aspect to them: <i>dancing, exercise, swimming, hiking</i>, and so on. One further positive to being efficient is that any leftover time due to my efficiency, I can also spend towards my ambitions and/or hobbies.
-</p>
-
-    
-                </div>
-            </div>
-        </section>
-
-        <!--===== EDUCATION =====-->
-        <section class="education section" id="education">
-            <h2 class="section-title">Education</h2>
-
-            <div class="education__container bd-grid">
-                <div class="education__item">
-                    <h3 class="education__degree"><b>M.Sc. Computer Science (with Internship)</b></h3>
-                    <p class="education__school">Université de Montréal — Montreal, QC &nbsp; <span class="education__date">2026 – 2028</span></p>
-                    <ul class="education__details">
-<li><b>Focus:</b> Artificial Intelligence (Machine Learning).</li>
-
-<li>Ranked <b>#3 for AI Research in Canada &amp; #9 worldwide for AI research</b> (2025 Shanghai Ranking); <b>#3 in Computer Science in Canada &amp; #52 worldwide in CS</b> (2026 Times Higher Education); home to <b>two Turing Award laureates</b> &mdash; Yoshua Bengio (deep learning) &amp; Gilles Brassard (quantum cryptography, 2025 Turing Award).</li>
-
-<li>Graduate program with direct instruction from <b>MILA (Quebec AI Institute)</b>-affiliated
-UdeM &amp; McGill faculty &mdash; <em>one of the world's largest academic AI research &amp;
-teaching centres, founded by Yoshua Bengio</em> &mdash; spanning deep learning, representation
-learning, self-supervised &amp; meta-learning, reinforcement learning, generative models (GANs,
-GFlowNets, diffusion models), NLP &amp; LLMs, computer vision, probabilistic inference,
-optimization, graph &amp; geometric deep learning, and AI applications in science &amp; robotics.</li>
-
-<li>Admitted from a competitive applicant pool for CS, with the department awarding only about <b>~50 graduate degrees per year in Computer Science</b>.</li>
+                    <h3><a href="work/nhl-expected-goals/">NHL Expected-Goals Prediction &amp; Model Serving</a></h3>
+                    <p class="work__meta">Team of 4, graduate course, 2026. Python, scikit-learn, pandas, Flask, Weights &amp; Biases</p>
+                    <dl class="points">
+                        <div>
+                            <dt>Problem</dt>
+                            <dd>Counting shots treats a tap-in and a shot from centre ice the same. An expected-goals model gives each shot its own chance of going in.</dd>
+                        </div>
+                        <div>
+                            <dt>What I did</dt>
+                            <dd>I charted how shot type, distance and angle relate to goals, computed distance, angle and empty-net features from 519,000+ shots, compared three logistic regression baselines, and wrote the Flask API and Python client that serve them. If a new model fails to load, the service keeps the current one.</dd>
+                        </div>
+                        <div>
+                            <dt>Result</dt>
+                            <dd>Distance and angle reached 0.714 ROC AUC on the held-out season, against 0.767 for the team’s best model. I also traced a cluster of impossible long-range goals to an error in our own data preparation.</dd>
+                        </div>
+                    </dl>
+                    <ul class="links">
+                        <li><a href="work/nhl-expected-goals/">Case study and results</a></li>
+                        <li><a href="https://github.com/faycalki/IFT-6758">Code</a></li>
                     </ul>
                 </div>
+                <ol class="flow" aria-label="How the NHL project works, and who built each part">
+                    <li><b>Download and clean NHL data</b>Teammate. I corrected the game IDs.</li>
+                    <li class="mine"><b>Shot charts and features</b>19 figures. Distance, angle, empty net<span class="visually-hidden"> (built by me)</span></li>
+                    <li class="mine"><b>Baseline models</b>Three logistic regressions<span class="visually-hidden"> (built by me)</span></li>
+                    <li><b>Tuned gradient boosting</b>Teammate</li>
+                    <li class="mine"><b>Prediction API and client</b>Flask, models from a registry<span class="visually-hidden"> (built by me)</span></li>
+                    <li><b>Web app and deployment</b>Teammates. Streamlit, Docker, Cloud Run</li>
+                </ol>
+                <div class="figures figures--three">
+                    <figure class="figure">
+                        <img src="assets/img/projects/nhl-shots-by-distance-and-angle.svg" width="614" height="461" loading="lazy" alt="Heat map of shot counts by distance and angle from the net. The busiest cell is 38 to 57 feet away at 18 to 36 degrees, followed by the area right in front of the net.">
+                        <figcaption><b>Shots come from two busy areas:</b> right in front of the net, and 38 to 57 feet out.</figcaption>
+                    </figure>
+                    <figure class="figure">
+                        <img src="assets/img/projects/nhl-goal-rate-by-distance.svg" width="461" height="346" loading="lazy" alt="Goal rate by distance from the net in feet. It falls from about 20% next to the net to about 2.5% at 60 to 75 feet, then rises again for longer shots.">
+                        <figcaption><b>Closer shots go in more often.</b> The rise on the right led me to an error in our data.</figcaption>
+                    </figure>
+                    <figure class="figure">
+                        <img src="assets/img/projects/nhl-cumulative-goals.svg" width="614" height="461" loading="lazy" alt="Share of all goals captured when shots are taken in order of predicted chance, for four models. Distance and angle together captures goals fastest, just ahead of distance alone.">
+                        <figcaption><b>The 20% of shots my best baseline rated highest hold 43% of the goals.</b> Validation shots.</figcaption>
+                    </figure>
+                </div>
+            </article>
 
-                <div class="education__item">
-                    <h3 class="education__degree"><b>B.Sc. (Honours) Computer Science and Mathematics</b></h3>
-                    <p class="education__school">Mount Allison University — Sackville, NB &nbsp; <span class="education__date">2022 – 2026</span></p>
-                    <ul class="education__details">
-                        <li><b>Certifications:</b> <em>Machine Learning with Python</em> (IBM), <em>Object Oriented Design</em> (UAlberta), <em>Microsoft Learn AI Skills</em> (Microsoft Corporation)</li>
-                        <li><b>Founder and President</b> of the AI &amp; Robotics Society (2023–2026)</li>
-                        <li><b>Co-Founder and Vice President</b> of the Mature Students Club (2023–2025)</li>
+            <article class="work">
+                <div>
+                    <h3><a href="work/llm-refusal-prediction/">LLM Refusal Prediction (Kaggle)</a></h3>
+                    <p class="work__meta">Solo, graduate course, 2026. Python, scikit-learn, pandas, Seaborn</p>
+                    <dl class="points">
+                        <div>
+                            <dt>Problem</dt>
+                            <dd>Checking what a language model refuses usually takes a second model that reads every answer. Can a few numbers per request predict it instead?</dd>
+                        </div>
+                        <div>
+                            <dt>What I did</dt>
+                            <dd>Predicted whether a language model refuses a request from 9 numeric features; explored interactions with correlation heatmaps and pair plots, then compared single-feature, feature-pair, polynomial, and MLP classifiers under stratified 5-fold cross-validation, raising macro F1 from 0.61 to 0.80.</dd>
+                        </div>
+                        <div>
+                            <dt>Result</dt>
+                            <dd>The neural network reached 0.803 and a polynomial model 0.787. Logistic regression on the same nine features stopped at 0.607, so the signal is in how the features combine. Always predicting “answered” scores 0.355.</dd>
+                        </div>
+                    </dl>
+                    <ul class="links">
+                        <li><a href="work/llm-refusal-prediction/">Case study and results</a></li>
                     </ul>
                 </div>
-
-                <div class="education__item">
-                    <h3 class="education__degree"><b>Relevant Coursework</b></h3>
-                    <p><b>Data Science &amp; AI:</b> Fundamentals of Machine Learning, Data Science, Artificial Intelligence, Introduction to Data Science.</p>
-                    <p><b>Mathematical:</b> Vector Calculus, Multivariable Calculus, Calculus 2, Applied Calculus, Advanced Linear Algebra, Linear Algebra, Mathematical Modeling, Probability and Statistics, Discrete Structures, Real Analysis, Mathematical Optimization, Modern Algebra, Differential Equations, General Physics I &amp; II.</p>
-                    <p><b>Computer Science:</b> Software Design, Operating Systems, Advanced Data Structures &amp; Algorithms, Database Systems, Computer Networks, Algorithm Analysis, Systems Programming, Digital Electronics and Digital Signal Processing, Artificial Intelligence, Simulation and Modeling, Computer Organization &amp; Architecture, Object-Oriented Design, Introduction to Data Science.</p>
+                <ol class="flow" aria-label="How I predicted refusals, and which parts are mine">
+                    <li><b>1,800 labelled requests</b>Nine features, given by the course</li>
+                    <li class="mine"><b>Exploration</b>Heatmap, histograms, pair plot<span class="visually-hidden"> (done by me)</span></li>
+                    <li class="mine"><b>Four families of models</b>From one feature to a neural network<span class="visually-hidden"> (done by me)</span></li>
+                    <li class="mine"><b>Comparison and choice</b>Stratified 5-fold cross-validation<span class="visually-hidden"> (done by me)</span></li>
+                </ol>
+                <div class="figures figures--three">
+                    <figure class="figure">
+                        <img src="assets/img/projects/refusal-correlation-matrix.webp" width="1036" height="946" loading="lazy" alt="Correlation heatmap of the nine features and the target, refus. The strongest correlation with the target is about minus 0.19, for part_majuscules.">
+                        <figcaption><b>No feature says much alone.</b> The strongest correlation with refusal, in the bottom row, is −0.19.</figcaption>
+                    </figure>
+                    <figure class="figure">
+                        <img src="assets/img/projects/refusal-histograms.webp" width="1076" height="890" loading="lazy" alt="Nine histograms, one per feature, with answered requests in blue and refused requests in orange. The text features pile up at zero for both.">
+                        <figcaption><b>The text features are mostly zero for both classes.</b> Orange is refused, blue is answered.</figcaption>
+                    </figure>
+                    <figure class="figure">
+                        <img src="assets/img/projects/refusal-pair-plot-detail.webp" width="948" height="1002" loading="lazy" alt="Part of the pair plot: v1 to v4 against each other, coloured by answered and refused. v1 against v2 shows seven separate round groups. v3 and v4 each split into two.">
+                        <figcaption><b>Pairs of features show structure.</b> The anonymous features v1 to v4 form separate groups.</figcaption>
+                    </figure>
                 </div>
-            </div>
+            </article>
+
+            <article class="work">
+                <div>
+                    <h3><a href="work/object-detection/">AI Object Detection Framework &amp; Educational Tool</a></h3>
+                    <p class="work__meta">Solo, funded by a $4,000 TD Ignite Grant, 2024. Python, Flask, YOLOv10</p>
+                    <dl class="points">
+                        <div>
+                            <dt>Problem</dt>
+                            <dd>Someone learning a language can point at an object without knowing its name. The tool finds the objects in a photo and names them in the language being learned.</dd>
+                        </div>
+                        <div>
+                            <dt>What I did</dt>
+                            <dd>I put pretrained YOLOv10 detectors behind a Flask API and wrote the rule that picks a model size. I did not train the detectors. I also came up with the guessing game and wrote its backend. An AI coding agent wrote the web and desktop interfaces and the README.</dd>
+                        </div>
+                        <div>
+                            <dt>Result</dt>
+                            <dd>It returns the annotated photo or the detections as JSON. A new evaluation on 500 photos found that my rule for picking a model size takes 2.5 times as long as always running the largest model, with no gain in accuracy.</dd>
+                        </div>
+                    </dl>
+                    <ul class="links">
+                        <li><a href="work/object-detection/">Case study and evaluation</a></li>
+                        <li><a href="https://github.com/faycalki/object-detection-educator">Code</a></li>
+                    </ul>
+                </div>
+                <ol class="flow" aria-label="How the object detection tool works, and who built each part">
+                    <li><b>Web and desktop interfaces</b>Written by an AI coding agent</li>
+                    <li class="mine"><b>Detection API</b>Flask, picks a model size<span class="visually-hidden"> (built by me)</span></li>
+                    <li><b>YOLOv10 detectors</b>Pretrained on COCO by Tsinghua University</li>
+                    <li><b>Translation service</b>Google Translate</li>
+                    <li class="mine"><b>Annotated photo, JSON or game</b>Names in both languages<span class="visually-hidden"> (built by me)</span></li>
+                </ol>
+                <div class="figures">
+                    <figure class="figure figure--screen">
+                        <img src="assets/img/projects/object-detection-demo.jpg" width="868" height="434" loading="lazy" alt="A photo annotated by the tool. Boxes mark a cell phone and two laptops, each with a confidence score.">
+                        <figcaption><b>Output of the tool.</b> Each box carries a label and the detector’s confidence, from 0 to 1.</figcaption>
+                    </figure>
+                    <figure class="figure">
+            <svg class="chart" viewBox="0 0 440 310" role="img" aria-labelledby="chart-title">
+                <title id="chart-title">F1 against milliseconds per photo. Always running one size rises from 0.564 at 61 ms to 0.688 at 387 ms. The automatic rule rises from 0.623 at 217 ms to 0.685 at 1,151 ms, always below and to the right.</title>
+                <line class="grid" x1="44" x2="426" y1="266.0" y2="266.0"/><text class="axis" x="36" y="270.0" text-anchor="end">0.55</text>
+                <line class="grid" x1="44" x2="426" y1="182.7" y2="182.7"/><text class="axis" x="36" y="186.7" text-anchor="end">0.60</text>
+                <line class="grid" x1="44" x2="426" y1="99.3" y2="99.3"/><text class="axis" x="36" y="103.3" text-anchor="end">0.65</text>
+                <line class="grid" x1="44" x2="426" y1="16.0" y2="16.0"/><text class="axis" x="36" y="20.0" text-anchor="end">0.70</text>
+                <text class="axis" x="44.0" y="284" text-anchor="middle">0</text>
+                <text class="axis" x="171.3" y="284" text-anchor="middle">400</text>
+                <text class="axis" x="298.7" y="284" text-anchor="middle">800</text>
+                <text class="axis" x="426.0" y="284" text-anchor="end">1,200</text>
+                <text class="axis" x="235" y="304" text-anchor="middle">Milliseconds per photo</text>
+                <text class="axis" x="50" y="32">F1</text>
+                <polyline class="path" points="63.4,242.2 76.4,143.0 103.2,71.8 122.0,53.2 138.6,43.0 167.2,36.8"/>
+                <polyline class="path" points="113.0,144.0 180.2,86.3 216.4,74.5 241.7,60.3 268.7,57.2 298.1,52.2 351.0,43.2 410.5,41.0"/>
+                <circle class="own" cx="113.0" cy="144.0" r="7"><title>Rule at 30% confidence: F1 0.623, 217 ms</title></circle>
+                <text x="113.0" y="166.0" text-anchor="middle">30%</text>
+                <circle class="own" cx="180.2" cy="86.3" r="7"><title>Rule at 40% confidence: F1 0.658, 428 ms</title></circle>
+                <circle class="own" cx="216.4" cy="74.5" r="7"><title>Rule at 50% confidence: F1 0.665, 542 ms</title></circle>
+                <text x="216.4" y="96.5" text-anchor="middle">50%</text>
+                <circle class="own" cx="241.7" cy="60.3" r="7"><title>Rule at 60% confidence: F1 0.673, 621 ms</title></circle>
+                <circle class="own" cx="268.7" cy="57.2" r="7"><title>Rule at 70% confidence: F1 0.675, 706 ms</title></circle>
+                <text x="268.7" y="79.2" text-anchor="middle">70%</text>
+                <circle class="own" cx="298.1" cy="52.2" r="7"><title>Rule at 80% confidence: F1 0.678, 798 ms</title></circle>
+                <circle class="own" cx="351.0" cy="43.2" r="7"><title>Rule at 90% confidence: F1 0.684, 965 ms</title></circle>
+                <text x="351.0" y="65.2" text-anchor="middle">90%</text>
+                <circle class="own" cx="410.5" cy="41.0" r="7"><title>Rule at 95% confidence: F1 0.685, 1,151 ms</title></circle>
+                <circle class="other" cx="63.4" cy="242.2" r="5"><title>Always nano: F1 0.564, 61 ms</title></circle>
+                <circle class="other" cx="76.4" cy="143.0" r="5"><title>Always small: F1 0.624, 102 ms</title></circle>
+                <circle class="other" cx="103.2" cy="71.8" r="5"><title>Always medium: F1 0.666, 186 ms</title></circle>
+                <circle class="other" cx="122.0" cy="53.2" r="5"><title>Always balanced: F1 0.678, 245 ms</title></circle>
+                <circle class="other" cx="138.6" cy="43.0" r="5"><title>Always large: F1 0.684, 297 ms</title></circle>
+                <circle class="other" cx="167.2" cy="36.8" r="5"><title>Always extra large: F1 0.688, 387 ms</title></circle>
+                <text x="74.4" y="247.2">Always nano</text>
+                <text x="167.2" y="25.8" text-anchor="middle">Always extra large</text>
+            </svg>
+                        <figcaption><b>Always running one size (outlined) beats letting the rule decide (filled).</b> Accuracy (F1) against time per photo, on 500 photos.</figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            <article class="work">
+                <div>
+                    <h3><a href="work/word-solver/">Multi-Paradigm Wordle Puzzle Solver AI Agent</a></h3>
+                    <p class="work__meta">Coursework, 2024. Python, information theory</p>
+                    <dl class="points">
+                        <div>
+                            <dt>Problem</dt>
+                            <dd>Find one word out of 3,264 in as few guesses as possible, when each guess only tells you which letters fit.</dd>
+                        </div>
+                        <div>
+                            <dt>What I did</dt>
+                            <dd>I built an agent that always guesses the word expected to rule out the most alternatives, measured in bits of information. Some helper functions are by Dr. Michael Cormier. An AI coding agent wrote the web app and the README.</dd>
+                        </div>
+                        <div>
+                            <dt>Result</dt>
+                            <dd>New evaluation, December 2026: over all 3,264 words in its list it averages 3.81 guesses, against 4.35 for random guesses that fit the clues. It needs more than the usual six for 2.1% of words.</dd>
+                        </div>
+                    </dl>
+                    <ul class="links">
+                        <li><a href="work/word-solver/">Case study and evaluation</a></li>
+                        <li><a href="https://github.com/faycalki/ai-vs-words">Code</a></li>
+                    </ul>
+                </div>
+                <ol class="flow" aria-label="How the word solver works, and who built each part">
+                    <li><b>Word list, clues and filter</b>Helper functions by Dr. Michael Cormier</li>
+                    <li class="mine"><b>Expected information gain</b>Entropy of the words left<span class="visually-hidden"> (built by me)</span></li>
+                    <li class="mine"><b>Solver</b>Guess, read the clue, repeat<span class="visually-hidden"> (built by me)</span></li>
+                    <li><b>Web app</b>Written by an AI coding agent</li>
+                </ol>
+                <div class="figures">
+                    <figure class="figure figure--screen">
+                        <img src="assets/img/projects/word-solver-solved.webp" width="1002" height="672" loading="lazy" alt="The web app after solving Spike in 4 guesses: aloes, spine, spice, spike. The words remaining before each guess were 3,264, then 56, 4 and 3.">
+                        <figcaption><b>The app finds “spike” in four guesses.</b> The words left before each guess were 3,264, then 56, 4 and 3.</figcaption>
+                    </figure>
+                    <figure class="figure">
+            <svg class="chart" viewBox="0 0 560 300" role="img" aria-labelledby="word-chart-title">
+                <title id="word-chart-title">Share of games by number of guesses. The solver finishes 37% of games in 3 guesses and 40% in 4. Random guesses that fit finish 21% in 3, 36% in 4 and 25% in 5.</title>
+                <line class="grid" x1="44" x2="550" y1="254.0" y2="254.0"/><text class="axis" x="36" y="258.0" text-anchor="end">0%</text>
+                <line class="grid" x1="44" x2="550" y1="202.4" y2="202.4"/><text class="axis" x="36" y="206.4" text-anchor="end">10%</text>
+                <line class="grid" x1="44" x2="550" y1="150.9" y2="150.9"/><text class="axis" x="36" y="154.9" text-anchor="end">20%</text>
+                <line class="grid" x1="44" x2="550" y1="99.3" y2="99.3"/><text class="axis" x="36" y="103.3" text-anchor="end">30%</text>
+                <line class="grid" x1="44" x2="550" y1="47.8" y2="47.8"/><text class="axis" x="36" y="51.8" text-anchor="end">40%</text>
+                <rect class="own" x="47.0" y="253.8" width="19.0" height="0.2"><title>Solver, 1 guess: 0.0% of games</title></rect>
+                <rect class="other" x="68.0" y="253.8" width="19.0" height="0.2"><title>Random guess that fits, 1 guess: 0.0% of games</title></rect>
+                <text class="axis" x="67.0" y="272" text-anchor="middle">1</text>
+                <rect class="own" x="93.0" y="228.9" width="19.0" height="25.1"><title>Solver, 2 guesses: 4.9% of games</title></rect>
+                <rect class="other" x="114.0" y="238.2" width="19.0" height="15.8"><title>Random guess that fits, 2 guesses: 3.1% of games</title></rect>
+                <text class="axis" x="113.0" y="272" text-anchor="middle">2</text>
+                <rect class="own" x="139.0" y="62.1" width="19.0" height="191.9"><title>Solver, 3 guesses: 37.2% of games</title></rect>
+                <rect class="other" x="160.0" y="146.6" width="19.0" height="107.4"><title>Random guess that fits, 3 guesses: 20.8% of games</title></rect>
+                <text class="axis" x="159.0" y="272" text-anchor="middle">3</text>
+                <rect class="own" x="185.0" y="50.2" width="19.0" height="203.8"><title>Solver, 4 guesses: 39.5% of games</title></rect>
+                <rect class="other" x="206.0" y="67.7" width="19.0" height="186.3"><title>Random guess that fits, 4 guesses: 36.1% of games</title></rect>
+                <text class="axis" x="205.0" y="272" text-anchor="middle">4</text>
+                <rect class="own" x="231.0" y="191.3" width="19.0" height="62.7"><title>Solver, 5 guesses: 12.2% of games</title></rect>
+                <rect class="other" x="252.0" y="124.8" width="19.0" height="129.2"><title>Random guess that fits, 5 guesses: 25.1% of games</title></rect>
+                <text class="axis" x="251.0" y="272" text-anchor="middle">5</text>
+                <rect class="own" x="277.0" y="233.2" width="19.0" height="20.8"><title>Solver, 6 guesses: 4.0% of games</title></rect>
+                <rect class="other" x="298.0" y="204.0" width="19.0" height="50.0"><title>Random guess that fits, 6 guesses: 9.7% of games</title></rect>
+                <text class="axis" x="297.0" y="272" text-anchor="middle">6</text>
+                <rect class="own" x="323.0" y="246.9" width="19.0" height="7.1"><title>Solver, 7 guesses: 1.4% of games</title></rect>
+                <rect class="other" x="344.0" y="236.0" width="19.0" height="18.0"><title>Random guess that fits, 7 guesses: 3.5% of games</title></rect>
+                <text class="axis" x="343.0" y="272" text-anchor="middle">7</text>
+                <rect class="own" x="369.0" y="251.3" width="19.0" height="2.7"><title>Solver, 8 guesses: 0.5% of games</title></rect>
+                <rect class="other" x="390.0" y="248.1" width="19.0" height="5.9"><title>Random guess that fits, 8 guesses: 1.1% of games</title></rect>
+                <text class="axis" x="389.0" y="272" text-anchor="middle">8</text>
+                <rect class="own" x="415.0" y="252.9" width="19.0" height="1.1"><title>Solver, 9 guesses: 0.2% of games</title></rect>
+                <rect class="other" x="436.0" y="251.7" width="19.0" height="2.3"><title>Random guess that fits, 9 guesses: 0.4% of games</title></rect>
+                <text class="axis" x="435.0" y="272" text-anchor="middle">9</text>
+                <rect class="own" x="461.0" y="253.8" width="19.0" height="0.2"><title>Solver, 10 guesses: 0.0% of games</title></rect>
+                <rect class="other" x="482.0" y="253.5" width="19.0" height="0.5"><title>Random guess that fits, 10 guesses: 0.1% of games</title></rect>
+                <text class="axis" x="481.0" y="272" text-anchor="middle">10</text>
+                <rect class="other" x="528.0" y="253.9" width="19.0" height="0.1"><title>Random guess that fits, 11 guesses: 0.0% of games</title></rect>
+                <text class="axis" x="527.0" y="272" text-anchor="middle">11</text>
+                <text x="148.5" y="55.1" text-anchor="middle">37%</text>
+                <text x="194.5" y="43.2" text-anchor="middle">40%</text>
+                <text class="axis" x="297" y="294" text-anchor="middle">Guesses needed</text>
+            </svg>
+                        <figcaption><b>The solver (filled) finishes earlier than random guesses that fit (outlined).</b> Share of games by number of guesses.</figcaption>
+                    </figure>
+                </div>
+            </article>
         </section>
 
-        <!--===== WORK =====-->
-        <section class="work section" id="work">
-            <h2 class="section-title">Work & Leadership</h2>
-
-
-
-            <div class="work__container bd-grid">
-
-
-            <div class="work__item">
-<img src="assets/img/work4.jpg" alt="" class="work__img">
-<div class="work__overlay">
-<p class="work__description">09 / 2026 - Present<br> Teaching Assistant — Université de Montréal. Run weekly Mathematica/Wolfram Language labs, teaching functional &amp; symbolic programming (expressions, lists, functions, recursion, iteration, differentiation, integration, 2D/3D graphics); present and solve problems live and hold office hours, reinforcing computational thinking and mathematical programming fluency across the class.</p>
-</div>
-</div>
-                
-                                <div class="work__item">
-                    <img src="assets/img/roai.png" alt="" class="work__img">
-                    <div class="work__overlay">
-                        <p class="work__description">2023 - 2026 <br> Founder &amp; President of the Robotics &amp; AI Society at Mount Allison University. Grew to 62 members; recruited 3 faculty advisors and secured hardware resources &amp; funding for projects; organized project plans and coordinated members around hands-on AI &amp; robotics initiatives.</p>
+        <section class="section" aria-labelledby="more">
+            <h2 id="more">More machine learning work</h2>
+            <ul class="rows">
+                <li>
+                    <div>
+                        <h3>Gravitational Lens Mass Estimation (Kaggle)</h3>
+                        <p class="rows__meta">Computer vision, PyTorch</p>
                     </div>
-                </div>
-
-                                <div class="work__item">
-                    <img src="assets/img/techleadcoop.png" alt="" class="work__img">
-                    <div class="work__overlay">
-                        <p class="work__description">05 / 2024 - 09 / 2024<br> Fullstack Software Developer — AI Object Detection Framework &amp; Educational Tool. Secured $4,000 TD Ignite Grant; implemented YOLOv10 in a Flask backend with support for 243 languages. Built image/video detection workflows and a multilingual educational game using translated object names; integrated REST APIs, multi-platform deployment, and technical documentation. An AI agent wrote the Streamlit web interface and Tkinter GUI.</p>
+                    <div>
+                        <p>Solo, graduate course. Directed AI tools to build a two-stage PyTorch U-Net/ResNet pipeline; ran GPU training and chose approaches, reaching 0.019 MAE vs. 0.129 mean baseline (ranked 2nd on the public leaderboard).</p>
+                        <p>The error is in dex, the base-10 logarithm of the mass, so 0.019 is about 4.5% of the mass.</p>
+                        <figure class="figure">
+                            <img src="assets/img/projects/lens-predicted-vs-true.svg" width="461" height="403" loading="lazy" alt="Predicted against true mass for 400 lenses. The points follow the line of perfect prediction from 11.3 to 11.8 dex. A few lenses are off by 0.1 to 0.2 dex.">
+                            <figcaption><b>Predictions for 400 lenses the model never trained on.</b> The mean error here is 0.020 dex. Drawn in December 2026 from the saved model.</figcaption>
+                        </figure>
                     </div>
-                </div>
-
-                <div class="work__item">
-                    <img src="assets/img/work4.jpg" alt="" class="work__img">
-                    <div class="work__overlay">
-                        <p class="work__description">03 / 2023 - 09 / 2024<br> Peer Tutor (Mathematics &amp; Computer Science) at Mount Allison University. Tutored 50+ students across various mathematical subjects with consistently positive feedback. Authorized tutor for Applied Calculus, Calculus 2, Discrete Structures, and Programming Techniques &amp; Algorithms.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3>Graduate ML &amp; Data Science Coursework</h3>
+                        <p class="rows__meta">Reinforcement learning, NLP, NumPy</p>
                     </div>
-                </div>
-
-                                <div class="work__item">
-                    <img src="assets/img/work4.jpg" alt="" class="work__img">
-                    <div class="work__overlay">
-                        <p class="work__description">2023 - 2025<br> Vice President &amp; Co-Founder of the Mature Students Club at Mount Allison University. Led recruitment at club fairs, engaging 50+ prospective members; organized peer tutoring sessions in CS &amp; mathematics.</p>
+                    <div>
+                        <p>Implemented REINFORCE, PPO's clipped objective, and a learned value baseline in a course framework; PPO reached a return of 1,420 on HalfCheetah where vanilla policy gradient failed to learn. Wrote preprocessing and LIME explanations for a naive Bayes sentiment classifier on 50,000 reviews (87% accuracy). Implemented k-NN, Gaussian Bayes, logistic regression, perceptrons, decision trees, and random forests in NumPy from starter code, and hand-coded single-layer backpropagation without autograd.</p>
                     </div>
-                </div>
-
-                                <div class="work__item">
-                    <img src="assets/img/work4.jpg" alt="" class="work__img">
-                    <div class="work__overlay">
-                        <p class="work__description">01 / 2023 - 08 / 2023<br> Technical Lead for the Dorchester Moving Forward Co-Operative organization. Led data collection, mapping, and software development; collaborated with multiple departments to integrate technical solutions.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3>Variable Elimination for Bayesian Networks</h3>
+                        <p class="rows__meta">Probabilistic inference, NumPy</p>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SELECTED PROJECTS SECTION -->
-        <style>
-            .selected-project__card { color: #1a1a1a; }
-            .selected-project__card .project-title { color: #1a1a1a !important; font-size: 20px; margin-bottom: 8px; }
-            .selected-project__card .project-description { color: #4a4a4a !important; font-size: 14px; line-height: 1.5; }
-            .selected-project__card .stat-row span { color: #333; }
-            .selected-project__card .stat-label { font-weight: 600; }
-            .selected-project__card .stat-value { font-weight: 700; }
-            .bar-track { background: #e8e8e8; border-radius: 4px; height: 9px; overflow: hidden; }
-            .bar-fill { height: 100%; width: 0%; transition: width 1.2s ease; border-radius: 4px; }
-            .bar-fill--subs { background: #4C9AFF; }
-            .bar-fill--lifetime { background: #9B59FF; }
-            .bar-fill--views { background: #2ECC71; }
-            .favs-pill { display:inline-block; background:#FFF4D6; color:#8a6d00; font-size:12px; font-weight:700; padding:4px 10px; border-radius:20px; margin-top:4px; }
-            .rating-pill { display:inline-block; background:#E6F4EA; color:#1e7e34; font-size:12px; font-weight:700; padding:4px 10px; border-radius:20px; margin-top:4px; }
-        </style>
-        <section class="selected-projects section" id="selected-projects">
-            <h2 class="section-title">Selected Projects</h2>
-
-            <h3 class="selected-projects__group">AI &amp; Machine Learning</h3>
-            <div class="projects-container projects-container--feature">
-
-                <!-- NHL Expected Goals -->
-                <div class="project-item project-item--feature">
-                    <div class="project-image">
-                        <div class="project-figures">
-                            <figure>
-                                <img loading="lazy" src="assets/img/projects/nhl-roc-curves.svg" alt="ROC curves of the three logistic regression models and a random baseline. Distance and angle together have the highest curve, with an AUC of 0.708.">
-                                <figcaption>ROC curves of my baseline models on the validation set</figcaption>
-                            </figure>
-                            <figure>
-                                <img loading="lazy" src="assets/img/projects/nhl-goal-rate-by-distance.svg" alt="Goal rate by shot distance. It falls from about 20% next to the net to about 2.5% at 60 to 75 feet, then rises again for longer shots.">
-                                <figcaption>Goal rate by distance. The rise at long range is mostly empty-net goals</figcaption>
-                            </figure>
-                        </div>
-                        <div class="project-overlay">
-                            <h3 class="project-title">NHL Expected-Goals Prediction &amp; Model Serving</h3>
-                            <p class="project-description">Team of 4. Engineered distance, angle, and empty-net features from 519,000+ NHL shots and trained logistic regression baselines, tracked and registered in Weights &amp; Biases, reaching 0.71 ROC AUC on a held-out season (team's best model: 0.77). Built the model-as-a-service: a Flask inference API and Python client with live model swapping from the W&amp;B registry, used by the Streamlit app my team containerized with Docker and deployed to Google Cloud Run.</p>
-                        </div>
-                    </div>
-                    <div class="project-details">
-                        <h4>My part</h4>
-                        <ul>
-                            <li><b>Data:</b> corrected which game IDs are downloaded for each season, since the number of games changes with the number of teams.</li>
-                            <li><b>Shot visualizations:</b> goal rates by shot type, by distance, and by both together.</li>
-                            <li><b>Features:</b> distance, angle, and empty net, from the shot coordinates and the game situation.</li>
-                            <li><b>Baselines:</b> three logistic regressions, compared on ROC AUC, goal rate, cumulative goals, and calibration.</li>
-                            <li><b>Serving:</b> the Flask API and its Python client. If a new model fails to load, the service keeps the current one.</li>
+                    <div>
+                        <p>Implemented the Variable Elimination Algorithm for Bayesian Networks to compute probability distributions with evidence, enabling efficient probabilistic inference in complex networks.</p>
+                        <p>New evaluation, December 2026: it agreed with brute-force enumeration on all 1,000 random networks tested.</p>
+                        <ul class="links">
+                            <li><a href="evaluations/#variable-elimination">Evaluation</a></li>
+                            <li><a href="https://github.com/faycalki/VariableEliminationAlgorithm">Code</a></li>
                         </ul>
-                        <h4>Team result</h4>
-                        <p>On the held-out 2023-24 regular season, the team's tuned gradient boosting model reached 0.767 ROC AUC, against 0.714 for my best baseline (distance and angle).</p>
                     </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/IFT-6758" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                        <a class="project-link" href="https://github.com/faycalki/IFT-6758/blob/main/Blog%20Post%20Template/_posts/2026-10-19-milestone-1.md" target="_blank">Milestone 1: data and visualizations</a>
-                        <a class="project-link" href="https://github.com/faycalki/IFT-6758/blob/main/Blog%20Post%20Template/_posts/2026-11-27-milestone-2.md" target="_blank">Milestone 2: features and models</a>
+                </li>
+                <li>
+                    <div>
+                        <h3>Multivariate Regression Framework</h3>
+                        <p class="rows__meta">Machine learning from scratch, PyTorch, NumPy</p>
                     </div>
-                </div>
-
-                <!-- Gravitational Lens Mass Estimation -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/gravitational-lens.svg" alt="Illustration of a gravitational lens">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Gravitational Lens Mass Estimation (Kaggle)</h3>
-                            <p class="project-description">Solo, graduate course. Directed AI tools to build a two-stage PyTorch U-Net/ResNet pipeline; ran GPU training and chose approaches, reaching 0.019 MAE vs. 0.129 mean baseline (ranked 2nd on the public leaderboard).</p>
-                        </div>
+                    <div>
+                        <p>Developed a machine learning framework from mathematical foundations, implementing gradient descent optimization, L2 regularization (Ridge), and closed-form solutions using PyTorch and NumPy. Five experiments cover noise, training set size, number of parameters and regularization.</p>
+                        <ul class="links">
+                            <li><a href="https://github.com/faycalki/MultivariateRegression">Code</a></li>
+                        </ul>
                     </div>
-                </div>
-
-                <!-- LLM Refusal Prediction -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/llm-refusal-prediction.svg" alt="Illustration of a decision boundary between two classes">
-                        <div class="project-overlay">
-                            <h3 class="project-title">LLM Refusal Prediction (Kaggle)</h3>
-                            <p class="project-description">Solo, graduate course. Predicted whether a language model refuses a request from 9 numeric features; explored interactions with correlation heatmaps and pair plots, then compared single-feature, feature-pair, polynomial, and MLP classifiers under stratified 5-fold cross-validation, raising macro F1 from 0.61 to 0.80.</p>
-                        </div>
+                </li>
+                <li>
+                    <div>
+                        <h3>Room Scanner &amp; Voice Guidance System</h3>
+                        <p class="rows__meta">Computer vision, Raspberry Pi, YOLOv10</p>
                     </div>
-                </div>
-
-                <!-- AI Object Detection Framework -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/object-detection-demo.jpg" style="object-position:left top" alt="Annotated detections from the tool: a cell phone and two laptops, each with a confidence score">
-                        <div class="project-overlay">
-                            <h3 class="project-title">AI Object Detection Framework &amp; Educational Tool</h3>
-                            <p class="project-description">Grant-funded entrepreneurial venture supported by Mount Allison University. Implemented YOLOv10 object detection with a Flask backend, supporting 243 languages. Built image/video detection workflows and a multilingual educational game using translated object names. An AI agent wrote the Streamlit web interface and Tkinter GUI.</p>
-                        </div>
+                    <div>
+                        <p>Engineered an embedded room scanning system integrating YOLOv10 computer vision with custom hardware circuits (GPIO, LED indicators, push-button controls) on Raspberry Pi. Developed real-time voice feedback for object detection to provide guidance for blind individuals, with both hardware and software debouncing and full schematic documentation. Hardware built with Ryan Budd and Yuezun Shan. An AI coding agent wrote the README.</p>
+                        <ul class="links">
+                            <li><a href="https://github.com/faycalki/room-scanner-rpi">Code</a></li>
+                        </ul>
                     </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/object-detection-educator" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-            </div>
-
-            <h3 class="selected-projects__group">Open Source Video Games</h3>
-            <p class="selected-projects__intro" style="text-align:center; max-width:720px; margin:0 auto 8px; color:var(--second-color);">
-                Live adoption metrics — fetched in real time via a public distribution platform's API — for three large-scale software systems I engineered and led as lead developer, each independently designed, built, and shipped to production.
-            </p>
-            <p id="steam-stats-badge" style="text-align:center; font-size:13px; margin:0 auto 40px; color:var(--first-color); font-weight:600;">● Loading live adoption data…</p>
-
-            <div class="selected-projects__legend" style="display:flex; justify-content:center; gap:24px; margin-bottom:32px; font-size:13px; color:#444;">
-                <span><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#4C9AFF; margin-right:6px;"></span>Active Users</span>
-                <span><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#9B59FF; margin-right:6px;"></span>Total Installs</span>
-                <span><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#2ECC71; margin-right:6px;"></span>Page Views</span>
-            </div>
-
-            <div class="selected-projects__container bd-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:32px;">
-
-                <!-- Floris Evolved -->
-                <div class="selected-project__card" style="border:1px solid rgba(0,0,0,0.08); border-radius:10px; padding:24px; box-shadow:0 2px 8px rgba(0,0,0,0.06); background:#fff;">
-                    <h3 class="project-title">Floris Evolved</h3>
-                    <p class="project-description">Co-founder &amp; developer of a full-scale software system overhaul, with extremely positive reception from the users. Also involves networking changes to implement co-operative play</p>
-
-                    <div class="selected-project__bars" style="margin:18px 0;">
-                        <div class="stat-row" style="margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Active Users</span><span class="stat-value" id="stat-floris-subs">119,336</span></div>
-                            <div class="bar-track"><div class="bar-fill bar-fill--subs" id="bar-floris-subs"></div></div>
-                        </div>
-                        <div class="stat-row" style="margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Total Installs</span><span class="stat-value" id="stat-floris-lifetime">247,350</span></div>
-                            <div class="bar-track"><div class="bar-fill bar-fill--lifetime" id="bar-floris-lifetimeSubs"></div></div>
-                        </div>
-                        <div class="stat-row">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Page Views</span><span class="stat-value" id="stat-floris-views">655,776</span></div>
-                            <div class="bar-track"><div class="bar-fill bar-fill--views" id="bar-floris-views"></div></div>
-                        </div>
-                    </div>
-                    <span class="favs-pill">★ <b id="stat-floris-favs">6,558</b> favorites</span> <span class="rating-pill" id="rating-floris">★★★★★ (2,972 ratings)</span>
-
-                    <div class="social-icons" style="margin-top:16px;">
-                        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=582428582" target="_blank"><img src="assets/img/Steam_icon_logo.png" alt="Steam Workshop"></a>
-                        <a href="https://www.moddb.com/mods/floris-evolved" target="_blank"><img src="assets/img/ModDB_Logo.png" alt="Mod Db"></a>
-                        <a href="https://www.nexusmods.com/mbwarband/mods/6019/" target="_blank"><img src="assets/img/NexusModManagerIcon.png" alt="Nexus Mods"></a>
-                    </div>
-                </div>
-
-                <!-- Medieval Conquests -->
-                <div class="selected-project__card" style="border:1px solid rgba(0,0,0,0.08); border-radius:10px; padding:24px; box-shadow:0 2px 8px rgba(0,0,0,0.06); background:#fff;">
-                    <h3 class="project-title">Medieval Conquests</h3>
-                    <p class="project-description">Founder &amp; lead developer of a massive open source project -- spanning the medieval ages, involving tens of thousands of custom code and assets, including networking code. </p>
-
-                    <div class="selected-project__bars" style="margin:18px 0;">
-                        <div class="stat-row" style="margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Active Users</span><span class="stat-value" id="stat-medieval-subs">96,502</span></div>
-                            <div class="bar-track"><div class="bar-fill bar-fill--subs" id="bar-medieval-subs"></div></div>
-                        </div>
-                        <div class="stat-row" style="margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Total Installs</span><span class="stat-value" id="stat-medieval-lifetime">216,253</span></div>
-                            <div class="bar-track"><div class="bar-fill bar-fill--lifetime" id="bar-medieval-lifetimeSubs"></div></div>
-                        </div>
-                        <div class="stat-row">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Page Views</span><span class="stat-value" id="stat-medieval-views">534,593</span></div>
-                            <div class="bar-track"><div class="bar-fill bar-fill--views" id="bar-medieval-views"></div></div>
-                        </div>
-                    </div>
-                    <span class="favs-pill">★ <b id="stat-medieval-favs">7,418</b> favorites</span> <span class="rating-pill" id="rating-medieval">★★★★★ (3,181 ratings)</span>
-
-                    <div class="social-icons" style="margin-top:16px;">
-                        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=770266833&searchtext=medieval+conquest" target="_blank"><img src="assets/img/Steam_icon_logo.png" alt="Steam Workshop"></a>
-                        <a href="https://github.com/faycalki/medieval-conquests" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                        <a href="https://www.moddb.com/mods/medieval-conquests" target="_blank"><img src="assets/img/ModDB_Logo.png" alt="Mod Db"></a>
-                        <a href="https://www.nexusmods.com/mbwarband/mods/6128" target="_blank"><img src="assets/img/NexusModManagerIcon.png" alt="Nexus Mods"></a>
-                    </div>
-                </div>
-
-                <!-- Tainted Paths -->
-                <div class="selected-project__card" style="border:1px solid rgba(0,0,0,0.08); border-radius:10px; padding:24px; box-shadow:0 2px 8px rgba(0,0,0,0.06); background:#fff;">
-                    <h3 class="project-title">Tainted Paths</h3>
-                    <p class="project-description">Built an open source video game overhaul (modification): spanning over 100,000 lines of custom code with custom assets and managing 50+ volunteers to develop the software, custom assets, delivering a large-scale, with extensive branching logic and content pipelines.</p>
-
-                    <div class="selected-project__bars" style="margin:18px 0;">
-                        <div class="stat-row" style="margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Active Users</span><span class="stat-value" id="stat-tainted-subs">31,217</span></div>
-                            <div class="bar-track"><div class="bar-fill bar-fill--subs" id="bar-tainted-subs"></div></div>
-                        </div>
-                        <div class="stat-row" style="margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Total Installs</span><span class="stat-value" id="stat-tainted-lifetime">85,362</span></div>
-                            <div class="bar-track"><div class="bar-fill bar-fill--lifetime" id="bar-tainted-lifetimeSubs"></div></div>
-                        </div>
-                        <div class="stat-row">
-                            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;"><span class="stat-label">Page Views</span><span class="stat-value" id="stat-tainted-views">228,723</span></div>
-                            <div class="bar-track"><div class="bar-fill bar-fill--views" id="bar-tainted-views"></div></div>
-                        </div>
-                    </div>
-                    <span class="favs-pill">★ <b id="stat-tainted-favs">3,425</b> favorites</span> <span class="rating-pill" id="rating-tainted">★★★★★ (1,103 ratings)</span>
-
-                    <div class="social-icons" style="margin-top:16px;">
-                        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1302156823" target="_blank"><img src="assets/img/Steam_icon_logo.png" alt="Steam Workshop"></a>
-                        <a href="https://github.com/faycalki/tainted-paths" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                        <a href="https://www.moddb.com/mods/tainted-paths" target="_blank"><img src="assets/img/ModDB_Logo.png" alt="Mod Db"></a>
-                        <a href="https://www.nexusmods.com/mbwarband/mods/6206/" target="_blank"><img src="assets/img/NexusModManagerIcon.png" alt="Nexus Mods"></a>
-                    </div>
-                </div>
-
-            </div>
+                </li>
+            </ul>
+            <p class="section__intro">Everything else that is public, including coursework and games, is in <a href="projects/">all projects</a>.</p>
         </section>
 
-        <!--===== AWARDS & ACCOMPLISHMENTS =====-->
-<section class="awards section" id="awards">
-    <h2 class="section-title">Awards &amp; Accomplishments</h2>
+        <section class="section" aria-labelledby="collaboration">
+            <h2 id="collaboration">Working with others</h2>
+            <ul class="rows">
+                <li>
+                    <div>
+                        <h3>Changing my code for a teammate</h3>
+                        <p class="rows__meta">Document search system, team of 3, 2025. Java, PostgreSQL</p>
+                    </div>
+                    <div>
+                        <p>Abdullah Elashy asked for the controller to use our concrete window classes instead of a shared interface, so I rewrote that part of it. I also wrote the search inside PDF files.</p>
+                        <ul class="links">
+                            <li><a href="https://github.com/faycalki/Document-Search-and-Management-System/commit/e13c7d176e76212a5fb35c501ec84d7f4c42a7b5">The requested change</a></li>
+                            <li><a href="https://github.com/faycalki/Document-Search-and-Management-System">Code</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <h3>Reviewing before merging</h3>
+                        <p class="rows__meta">NHL project, team of 4, 2026</p>
+                    </div>
+                    <div>
+                        <p>A teammate’s download comparison only tested a request that worked. I asked for the cached and failed requests too, and both were added before we merged it. I also kept raw datasets out of the repository.</p>
+                        <ul class="links">
+                            <li><a href="https://github.com/faycalki/IFT-6758/pull/16#issuecomment-6245749449">My review</a></li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </section>
 
-    <div class="awards__container bd-grid">
+        <section class="section" id="experience">
+            <h2>Experience</h2>
+            <ul class="rows">
+                <li>
+                    <div>
+                        <h3>Teaching Assistant</h3>
+                        <p class="rows__meta">Université de Montréal<br>09 / 2026 - Present</p>
+                    </div>
+                    <p>Run weekly Mathematica/Wolfram Language labs, teaching functional &amp; symbolic programming (expressions, lists, functions, recursion, iteration, differentiation, integration, 2D/3D graphics); present and solve problems live and hold office hours, reinforcing computational thinking and mathematical programming fluency across the class.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3>Fullstack Software Developer</h3>
+                        <p class="rows__meta">AI Object Detection Framework &amp; Educational Tool<br>05 / 2024 - 09 / 2024</p>
+                    </div>
+                    <p>Secured $4,000 TD Ignite Grant; implemented YOLOv10 in a Flask backend. Built image/video detection workflows and a multilingual educational game using translated object names; integrated REST APIs, multi-platform deployment, and technical documentation. An AI coding agent wrote the web and desktop interfaces and the README.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3>Founder &amp; President of the Robotics &amp; AI Society</h3>
+                        <p class="rows__meta">Mount Allison University<br>2023 - 2026</p>
+                    </div>
+                    <p>Grew to 62 members; recruited 3 faculty advisors and secured hardware resources &amp; funding for projects; organized project plans and coordinated members around hands-on AI &amp; robotics initiatives.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3>Peer Tutor (Mathematics &amp; Computer Science)</h3>
+                        <p class="rows__meta">Mount Allison University<br>03 / 2023 - 09 / 2024</p>
+                    </div>
+                    <p>Tutored 50+ students across various mathematical subjects with consistently positive feedback. Authorized tutor for Applied Calculus, Calculus 2, Discrete Structures, and Programming Techniques &amp; Algorithms.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3>Vice President &amp; Co-Founder of the Mature Students Club</h3>
+                        <p class="rows__meta">Mount Allison University<br>2023 - 2025</p>
+                    </div>
+                    <p>Led recruitment at club fairs, engaging 50+ prospective members; organized peer tutoring sessions in CS &amp; mathematics.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3>Technical Lead</h3>
+                        <p class="rows__meta">Dorchester Moving Forward Co-Operative<br>01 / 2023 - 08 / 2023</p>
+                    </div>
+                    <p>Led data collection, mapping, and software development; collaborated with multiple departments to integrate technical solutions.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3>Open Source Video Games</h3>
+                        <p class="rows__meta">Floris Evolved, Tainted Paths, Medieval Conquests<br>2015-2019</p>
+                    </div>
+                    <div>
+                        <p>Architected &amp; developed approximately 100,000 lines of MBScript &amp; Python code for game logic and modular systems. Managed distributed volunteer teams over multiple years across translation, art, testing, and design.</p>
+                        <p>The three games have <span id="steam-subscriptions">247,047</span> current subscriptions on Steam (<span id="steam-date">22 December 2026</span>).</p>
+                        <ul class="links">
+                            <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=582428582">Floris Evolved</a></li>
+                            <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=770266833">Medieval Conquests</a></li>
+                            <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1302156823">Tainted Paths</a></li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </section>
 
-        <div class="awards__item">
-    <h3 class="awards__title">🏅 UdeM Exemption Scholarship — $11,004 CAD/year</h3>
-    <p class="awards__institution">Université de Montréal &nbsp; <span class="awards__date">2026 – 2028</span></p>
-    <p class="awards__description">Awarded full exemption scholarship upon evaluation following admission to the M.Sc. Computer Science program, offsetting tuition surcharges for the full duration of the degree.</p>
-</div>
-
-        <div class="awards__item">
-            <h3 class="awards__title">🥈 2nd on the Public Leaderboard — Gravitational Lens Mass Estimation (Kaggle)</h3>
-            <p class="awards__institution">Université de Montréal &nbsp; <span class="awards__date">2026</span></p>
-            <p class="awards__description">Solo entry in a graduate course Kaggle competition. Directed AI tools to build a two-stage PyTorch U-Net/ResNet pipeline, reaching 0.019 MAE vs. 0.129 mean baseline.</p>
-        </div>
-
-        <div class="awards__item">
-            <h3 class="awards__title">🏆 TD Ignite Grant Recipient — $4,000</h3>
-            <p class="awards__institution">Mount Allison University &nbsp; <span class="awards__date">2024</span></p>
-            <p class="awards__description">Awarded competitive grant for developing an AI-based educational tool featuring real-time object detection and multilingual support across 243 languages.</p>
-        </div>
-
-        <div class="awards__item">
-            <h3 class="awards__title">🥉 3rd Place — The Pitch Competition ($1,000)</h3>
-            <p class="awards__institution">Mount Allison University</p>
-            <p class="awards__description">Secured recognition for presenting a scalable solution bridging AI and healthcare, showcasing hardware-software integration and algorithm design for medical assistance devices.</p>
-        </div>
-
-        <div class="awards__item">
-            <h3 class="awards__title">🏆 Top 100 Global Ranking — League of Legends (EUW), Season 3</h3>
-            <p class="awards__description">Ranked top 100 among 70M+ active players globally (top ~0.000014%), demonstrating exceptional strategic decision-making and performance under high-stakes competitive pressure.</p>
-        </div>
-    </div>
-</section>
-
-        <!--===== SKILLS =====-->
-        <section class="skills section" id="skills">
-            <h2 class="section-title">Skills</h2>
-
-            <div class="skills__container bd-grid">
-                <div>
-                    <h2 class="skills__subtitle">Professional Skills</h2>
-                    <p class="skills__text">I have a heavy interest in creating efficient works, proving propositions
-                        deductively, and improving upon my skills in whichever way possible.
-                    </p>
-
-                    <!-- AI & Machine Learning -->
-                    <h3 class="skills__category">Artificial Intelligence</h3>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Machine Learning &amp; Deep Learning</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Computer Vision (Neural Networks)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Natural Language Processing (NLP)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">LLMs (Transformers, LoRA, RAG, Agents &amp; Tool Calling)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Reinforcement Learning (REINFORCE, PPO, Q-Learning)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Bayesian Networks &amp; Information Theory</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">AI Agents (Information-Theoretic, Model-Based, Goal-Based, Utility-Based)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Model Serving, Experiment Tracking &amp; Evaluation</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                    <!-- Data Science & Statistics -->
-                    <h3 class="skills__category">Data Science &amp; Statistics</h3>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Exploratory Data Analysis &amp; Data Visualization</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Feature Engineering &amp; Selection</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Hypothesis Testing, Permutation Tests, Bootstrap</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Time-Series Forecasting (Autoregression, ARIMA)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                    <!-- Programming Languages -->
-                    <h3 class="skills__category">Programming Languages</h3>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Python</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Java</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">C</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">C++</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">BASH / Shell Scripting</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">SQL</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">LaTeX</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Assembly (MIPS, RISC-V)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">MBScript</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Wolfram Language</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                    <!-- Frameworks & Libraries -->
-                    <h3 class="skills__category">Frameworks &amp; Libraries</h3>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">PyTorch</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">TensorFlow</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Keras</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">scikit-learn</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">XGBoost</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">NumPy</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">SciPy &amp; pandas</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Matplotlib &amp; Seaborn</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">OpenCV</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">NLTK &amp; LIME</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Gymnasium / MuJoCo</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Flask</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Streamlit</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Tkinter</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">YOLOv10</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">REST API</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">JDBC &amp; PDFBox</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                    <!-- Tools & Platforms -->
-                    <h3 class="skills__category">Tools &amp; Platforms</h3>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Git</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">GitHub</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Docker</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Gradle</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Weights &amp; Biases</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Jupyter, Conda, uv</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Hydra &amp; CUDA</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">PostgreSQL</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Figma</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Linux &amp; Unix</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Windows</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">AWS &amp; Azure</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Raspberry Pi &amp; Arduino</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Unity</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Mathematica</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                    <!-- Software Engineering -->
-                    <h3 class="skills__category">Software Engineering</h3>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">OOP, MVC Architecture, System Design</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Design Patterns, Dependency Injection, UML</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">CI/CD &amp; Code Review</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Parallel, Procedural &amp; Logic Programming</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Agile, Scrum, DevOps</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Abstract Data Types &amp; Data Structures</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Algorithmic Paradigms (Divide &amp; Conquer, Greedy, DP, Decrease &amp; Conquer)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                    <!-- Embedded Systems -->
-                    <h3 class="skills__category">Embedded Systems &amp; Hardware</h3>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Embedded Systems Design &amp; Implementation</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Hardware Schematics, Debouncing, Automation</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                    <!-- Domain Expertise -->
-                    <h3 class="skills__category">Domain Expertise</h3>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Security / Cryptography</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Computer Networks &amp; Server Infrastructure</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Formal Logic</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Game Engines, VR/AR, GPU/CPU, GIS, DSP, Computer Graphics, Haptics</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                    <!-- Languages -->
-                    <h3 class="skills__category">Languages</h3>
-                    <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">English (Native)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                                        <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">French</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                                        <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Standard Arabic (Professional)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                                        <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Saudi Arabic (Professional)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-                                        <div class="skills__data">
-                        <div class="skills__names"><i class='bx bxs-paint skills__icon'></i><span class="skills__name">Darija (Native)</span></div>
-                        <div class="skills__bar skills__general"></div>
-                        <div><span class="skills__percentage"></span></div>
-                    </div>
-
-
-
-                </div>
-
-                <div>
-                    <img src="assets/img/skillpic.jpg" alt="Laptop with code on its screen" class="skills__img">
-                </div>
+        <section class="section" id="education">
+            <h2>Education and skills</h2>
+            <ul class="rows">
+                <li>
+                    <div>
+                        <h3>M.Sc. Computer Science (with Internship)</h3>
+                        <p class="rows__meta">Université de Montréal — Montreal, QC<br>2026 – 2028</p>
+                    </div>
+                    <div>
+                        <p>Focus: Artificial Intelligence (Machine Learning).</p>
+                        <p>UdeM Exemption Scholarship — $11,004 CAD/year</p>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <h3>B.Sc. (Honours) Computer Science and Mathematics</h3>
+                        <p class="rows__meta">Mount Allison University — Sackville, NB<br>2022 – 2026</p>
+                    </div>
+                    <div>
+                        <p>Fundamentals of Machine Learning, Data Science, Artificial Intelligence, Probability and Statistics, Mathematical Optimization, Software Design, Database Systems, Operating Systems, Advanced Data Structures &amp; Algorithms.</p>
+                        <p>Mathematics: Real Analysis, Modern Algebra, Linear Algebra, Advanced Linear Algebra, Vector Calculus, Multivariable Calculus, Differential Equations, Mathematical Modeling, Discrete Structures.</p>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <h3>Certifications</h3>
+                    </div>
+                    <p>Machine Learning with Python (IBM), Object Oriented Design (UAlberta), Microsoft Learn AI Skills (Microsoft Corporation)</p>
+                </li>
+            </ul>
+            <div class="scroll" tabindex="0" role="region" aria-labelledby="skills-caption">
+                <table>
+                    <caption id="skills-caption">Skills, with the work where I used them</caption>
+                    <thead>
+                        <tr><th scope="col">Skill</th><th scope="col">Where I used it</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Python, scikit-learn, pandas</th><td><a href="work/nhl-expected-goals/">NHL shot features and baselines</a>, <a href="work/llm-refusal-prediction/">LLM refusal prediction</a></td></tr>
+                        <tr><th scope="row">Model evaluation</th><td><a href="work/nhl-expected-goals/">Held-out season, ROC AUC and calibration</a>, <a href="work/llm-refusal-prediction/#results">stratified cross-validation in LLM refusal prediction</a></td></tr>
+                        <tr><th scope="row">Data visualization: Matplotlib, Seaborn</th><td><a href="work/nhl-expected-goals/#shots">19 figures of NHL shots and models</a>, <a href="work/llm-refusal-prediction/#exploration">pair plots of refusal data</a></td></tr>
+                        <tr><th scope="row">Statistics: t-tests, permutation tests, regression</th><td><a href="https://github.com/faycalki/CPUs">Comparison of AMD and Intel processors</a> (undergraduate coursework, 2023), permutation tests in graduate coursework</td></tr>
+                        <tr><th scope="row">Model serving: Flask, REST APIs, Weights &amp; Biases</th><td><a href="work/nhl-expected-goals/#serving">NHL prediction API</a>, <a href="work/object-detection/">object detection API</a></td></tr>
+                        <tr><th scope="row">PyTorch</th><td>Gravitational lens pipeline, policy gradient coursework, <a href="https://github.com/faycalki/MultivariateRegression">multivariate regression</a></td></tr>
+                        <tr><th scope="row">Computer vision: YOLOv10, OpenCV</th><td><a href="work/object-detection/">Object detection tool</a>, <a href="https://github.com/faycalki/room-scanner-rpi">Raspberry Pi room scanner</a></td></tr>
+                        <tr><th scope="row">Search and probabilistic inference</th><td><a href="work/word-solver/">Wordle solver agent</a>, <a href="evaluations/#variable-elimination">variable elimination for Bayesian networks</a></td></tr>
+                        <tr><th scope="row">Java, SQL, PostgreSQL</th><td><a href="https://github.com/faycalki/Document-Search-and-Management-System">Document search system</a></td></tr>
+                    </tbody>
+                </table>
             </div>
+            <p class="section__intro">Languages: English (Native), French, Standard Arabic (Professional), Saudi Arabic (Professional), Darija (Native)</p>
         </section>
 
-        <!-- PROJECTS SECTION -->
-        <section class="projects section" id="projects">
-            <h2 class="section-title">Projects</h2>
-            <div class="projects-container">
-
-                <!-- Graduate ML & Data Science Coursework -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/graduate-ml-coursework.svg" alt="Illustration of a multilayer neural network">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Graduate ML &amp; Data Science Coursework</h3>
-                            <p class="project-description">Implemented REINFORCE, PPO's clipped objective, and a learned value baseline in a course framework; PPO reached a return of 1,420 on HalfCheetah where vanilla policy gradient failed to learn. Wrote preprocessing and LIME explanations for a naive Bayes sentiment classifier on 50,000 reviews (87% accuracy). Implemented k-NN, Gaussian Bayes, logistic regression, perceptrons, decision trees, and random forests in NumPy from starter code, and hand-coded single-layer backpropagation without autograd.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Room Scanner & Voice Guidance (NEW) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/room-scanner.svg" alt="Room Scanner & Voice Guidance System" class="project-img--contain" style="background:#1f1f1f">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Room Scanner &amp; Voice Guidance System</h3>
-                            <p class="project-description">Engineered an embedded room scanning system integrating YOLOv10 computer vision with custom hardware circuits (GPIO, LED indicators, push-button controls) on Raspberry Pi. Developed real-time voice feedback for object detection to provide guidance for blind individuals, with both hardware and software debouncing and full schematic documentation.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/room-scanner-rpi" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- Wordle AI Agent (NEW) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/ai-vs-words.jpg" alt="The solver finding the word spike in 4 guesses, with the information gain of each guess" style="object-position:top">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Multi-Paradigm Wordle Puzzle Solver AI Agent</h3>
-                            <p class="project-description">Implemented four AI paradigms (Information-Theoretic, Model-Based, Goal-Based, Utility-Based) using entropy calculations and information gain maximization to achieve optimal 3–5 guess performance with time complexity of O(W²L). An AI agent wrote the Streamlit visualization dashboard displaying real-time AI decision-making.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/ai-vs-words" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- Multivariate Regression (NEW) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/multivariate-regression.jpg" alt="Multivariate Regression Framework" class="project-img--contain" style="background:#fff">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Multivariate Regression Framework</h3>
-                            <p class="project-description">Developed a machine learning framework from mathematical foundations, implementing gradient descent optimization, L2 regularization (Ridge), and closed-form solutions using PyTorch and NumPy. Conducted systematic experimental analysis across 5 dimensions demonstrating theoretical ML concepts in practice.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/MultivariateRegression" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- Variable Elimination (NEW) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/variable-elimination.svg" alt="Variable Elimination for Bayesian Networks">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Variable Elimination for Bayesian Networks</h3>
-                            <p class="project-description">Implemented the Variable Elimination Algorithm for Bayesian Networks to compute probability distributions with evidence, enabling efficient probabilistic inference in complex networks.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/VariableEliminationAlgorithm" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- AMD and Intel processor analysis -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/cpu-cores-threads.png" alt="Line chart of average cores and threads per processor by launch year, 1999 to 2021, rising from 1 of each to about 12 cores and 23 threads" class="project-img--contain" style="background:#fff">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Statistical Analysis of AMD and Intel Processors</h3>
-                            <p class="project-description">Course project in Python. Cleaned and combined datasets covering more than 2,600 AMD and Intel processors launched from 1999 to 2021, then charted how cores, threads, clock speeds, and heat output changed over time. Measured correlations between the specifications, compared the two companies with t-tests, and projected trends with least-squares linear regression adapted from course code.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/CPUs" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                        <a class="project-link" href="https://github.com/faycalki/CPUs/blob/master/Analysis_of_AMDs_and_Intels_Processors.pdf" target="_blank">Report (PDF)</a>
-                    </div>
-                </div>
-
-                <!-- Content-Aware Enterprise Document Search (NEW) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/document-search.jpg" alt="Content-Aware Enterprise Document Search" style="object-position:top">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Content-Aware Enterprise Document Search &amp; Management System</h3>
-                            <p class="project-description">Architected a decoupled MVC system using Dependency Injection to orchestrate state management, combined PostgreSQL's tsvector (O(log n) metadata retrieval) with a custom Java-based regex engine for deep PDF content analysis. Served as Technical Lead managing Agile/Scrum workflow, Git best practices, and CI/CD pipelines (Gradle).</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/Document-Search-and-Management-System" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- Conway's Game of Life -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <video autoplay muted loop playsinline controls poster="assets/img/projects/conways-game-of-life.jpg" aria-label="The simulation running on a glider gun">
-                            <source src="assets/img/projects/conways-game-of-life.mp4" type="video/mp4">
-                        </video>
-                        <div class="project-overlay">
-                            <h3 class="project-title">Conway's Game of Life (Sparse Matrices)</h3>
-                            <p class="project-description">Implemented Conway's Game of Life in Python using matrix-vector operations and sparse matrices: vectorizes the grid, builds the neighbor matrix in compressed sparse row (CSR) format, and updates each generation from the resulting neighbor counts, with the matrix operations implemented without NumPy or SciPy and the simulation displayed with Matplotlib.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/conways-game-of-life" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- Dreamy Pastures (NEW) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/dreamy-pastures.jpg" alt="Dreamy Pastures Board Game Engine" class="project-img--contain" style="background:#fff">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Dreamy Pastures (Multiplayer Board Game Engine)</h3>
-                            <p class="project-description">Collaboratively developed a local multiplayer board game in Java supporting up to 4 concurrent players with real-time state synchronization and turn-based game logic, demonstrating OOP Design Patterns and extensive UML Documentation.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/Dreamy-Pastures" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- Design Patterns Library -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/oop-design-patterns.svg" alt="UML class diagram of the Composite pattern">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Design Patterns Library</h3>
-                            <p class="project-description">Created detailed library of OOP design patterns with UML diagrams and implementations, aligning with best practices.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/OOP-Design-Patterns" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- RSA Encryption (NEW) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/rsa-demo.png" alt="The program generating RSA keys and encrypting a message" style="object-position:left">
-                        <div class="project-overlay">
-                            <h3 class="project-title">RSA Encryption &amp; Decryption System</h3>
-                            <p class="project-description">Implemented RSA cryptographic algorithm from mathematical foundations, including key generation via prime number factorization, modular exponentiation, and Euler's totient function. Supports both file and string encryption/decryption with Unicode numeral representation and configurable security levels.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/RSA_Encryption_and_decryption" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- Medieval Conquests (existing) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/mc.png" alt="Medieval Conquests" class="project-img--contain" style="background:#e4d9bf">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Medieval Conquests</h3>
-                            <p class="project-description">Medieval Conquests is a Medieval Ages complete overhaul for Mount &amp; Blade: Warband, taking players back to the 13th century with a fresh new campaign and an improved networking code re-structure for viable co-operative gaming.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=770266833&searchtext=medieval+conquest" target="_blank"><img src="assets/img/Steam_icon_logo.png" alt="Steam Workshop"></a>
-                        <a href="https://github.com/faycalki/medieval-conquests" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                        <a href="https://www.moddb.com/mods/medieval-conquests" target="_blank"><img src="assets/img/ModDB_Logo.png" alt="Mod Db"></a>
-                        <a href="https://www.nexusmods.com/mbwarband/mods/6128" target="_blank"><img src="assets/img/NexusModManagerIcon.png" alt="Nexus Mods"></a>
-                    </div>
-                </div>
-
-                <!-- Floris Evolved (existing) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/project2.jpg" alt="Floris Evolved" style="object-position:bottom">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Floris Evolved</h3>
-                            <p class="project-description">As co-founder and developer of Floris Evolved, a major overhaul for Mount &amp; Blade: Warband, I played a critical role in transforming the original game into a new and exciting experience. With <span id="floris-active-subs">119,000+</span> active unique subscribers on Steam and 600,000 distinct visitors and overwhelmingly positive ratings, the project was a resounding success.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=582428582" target="_blank"><img src="assets/img/Steam_icon_logo.png" alt="Steam Workshop"></a>
-                        <a href="https://www.moddb.com/mods/floris-evolved" target="_blank"><img src="assets/img/ModDB_Logo.png" alt="Mod Db"></a>
-                        <a href="https://www.nexusmods.com/mbwarband/mods/6019/" target="_blank"><img src="assets/img/NexusModManagerIcon.png" alt="Nexus Mods"></a>
-                    </div>
-                </div>
-
-                <!-- Tainted Paths (existing) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/tp.jpg" alt="Tainted Paths">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Tainted Paths</h3>
-                            <p class="project-description">Tainted Paths is a full game modification of Mount &amp; Blade: Warband written with over 100,000 lines of custom code and custom assets, providing a large-scale experience across multiple time periods and continents shaped by player choices.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1302156823" target="_blank"><img src="assets/img/Steam_icon_logo.png" alt="Steam Workshop"></a>
-                        <a href="https://github.com/faycalki/tainted-paths" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                        <a href="https://www.moddb.com/mods/tainted-paths" target="_blank"><img src="assets/img/ModDB_Logo.png" alt="Mod Db"></a>
-                        <a href="https://www.nexusmods.com/mbwarband/mods/6206/" target="_blank"><img src="assets/img/NexusModManagerIcon.png" alt="Nexus Mods"></a>
-                    </div>
-                </div>
-
-                <!-- Centralized Master Server -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/projects/master-server.svg" alt="Illustration of a server connected to players">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Centralized Master Server</h3>
-                            <p class="project-description">Architected first-of-its-kind centralized master server for Mount &amp; Blade: Warband, enabling real-time notifications to players without requiring client-side code updates.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/master-server-warband" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
-                <!-- EAHI (existing) -->
-                <div class="project-item">
-                    <div class="project-image">
-                        <img loading="lazy" src="assets/img/EAHI.png" alt="EAHI" class="project-img--contain" style="background:#fff">
-                        <div class="project-overlay">
-                            <h3 class="project-title">Expanded Avatar Hand Interactions (EAHI)</h3>
-                            <p class="project-description">EAHI is a framework established by Faycal Kilali with the goal of expanding the functionality of avatars within Virtual Reality software.</p>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/faycalki/EAHI" target="_blank"><img src="assets/img/github-mark.png" alt="GitHub"></a>
-                    </div>
-                </div>
-
+        <section class="section contact" id="contact">
+            <h2>Contact</h2>
+            <p>I am looking for AI/ML and data science internships and early-career roles, and I am based in Montréal. To get in touch, please email me.</p>
+            <div class="actions">
+                <!--email_off--><a class="button" href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off-->
             </div>
+            <ul class="links">
+                <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+                <li><a href="https://github.com/faycalki">GitHub</a></li>
+                <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a></li>
+            </ul>
         </section>
-
-<!--===== CONTACT =====-->
-        <section class="contact section" id="contact">
-            <h2 class="section-title">Contact</h2>
-            <p class="contact__text">To get in touch, please email me at <a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a>.</p>
-        </section>
-
     </main>
 
-    <!--===== FOOTER =====-->
     <footer class="footer">
-        <p class="footer__title">Faycal Kilali</p>
-        <div class="footer__social">
-            <a href="https://www.linkedin.com/in/faycalkilali/" target="_blank" class="footer__icon" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
-            <a href="https://github.com/faycalki" target="_blank" class="footer__icon" aria-label="GitHub"><i class='bx bxl-github'></i></a>
-        </div>
-        <p class="footer__copy">&copy; Faycal Kilali, All Rights Reserved.</p>
+        <p>© Faycal Kilali, All Rights Reserved.<br>Computer Scientist and Mathematician</p>
+        <ul class="links">
+            <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
+            <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+            <li><a href="https://github.com/faycalki">GitHub</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a></li>
+        </ul>
     </footer>
-
-    <!--===== SCROLL REVEAL =====-->
-    <script src="https://unpkg.com/scrollreveal"></script>
-
-    <!--===== MAIN JS =====-->
-<script src="assets/js/main.js"></script>
-<script src="assets/js/steam-stats.js"></script>
-
 </body>
 
 </html>

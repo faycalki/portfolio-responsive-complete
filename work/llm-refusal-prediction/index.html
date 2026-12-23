@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LLM refusal prediction: exploration, models and results | Faycal Kilali</title>
+    <meta name="description" content="Predicting whether a language model refuses a request from nine numbers. A comparison of logistic regression, polynomials and a neural network, with macro F1 up to 0.80.">
+    <link rel="canonical" href="https://www.faycalkilali.com/work/llm-refusal-prediction/">
+    <!-- Lets Google show a large picture next to the result -->
+    <meta name="robots" content="max-image-preview:large">
+    <!-- The preview shown when someone shares the link -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Faycal Kilali">
+    <meta property="og:title" content="LLM refusal prediction: exploration, models and results | Faycal Kilali">
+    <meta property="og:description" content="Predicting whether a language model refuses a request from nine numbers. A comparison of logistic regression, polynomials and a neural network, with macro F1 up to 0.80.">
+    <meta property="og:url" content="https://www.faycalkilali.com/work/llm-refusal-prediction/">
+    <meta property="og:image" content="https://www.faycalkilali.com/assets/img/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Faycal Kilali, Computer Scientist and Mathematician. M.Sc. Computer Science, B.Sc. (Honours) Computer Science and Mathematics, and the test results of the NHL goal prediction models">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Google does not support SVG icons in search results, so there are PNG and ICO copies -->
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../assets/img/favicon-96.png">
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <!-- A theme picked with the toggle applies before the page is drawn, so that it does not flash -->
+    <script>
+        try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (err) { /* storage is blocked */ }
+    </script>
+    <link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/styles.css?v=1">
+    <script src="../../assets/js/main.js?v=1" defer></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <p class="header__who"><a class="header__name" href="../../">Faycal Kilali</a> <span>Computer Scientist and Mathematician</span></p>
+        <nav class="nav" aria-label="Main">
+            <a href="../../#work">Work</a>
+            <a href="../../#experience">Experience</a>
+            <a href="../../projects/">All projects</a>
+            <a href="../../math/">Math</a>
+            <a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé</a>
+            <a href="../../#contact">Contact</a>
+            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main" class="page">
+        <h1>LLM Refusal Prediction (Kaggle)</h1>
+        <p class="lead">Will a language model refuse a request? I predicted it from nine numbers per request, without ever seeing the text.</p>
+        <p>Solo entry in a course competition, Fundamentals of Machine Learning at Université de Montréal, autumn 2026. Python, scikit-learn, pandas, Seaborn. The notebook and the data are course material, so they are not public.</p>
+
+        <h2 id="problem">The problem</h2>
+        <p>A company that runs a language model wants to know what it refuses. Asking a second model to read every answer works, but it is expensive. A small classifier on a few numbers costs almost nothing, so the question is how much of the refusals it can predict.</p>
+        <ul class="list">
+            <li><b>Data:</b> 1,800 requests, of which 45% were refused.</li>
+            <li><b>Five features from the text:</b> how often the request says could or might, uses hypothetical wording, starts a sentence with a command, or says must or should, and its share of capital letters.</li>
+            <li><b>Four anonymous features:</b> v1 to v4, real numbers with no explanation.</li>
+            <li><b>Score:</b> macro F1, the average of the F1 scores for refused and answered requests. Always predicting “answered” scores 0.355.</li>
+        </ul>
+
+        <h2 id="contribution">What I did</h2>
+        <ol class="flow">
+            <li><b>Requests, labels and nine features</b>Given by the course</li>
+            <li class="mine"><b>Exploration</b>Correlation heatmap, histograms and pair plot<span class="visually-hidden"> (done by me)</span></li>
+            <li class="mine"><b>Four families of models</b>Single features, feature pairs, polynomials, neural network<span class="visually-hidden"> (done by me)</span></li>
+            <li class="mine"><b>Comparison and choice</b>Stratified 5-fold cross-validation on the same folds<span class="visually-hidden"> (done by me)</span></li>
+        </ol>
+
+        <h2 id="exploration">What the data shows</h2>
+        <p>No feature says much alone. That sent me to pairs of features, and then to models that can combine all of them.</p>
+        <div class="figures">
+            <figure class="figure">
+                <img src="../../assets/img/projects/refusal-correlation-matrix.webp" width="1036" height="946" alt="Correlation heatmap of the nine features and the target, refus. The target’s row is close to zero for v1 to v4 and n_obligations. Its strongest value is about minus 0.19, for part_majuscules.">
+                <figcaption><b>The strongest correlation with refusal is −0.19,</b> for the share of capital letters (part_majuscules). The bottom row is the target, refus.</figcaption>
+            </figure>
+            <figure class="figure">
+                <img src="../../assets/img/projects/refusal-histograms.webp" width="1076" height="890" loading="lazy" alt="Nine histograms, one per feature, with answered requests in blue and refused requests in orange. The text features pile up at zero for both. In v1 and v2 the two colours lead in different places.">
+                <figcaption><b>Most text features are zero for both classes.</b> Orange is refused, blue is answered.</figcaption>
+            </figure>
+            <figure class="figure figure--full">
+                <a href="../../assets/img/projects/refusal-pair-plot.webp"><img src="../../assets/img/projects/refusal-pair-plot.webp" width="2295" height="2208" loading="lazy" alt="Pair plot of all nine features, coloured by answered and refused. The plot of v1 against v2 shows seven separate round groups. v3 and v4 each split into two groups."></a>
+                <figcaption><b>The anonymous features form groups.</b> v1 against v2 makes seven separate clusters, and v3 and v4 each split in two. Select the figure to open it in full size.</figcaption>
+            </figure>
+        </div>
+
+        <h2 id="results">Which model predicts refusals best</h2>
+        <p>The neural network scored highest, with a macro F1 of 0.803. Logistic regression on the same nine features stopped at 0.607, so most of what can be predicted here comes from how the features combine.</p>
+        <figure class="figure">
+            <ul class="bars">
+                <li class="bars__row"><span>Always “answered”</span><b>0.355</b><span class="bars__track"><span class="bars__bar bars__bar--other" style="width:35.5%"></span></span></li>
+                <li class="bars__row"><span>Logistic regression, best of three pairs</span><b>0.564</b><span class="bars__track"><span class="bars__bar" style="width:56.4%"></span></span></li>
+                <li class="bars__row"><span>Logistic regression, four selected features</span><b>0.570</b><span class="bars__track"><span class="bars__bar" style="width:57%"></span></span></li>
+                <li class="bars__row"><span>Logistic regression, best single feature</span><b>0.605</b><span class="bars__track"><span class="bars__bar" style="width:60.5%"></span></span></li>
+                <li class="bars__row"><span>Logistic regression, all nine features</span><b>0.607</b><span class="bars__track"><span class="bars__bar" style="width:60.7%"></span></span></li>
+                <li class="bars__row"><span>Polynomial logistic regression, degree 4</span><b>0.787</b><span class="bars__track"><span class="bars__bar" style="width:78.7%"></span></span></li>
+                <li class="bars__row"><span>Neural network, all nine features</span><b>0.803</b><span class="bars__track"><span class="bars__bar" style="width:80.3%"></span></span></li>
+            </ul>
+            <p class="bars__scale"><span>0</span><span>1.0, perfect</span></p>
+            <figcaption>Macro F1 in stratified 5-fold cross-validation on the 1,800 labelled requests. Filled bars are my models. The plain logistic regressions use predictions pooled over the folds. The last two scores are means of the folds.</figcaption>
+        </figure>
+
+        <p>A check in December 2026 shows why. Of the seven clusters of v1 and v2, four hold mostly answered requests and three mostly refused ones, and one answered cluster lies between the refused ones. No straight line can separate them.</p>
+
+        <h2 id="choice">The choice: neural network or polynomials</h2>
+        <p>The two best models are close. The neural network won on four of the five folds, by 0.017 on average, so I submitted it. The polynomial model used seven of the nine features and varied less from fold to fold, with a standard deviation of 0.011 against 0.017.</p>
+
+        <h2 id="failure">What did not work</h2>
+        <p>In the pair plot, three pairs of text features looked easy to separate. The best of them scored 0.564, less than the share of capital letters alone. The model with all four text counts caught only 32% of the refused requests, against 86% of the answered ones.</p>
+
+        <h2 id="limits">Limits</h2>
+        <ul class="list">
+            <li>The neural network scores 0.901 on its own training data and 0.803 in cross-validation, so it overfits.</li>
+            <li>I compared the models on the same folds, so the best score is slightly optimistic.</li>
+            <li>The strongest baseline of the course scored 0.852. The clusters of v1 and v2 are a likely way there, and I did not give them to my models as features.</li>
+            <li>An automatic judge decided which answers count as refusals, so some labels may be wrong.</li>
+        </ul>
+        <p>I used ChatGPT for questions about concepts and for debugging. In December 2026 every score above was run again and came out the same.</p>
+
+        <h2 id="next">Next</h2>
+        <ul class="links">
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">My résumé (PDF)</a></li>
+            <li><!--email_off--><a href="mailto:root@faycalkilali.com">Email me</a><!--/email_off--></li>
+            <li><a href="../nhl-expected-goals/">NHL case study</a></li>
+        </ul>
+    </main>
+
+    <footer class="footer">
+        <p>© Faycal Kilali, All Rights Reserved.<br>Computer Scientist and Mathematician</p>
+        <ul class="links">
+            <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
+            <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+            <li><a href="https://github.com/faycalki">GitHub</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a></li>
+        </ul>
+    </footer>
+</body>
+
+</html>

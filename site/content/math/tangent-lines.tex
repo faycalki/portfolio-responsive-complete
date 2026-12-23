@@ -1,0 +1,93 @@
+%% title: The two tangent lines from a point to a parabola, without calculus
+%% question: How do you find the tangent lines to a curve from a point that is not on it?
+%% answer: Write every line through the point with its slope left open. A line is tangent when it meets the parabola exactly once, which is when a discriminant is zero.
+%% kind: worked exercise
+%% claim: My solution to a known exercise
+%% topics: algebra, functions and graphs
+%% techniques: discriminant, unknown slope, completing the square
+%% exercise: Exotic precalculus problems, Problem 4
+%% source: The chapter on precalculus in my notes
+%% keywords: tangent, parabola, quadratic, slope, touch, intersection, derivative, point outside a curve, double root
+%% statement
+Two lines through the point \((7, 8)\) touch the parabola \(f(x) = \frac{1}{2}x^2 - 6x + 30\). They are \(y = 4x - 20\) and \(y = -2x + 22\).
+%% step: Write every line through the point
+First we consider what kind of straight line generally passes through (7,8)?
+
+That line would be \(y = m(x-7) + 8\), a line shifted to the left by 7 units and up by 8 units.
+
+Now we need to find m, and we need that m (which is the slope of the line) to cause the line to only have a single intersection with the curve of the function \(f(x)\).
+
+We do so by realizing that two graphs \(y = f(x)\) and \(y = g(x)\) intersect when the same inputs give the same outputs, that is if there is an x, where \(f(x) = g(x)\).
+%% cut
+And if such a point exists, then \(f(x) - g(x) = 0\) will allow us to find values of m, and from those values of m, we'll be able to deduce the inputs, x, and the outputs, y, where the lines intersect with the curve.
+
+In this case, \(g(x) = m(x-7) + 8\)
+%% fix: shifted to the left by 7 units -> shifted to the right by 7 units
+%% note
+Only the slope \(m\) is unknown. The point \((7, 8)\) is already built in: at \(x = 7\) the bracket is zero and \(y = 8\).
+%% step: Ask where a line meets the curve
+\begin{align*}
+    \frac{1}{2}x^2 - 6x + 30 &= m(x-7) + 8\\
+    \frac{1}{2}x^2 - 6x + 30 -m(x-7) - 8&= 0\\
+    \frac{1}{2}x^2 - 6x + 30 -mx + 7m - 8 &=\\
+    \frac{1}{2}x^2 + x(-m -6) +7m + 22 &=
+\end{align*}
+
+Now we can see the a, b, and c of the general quadratic form \(ax + bx + c\)
+
+\begin{gather*}
+    a = \frac{1}{2}\\
+    b = -m -6\\
+    c = 7m + 22
+\end{gather*}
+%% fix: \(ax + bx + c\) -> \(ax^2 + bx + c\)
+%% step: Set the discriminant to zero | decisive
+Therefore we can find the discriminant then equate it to 0 (in order to find a single intersection between the line passing through (7,8) and the curve)
+
+\begin{align*}
+    b^2 - 4ac &= 0\\
+    (-m -6)^2 - 4(\frac{1}{2}) (7m + 22) &=\\
+    m^2 + 12m + 36 -14m - 44&=\\
+    m^2 - 2m - 8 &= \\
+    (m-4)(m+2) &=
+\end{align*}
+
+We assign \(m_0 = 4, m_1 = -2\), therefore when m is any of those values in the straigth line \(y = m(x-7) + 8\), there will only be one intersection between that line and the curve of the function \(f(x)\).
+
+Those lines are thereby: \begin{gather*}
+    y = m_0(x-7) + 8 = 4(x-7) + 8 = 4x - 20\\
+    y = m_1(x-7) + 8 = -2(x-7) + 8 = -2x + 22
+\end{gather*}
+%% note
+A quadratic has two real solutions, one or none. The sign of \(b^2 - 4ac\) says which. The line touches the curve only in the middle case, so this one equation picks out the tangents.
+%% define: Discriminant
+The number \(b^2 - 4ac\) under the square root in the quadratic formula for \(ax^2 + bx + c = 0\).
+%% step: Find where the first line touches
+We can also deduce exactly where the intersection of those tangent lines with the curve of \(f(x)\) is by first plugging in the m values into the parametric equation we made
+
+First we'd need to find the input, x of where the intersection occurs, let's consider the line with slope \(m_0\), we can use a similar process to find the exact intersection of \(m_1\) in the future if we want to.
+
+\begin{align*}
+    \frac{1}{2}x^2 + x(-m_0 -6) + 7m_0 + 22 &= 0\\
+    \frac{1}{2}x^2 + x(-(4) -6) + 7(4) + 22 &=\\
+    \frac{1}{2}x^2 -10x + 50&=\\
+    (2)(\frac{1}{2}x^2 - 10x + 50) &=\\
+    x^2 - 20x + 100 &=\\
+    (x - \frac{20}{2})^2 + 100 - (10)^2 &=\\
+    (x-10)^2 + 100 - 100 &= \\
+    \sqrt{(x-10)^2} &= \sqrt{0}\\
+    x &= 10
+\end{align*}
+
+Therefore, the line \(y = m_0(x-7) + 8\) intersects with the curve of \(f(x)\) at (10,y), now we'll find the y value it itnersects with by plugging this x value into \(f(x)\), not the parametric equation we made, but \(f(x)\).
+
+\begin{align*}
+    f(x) &= \frac{1}{2}x^2 - 6x + 30\\
+    f(10) &= \frac{1}{2}(10)^2 - 6(10) + 30 \\
+    &= 50 -60 + 30 \\
+    &= 20
+\end{align*}
+
+We can now deduce that the line \(y = m_0(x-7) + 8\) intersects with the curve of \(f(x)\) at (10,20), and is tangent to it.
+%% note
+The same steps with \(m_1 = -2\) give the other point, \((4, 14)\).

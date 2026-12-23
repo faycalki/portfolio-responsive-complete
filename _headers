@@ -2,3 +2,7 @@
 # so that only www.faycalkilali.com shows up. Previews of other branches are kept out by default.
 https://portfolio-responsive-complete.pages.dev/*
   X-Robots-Tag: noindex
+
+# The files that build the math pages. The pages themselves are what people should find.
+/site/*
+  X-Robots-Tag: noindex

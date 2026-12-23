@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>All projects | Faycal Kilali</title>
+    <meta name="description" content="Search my projects by name, task or technology. Forks, coursework and team projects are labelled.">
+    <link rel="canonical" href="https://www.faycalkilali.com/projects/">
+    <!-- Lets Google show a large picture next to the result -->
+    <meta name="robots" content="max-image-preview:large">
+    <!-- The preview shown when someone shares the link -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Faycal Kilali">
+    <meta property="og:title" content="All projects | Faycal Kilali">
+    <meta property="og:description" content="Search my projects by name, task or technology. Forks, coursework and team projects are labelled.">
+    <meta property="og:url" content="https://www.faycalkilali.com/projects/">
+    <meta property="og:image" content="https://www.faycalkilali.com/assets/img/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Faycal Kilali, Computer Scientist and Mathematician. M.Sc. Computer Science, B.Sc. (Honours) Computer Science and Mathematics, and the test results of the NHL goal prediction models">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Google does not support SVG icons in search results, so there are PNG and ICO copies -->
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="../assets/img/favicon-96.png">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <!-- A theme picked with the toggle applies before the page is drawn, so that it does not flash -->
+    <script>
+        try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (err) { /* storage is blocked */ }
+    </script>
+    <link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/styles.css?v=1">
+    <script src="../assets/js/main.js?v=1" defer></script>
+    <script src="../assets/js/projects.js?v=1" defer></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <p class="header__who"><a class="header__name" href="../">Faycal Kilali</a> <span>Computer Scientist and Mathematician</span></p>
+        <nav class="nav" aria-label="Main">
+            <a href="../#work">Work</a>
+            <a href="../#experience">Experience</a>
+            <a href="../projects/" aria-current="page">All projects</a>
+            <a href="../math/">Math</a>
+            <a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé</a>
+            <a href="../#contact">Contact</a>
+            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main" class="page">
+        <h1>All projects</h1>
+        <p class="lead">The public projects on <a href="https://github.com/faycalki">my GitHub</a> and the graded work I cannot publish, from graduate machine learning to my first Python programs. Start with the <a href="../#work">selected work</a> if you are short on time.</p>
+        <form class="search" role="search" hidden>
+            <label for="query">Search by name, task or technology</label>
+            <input type="search" id="query" name="q" autocomplete="off" spellcheck="false" aria-describedby="examples">
+            <p class="search__examples" id="examples">For example: computer vision, Flask, Java, game, team</p>
+        </form>
+        <p class="status" role="status">39 projects, as of 23 December 2026.</p>
+        <ul class="rows wide" id="projects">
+            <li data-repo="IFT-6758">
+                <div>
+                    <h2><a href="https://github.com/faycalki/IFT-6758">NHL Expected-Goals Prediction &amp; Model Serving</a></h2>
+                    <p class="rows__meta">2026 <span class="tag">Team</span> <span class="tag">Coursework</span></p>
+                </div>
+                <div>
+                    <p>Shot features, baseline models and a prediction API for NHL shots.</p>
+                    <p class="rows__meta">Python, scikit-learn, pandas, Flask, Weights &amp; Biases, machine learning</p>
+                    <p><a href="../work/nhl-expected-goals/">Case study<span class="visually-hidden">: NHL Expected-Goals Prediction &amp; Model Serving</span></a></p>
+                </div>
+            </li>
+            <li data-repo="object-detection-educator">
+                <div>
+                    <h2><a href="https://github.com/faycalki/object-detection-educator">AI Object Detection Framework &amp; Educational Tool</a></h2>
+                    <p class="rows__meta">2024</p>
+                </div>
+                <div>
+                    <p>Finds objects in photos and videos and names them in another language. API, web app and desktop app with a guessing game. An AI coding agent wrote the interfaces and the README.</p>
+                    <p class="rows__meta">Python, Flask, Streamlit, Tkinter, OpenCV, YOLOv10, computer vision</p>
+                    <p><a href="../work/object-detection/">Case study<span class="visually-hidden">: AI Object Detection Framework &amp; Educational Tool</span></a></p>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <h2>Gravitational Lens Mass Estimation (Kaggle)</h2>
+                    <p class="rows__meta">2026 <span class="tag">Coursework</span> <span class="tag">No public code</span></p>
+                </div>
+                <div>
+                    <p>Estimates the mass of a gravitational lens from an image. Built by directing AI tools. Ranked 2nd on the public leaderboard of a graduate course competition.</p>
+                    <p class="rows__meta">Python, PyTorch, U-Net, ResNet, computer vision, deep learning, machine learning</p>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <h2>LLM Refusal Prediction (Kaggle)</h2>
+                    <p class="rows__meta">2026 <span class="tag">Coursework</span> <span class="tag">No public code</span></p>
+                </div>
+                <div>
+                    <p>Predicts whether a language model refuses a request from 9 numeric features. Macro F1 rose from 0.61 to 0.80.</p>
+                    <p class="rows__meta">Python, scikit-learn, pandas, Seaborn, classification, neural network, cross-validation, machine learning</p>
+                    <p><a href="../work/llm-refusal-prediction/">Case study<span class="visually-hidden">: LLM Refusal Prediction (Kaggle)</span></a></p>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <h2>Graduate ML &amp; Data Science Coursework</h2>
+                    <p class="rows__meta">2026 <span class="tag">Coursework</span> <span class="tag">No public code</span></p>
+                </div>
+                <div>
+                    <p>Reinforcement learning with REINFORCE and PPO, sentiment classification with LIME explanations, and classic models such as random forests in NumPy.</p>
+                    <p class="rows__meta">Python, PyTorch, Gymnasium, MuJoCo, NumPy, SciPy, NLTK, reinforcement learning, NLP, machine learning</p>
+                </div>
+            </li>
+            <li data-repo="VariableEliminationAlgorithm">
+                <div>
+                    <h2><a href="https://github.com/faycalki/VariableEliminationAlgorithm">Variable Elimination for Bayesian Networks</a></h2>
+                    <p class="rows__meta">2024</p>
+                </div>
+                <div>
+                    <p>Computes the probability of a variable given evidence in a Bayesian network.</p>
+                    <p class="rows__meta">Python, NumPy, probabilistic inference</p>
+                    <p><a href="../evaluations/#variable-elimination">Evaluation<span class="visually-hidden">: Variable Elimination for Bayesian Networks</span></a></p>
+                </div>
+            </li>
+            <li data-repo="ai-vs-words">
+                <div>
+                    <h2><a href="https://github.com/faycalki/ai-vs-words">Multi-Paradigm Wordle Puzzle Solver AI Agent</a></h2>
+                    <p class="rows__meta">2024 <span class="tag">Coursework</span></p>
+                </div>
+                <div>
+                    <p>Solves word puzzles by guessing the word with the highest expected information gain. Some helper functions by Dr. Michael Cormier. An AI coding agent wrote the web app and the README.</p>
+                    <p class="rows__meta">Python, Streamlit, information theory, AI agent</p>
+                    <p><a href="../work/word-solver/">Case study<span class="visually-hidden">: Multi-Paradigm Wordle Puzzle Solver AI Agent</span></a></p>
+                </div>
+            </li>
+            <li data-repo="MultivariateRegression">
+                <div>
+                    <h2><a href="https://github.com/faycalki/MultivariateRegression">Multivariate Regression Framework</a></h2>
+                    <p class="rows__meta">2024 <span class="tag">Coursework</span></p>
+                </div>
+                <div>
+                    <p>Gradient descent, ridge regularization and closed-form solutions, with five experiments. Contributions from Dr. Michael Cormier.</p>
+                    <p class="rows__meta">Python, PyTorch, NumPy, machine learning, regression</p>
+                </div>
+            </li>
+            <li data-repo="room-scanner-rpi">
+                <div>
+                    <h2><a href="https://github.com/faycalki/room-scanner-rpi">Room Scanner &amp; Voice Guidance System</a></h2>
+                    <p class="rows__meta">2024 <span class="tag">Team</span></p>
+                </div>
+                <div>
+                    <p>Raspberry Pi device with buttons and LEDs that photographs a room and speaks the names of the objects it finds. Hardware built with Ryan Budd and Yuezun Shan. An AI coding agent wrote the README.</p>
+                    <p class="rows__meta">Python, YOLOv10, Raspberry Pi, Bash, computer vision, embedded hardware</p>
+                </div>
+            </li>
+            <li data-repo="Document-Search-and-Management-System">
+                <div>
+                    <h2><a href="https://github.com/faycalki/Document-Search-and-Management-System">Content-Aware Enterprise Document Search &amp; Management System</a></h2>
+                    <p class="rows__meta">2025 <span class="tag">Fork</span> <span class="tag">Team</span> <span class="tag">Coursework</span></p>
+                </div>
+                <div>
+                    <p>Stores documents in PostgreSQL and searches their metadata and the text inside PDF files.</p>
+                    <p class="rows__meta">Java, SQL, PostgreSQL, JDBC, PDFBox, search</p>
+                </div>
+            </li>
+            <li data-repo="CPUs">
+                <div>
+                    <h2><a href="https://github.com/faycalki/CPUs">Comparison of AMD and Intel processors</a></h2>
+                    <p class="rows__meta">2023 <span class="tag">Coursework</span></p>
+                </div>
+                <div>
+                    <p>Statistical analysis of processor data with t-tests and linear regression. The regression function is partly from course code.</p>
+                    <p class="rows__meta">Python, pandas, NumPy, SciPy, Matplotlib, data analysis</p>
+                </div>
+            </li>
+            <li data-repo="conways-game-of-life">
+                <div>
+                    <h2><a href="https://github.com/faycalki/conways-game-of-life">Conway's Game of Life (Sparse Matrices)</a></h2>
+                    <p class="rows__meta">2025 <span class="tag">Coursework</span></p>
+                </div>
+                <div>
+                    <p>Simulates the game with a sparse matrix written from scratch, without NumPy or SciPy. Portions of the code and documentation were generated with the help of Claude.AI.</p>
+                    <p class="rows__meta">Python, Matplotlib, sparse matrices, simulation</p>
+                </div>
+            </li>
+            <li data-repo="daily-music">
+                <div>
+                    <h2><a href="https://github.com/faycalki/daily-music">Daily Music</a></h2>
+                    <p class="rows__meta">2026</p>
+                </div>
+                <div>
+                    <p>Plays a folder of music at set times on Linux, with a small control window. Code written with an AI coding agent.</p>
+                    <p class="rows__meta">Python, Linux, systemd, desktop app</p>
+                </div>
+            </li>
+            <li data-repo="Dreamy-Pastures">
+                <div>
+                    <h2><a href="https://github.com/faycalki/Dreamy-Pastures">Dreamy Pastures (Multiplayer Board Game Engine)</a></h2>
+                    <p class="rows__meta">2024 to 2025 <span class="tag">Team</span> <span class="tag">Coursework</span></p>
+                </div>
+                <div>
+                    <p>Turn-based board game for up to four local players, made with Peter Jack MacAulay and based on Sheepy Time.</p>
+                    <p class="rows__meta">Java, object-oriented design, UML, game</p>
+                </div>
+            </li>
+            <li data-repo="OOP-Design-Patterns">
+                <div>
+                    <h2><a href="https://github.com/faycalki/OOP-Design-Patterns">Design Patterns Library</a></h2>
+                    <p class="rows__meta">2024 to 2025</p>
+                </div>
+                <div>
+                    <p>UML diagrams and implementations of object-oriented design patterns.</p>
+                    <p class="rows__meta">Java, object-oriented design, UML</p>
+                </div>
+            </li>
+            <li data-repo="JavaOOP-ZombieEscape">
+                <div>
+                    <h2><a href="https://github.com/faycalki/JavaOOP-ZombieEscape">FruitFrenzy: Escape from the Undead</a></h2>
+                    <p class="rows__meta">2024</p>
+                </div>
+                <div>
+                    <p>Single-player maze game with generated terrain and a high score list.</p>
+                    <p class="rows__meta">Java, MVC, object-oriented design, game</p>
+                </div>
+            </li>
+            <li data-repo="robots-facility">
+                <div>
+                    <h2><a href="https://github.com/faycalki/robots-facility">Robots Facility Simulator</a></h2>
+                    <p class="rows__meta">2023 <span class="tag">Coursework</span></p>
+                </div>
+                <div>
+                    <p>Text game that moves robots through rooms connected as a graph.</p>
+                    <p class="rows__meta">Java, MVC, graphs, game</p>
+                </div>
+            </li>
+            <li data-repo="seti-research-station">
+                <div>
+                    <h2><a href="https://github.com/faycalki/seti-research-station">SETI Research Station Manager</a></h2>
+                    <p class="rows__meta">2023 to 2024</p>
+                </div>
+                <div>
+                    <p>Text guessing game built with the MVC and Command patterns.</p>
+                    <p class="rows__meta">Java, MVC, design patterns, game</p>
+                </div>
+            </li>
+            <li data-repo="java-fractals-generator">
+                <div>
+                    <h2><a href="https://github.com/faycalki/java-fractals-generator">Java Fractal Generator</a></h2>
+                    <p class="rows__meta">2023</p>
+                </div>
+                <div>
+                    <p>Desktop app that draws fractals with adjustable patterns and blend modes.</p>
+                    <p class="rows__meta">Java, JavaFX, MVC, graphics</p>
+                </div>
+            </li>
+            <li data-repo="Java-Priority-Based-Scheduler">
+                <div>
+                    <h2><a href="https://github.com/faycalki/Java-Priority-Based-Scheduler">Java Task Scheduler with Priorities</a></h2>
+                    <p class="rows__meta">2023</p>
+                </div>
+                <div>
+                    <p>Organizes and runs tasks in order of priority.</p>
+                    <p class="rows__meta">Java, priority queue, scheduling</p>
+                </div>
+            </li>
+            <li data-repo="PriorityQueue">
+                <div>
+                    <h2><a href="https://github.com/faycalki/PriorityQueue">Priority Queue</a></h2>
+                    <p class="rows__meta">2023</p>
+                </div>
+                <div>
+                    <p>Priority queue on a doubly linked list, with unit tests.</p>
+                    <p class="rows__meta">Java, data structures, JUnit tests</p>
+                </div>
+            </li>
+            <li data-repo="Collections">
+                <div>
+                    <h2><a href="https://github.com/faycalki/Collections">Collections</a></h2>
+                    <p class="rows__meta">2023</p>
+                </div>
+                <div>
+                    <p>Abstract data types and implementations, including graphs.</p>
+                    <p class="rows__meta">Java, data structures, graphs</p>
+                </div>
+            </li>
+            <li data-repo="combo-programming">
+                <div>
+                    <h2><a href="https://github.com/faycalki/combo-programming">Combo</a></h2>
+                    <p class="rows__meta">2023</p>
+                </div>
+                <div>
+                    <p>Small game that chains moves in a linked list, with unit tests.</p>
+                    <p class="rows__meta">Java, linked list, JUnit tests, game</p>
+                </div>
+            </li>
+            <li data-repo="note-taking-assistant">
+                <div>
+                    <h2><a href="https://github.com/faycalki/note-taking-assistant">Note-Taking Assistant</a></h2>
+                    <p class="rows__meta">2023 <span class="tag">Design only</span></p>
+                </div>
+                <div>
+                    <p>Plan for a tool that turns lecture photos and speech into notes. AI &amp; Robotics Society project.</p>
+                    <p class="rows__meta">Design document, OCR, speech to text</p>
+                </div>
+            </li>
+            <li data-repo="robotics-framework">
+                <div>
+                    <h2><a href="https://github.com/faycalki/robotics-framework">Robotics Framework</a></h2>
+                    <p class="rows__meta">2023 <span class="tag">Design only</span></p>
+                </div>
+                <div>
+                    <p>Plan for object detection and obstacle modules shared between robots. AI &amp; Robotics Society project.</p>
+                    <p class="rows__meta">Design document, robotics, computer vision</p>
+                </div>
+            </li>
+            <li data-repo="EAHI">
+                <div>
+                    <h2><a href="https://github.com/faycalki/EAHI">Expanded Avatar Hand Interactions (EAHI)</a></h2>
+                    <p class="rows__meta">2022</p>
+                </div>
+                <div>
+                    <p>Adds hand interactions to avatars in virtual reality software.</p>
+                    <p class="rows__meta">Unity, virtual reality, animation</p>
+                </div>
+            </li>
+            <li data-repo="RSA_Encryption_and_decryption">
+                <div>
+                    <h2><a href="https://github.com/faycalki/RSA_Encryption_and_decryption">RSA Encryption &amp; Decryption System</a></h2>
+                    <p class="rows__meta">2021</p>
+                </div>
+                <div>
+                    <p>Generates keys and encrypts text and files, for learning rather than for protecting real data.</p>
+                    <p class="rows__meta">Python, cryptography, security</p>
+                </div>
+            </li>
+            <li data-repo="primality_test_using_millers_test">
+                <div>
+                    <h2><a href="https://github.com/faycalki/primality_test_using_millers_test">Primality test</a></h2>
+                    <p class="rows__meta">2021</p>
+                </div>
+                <div>
+                    <p>Checks whether a number is prime with Miller’s test.</p>
+                    <p class="rows__meta">Python, algorithms, number theory</p>
+                </div>
+            </li>
+            <li data-repo="Euclidean_Algorithm_for_two_or_more_numbers">
+                <div>
+                    <h2><a href="https://github.com/faycalki/Euclidean_Algorithm_for_two_or_more_numbers">Euclidean Algorithm</a></h2>
+                    <p class="rows__meta">2021</p>
+                </div>
+                <div>
+                    <p>Finds the greatest common divisor and least common multiple of any number of integers.</p>
+                    <p class="rows__meta">Python, algorithms, number theory</p>
+                </div>
+            </li>
+            <li data-repo="sliding_puzzle_checker">
+                <div>
+                    <h2><a href="https://github.com/faycalki/sliding_puzzle_checker">Sliding puzzle checker</a></h2>
+                    <p class="rows__meta">2021</p>
+                </div>
+                <div>
+                    <p>Tells whether a square sliding puzzle can be solved.</p>
+                    <p class="rows__meta">Python, algorithms</p>
+                    <p><a href="../math/sliding-puzzle/">Try the puzzle beside its proof<span class="visually-hidden">: Sliding puzzle checker</span></a></p>
+                </div>
+            </li>
+            <li data-repo="Multiple_temperature_scales_converter">
+                <div>
+                    <h2><a href="https://github.com/faycalki/Multiple_temperature_scales_converter">Temperature converter</a></h2>
+                    <p class="rows__meta">2021</p>
+                </div>
+                <div>
+                    <p>Converts between eight temperature scales.</p>
+                    <p class="rows__meta">Python</p>
+                </div>
+            </li>
+            <li data-repo="List-prioritization">
+                <div>
+                    <h2><a href="https://github.com/faycalki/List-prioritization">List prioritization</a></h2>
+                    <p class="rows__meta">2023 <span class="tag">Coursework</span></p>
+                </div>
+                <div>
+                    <p>Orders a list of people by a set of rules.</p>
+                    <p class="rows__meta">Python</p>
+                </div>
+            </li>
+            <li data-repo="Mosaic-Pattern-Generator-by-Shape">
+                <div>
+                    <h2><a href="https://github.com/faycalki/Mosaic-Pattern-Generator-by-Shape">Mosaic patterns by shape</a></h2>
+                    <p class="rows__meta">2023 <span class="tag">Coursework</span></p>
+                </div>
+                <div>
+                    <p>Draws mosaic patterns from shapes.</p>
+                    <p class="rows__meta">Python, turtle graphics</p>
+                </div>
+            </li>
+            <li data-repo="Mosaic-Pattern-Word-Generator">
+                <div>
+                    <h2><a href="https://github.com/faycalki/Mosaic-Pattern-Word-Generator">Mosaic patterns from words</a></h2>
+                    <p class="rows__meta">2023 <span class="tag">Coursework</span></p>
+                </div>
+                <div>
+                    <p>Turns words into coloured mosaic patterns.</p>
+                    <p class="rows__meta">Python, turtle graphics</p>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <h2>Floris Evolved</h2>
+                    <p class="rows__meta">2015 to 2019 <span class="tag">Team</span></p>
+                </div>
+                <div>
+                    <p>Major overhaul for Mount &amp; Blade: Warband, as co-founder and developer. Includes networking changes for co-operative play.</p>
+                    <p class="rows__meta">Python, MBScript, networking, game</p>
+                    <p><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=582428582">Steam Workshop<span class="visually-hidden">: Floris Evolved</span></a></p>
+                </div>
+            </li>
+            <li data-repo="medieval-conquests">
+                <div>
+                    <h2><a href="https://github.com/faycalki/medieval-conquests">Medieval Conquests</a></h2>
+                    <p class="rows__meta">2019</p>
+                </div>
+                <div>
+                    <p>Source of a full game modification for Mount &amp; Blade: Warband.</p>
+                    <p class="rows__meta">Python, MBScript, game</p>
+                </div>
+            </li>
+            <li data-repo="tainted-paths">
+                <div>
+                    <h2><a href="https://github.com/faycalki/tainted-paths">Tainted Paths</a></h2>
+                    <p class="rows__meta">2019</p>
+                </div>
+                <div>
+                    <p>Source of a full game modification for Mount &amp; Blade: Warband.</p>
+                    <p class="rows__meta">Python, MBScript, game</p>
+                </div>
+            </li>
+            <li data-repo="master-server-warband">
+                <div>
+                    <h2><a href="https://github.com/faycalki/master-server-warband">Centralized Master Server</a></h2>
+                    <p class="rows__meta">2019</p>
+                </div>
+                <div>
+                    <p>Sends announcements to players of a Mount &amp; Blade: Warband modification without a client update.</p>
+                    <p class="rows__meta">Networking, game server</p>
+                </div>
+            </li>
+            <li data-repo="portfolio-responsive-complete">
+                <div>
+                    <h2><a href="https://github.com/faycalki/portfolio-responsive-complete">This website</a></h2>
+                    <p class="rows__meta">2026 <span class="tag">Fork</span></p>
+                </div>
+                <div>
+                    <p>Began as a fork of a template by bedimcode.</p>
+                    <p class="rows__meta">HTML, CSS, JavaScript, GitHub Actions</p>
+                </div>
+            </li>
+        </ul>
+    </main>
+
+    <footer class="footer">
+        <p>© Faycal Kilali, All Rights Reserved.<br>Computer Scientist and Mathematician</p>
+        <ul class="links">
+            <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
+            <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+            <li><a href="https://github.com/faycalki">GitHub</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a></li>
+        </ul>
+    </footer>
+</body>
+
+</html>

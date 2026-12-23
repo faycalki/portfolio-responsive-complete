@@ -1,0 +1,23 @@
+%% title: The squares of n probabilities add up to at least 1/n
+%% question: How small can the sum of squared probabilities get?
+%% answer: Never below 1/n when there are n probabilities, and it reaches 1/n when they are all equal.
+%% kind: proof
+%% claim: My proof of a known result
+%% topics: inequalities, probability
+%% techniques: Cauchy’s inequality
+%% exercise: Chapter 8, Problem 17(a)(i)
+%% keywords: Cauchy–Schwarz, probability vector, sum to one, collision probability, uniform distribution, bound
+%% statement
+Let \(p_1, \dots, p_n\) be positive real numbers with \(p_1 + \dots + p_n = 1\). Then \(\sum_{i=1}^{n} p_i^2 \geq \frac{1}{n}\).
+%% step: Start from Cauchy’s inequality and use the sum | decisive
+    By example 8.11, \begin{align*}
+        \sqrt{p^2_1 + \dots + p^2_n} \sqrt{n} &\geq p_1 + \dots + p_n\\
+        (\sqrt{p^2_1 + \dots + p^2_n} \cdot \sqrt{n})^2 &\geq (p_1 + \dots + p_n)^2\\
+        (p^2_1 + \dots + p^2_n) \cdot n &\geq 1^2\\
+        (p^2_1 + \dots + p^2_n) &\geq \frac{1}{n}\\
+        \sum_{i=1}^{n} (p^2_i) &\geq \frac{1}{n}
+    \end{align*}
+%% note
+The third line is the whole idea. The probabilities add up to 1, so the right side becomes \(1^2\).
+%% define: Example 8.11
+For any real numbers \(a_1, \dots, a_n\), \(a_1 + \dots + a_n \leq \sqrt{n} \sqrt{a_1^2 + \dots + a_n^2}\). It is Cauchy’s inequality with every second factor equal to 1.

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Can 15 red, 8 green and 7 blue salamanders all turn red? | Faycal Kilali</title>
+    <meta name="description" content="No. After division by 3 the three counts leave the remainders 0, 1 and 2, and no meeting changes that.">
+    <link rel="canonical" href="https://www.faycalkilali.com/math/salamanders/">
+    <meta name="robots" content="max-image-preview:large">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Faycal Kilali">
+    <meta property="og:title" content="Can 15 red, 8 green and 7 blue salamanders all turn red? | Faycal Kilali">
+    <meta property="og:description" content="No. After division by 3 the three counts leave the remainders 0, 1 and 2, and no meeting changes that.">
+    <meta property="og:url" content="https://www.faycalkilali.com/math/salamanders/">
+    <meta property="og:image" content="https://www.faycalkilali.com/assets/og/salamanders.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The title “Can 15 red, 8 green and 7 blue salamanders all turn red?” with a picture, formula or passage from the page">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../assets/img/favicon-96.png">
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <script>
+        document.documentElement.classList.add('js');
+        try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (err) { /* storage is blocked */ }
+    </script>
+    <link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/vendor/katex/katex.css">
+    <link rel="stylesheet" href="../../assets/css/styles.css?v=1">
+    <link rel="stylesheet" href="../../assets/css/math.css?v=1">
+    <script src="../../assets/js/main.js?v=1" defer></script>
+    <script type="module" src="../../assets/js/math.js?v=1"></script>
+    <script type="module" src="../../assets/js/proof.js?v=1"></script>
+    <script type="module" src="../../assets/js/play.js?v=1"></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <p class="header__who"><a class="header__name" href="../../">Faycal Kilali</a> <span>Computer Scientist and Mathematician</span></p>
+        <nav class="nav" aria-label="Main">
+            <a href="../../#work">Work</a>
+            <a href="../../#experience">Experience</a>
+            <a href="../../projects/">All projects</a>
+            <a href="../../math/">Math</a>
+            <a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé</a>
+            <a href="../../#contact">Contact</a>
+            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main" class="math">
+<article class="proof" data-proof="salamanders">
+  <div class="crumbs"><a href="../../math/">All math proofs</a> <a href="../../math/search/" data-back hidden>Back to the search results</a></div>
+  <header class="lede">
+    <h1>Can 15 red, 8 green and 7 blue salamanders all turn red?</h1>
+    <p class="answer">No. After division by 3 the three counts leave the remainders 0, 1 and 2, and no meeting changes that.</p>
+  </header>
+  <div class="tools js-only">
+    <button type="button" data-annotations>Hide annotations</button>
+    <button type="button" data-open="latex" aria-expanded="false" aria-controls="latex">LaTeX source</button>
+    
+  </div>
+  <div class="claim">
+    <h2>What is proved</h2>
+    <p>An island has 15 red, 8 green and 7 blue salamanders. When two of different colours meet, both take the third colour. When two of the same colour meet, one takes each of the other two colours. All 30 can never be red at the same time.</p>
+  </div>
+  <figure class="play play--island" id="play" data-play="salamanders">
+  <div class="table-wrap"><table><thead><tr><th scope="col">Colour</th><th scope="col" class="num">Salamanders</th><th scope="col" class="num">Remainder after division by 3</th></tr></thead><tbody>
+  <tr><th scope="row">Red</th><td class="num" data-amount>15</td><td class="num"><b class="remainder" data-remainder>0</b></td></tr>
+  <tr><th scope="row">Green</th><td class="num" data-amount>8</td><td class="num"><b class="remainder" data-remainder>2</b></td></tr>
+  <tr><th scope="row">Blue</th><td class="num" data-amount>7</td><td class="num"><b class="remainder" data-remainder>1</b></td></tr>
+  </tbody></table></div>
+  <p class="play__out"><output aria-live="polite" data-out>Nobody has met yet.</output></p>
+  <div class="controls controls--row js-only"><div class="buttons" role="group" aria-label="Let two meet"><button type="button" data-meet="01">Red and green</button> <button type="button" data-meet="02">Red and blue</button> <button type="button" data-meet="12">Green and blue</button> <button type="button" data-meet="00">Two red</button> <button type="button" data-meet="11">Two green</button> <button type="button" data-meet="22">Two blue</button></div>
+  <div class="buttons"><button type="button" data-many>100 random meetings</button> <button type="button" data-reset>Start again</button></div></div>
+  <figcaption>Let any two meet, as often as you like. The three remainders change places, but they are always 0, 1 and 2.</figcaption>
+</figure>
+  <nav class="outline" aria-label="Steps"><ol><li><a href="#step-1">Look at the remainders after division by 3</a></li><li><a href="#step-2">Two of the same colour meet</a></li><li><a href="#step-3">Two of different colours meet</a> <span class="flag">Decisive step</span></li><li><a href="#step-4">Compare with thirty red salamanders</a></li></ol></nav>
+  <div class="sheet">
+    <section class="step" id="step-1" aria-labelledby="t-1">
+      <span class="gutter" aria-hidden="true"><span class="n">1</span></span>
+      <div class="step__text">
+        <h2 class="step__title" id="t-1"><span class="visually-hidden">Step 1: </span>Look at the remainders after division by 3</h2>
+        <div class="own"><p>So we have r = 15, g = 8, b = 7, where r stands for amount of red salamanders, g stands for amount of green salamanders, b stands for amount of blue salamanders.</p>
+<p>Then, if we divide by 3 we’ll have <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>3</mn><mi>k</mi><mo separator="true">,</mo><mi>g</mi><mo>=</mo><mn>3</mn><mi>t</mi><mo>+</mo><mn>2</mn><mo separator="true">,</mo><mi>b</mi><mo>=</mo><mn>3</mn><mi>z</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r = 3k, g = 3t + 2, b = 3z + 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">3</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></p>
+<p>So the remainders are 2, 1, 0.</p></div>
+      </div>
+      
+    </section>
+    <section class="step" id="step-2" aria-labelledby="t-2">
+      <span class="gutter" aria-hidden="true"><span class="n">2</span></span>
+      <div class="step__text">
+        <h2 class="step__title" id="t-2"><span class="visually-hidden">Step 2: </span>Two of the same colour meet</h2>
+        <div class="own"><p>Now consider the interactions the salamanders can do, if two salamanders of the same color interact with each other, then that colour will be reduced by 2 salamanders and every other colour will be increased by 1. Let’s assume two red salamanders interact with each other, the remainders would become: 2, 1, 0, which is actually not a change at all in this case for the remainders.</p></div>
+      </div>
+      <aside class="margin" aria-label="Notes on step 2">
+        <div class="margin__note"><span class="n">2</span> <p>One count drops by 2 and the others rise by 1. After division by 3, dropping by 2 and rising by 1 are the same change, so all three remainders move along together. The set 0, 1, 2 stays the same set.</p></div>
+        
+      </aside>
+    </section>
+    <section class="step step--decisive" id="step-3" aria-labelledby="t-3">
+      <span class="gutter" aria-hidden="true"><span class="n">3</span></span>
+      <div class="step__text">
+        <h2 class="step__title" id="t-3"><span class="visually-hidden">Step 3: </span>Two of different colours meet <span class="flag">Decisive step</span></h2>
+        <div class="own"><p>Now what about the other operation? When a different coloured salamander meets another different coloured salamander?</p>
+<p>Well, lets say a red salamander and a green salamander interact, the remainder would become 1, 3, -1</p>
+<p>Since we know that 3k + 1 is the same as 3k + 4 (because we only state there exists a k such that)..., then:</p>
+<p>1, 3, -1 is the same as 1, 0, 2</p>
+<p>Because “0” is the same as “3” and “-1” is the same as “2”, it’s an offset of one unit away from a multiple of 3, that is.</p></div>
+      </div>
+      <aside class="margin" aria-label="Notes on step 3">
+        <div class="margin__note"><span class="n">3</span> <p>Again every remainder moves by the same amount: dropping by 1 and rising by 2 are the same change after division by 3.</p></div>
+        
+      </aside>
+    </section>
+    <section class="step" id="step-4" aria-labelledby="t-4">
+      <span class="gutter" aria-hidden="true"><span class="n">4</span></span>
+      <div class="step__text">
+        <h2 class="step__title" id="t-4"><span class="visually-hidden">Step 4: </span>Compare with thirty red salamanders</h2>
+        <div class="own"><p>So we end up with 2, 1, 0 once more, this is a cycling/loop of the remainder which from here we deduce that its impossible for there to be 30 red salamanders at a time!</p></div>
+      </div>
+      <aside class="margin" aria-label="Notes on step 4">
+        <div class="margin__note"><span class="n">4</span> <p>With 30 red, 0 green and 0 blue, all three remainders would be 0. The remainders are always 0, 1 and 2 in some order, so that never happens.</p></div>
+        
+      </aside>
+    </section>
+  </div>
+  <section class="source" id="source">
+    <h2>About this worked exercise</h2>
+    <p>My solution to a known exercise. Chapter 2, Problem 7 of my notes on Martin Liebeck’s <i>A Concise Introduction to Pure Mathematics</i>. The question is restated in new words. The argument is as I wrote it in LaTeX, undated, with 2 slips corrected. The step titles, numbers and margin notes were added for this site.</p>
+    <details><summary>Corrections</summary><ul><li>Step 3: <code>a red salamander and a blue salamander interact</code> is shown as <code>a red salamander and a green salamander interact</code></li><li>Step 4: <code>there to be 30 salamanders at a time</code> is shown as <code>there to be 30 red salamanders at a time</code></li></ul></details>
+    <p>Topics: <a href="../../math/?topic=logic%20and%20proof">logic and proof</a>, <a href="../../math/?topic=number%20theory">number theory</a>. Techniques: <a href="../../math/?technique=invariant">invariant</a>, <a href="../../math/?technique=modular%20arithmetic">modular arithmetic</a>.</p>
+    
+    <p>Next: <a href="../../math/equal-fives/">Can ten different numbers from 1 to 50 avoid two groups of five with the same sum?</a></p>
+  </section>
+  <section class="pane" id="latex" data-pane aria-labelledby="latex-title" tabindex="-1">
+    <div class="pane__head"><h2 id="latex-title">LaTeX source</h2> <button type="button" class="copy js-only" data-copy-from="#latex pre">Copy all</button> <button type="button" class="js-only" data-close>Close</button></div>
+    <div class="tex" data-step="1"><h3>Step 1: Look at the remainders after division by 3</h3> <button type="button" class="copy js-only" data-copy-from="#tex-1">Copy</button><pre id="tex-1"><code>So we have r = 15, g = 8, b = 7, where r stands for amount of red salamanders, g stands for amount of green salamanders, b stands for amount of blue salamanders.
+
+Then, if we divide by 3 we'll have \(r = 3k, g = 3t + 2, b = 3z + 1\)
+
+So the remainders are 2, 1, 0.</code></pre></div>
+    <div class="tex" data-step="2"><h3>Step 2: Two of the same colour meet</h3> <button type="button" class="copy js-only" data-copy-from="#tex-2">Copy</button><pre id="tex-2"><code>Now consider the interactions the salamanders can do, if two salamanders of the same color interact with each other, then that colour will be reduced by 2 salamanders and every other colour will be increased by 1. Let's assume two red salamanders interact with each other, the remainders would become: 2, 1, 0, which is actually not a change at all in this case for the remainders.</code></pre></div>
+    <div class="tex" data-step="3"><h3>Step 3: Two of different colours meet</h3> <button type="button" class="copy js-only" data-copy-from="#tex-3">Copy</button><pre id="tex-3"><code>Now what about the other operation? When a different coloured salamander meets another different coloured salamander?
+
+Well, lets say a red salamander and a blue salamander interact, the remainder would become 1, 3, -1
+
+Since we know that 3k + 1 is the same as 3k + 4 (because we only state there exists a k such that)..., then: 
+
+1, 3, -1 is the same as 1, 0, 2
+
+Because &quot;0&quot; is the same as &quot;3&quot; and &quot;-1&quot; is the same as &quot;2&quot;, it's an offset of one unit away from a multiple of 3, that is.</code></pre></div>
+    <div class="tex" data-step="4"><h3>Step 4: Compare with thirty red salamanders</h3> <button type="button" class="copy js-only" data-copy-from="#tex-4">Copy</button><pre id="tex-4"><code>So we end up with 2, 1, 0 once more, this is a cycling/loop of the remainder which from here we deduce that its impossible for there to be 30 salamanders at a time!</code></pre></div>
+  </section>
+  
+</article>
+    </main>
+
+    <footer class="footer">
+        <p>© Faycal Kilali, All Rights Reserved.<br>Computer Scientist and Mathematician</p>
+        <ul class="links">
+            <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
+            <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+            <li><a href="https://github.com/faycalki">GitHub</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">Résumé (PDF)</a></li>
+        </ul>
+    </footer>
+</body>
+
+</html>

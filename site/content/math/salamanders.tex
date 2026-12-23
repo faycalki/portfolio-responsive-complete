@@ -1,0 +1,39 @@
+%% title: Salamanders that change colour can never all turn red
+%% question: Can 15 red, 8 green and 7 blue salamanders all turn red?
+%% answer: No. After division by 3 the three counts leave the remainders 0, 1 and 2, and no meeting changes that.
+%% kind: worked exercise
+%% claim: My solution to a known exercise
+%% topics: logic and proof, number theory
+%% techniques: invariant, modular arithmetic
+%% exercise: Chapter 2, Problem 7
+%% keywords: chameleons, chameleon puzzle, remainder modulo 3, something that never changes, impossible, simulation, state
+%% statement
+An island has 15 red, 8 green and 7 blue salamanders. When two of different colours meet, both take the third colour. When two of the same colour meet, one takes each of the other two colours. All 30 can never be red at the same time.
+%% step: Look at the remainders after division by 3
+So we have r = 15, g = 8, b = 7, where r stands for amount of red salamanders, g stands for amount of green salamanders, b stands for amount of blue salamanders.
+
+Then, if we divide by 3 we'll have \(r = 3k, g = 3t + 2, b = 3z + 1\)
+
+So the remainders are 2, 1, 0.
+%% step: Two of the same colour meet
+Now consider the interactions the salamanders can do, if two salamanders of the same color interact with each other, then that colour will be reduced by 2 salamanders and every other colour will be increased by 1. Let's assume two red salamanders interact with each other, the remainders would become: 2, 1, 0, which is actually not a change at all in this case for the remainders.
+%% note
+One count drops by 2 and the others rise by 1. After division by 3, dropping by 2 and rising by 1 are the same change, so all three remainders move along together. The set 0, 1, 2 stays the same set.
+%% step: Two of different colours meet | decisive
+Now what about the other operation? When a different coloured salamander meets another different coloured salamander?
+
+Well, lets say a red salamander and a blue salamander interact, the remainder would become 1, 3, -1
+
+Since we know that 3k + 1 is the same as 3k + 4 (because we only state there exists a k such that)..., then: 
+
+1, 3, -1 is the same as 1, 0, 2
+
+Because "0" is the same as "3" and "-1" is the same as "2", it's an offset of one unit away from a multiple of 3, that is.
+%% fix: a red salamander and a blue salamander interact -> a red salamander and a green salamander interact
+%% note
+Again every remainder moves by the same amount: dropping by 1 and rising by 2 are the same change after division by 3.
+%% step: Compare with thirty red salamanders
+So we end up with 2, 1, 0 once more, this is a cycling/loop of the remainder which from here we deduce that its impossible for there to be 30 salamanders at a time!
+%% fix: there to be 30 salamanders at a time -> there to be 30 red salamanders at a time
+%% note
+With 30 red, 0 green and 0 blue, all three remainders would be 0. The remainders are always 0, 1 and 2 in some order, so that never happens.

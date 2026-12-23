@@ -1,0 +1,30 @@
+%% title: A perfect shuffle of eight cards restores the order after three rounds
+%% question: How many perfect shuffles bring eight cards back to their first order?
+%% answer: Three. The shuffle moves the cards around two loops of three and leaves two cards alone.
+%% kind: worked exercise
+%% claim: My solution to a known exercise
+%% topics: abstract algebra, combinatorics
+%% techniques: permutations, cycle notation, least common multiple
+%% exercise: Chapter 20, the example on card shuffling
+%% keywords: faro shuffle, riffle, interlace, deck, permutation order, symmetric group, period
+%% statement
+Cut eight cards into two halves and interlace them, so that \(1, 2, 3, 4, 5, 6, 7, 8\) becomes \(1, 5, 2, 6, 3, 7, 4, 8\). Three of these shuffles give back the first order, and fewer do not.
+%% step: Shuffle once
+Notice that interlacing means "alternating", and cutting in half in general speech means "cutting into the middle", in this case we are cutting into the middle of the deck, so our halves are 1, 2, 3, 4 and 5, 6, 7, 8 respectively.
+
+Since we interlace the deck after cutting it in half, and we are told how our interlacing starts, then we have the shuffled deck as 1, 5, 2, 6, 3, 7, 4, 8.
+%% step: Follow each card around its loop | decisive
+Well, that tells us \(1 \mapsto 1, 2 \mapsto 5, 3 \mapsto 2, 4 \mapsto 6, 5 \mapsto 3, 6 \mapsto 7, 7 \mapsto 4,  8 \mapsto 8\). In Cycle Notation this permutation is \begin{align*}
+    (1)(2 \enspace 5 \enspace 3)(4 \enspace 6 \enspace 7)(8)
+\end{align*}
+%% note
+Read it as a list of places: place 2 now holds card 5, place 5 holds card 3, and place 3 holds card 2. After three moves around that loop, everything in it is back.
+%% define: Cycle notation
+\((2 \enspace 5 \enspace 3)\) means that 2 goes to 5, 5 goes to 3, and 3 goes back to 2. A number alone in its brackets does not move.
+%% step: Find when all the loops close together
+Therefore, the cycle-shape is \( (3^2, 1^2)\). The LCM of the disjoint cycles in this cycle shape is 3, so we need 3 more shuffles to return to the original order 1, 2, 3, 4, 5, 6, 7, 8.
+%% fix: 3 more shuffles -> 3 shuffles
+%% note
+A loop of length 3 closes after 3, 6, 9 and so on shuffles. A loop of length 1 is always closed. The first number that suits every loop is their least common multiple.
+%% define: Cycle-shape
+The lengths of the loops. \((3^2, 1^2)\) says two loops of length 3 and two of length 1.

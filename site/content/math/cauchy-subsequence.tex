@@ -1,0 +1,47 @@
+%% title: A Cauchy sequence with a convergent subsequence converges
+%% question: If part of a sequence settles down, must the whole sequence follow?
+%% answer: Yes, if its terms get close to each other. One term of the settled part is near the limit, and every late term is near that one.
+%% kind: proof
+%% claim: My proof of a known result
+%% topics: calculus and analysis
+%% techniques: triangle inequality, splitting an error in half
+%% exercise: Proving results about metric spaces
+%% source: My notes on real analysis
+%% keywords: metric space, convergence, limit, epsilon, completeness, epsilon over two, Cauchy, subsequence, real analysis
+%% statement
+Let \((X, d)\) be a metric space and \(\lbrace a_n \rbrace\) a Cauchy sequence in it. If a subsequence of \(\lbrace a_n \rbrace\) converges to \(L\), then the whole sequence converges to \(L\).
+%% step: Write down what is given
+		Suppose \((X,d)\) is a metric space and \(\lbrace a_n \rbrace\) is a sequence in \((X,d)\), which has 2 properties: it is a cauchy sequence and it has a subsequence \( \lbrace a_{n_{k}} \rbrace\) that is convergent to \(L \in (X,d)\).
+
+		From our supposition that is \(\lbrace a_{n_{k}} \rbrace\) is convergent to \(L\), \begin{align}
+			\forall \epsilon \in \mathbb{R}_+, \exists k_1 \in \mathbb{R} \enspace \vert \enspace \forall n_k > k_1, d(a_n, L)< \epsilon
+		\end{align}
+		Now, by invoking our supposition that the sequence \(\lbrace a_n \rbrace\) is cauchy, we have by definition \begin{align}
+			\forall \epsilon \in \mathbb{R}_+, \exists k_2 \in \mathbb{R} \enspace \vert \enspace \forall n, m > k_2, d(a_n, a_m) < \epsilon
+		\end{align}
+%% fix: \forall n_k > k_1, d(a_n, L)< \epsilon -> \forall n_k > k_1, d(a_{n_{k}}, L)< \epsilon
+%% define: Metric space
+A set \(X\) with a distance \(d\) between any two of its points.
+%% define: Cauchy sequence
+A sequence whose late terms are all close to each other. It does not say that they are close to some limit.
+%% define: Subsequence
+What is left of a sequence after some of its terms are skipped, such as \(a_2, a_4, a_6, \dots\)
+%% step: Ask both for half the distance
+		Let \(\epsilon \in \mathbb{R}_+\) and \(K = max(k_1, k_2)\), then 
+		
+		\begin{align}
+			\forall n_k > K, d(a_{n_{k}}, L) &< \frac{\epsilon}{2}\\
+			\forall n, n_k > K, d(a_n, a_{n_{k}}) < \frac{\epsilon}{2} \enspace \text{by cauchy definition}
+		\end{align}
+%% note
+Both statements hold for every positive number, so they also hold for \(\frac{\epsilon}{2}\). Take \(k_1\) and \(k_2\) to be the bounds that belong to that half.
+%% step: Go through a term of the subsequence | decisive
+		Hence, by the Triangle Inequality of the metric space \((X,d)\), \begin{align*}
+			d(a_n, L) \leq d(a_n, a_{n_{k}}) + d(a_{n_{k}}, L) < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon
+		\end{align*}
+%% note
+The term \(a_{n_{k}}\) is the bridge. It is close to \(a_n\) because the sequence is Cauchy, and close to \(L\) because the subsequence converges.
+%% define: Triangle inequality
+Going from one point to another by way of a third is never shorter than going straight.
+%% step: Conclude
+		Hence, we've shown that if \(\lbrace a_n \rbrace\) is a sequence in a metric space \((X,d)\) with properties of the sequence being that it is Cauchy and has a subsequence convergent to \(L \in (X,d)\), then \(\lbrace a_n \rbrace\) is also convergent to \(L \in (X,d)\).

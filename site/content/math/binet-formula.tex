@@ -1,0 +1,47 @@
+%% title: A formula for the Fibonacci numbers, by strong induction
+%% question: How can a formula full of √5 produce the Fibonacci numbers?
+%% answer: Both numbers in the formula satisfy x² = x + 1, which is the Fibonacci rule in disguise.
+%% kind: proof
+%% claim: My proof of a known result
+%% topics: sequences, number theory
+%% techniques: strong induction, roots of a polynomial
+%% exercise: Chapter 8, Problem 7
+%% keywords: Binet, golden ratio, closed form, recurrence, square root of five
+%% statement
+Let \(f_1 = f_2 = 1\) and \(f_{n+1} = f_n + f_{n-1}\). Then \(f_n = \frac{1}{\sqrt{5}} (\alpha^{n} - \beta^{n})\) for every \(n \geq 1\), where \(\alpha = \frac{1 + \sqrt{5}}{2}\) and \(\beta = \frac{1 - \sqrt{5}}{2}\).
+%% step: Check the first two terms
+    Let p(n) be the statement \(f_n = \frac{1}{\sqrt{5}}( (\frac{1 + \sqrt{5}}{2})^n - ( \frac{1 - \sqrt{5}}{2})^n)\)
+
+    Base cases: \(n = 1\) gives us \begin{align*}
+        f_1 &= \frac{1}{\sqrt{5}}(( \frac{1 + \sqrt{5}}{2})^1 - ( \frac{1 - \sqrt{5}}{2})^1)\\
+        &= \frac{1}{\sqrt{5}} ( \sqrt{5})\\
+        &= 1
+    \end{align*} which is true.
+
+    The other base case, p(2), gives us \begin{align*}
+        f_2 &= \frac{1}{\sqrt{5}}((\frac{1 + \sqrt{5}}{2})^2 - ( \frac{1 - \sqrt{5}}{2})^2)\\
+        f_2 &= 1
+    \end{align*} which is also true.
+%% step: Add two neighbouring terms
+    Inductive step: Suppose that p(n) is true, then \begin{align*}
+        f_{n} &=  \frac{1}{\sqrt{5}} (\alpha^{n} - \beta^{n})\\
+        f_{n} + f_{n-1} &= \frac{1}{\sqrt{5}} (\alpha^{n} - \beta^{n}) + \frac{1}{\sqrt{5}}(\alpha^{n-1}  - \beta^{n-1})\\
+        f_{n+1} &= \frac{1}{\sqrt{5}}(\alpha^{n-1} (\alpha + 1) - \beta^{n-1} (\beta + 1))
+    \end{align*}
+%% note
+The second line uses the statement for \(n\) and for \(n-1\), so the induction is strong and needs two base cases.
+%% step: Notice that α + 1 = α² | decisive
+    Now think to yourself wouldn't it be nice if \(\alpha + 1 = \alpha^2\) and \(\beta + 1 = \beta^2\)? 
+
+    A more clever approach is notice that  \(\alpha + beta = 1\) and \(\alpha \cdot \beta = -1\), thus \(\alpha, \beta\) are roots of the polynomial \(x^2 -x - 1\), hence \(\alpha + 1 = \alpha^2\) and \(\beta + 1 = \beta^2\).
+%% fix: \alpha + beta = 1 -> \alpha + \beta = 1
+%% note
+Once this holds, multiplying by \(\alpha^{n-1}\) turns \(\alpha + 1\) into \(\alpha^{n+1}\), and the formula moves one step forward.
+%% step: Finish the induction
+    Therefore, \begin{align*}
+        f_{n+1} &= \frac{1}{\sqrt{5}} (\alpha^{n+1} - \beta^{n+1})
+    \end{align*}
+
+    We've shown \(p(n) \Rightarrow p(n+1)\) thus we've proven \(p(n)\) for all \(n \geq 1\) by strong induction. Note that for the inductive step we needed to prove two base cases, p(1) and p(2) in order for the inductive step to make sense.
+%% define: Strong induction
+To prove a statement for every \(n\), check the base cases, then show that the statement for all smaller numbers implies it for the next one.
