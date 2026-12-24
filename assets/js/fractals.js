@@ -17,10 +17,10 @@ function start(figure) {
   // As in the original: a random colour at 80%, on a brush at 50%.
   const colour = () => `rgba(${[0, 0, 0].map(() => Math.floor(256 * Math.random())).join(' ')} / 80%)`;
 
-  function stroke(shape, closed) {
+  function stroke(shape, closed, shift) {
     context.beginPath();
-    context.moveTo(shape[0], shape[1]);
-    for (let i = 2; i < shape.length; i += 2) context.lineTo(shape[i], shape[i + 1]);
+    context.moveTo(shape[0] + shift, shape[1]);
+    for (let i = 2; i < shape.length; i += 2) context.lineTo(shape[i] + shift, shape[i + 1]);
     if (closed) context.closePath();
     context.stroke();
   }
@@ -28,16 +28,17 @@ function start(figure) {
   function step() {
     let room = still.matches ? Infinity : CHUNK;
     while (waiting.length && room > 0) {
-      const { shapes, from, closed, colours } = waiting[0];
+      const { shapes, from, closed, colours, shift } = waiting[0];
       const to = Math.min(shapes.length, from + room);
-      for (let i = from; i < to; i += 1) { context.strokeStyle = colours[i] ?? colours[0]; stroke(shapes[i], closed); }
+      for (let i = from; i < to; i += 1) { context.strokeStyle = colours[i] ?? colours[0]; stroke(shapes[i], closed, shift); }
       room = to === shapes.length && !still.matches ? 0 : room - (to - from); // one level at most in a frame
       if (to === shapes.length) waiting.shift(); else waiting[0].from = to;
     }
     frame = waiting.length ? setTimeout(() => requestAnimationFrame(step), 60) : 0;
   }
 
-  const add = ({ levels, pattern, colours }) => levels.forEach((shapes, i) => waiting.push({ shapes, from: 0, closed: pattern !== 'tree', colours: colours[i] }));
+  // On a canvas of another width, a drawing moves with it and stays in view.
+  const add = ({ levels, pattern, colours, x, share }) => levels.forEach((shapes, i) => waiting.push({ shapes, from: 0, closed: pattern !== 'tree', colours: colours[i], shift: share * canvas.clientWidth - x }));
 
   function draw(x, y) {
     const pattern = figure.querySelector('input[name="pattern"]:checked').value;
@@ -45,7 +46,7 @@ function start(figure) {
     const one = [colour()];
     // The squares each get their own colour, the other patterns one for the whole drawing.
     const colours = levels.map((shapes) => (pattern === 'squares' ? shapes.map(colour) : one));
-    const drawing = { levels, pattern, colours };
+    const drawing = { levels, pattern, colours, x, share: x / canvas.clientWidth };
     drawings = [...drawings.slice(-11), drawing];
     add(drawing);
     if (!frame) step();

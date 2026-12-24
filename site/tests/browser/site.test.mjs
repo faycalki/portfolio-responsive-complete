@@ -81,8 +81,8 @@ test('home: the name, both degrees, the roles and the rink are on the first scre
   assert.match(await page.locator('.hero__role').textContent(), /Seeking AI\/ML and data science roles.*Also seeking software development roles/s);
   assert.deepEqual(await page.locator('.hero .actions a').allTextContents(), ['NHL case study', 'AI/ML résumé', 'Software résumé']);
   assert.equal(await page.locator('main > section').nth(1).locator('h2').textContent(), 'Where the shot was taken does most of the work');
-  assert.equal(await page.locator('main > section').nth(2).locator('h2').textContent(), 'Selected work');
-  assert.deepEqual((await page.locator('main h2').allTextContents()).slice(2, 5), ['Selected work', 'More machine learning work', 'Software projects']);
+  assert.equal(await page.locator('main > section').nth(2).locator('h2').textContent(), 'More to try');
+  assert.deepEqual((await page.locator('main h2').allTextContents()).slice(3, 6), ['Selected work', 'More machine learning work', 'Software projects']);
   assert.doesNotMatch(await page.content(), /machine learning engineer/i);
   await done(page);
 });
@@ -333,6 +333,8 @@ test('fractal demo: click, button, patterns and clear', async () => {
   await page.locator('label', { hasText: 'Squares' }).click();
   await page.getByRole('button', { name: 'Draw one at random' }).click();
   assert.equal(await status(), 'Drew 1,365 squares in 6 levels.');
+  await page.getByRole('button', { name: 'Clear' }).click();
+  await page.locator('canvas').click({ position: { x: 900, y: 250 } });
   await page.setViewportSize({ width: 700, height: 800 });
   await page.waitForTimeout(200);
   assert.ok(await ink() > 500, 'a new size keeps the drawing');
