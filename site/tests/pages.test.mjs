@@ -88,6 +88,21 @@ test('the math pages are in the menu and not on the home page, apart from the pl
   assert.deepEqual(all(/href="(math\/[^"]*)"/g, read('index.html')), ['math/', 'math/sliding-puzzle/']);
 });
 
+test('the home page features three demos and counts the rest', () => {
+  const home = read('index.html');
+  const tries = home.slice(home.indexOf('class="tries"'), home.indexOf('class="tries__credit"'));
+  assert.deepEqual(all(/href="([^"]*)"/g, tries), ['demos/regression/', 'demos/room-scanner/', 'demos/guess-the-object/', 'demos/']);
+  const rows = all(/<h2><a href="([^"]*)"/g, read('demos/index.html'));
+  assert.match(tries, new RegExp(`See all ${rows.length} demos`));
+});
+
+test('the menu marks the demos page and the pages in it', () => {
+  const current = (u) => all(/<a href="[^"]*demos\/" aria-current="(\w+)">Demos/g, read(`${u}index.html`));
+  assert.deepEqual(current('demos/'), ['page']);
+  assert.deepEqual(current('demos/regression/'), ['true']);
+  assert.deepEqual(current('projects/'), []);
+});
+
 test('each proof has a share picture of the right size', () => {
   for (const [u, html] of pages) {
     if (u === 'math/search/') continue; // not meant to be shared or found

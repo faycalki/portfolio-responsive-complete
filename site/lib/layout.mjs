@@ -54,6 +54,7 @@ ${['math.js', ...scripts].map((s) => `    <script type="module" src="${u(`assets
             <a href="${u('')}#work">Work</a>
             <a href="${u('')}#experience">Experience</a>
             <a href="${u('projects/')}">All projects</a>
+            <a href="${u('demos/')}">Demos</a>
             <a href="${u('math/')}"${current ? ' aria-current="page"' : ''}>Math</a>
             <details class="menu">
                 <summary>Résumés</summary>

@@ -267,6 +267,13 @@ img {
   }
 }
 
+/* Keeps the menu on two lines on most phones */
+@media (max-width: 24.25rem) {
+  .nav {
+    column-gap: .85rem;
+  }
+}
+
 .theme-toggle {
   display: grid;
   place-items: center;
@@ -955,6 +962,70 @@ html:not(.js) .js-only {
   margin-top: .75rem;
   color: var(--muted);
   text-wrap: pretty;
+}
+
+/* ===== Three demos on the home page ===== */
+.tries {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  margin-top: 1.75rem;
+}
+
+/* The link covers the whole entry, picture included */
+.tries li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.tries img {
+  width: 100%;
+  border: 1px solid var(--line);
+}
+
+.tries h3 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tries h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.tries li:hover h3 a {
+  text-decoration-thickness: 2px;
+}
+
+.tries li p {
+  margin-top: .25rem;
+  color: var(--muted);
+}
+
+.tries__all {
+  margin-top: 1.75rem;
+  font-weight: 600;
+}
+
+.tries__credit {
+  margin-top: .75rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+@media (min-width: 48rem) {
+  .tries {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tries li {
+    grid-template-columns: none;
+    grid-template-rows: auto 1fr;
+  }
 }
 
 /* ===== Featured work ===== */
