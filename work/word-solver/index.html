@@ -30,8 +30,8 @@
         try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (err) { /* storage is blocked */ }
     </script>
     <link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../assets/css/styles.css?v=3">
-    <script src="../../assets/js/main.js?v=3" defer></script>
+    <link rel="stylesheet" href="../../assets/css/styles.css?v=4">
+    <script src="../../assets/js/main.js?v=4" defer></script>
 </head>
 
 <body>
@@ -42,6 +42,7 @@
             <a href="../../#work">Work</a>
             <a href="../../#experience">Experience</a>
             <a href="../../projects/">All projects</a>
+            <a href="../../demos/">Demos</a>
             <a href="../../math/">Math</a>
             <details class="menu">
                 <summary>Résumés</summary>
@@ -62,6 +63,7 @@
         <p class="lead">An agent that always guesses the word expected to rule out the most alternatives. It finds 97.9% of the 3,264 words in its list within six guesses.</p>
         <p>Coursework, 2024. Python, information theory. Some helper functions by Dr. Michael Cormier. An AI coding agent wrote the web app and the README.</p>
         <ul class="links">
+            <li><a href="../../#word-agent">Try it on the home page</a></li>
             <li><a href="https://github.com/faycalki/ai-vs-words">Code</a></li>
             <li><a href="https://github.com/faycalki/ai-vs-words/blob/077d4244fbd239b1350ebafc8ee6f3b92d879310/src/aivswords_backend.py#L100-L163">The solver</a></li>
             <li><a href="https://github.com/faycalki/portfolio-responsive-complete/blob/545a36dacf5fce1c25692a8975515ee8ce8d8bbe/evaluations/word-solver/play.py">Evaluation script</a></li>

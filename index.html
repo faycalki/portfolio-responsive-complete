@@ -30,11 +30,12 @@
         try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (err) { /* storage is blocked */ }
     </script>
     <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/styles.css?v=3">
-    <script src="assets/js/main.js?v=3" defer></script>
+    <link rel="stylesheet" href="assets/css/styles.css?v=4">
+    <script src="assets/js/main.js?v=4" defer></script>
     <script>document.documentElement.classList.add('js')</script>
-    <script type="module" src="assets/js/shot.js?v=3"></script>
-    <script src="assets/js/steam-stats.js?v=3" defer></script>
+    <script type="module" src="assets/js/shot.js?v=4"></script>
+    <script type="module" src="assets/js/word-agent.js?v=4"></script>
+    <script src="assets/js/steam-stats.js?v=4" defer></script>
     <!-- Facts from this page in the format search engines read. Update them when the page changes -->
     <script type="application/ld+json">
     {
@@ -210,6 +211,7 @@
             <a href="#work">Work</a>
             <a href="#experience">Experience</a>
             <a href="projects/">All projects</a>
+            <a href="demos/">Demos</a>
             <a href="math/">Math</a>
             <details class="menu">
                 <summary>Résumés</summary>
@@ -294,6 +296,35 @@
                 <p class="bars__scale"><span>0.5, random guessing</span><span>1.0, perfect ranking</span></p>
                 <figcaption>ROC AUC on the 2023-24 NHL regular season, held out from training and tuning. Filled bars are my models. The outlined bar is a teammate’s tuned gradient boosting model.</figcaption>
             </figure>
+        </section>
+
+        <section class="section" aria-labelledby="tries-title">
+            <h2 id="tries-title">More to try</h2>
+            <ul class="tries">
+                <li>
+                    <img src="assets/img/demos/card-regression.svg" width="640" height="400" loading="lazy" alt="Ten points, a straight line and a curve that bends to follow the points">
+                    <div>
+                        <h3><a href="demos/regression/">Regression framework</a></h3>
+                        <p>Machine learning from scratch: change the noise, and watch my models refit.</p>
+                    </div>
+                </li>
+                <li>
+                    <img src="assets/img/demos/card-room-scanner.webp" width="800" height="500" loading="lazy" alt="A bedroom with numbered boxes around the chair, the bed and the laptop">
+                    <div>
+                        <h3><a href="demos/room-scanner/">Room scanner</a></h3>
+                        <p>Pick a room, and hear what is in it and where. The original runs on a Raspberry Pi.</p>
+                    </div>
+                </li>
+                <li>
+                    <img src="assets/img/demos/card-guess-the-object.webp" width="800" height="500" loading="lazy" alt="A small table between two chairs, with numbered boxes around the chairs, a vase and a plant">
+                    <div>
+                        <h3><a href="demos/guess-the-object/">Guess the object</a></h3>
+                        <p>Name what my detection tool found in a photo, in French, Spanish, German or Italian.</p>
+                    </div>
+                </li>
+            </ul>
+            <p class="tries__all"><a href="demos/">See all 8 demos</a></p>
+            <p class="tries__credit">Photos: <a href="https://www.flickr.com/photos/maximemcduff/2383319204/">Maxime Mc Duff</a> and <a href="https://www.flickr.com/photos/nattarbox/3412538080">Nat Tarbox</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped, with boxes added.</p>
         </section>
 
         <section class="section" id="work">
@@ -414,6 +445,7 @@
                     </dl>
                     <ul class="links">
                         <li><a href="work/object-detection/">Case study and evaluation</a></li>
+                        <li><a href="demos/guess-the-object/">Play its language game</a></li>
                         <li><a href="https://github.com/faycalki/object-detection-educator">Code</a></li>
                     </ul>
                 </div>
@@ -489,6 +521,7 @@
                         </div>
                     </dl>
                     <ul class="links">
+                        <li><a href="#word-agent">Try it</a></li>
                         <li><a href="work/word-solver/">Case study and evaluation</a></li>
                         <li><a href="https://github.com/faycalki/ai-vs-words">Code</a></li>
                     </ul>
@@ -500,9 +533,23 @@
                     <li><b>Web app</b>Written by an AI coding agent</li>
                 </ol>
                 <div class="figures">
-                    <figure class="figure figure--screen">
-                        <img src="assets/img/projects/word-solver-solved.webp" width="1002" height="672" loading="lazy" alt="The web app after solving Spike in 4 guesses: aloes, spine, spice, spike. The words remaining before each guess were 3,264, then 56, 4 and 3.">
-                        <figcaption><b>The app finds “spike” in four guesses.</b> The words left before each guess were 3,264, then 56, 4 and 3.</figcaption>
+                    <figure class="agent" id="word-agent" data-agent>
+                        <h4>Pick a word and watch my agent find it</h4>
+                        <p>It uses information theory, not a trained model. From 3,264 words, it always guesses the one it expects to tell it the most, measured in bits.</p>
+                        <form class="js-only" data-form>
+                            <label for="word">A five-letter word</label>
+                            <div class="agent__ask"><input id="word" type="text" name="word" value="spike" maxlength="5" autocomplete="off" autocapitalize="off" spellcheck="false"> <button type="submit">Find it</button></div>
+                            <p class="agent__tries">Or try <button type="button" data-word="model">model</button> <button type="button" data-word="wines">wines, its hardest</button> <button type="button" data-random>a random word</button></p>
+                        </form>
+                        <p class="agent__out"><output aria-live="polite" data-out>Found “spike” in 4 guesses</output></p>
+                        <table>
+                            <thead>
+                                <tr><th scope="col">Guess</th><th scope="col" class="num">Words left</th><th scope="col" class="num">Bits expected</th><th scope="col" class="num">Bits gained</th></tr>
+                            </thead>
+                            <tbody data-rows><tr><th scope="row"><span class="visually-hidden">Guess 1: </span><span class="agent__word"><span class="agent__tile agent__tile--no"><span aria-hidden="true">r</span><span class="visually-hidden">r not in the word, </span></span><span class="agent__tile agent__tile--no"><span aria-hidden="true">a</span><span class="visually-hidden">a not in the word, </span></span><span class="agent__tile agent__tile--no"><span aria-hidden="true">t</span><span class="visually-hidden">t not in the word, </span></span><span class="agent__tile agent__tile--near"><span aria-hidden="true">e</span><span class="visually-hidden">e in another place, </span></span><span class="agent__tile agent__tile--near"><span aria-hidden="true">s</span><span class="visually-hidden">s in another place, </span></span></span></th><td class="num">60</td><td class="num">6.18</td><td class="num">5.77</td></tr><tr><th scope="row"><span class="visually-hidden">Guess 2: </span><span class="agent__word"><span class="agent__tile agent__tile--yes"><span aria-hidden="true">s</span><span class="visually-hidden">s in place, </span></span><span class="agent__tile agent__tile--no"><span aria-hidden="true">l</span><span class="visually-hidden">l not in the word, </span></span><span class="agent__tile agent__tile--no"><span aria-hidden="true">o</span><span class="visually-hidden">o not in the word, </span></span><span class="agent__tile agent__tile--near"><span aria-hidden="true">p</span><span class="visually-hidden">p in another place, </span></span><span class="agent__tile agent__tile--yes"><span aria-hidden="true">e</span><span class="visually-hidden">e in place, </span></span></span></th><td class="num">3</td><td class="num">4.28</td><td class="num">4.32</td></tr><tr><th scope="row"><span class="visually-hidden">Guess 3: </span><span class="agent__word"><span class="agent__tile agent__tile--yes"><span aria-hidden="true">s</span><span class="visually-hidden">s in place, </span></span><span class="agent__tile agent__tile--yes"><span aria-hidden="true">p</span><span class="visually-hidden">p in place, </span></span><span class="agent__tile agent__tile--yes"><span aria-hidden="true">i</span><span class="visually-hidden">i in place, </span></span><span class="agent__tile agent__tile--no"><span aria-hidden="true">c</span><span class="visually-hidden">c not in the word, </span></span><span class="agent__tile agent__tile--yes"><span aria-hidden="true">e</span><span class="visually-hidden">e in place, </span></span></span></th><td class="num">2</td><td class="num">0.92</td><td class="num">0.58</td></tr><tr><th scope="row"><span class="visually-hidden">Guess 4: </span><span class="agent__word"><span class="agent__tile agent__tile--yes"><span aria-hidden="true">s</span><span class="visually-hidden">s in place, </span></span><span class="agent__tile agent__tile--yes"><span aria-hidden="true">p</span><span class="visually-hidden">p in place, </span></span><span class="agent__tile agent__tile--yes"><span aria-hidden="true">i</span><span class="visually-hidden">i in place, </span></span><span class="agent__tile agent__tile--yes"><span aria-hidden="true">k</span><span class="visually-hidden">k in place, </span></span><span class="agent__tile agent__tile--yes"><span aria-hidden="true">e</span><span class="visually-hidden">e in place, </span></span></span></th><td class="num">1</td><td class="num">1.00</td><td class="num">1.00</td></tr></tbody>
+                        </table>
+                        <p class="agent__key" aria-hidden="true"><span><span class="agent__tile agent__tile--yes">a</span> in place</span> <span><span class="agent__tile agent__tile--near">a</span> in another place</span> <span><span class="agent__tile agent__tile--no">a</span> not in the word</span></p>
+                        <figcaption>One bit halves the list. Finding one word out of 3,264 takes 11.67 bits in total. An AI coding agent moved my Python code to JavaScript for this page, and a test compares the two on every word. <a href="work/word-solver/#how">How it decides</a>.</figcaption>
                     </figure>
                     <figure class="figure">
             <svg class="chart" viewBox="0 0 560 300" role="img" aria-labelledby="word-chart-title">
@@ -603,6 +650,7 @@
                         <p>Implemented the Variable Elimination Algorithm for Bayesian Networks to compute probability distributions with evidence, enabling efficient probabilistic inference in complex networks.</p>
                         <p>New evaluation, December 2026: it agreed with brute-force enumeration on all 1,000 random networks tested.</p>
                         <ul class="links">
+                            <li><a href="demos/bayesian-network/">Try it</a></li>
                             <li><a href="evaluations/#variable-elimination">Evaluation</a></li>
                             <li><a href="https://github.com/faycalki/VariableEliminationAlgorithm">Code</a></li>
                         </ul>
@@ -616,6 +664,7 @@
                     <div>
                         <p>Developed a machine learning framework from mathematical foundations, implementing gradient descent optimization, L2 regularization (Ridge), and closed-form solutions using PyTorch and NumPy. Five experiments cover noise, training set size, number of parameters and regularization.</p>
                         <ul class="links">
+                            <li><a href="demos/regression/">Try it</a></li>
                             <li><a href="https://github.com/faycalki/MultivariateRegression">Code</a></li>
                         </ul>
                     </div>
@@ -628,6 +677,7 @@
                     <div>
                         <p>Engineered an embedded room scanning system integrating YOLOv10 computer vision with custom hardware circuits (GPIO, LED indicators, push-button controls) on Raspberry Pi. Developed real-time voice feedback for object detection to provide guidance for blind individuals, with both hardware and software debouncing and full schematic documentation. Hardware built with Ryan Budd and Yuezun Shan. An AI coding agent wrote the README.</p>
                         <ul class="links">
+                            <li><a href="demos/room-scanner/">Try it</a></li>
                             <li><a href="https://github.com/faycalki/room-scanner-rpi">Code</a></li>
                         </ul>
                     </div>
@@ -789,14 +839,28 @@
                         <p class="rows__meta">Java, JavaFX, MVC, recursion<br>2023</p>
                     </div>
                     <div>
-                        <p>A desktop app that draws a fractal wherever you click. It has three recursive patterns and 17 blend modes, which decide how the colours of overlapping drawings mix.</p>
+                        <p>A desktop app that draws a fractal wherever you click. It has three recursive patterns.</p>
                         <ul class="links">
+                            <li><a href="demos/fractals/">Try it</a></li>
                             <li><a href="https://github.com/faycalki/java-fractals-generator">Code</a></li>
                         </ul>
                         <figure class="figure">
                             <img src="assets/img/projects/java-fractals.webp" width="956" height="698" loading="lazy" alt="Two fractals drawn by the app: a triangle made of ever smaller triangles, and a tree whose branches keep splitting until they curl into a shell.">
                             <figcaption><b>Two of its three patterns.</b> Each comes from a method that keeps calling itself with a smaller size.</figcaption>
                         </figure>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <h3>Sliding Puzzle Checker</h3>
+                        <p class="rows__meta">Python, algorithms<br>2021</p>
+                    </div>
+                    <div>
+                        <p>Tells whether a square sliding puzzle can be solved. On its page you can slide or swap the tiles and read the proof behind it.</p>
+                        <ul class="links">
+                            <li><a href="math/sliding-puzzle/">Try it</a></li>
+                            <li><a href="https://github.com/faycalki/sliding_puzzle_checker">Code</a></li>
+                        </ul>
                     </div>
                 </li>
                 <li>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bayesian network demo: was it a burglar? | Faycal Kilali</title>
+    <meta name="description" content="Set what you know about an alarm, two neighbours and an earthquake. My variable elimination code works out every other probability.">
+    <link rel="canonical" href="https://www.faycalkilali.com/demos/bayesian-network/">
+    <!-- Lets Google show a large picture next to the result -->
+    <meta name="robots" content="max-image-preview:large">
+    <!-- The preview shown when someone shares the link -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Faycal Kilali">
+    <meta property="og:title" content="Bayesian network demo: was it a burglar? | Faycal Kilali">
+    <meta property="og:description" content="Set what you know about an alarm, two neighbours and an earthquake. My variable elimination code works out every other probability.">
+    <meta property="og:url" content="https://www.faycalkilali.com/demos/bayesian-network/">
+    <meta property="og:image" content="https://www.faycalkilali.com/assets/img/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Faycal Kilali, Computer Scientist and Mathematician. M.Sc. Computer Science, B.Sc. (Honours) Computer Science and Mathematics, and the test results of the NHL goal prediction models">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Google does not support SVG icons in search results, so there are PNG and ICO copies -->
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../assets/img/favicon-96.png">
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <!-- A theme picked with the toggle applies before the page is drawn, so that it does not flash -->
+    <script>
+        try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (err) { /* storage is blocked */ }
+    </script>
+    <link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/styles.css?v=4">
+    <script src="../../assets/js/main.js?v=4" defer></script>
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="stylesheet" href="../../assets/css/demos.css?v=4">
+    <script type="module" src="../../assets/js/bayes.js?v=4"></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <p class="header__who"><a class="header__name" href="../../">Faycal Kilali</a> <span>Computer Scientist and Mathematician</span></p>
+        <nav class="nav" aria-label="Main">
+            <a href="../../#work">Work</a>
+            <a href="../../#experience">Experience</a>
+            <a href="../../projects/">All projects</a>
+            <a href="../../demos/" aria-current="true">Demos</a>
+            <a href="../../math/">Math</a>
+            <details class="menu">
+                <summary>Résumés</summary>
+                <ul>
+                    <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a></li>
+                    <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a></li>
+                </ul>
+            </details>
+            <a href="../../#contact">Contact</a>
+            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main" class="page">
+        <h1>Variable Elimination for Bayesian Networks</h1>
+        <p class="lead">You are at work and a neighbour calls: your alarm is ringing. Was it a burglar? Set what you know, and my algorithm works out the chance of everything else.</p>
+        <figure class="demo wide" data-net>
+            <p class="demo__bar demo__bar--tight js-only">
+                <button type="button" data-example="john" aria-pressed="true">John calls</button>
+                <button type="button" data-example="both" aria-pressed="false">Mary calls too</button>
+                <button type="button" data-example="quake" aria-pressed="false">Then you hear of an earthquake</button>
+                <button type="button" data-example="none" aria-pressed="false">Start over</button>
+            </p>
+            <p class="demo__out"><output aria-live="polite" data-sentence>Chance of a burglary: 1.6%</output></p>
+            <div class="net">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M25 15L42 50M75 15L58 50M42 50L25 85M58 50L75 85"/></svg>
+                <fieldset data-node>
+                    <legend>Burglary</legend>
+                    <p class="net__chance" data-chance>1.6%</p>
+                    <div class="net__bar" aria-hidden="true"><i style="width:1.6283729946769945%"></i></div>
+                    <div class="choice js-only"><label><input type="radio" name="node-0" value="" checked><span>Unknown</span></label><label><input type="radio" name="node-0" value="1"><span>Yes</span></label><label><input type="radio" name="node-0" value="0"><span>No</span></label></div>
+                </fieldset>
+                <fieldset data-node>
+                    <legend>Earthquake</legend>
+                    <p class="net__chance" data-chance>1.1%</p>
+                    <div class="net__bar" aria-hidden="true"><i style="width:1.1394968773811183%"></i></div>
+                    <div class="choice js-only"><label><input type="radio" name="node-1" value="" checked><span>Unknown</span></label><label><input type="radio" name="node-1" value="1"><span>Yes</span></label><label><input type="radio" name="node-1" value="0"><span>No</span></label></div>
+                </fieldset>
+                <fieldset data-node>
+                    <legend>Alarm</legend>
+                    <p class="net__chance" data-chance>4.3%</p>
+                    <div class="net__bar" aria-hidden="true"><i style="width:4.3437711799927055%"></i></div>
+                    <div class="choice js-only"><label><input type="radio" name="node-2" value="" checked><span>Unknown</span></label><label><input type="radio" name="node-2" value="1"><span>Yes</span></label><label><input type="radio" name="node-2" value="0"><span>No</span></label></div>
+                </fieldset>
+                <fieldset data-node class="net--known">
+                    <legend>John calls</legend>
+                    <p class="net__chance" data-chance>100%</p>
+                    <div class="net__bar" aria-hidden="true"><i style="width:100%"></i></div>
+                    <div class="choice js-only"><label><input type="radio" name="node-3" value=""><span>Unknown</span></label><label><input type="radio" name="node-3" value="1" checked><span>Yes</span></label><label><input type="radio" name="node-3" value="0"><span>No</span></label></div>
+                </fieldset>
+                <fieldset data-node>
+                    <legend>Mary calls</legend>
+                    <p class="net__chance" data-chance>4.0%</p>
+                    <div class="net__bar" aria-hidden="true"><i style="width:3.997202114194967%"></i></div>
+                    <div class="choice js-only"><label><input type="radio" name="node-4" value="" checked><span>Unknown</span></label><label><input type="radio" name="node-4" value="1"><span>Yes</span></label><label><input type="radio" name="node-4" value="0"><span>No</span></label></div>
+                </fieldset>
+            </div>
+            <details>
+                <summary>How the algorithm got there</summary>
+                <p>To find the chance of a burglary, it removes the other variables one at a time. For each one, it multiplies the tables that mention it, then adds up the rows that differ only in that variable.</p>
+                <div class="scroll" tabindex="0" role="region" aria-label="The steps">
+                    <table>
+                        <thead><tr><th scope="col">Removes</th><th scope="col">Multiplies the tables over</th><th scope="col">Leaves a table over</th></tr></thead>
+                        <tbody data-steps><tr><th scope="row">Earthquake</th><td>(Earthquake) × (Burglary, Earthquake, Alarm)</td><td>(Burglary, Alarm)</td></tr><tr><th scope="row">Alarm</th><td>(Alarm) × (Alarm, Mary) × (Burglary, Alarm)</td><td>(Burglary, Mary)</td></tr><tr><th scope="row">Mary calls</th><td>(Burglary, Mary)</td><td>(Burglary)</td></tr></tbody>
+                    </table>
+                </div>
+            </details>
+        </figure>
+
+        <h2 id="how">What to notice</h2>
+        <ul class="list">
+            <li><b>One call is weak evidence.</b> John sometimes mistakes the phone for the alarm, and burglaries are rare. One call from John raises the chance from 0.10% to only 1.6%.</li>
+            <li><b>A second call helps a lot.</b> With both calls it is 28.4%.</li>
+            <li><b>An earthquake explains the alarm away.</b> Once you hear of one, the chance of a burglary falls back to 0.33%, although nothing about burglars has changed.</li>
+        </ul>
+
+        <h2 id="numbers">The probabilities it starts from</h2>
+        <p>The example is from the textbook <cite>Artificial Intelligence: A Modern Approach</cite> by Stuart Russell and Peter Norvig.</p>
+        <ul class="list">
+            <li><b>Burglary:</b> 0.1% of days. <b>Earthquake:</b> 0.2% of days.</li>
+            <li><b>The alarm rings</b> in 95% of cases with both, 94% with a burglary alone, 29% with an earthquake alone and 0.1% with neither.</li>
+            <li><b>John calls</b> in 90% of cases when it rings and 5% when it does not. <b>Mary calls</b> in 70% and 1%.</li>
+        </ul>
+
+        <h2 id="about">About this version</h2>
+        <p>The project is my NumPy code from 2024. An AI coding agent moved it to JavaScript for this page, and a test compares the two for all 243 combinations of answers. In a separate <a href="../../evaluations/#variable-elimination">evaluation</a>, the original agreed with brute-force enumeration on all 1,000 random networks tested.</p>
+        <ul class="links">
+            <li><a href="https://github.com/faycalki/VariableEliminationAlgorithm">Code</a></li>
+            <li><a href="https://github.com/faycalki/VariableEliminationAlgorithm/blob/3836e3df810ca1264bdab182e776b933db747682/src/BayesNetBackend.py#L14-L84">The algorithm</a></li>
+            <li><a href="../">All demos</a></li>
+        </ul>
+    </main>
+
+    <footer class="footer">
+        <p>© Faycal Kilali, All Rights Reserved.<br>Computer Scientist and Mathematician</p>
+        <ul class="links">
+            <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
+            <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+            <li><a href="https://github.com/faycalki">GitHub</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a></li>
+        </ul>
+    </footer>
+</body>
+
+</html>

@@ -53,7 +53,7 @@ test('no page has script errors, failed requests or sideways scrolling, from 320
 });
 
 test('no accessibility violations in axe, light and dark, desktop and phone', async () => {
-  const sample = ['', 'projects/', 'math/', 'math/fermat-561/', 'math/subset-sum/', 'math/rules-of-9-and-11/', 'math/fermat-561/?view=latex', 'math/card-shuffle/', 'math/sliding-puzzle/', 'math/tangent-lines/', 'math/circle-regions/', 'math/salamanders/', 'math/two-colours/', 'math/bounded-regions/', 'math/fibonacci-fraction/', 'math/bombelli-cubic/', 'math/search/?q=remainder'];
+  const sample = ['', 'projects/', 'demos/', 'demos/regression/', 'demos/bayesian-network/', 'demos/room-scanner/', 'demos/guess-the-object/', 'demos/fractals/', 'math/', 'math/fermat-561/', 'math/subset-sum/', 'math/rules-of-9-and-11/', 'math/fermat-561/?view=latex', 'math/card-shuffle/', 'math/sliding-puzzle/', 'math/tangent-lines/', 'math/circle-regions/', 'math/salamanders/', 'math/two-colours/', 'math/bounded-regions/', 'math/fibonacci-fraction/', 'math/bombelli-cubic/', 'math/search/?q=remainder'];
   await Promise.all([[desktop, 'light'], [phone, 'dark']].map(async ([size, colorScheme]) => {
     const context = await browser.newContext({ ...size, colorScheme });
     const page = await context.newPage();
@@ -81,8 +81,8 @@ test('home: the name, both degrees, the roles and the rink are on the first scre
   assert.match(await page.locator('.hero__role').textContent(), /Seeking AI\/ML and data science roles.*Also seeking software development roles/s);
   assert.deepEqual(await page.locator('.hero .actions a').allTextContents(), ['NHL case study', 'AI/ML résumé', 'Software résumé']);
   assert.equal(await page.locator('main > section').nth(1).locator('h2').textContent(), 'Where the shot was taken does most of the work');
-  assert.equal(await page.locator('main > section').nth(2).locator('h2').textContent(), 'Selected work');
-  assert.deepEqual((await page.locator('main h2').allTextContents()).slice(2, 5), ['Selected work', 'More machine learning work', 'Software projects']);
+  assert.equal(await page.locator('main > section').nth(2).locator('h2').textContent(), 'More to try');
+  assert.deepEqual((await page.locator('main h2').allTextContents()).slice(3, 6), ['Selected work', 'More machine learning work', 'Software projects']);
   assert.doesNotMatch(await page.content(), /machine learning engineer/i);
   await done(page);
 });
@@ -190,6 +190,154 @@ test('shot model: sliders, dragging, the sum and reset', async () => {
   await page.getByRole('button', { name: 'Reset' }).click();
   assert.match(await read(), /^13%/);
   assert.equal(await page.locator('[data-working]').isVisible(), false);
+  await done(page);
+});
+
+test('word agent: finds a typed, picked or random word guess by guess, and explains what it cannot play', async () => {
+  const page = await open('');
+  const agent = page.locator('#word-agent');
+  const say = () => agent.locator('output').innerText();
+  const shown = () => agent.locator('tbody tr:visible').count();
+  assert.equal(await say(), 'Found “spike” in 4 guesses');
+  await agent.locator('input').fill('Model');
+  await page.keyboard.press('Enter');
+  assert.equal(await say(), 'Looking for “model”');
+  assert.equal(await shown(), 1, 'the first guess comes at once');
+  await agent.locator('output', { hasText: 'Found “model” in 4 guesses' }).waitFor();
+  assert.equal(await shown(), 4);
+  assert.deepEqual(await agent.locator('tbody tr').last().locator('td').allTextContents(), ['1', '0.00', '0.00']);
+  for (const [word, answer] of [['ab', /five letters/], ['zzzzz', /does not know “zzzzz”/], ['witch', /rude word/]]) {
+    await agent.locator('input').fill(word);
+    await agent.getByRole('button', { name: 'Find it' }).click();
+    assert.match(await say(), answer);
+    assert.equal(await shown(), 0);
+  }
+  await done(page);
+
+  const small = await open('', { ...phone, reducedMotion: 'reduce' });
+  const there = small.locator('#word-agent');
+  await there.getByRole('button', { name: /hardest/ }).tap();
+  assert.equal(await there.locator('output').innerText(), 'Found “wines” in 10 guesses', 'no pauses when motion is reduced');
+  await there.getByRole('button', { name: 'a random word' }).tap();
+  assert.match(await there.locator('output').innerText(), /^Found “[a-z]{5}” in \d guess(es)?$/);
+  for (const button of await there.locator('button').all()) assert.ok((await button.boundingBox()).height >= 36);
+  await done(small);
+});
+
+test('regression demo: sliders, experiments and new points refit both models', async () => {
+  const page = await open('demos/regression/');
+  const cells = () => page.locator('tbody .num').allTextContents();
+  const start = await cells();
+  assert.equal(start.length, 6);
+  assert.match(await page.locator('[data-verdict]').innerText(), /fits the noise/);
+  await page.getByRole('button', { name: '5. Regularization' }).click();
+  assert.equal(await page.locator('[data-lambda-out]').innerText(), '0.1');
+  const regular = await cells();
+  assert.ok(Number(regular[3]) < Number(start[3]), 'λ lowers the error of the polynomial on new points');
+  await page.locator('[data-steps]').focus();
+  await page.keyboard.press('Home');
+  assert.match(await page.locator('[data-verdict]').innerText(), /still on its way/);
+  await page.keyboard.press('End');
+  assert.deepEqual(await cells(), regular);
+  await page.getByRole('button', { name: '3. More points' }).click();
+  assert.equal(await page.locator('.dot').count(), 250);
+  const before = await page.locator('.dot').first().getAttribute('cy');
+  await page.getByRole('button', { name: 'New random points' }).click();
+  assert.notEqual(await page.locator('.dot').first().getAttribute('cy'), before);
+  await done(page);
+});
+
+test('Bayesian network demo: evidence by button, by click and by keyboard', async () => {
+  const page = await open('demos/bayesian-network/', { ...desktop, colorScheme: 'dark' });
+  const answer = () => page.locator('[data-sentence]').innerText();
+  assert.equal(await answer(), 'Chance of a burglary: 1.6%');
+  await page.getByRole('button', { name: 'Mary calls too' }).click();
+  assert.equal(await answer(), 'Chance of a burglary: 28.4%');
+  const quake = page.getByRole('group', { name: 'Earthquake' });
+  await quake.getByRole('radio', { name: 'Yes' }).check();
+  assert.equal(await answer(), 'Chance of a burglary: 0.33%');
+  assert.equal(await page.getByRole('button', { name: 'Then you hear' }).getAttribute('aria-pressed'), 'true');
+  await quake.getByRole('radio', { name: 'Yes' }).focus();
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await quake.locator('[data-chance]').innerText(), '0%');
+  await page.getByText('How the algorithm got there').click();
+  assert.deepEqual(await page.locator('[data-steps] tr th').allTextContents(), ['Alarm'], 'only the alarm is left to remove');
+  await page.getByRole('button', { name: 'Start over' }).click();
+  assert.equal(await answer(), 'Chance of a burglary: 0.10%');
+  await done(page);
+});
+
+test('room scanner demo: reads every sentence in turn, stops, and works without a voice', async () => {
+  const page = await open('demos/room-scanner/');
+  await page.evaluate(() => {
+    window.spoken = [];
+    speechSynthesis.speak = (u) => { window.spoken.push(u.text); u.onstart(); setTimeout(() => u.onend(), 30); };
+  });
+  await page.getByRole('radio', { name: 'Table' }).check();
+  assert.equal(await page.locator('[data-said] li').count(), 0);
+  assert.equal(await page.locator('[data-photo] img').evaluate((img) => img.decode().then(() => img.naturalHeight)), 1024);
+  await page.getByRole('button', { name: 'Scan' }).click();
+  await page.waitForFunction(() => document.querySelector('[data-scan]').textContent === 'Scan' && window.spoken.length);
+  const said = await page.evaluate(() => window.spoken);
+  assert.equal(said.length, 3);
+  assert.equal(said[0], '2 chairs located in front of the camera and towards the bottom of the view, to the left of the camera and towards the bottom of the view.');
+  await page.getByRole('checkbox', { name: 'Read aloud' }).uncheck();
+  await page.getByRole('button', { name: 'Scan' }).click();
+  assert.equal(await page.locator('[data-said] .is-on').count(), 1);
+  assert.equal(await page.locator('[data-group="0"].is-on rect').count(), 4, 'both chairs are marked');
+  await page.getByRole('button', { name: 'Stop' }).click();
+  assert.equal(await page.locator('.is-on').count(), 0);
+  assert.equal(await page.evaluate(() => window.spoken.length), 3, 'silent when reading aloud is off');
+  await done(page);
+});
+
+test('guessing game demo: answers, hints, the end of a game and another language', async () => {
+  const page = await open('demos/guess-the-object/', phone);
+  const score = () => page.locator('[data-score]').innerText();
+  const check = () => page.keyboard.press('Enter');
+  const field = (name) => page.getByRole('textbox', { name });
+  await page.locator('label', { hasText: 'Living room' }).click();
+  assert.equal(await score(), 'Name 2 objects in French.');
+  await field('dog').fill('Le Chien');
+  await field('couch').fill('table');
+  await check();
+  assert.equal(await score(), '1 of 2 correct. 1 still open.');
+  assert.match(await page.locator('#guess-1-hint').innerText(), /^2 attempts left\. Hint: /);
+  assert.equal((await page.locator('#guess-1-hint .guess__hint').innerText()).replace(/[_ ]/g, '').length, 1, 'one letter is revealed');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'guess-1');
+  await check();
+  assert.equal(await score(), 'Type at least one answer first.');
+  await field('couch').fill('CANAPE');
+  await check();
+  assert.equal(await score(), 'You named every object. Well done!');
+  await page.locator('label', { hasText: 'Spanish' }).click();
+  for (let i = 0; i < 3; i += 1) { await field('dog').fill('gato'); await field('couch').fill('gato'); await check(); }
+  assert.equal(await score(), 'The game is over. You named 0 of 2.');
+  assert.match(await page.locator('#guess-0-hint').innerText(), /perro/);
+  await done(page);
+});
+
+test('fractal demo: click, button, patterns and clear', async () => {
+  const page = await open('demos/fractals/', { ...desktop, reducedMotion: 'reduce' });
+  const status = () => page.locator('[data-status]').innerText();
+  const ink = () => page.locator('canvas').evaluate((c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data.reduce((n, v, i) => n + (i % 4 === 3 && v > 0), 0));
+  assert.equal(await status(), 'Drew 1,093 triangles in 7 levels.');
+  const first = await ink();
+  assert.ok(first > 1000);
+  await page.locator('label', { hasText: 'Tree' }).click();
+  await page.locator('canvas').click({ position: { x: 150, y: 250 } });
+  assert.equal(await status(), 'Drew 65,535 lines in 16 levels.');
+  assert.ok(await ink() > first);
+  await page.getByRole('button', { name: 'Clear' }).click();
+  assert.equal(await ink(), 0);
+  await page.locator('label', { hasText: 'Squares' }).click();
+  await page.getByRole('button', { name: 'Draw one at random' }).click();
+  assert.equal(await status(), 'Drew 1,365 squares in 6 levels.');
+  await page.getByRole('button', { name: 'Clear' }).click();
+  await page.locator('canvas').click({ position: { x: 900, y: 250 } });
+  await page.setViewportSize({ width: 700, height: 800 });
+  await page.waitForTimeout(200);
+  assert.ok(await ink() > 500, 'a new size keeps the drawing');
   await done(page);
 });
 

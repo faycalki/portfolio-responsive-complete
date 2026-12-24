@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fractal generator demo | Faycal Kilali</title>
+    <meta name="description" content="Click the canvas to grow triangles, trees and squares by recursion. My JavaFX app, moved to the browser.">
+    <link rel="canonical" href="https://www.faycalkilali.com/demos/fractals/">
+    <!-- Lets Google show a large picture next to the result -->
+    <meta name="robots" content="max-image-preview:large">
+    <!-- The preview shown when someone shares the link -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Faycal Kilali">
+    <meta property="og:title" content="Fractal generator demo | Faycal Kilali">
+    <meta property="og:description" content="Click the canvas to grow triangles, trees and squares by recursion. My JavaFX app, moved to the browser.">
+    <meta property="og:url" content="https://www.faycalkilali.com/demos/fractals/">
+    <meta property="og:image" content="https://www.faycalkilali.com/assets/img/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Faycal Kilali, Computer Scientist and Mathematician. M.Sc. Computer Science, B.Sc. (Honours) Computer Science and Mathematics, and the test results of the NHL goal prediction models">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Google does not support SVG icons in search results, so there are PNG and ICO copies -->
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../assets/img/favicon-96.png">
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <!-- A theme picked with the toggle applies before the page is drawn, so that it does not flash -->
+    <script>
+        try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (err) { /* storage is blocked */ }
+    </script>
+    <link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/styles.css?v=4">
+    <script src="../../assets/js/main.js?v=4" defer></script>
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="stylesheet" href="../../assets/css/demos.css?v=4">
+    <script type="module" src="../../assets/js/fractals.js?v=4"></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <p class="header__who"><a class="header__name" href="../../">Faycal Kilali</a> <span>Computer Scientist and Mathematician</span></p>
+        <nav class="nav" aria-label="Main">
+            <a href="../../#work">Work</a>
+            <a href="../../#experience">Experience</a>
+            <a href="../../projects/">All projects</a>
+            <a href="../../demos/" aria-current="true">Demos</a>
+            <a href="../../math/">Math</a>
+            <details class="menu">
+                <summary>Résumés</summary>
+                <ul>
+                    <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a></li>
+                    <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a></li>
+                </ul>
+            </details>
+            <a href="../../#contact">Contact</a>
+            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main" class="page">
+        <h1>Java Fractal Generator</h1>
+        <p class="lead">Click or tap the canvas, and a fractal grows from that point.</p>
+        <figure class="demo wide" data-fractals>
+            <div class="demo__bar js-only">
+                <fieldset class="choice"><legend>Pattern</legend><div>
+                    <label><input type="radio" name="pattern" value="triangles" checked><span>Triangles</span></label>
+                    <label><input type="radio" name="pattern" value="tree"><span>Tree</span></label>
+                    <label><input type="radio" name="pattern" value="squares"><span>Squares</span></label>
+                </div></fieldset>
+                <div class="sliders"><label>Size <output data-size-out>100</output><input type="range" min="40" max="130" step="10" value="100" data-size></label></div>
+                <p class="demo__bar demo__bar--tight"><button type="button" data-anywhere>Draw one at random</button> <button type="button" data-clear>Clear</button></p>
+            </div>
+            <div class="canvas js-only"><canvas role="img" aria-label="The canvas with your fractals"></canvas></div>
+            <noscript><img src="../../assets/img/projects/java-fractals.webp" width="956" height="698" alt="Two fractals drawn by the Java app: a triangle made of ever smaller triangles, and a tree whose branches keep splitting until they curl into a shell."></noscript>
+            <p class="demo__note js-only"><output aria-live="polite" data-status></output></p>
+        </figure>
+
+        <h2 id="how">Three short recursions</h2>
+        <ul class="list">
+            <li><b>Triangles:</b> draw a triangle, then a half-sized one from each of its corners. Stop below one pixel.</li>
+            <li><b>Tree:</b> draw a line, then two lines from its end, each 80% as long and turned by 30° to either side. Stop below three pixels.</li>
+            <li><b>Squares:</b> draw a square, then one in each of its quarters, every one in a random colour. Stop below three pixels.</li>
+        </ul>
+        <p>Each level draws two to four times as many shapes as the one before. A tree of size 100 ends with 65,535 lines.</p>
+
+        <h2 id="about">About this version</h2>
+        <p>The project is my JavaFX desktop app from 2023. An AI coding agent moved the three patterns to JavaScript for this page, and a test compares every line with what the Java code draws. The original draws each pattern at once. Here it appears level by level, so that you can follow the recursion.</p>
+        <ul class="links">
+            <li><a href="https://github.com/faycalki/java-fractals-generator">Code</a></li>
+            <li><a href="https://github.com/faycalki/java-fractals-generator/blob/9a1fcd103d9f78de89d47a485d1966e4fe558450/src/FractalController.java#L137-L234">The three patterns</a></li>
+            <li><a href="../">All demos</a></li>
+        </ul>
+    </main>
+
+    <footer class="footer">
+        <p>© Faycal Kilali, All Rights Reserved.<br>Computer Scientist and Mathematician</p>
+        <ul class="links">
+            <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
+            <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+            <li><a href="https://github.com/faycalki">GitHub</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a></li>
+        </ul>
+    </footer>
+</body>
+
+</html>

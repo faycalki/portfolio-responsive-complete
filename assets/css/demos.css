@@ -1,0 +1,517 @@
+/* The demo pages. Loaded after styles.css, which holds the colours and the page layout. */
+.demo {
+  margin-top: 2rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--soft);
+}
+
+.demo > * + * {
+  margin-top: 1.25rem;
+}
+
+.demo__cols {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+}
+
+.demo__cols > * {
+  min-width: 0;
+}
+
+.demo__cols > * > * + * {
+  margin-top: 1.1rem;
+}
+
+@media (min-width: 56rem) {
+  .demo__cols {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+.demo__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 2rem;
+  align-items: end;
+}
+
+.demo__bar--tight {
+  gap: .5rem;
+}
+
+p + .demo__bar--tight {
+  margin-top: .5rem;
+}
+
+.demo__out {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.demo__note {
+  color: var(--muted);
+  font-size: .9375rem;
+}
+
+.demo button {
+  padding: .45rem .9rem;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.demo button:hover {
+  border-color: var(--ink);
+}
+
+.demo button.demo__go {
+  border-color: var(--mine);
+  background: var(--mine);
+  color: var(--on-mine);
+  font-weight: 600;
+}
+
+.demo button[aria-pressed="true"] {
+  border-color: var(--mine);
+  box-shadow: inset 0 0 0 1px var(--mine);
+  font-weight: 600;
+}
+
+/* A choice between a few options. The radio button lies over its label. */
+.choice {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.choice div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .4rem;
+}
+
+.choice label {
+  position: relative;
+  cursor: pointer;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice span {
+  display: block;
+  padding: .4rem .8rem;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  background: var(--bg);
+}
+
+.choice input:hover + span {
+  border-color: var(--ink);
+}
+
+.choice input:checked + span {
+  border-color: var(--mine);
+  background: var(--mine);
+  color: var(--on-mine);
+  font-weight: 600;
+}
+
+.choice input:focus-visible + span {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+
+/* Sliders, with their value beside the name */
+.sliders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: .75rem 1.5rem;
+}
+
+.sliders label {
+  display: block;
+}
+
+.sliders output {
+  float: right;
+  margin-left: .5rem;
+  font-weight: 700;
+}
+
+.sliders input {
+  display: block;
+  width: 100%;
+  height: 2rem;
+  margin: 0;
+  accent-color: var(--mine);
+  cursor: pointer;
+}
+
+.demo table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.demo caption {
+  padding-bottom: .4rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.demo th,
+.demo td {
+  padding: .5rem 0 .5rem .75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.demo th:first-child {
+  padding-left: 0;
+}
+
+.demo .num {
+  text-align: right;
+}
+
+.demo thead .num {
+  white-space: normal;
+}
+
+/* ===== Regression ===== */
+.fit__chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bg);
+  fill: var(--muted);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.fit__chart .grid {
+  stroke: var(--line);
+}
+
+.fit__chart .dot {
+  fill: var(--ink);
+  fill-opacity: .55;
+}
+
+.fit__chart .line,
+.fit__key path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.fit__chart .line--true,
+.fit__key .line--true {
+  stroke: var(--muted);
+  stroke-width: 2.5;
+  stroke-dasharray: 2 7;
+}
+
+.fit__chart .line--learned,
+.fit__key .line--learned {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.fit__chart .line--solved,
+.fit__key .line--solved {
+  stroke: var(--mine);
+  stroke-width: 4;
+}
+
+.fit__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+  font-size: .9375rem;
+}
+
+.fit__key svg {
+  display: inline-block;
+  width: 2rem;
+  height: .75rem;
+  margin-right: .4rem;
+}
+
+/* ===== Bayesian network ===== */
+.net {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3.5rem 1rem;
+}
+
+.net > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+.net fieldset {
+  position: relative;
+  grid-column: span 2;
+  min-width: 0;
+  margin: 0;
+  padding: .9rem 1rem 1rem;
+  border: 2px solid var(--muted);
+  border-radius: 4px;
+  background: var(--bg);
+}
+
+.net fieldset:nth-of-type(3) {
+  grid-column: 2 / span 2;
+}
+
+.net fieldset.net--known {
+  border-color: var(--mine);
+}
+
+.net legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-weight: 700;
+}
+
+.net__chance {
+  clear: both;
+  font-size: 1.625rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.net__bar {
+  height: .5rem;
+  margin-block: .4rem .75rem;
+  background: var(--line);
+}
+
+.net__bar i {
+  display: block;
+  height: 100%;
+  background: var(--mine);
+}
+
+.net .choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: 0;
+}
+
+.net .choice span {
+  padding: .25rem .6rem;
+  font-size: .9375rem;
+}
+
+@media (max-width: 34rem) {
+  .net {
+    gap: 2.25rem .6rem;
+  }
+
+  .net fieldset {
+    padding: .7rem .7rem .8rem;
+  }
+}
+
+/* ===== Photos with boxes ===== */
+.photo {
+  position: relative;
+  max-width: 48rem;
+}
+
+.photo--tall {
+  max-width: 28rem;
+}
+
+.photo img {
+  width: 100%;
+}
+
+.photo svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.photo .zone {
+  stroke: #ffffff;
+  stroke-opacity: .55;
+  stroke-width: 2;
+  stroke-dasharray: 4 10;
+  stroke-linecap: round;
+}
+
+/* Two outlines, so that a box shows on light and on dark parts of any photo */
+.photo rect {
+  fill: none;
+  stroke: #0b46b8;
+  stroke-width: 9;
+}
+
+.photo rect + rect {
+  stroke: #ffffff;
+  stroke-width: 4;
+}
+
+.photo .is-on rect {
+  stroke-width: 16;
+}
+
+.photo .is-on rect + rect {
+  fill: #ffffff;
+  fill-opacity: .22;
+  stroke-width: 7;
+}
+
+.photo circle {
+  fill: #0b46b8;
+  stroke: #ffffff;
+  stroke-width: 3;
+}
+
+.photo text {
+  fill: #ffffff;
+  font-family: inherit;
+  font-size: 30px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.credit {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+/* ===== Room scanner ===== */
+.scan__button {
+  display: inline-flex;
+  align-items: center;
+  gap: .9rem;
+}
+
+.demo .scan__button button {
+  width: 5rem;
+  height: 5rem;
+  padding: 0;
+  border: 6px solid var(--line);
+  border-radius: 50%;
+  background: var(--mine);
+  color: var(--on-mine);
+  font-weight: 700;
+}
+
+.demo .scan__button button:active {
+  transform: scale(.95);
+}
+
+.scan__said li {
+  position: relative;
+  padding: .5rem .75rem .5rem 3rem;
+  border-left: 4px solid var(--line);
+}
+
+.scan__said li.is-on {
+  border-color: var(--mine);
+  background: var(--bg);
+}
+
+/* The same numbers as in the photo */
+.scan__said b {
+  position: absolute;
+  top: .6rem;
+  left: .75rem;
+  width: 1.625rem;
+  border-radius: 50%;
+  background: #0b46b8;
+  color: #ffffff;
+  font-size: .9375rem;
+  line-height: 1.625rem;
+  text-align: center;
+}
+
+/* ===== Guessing game ===== */
+.guess__list {
+  display: grid;
+  gap: 1rem;
+}
+
+.guess__list label {
+  display: block;
+  font-weight: 600;
+}
+
+.guess__list input {
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: .3rem;
+  padding: .4rem .75rem;
+  border: 2px solid var(--muted);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+.guess__list p {
+  margin-top: .3rem;
+  font-size: .9375rem;
+}
+
+.guess__hint {
+  letter-spacing: .04em;
+  white-space: pre-wrap;
+}
+
+.guess__done {
+  font-weight: 700;
+}
+
+/* ===== Fractals ===== */
+.canvas canvas {
+  display: block;
+  width: 100%;
+  height: clamp(22rem, 62vh, 38rem);
+  border: 1px solid var(--line);
+  background: #ffffff;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+@media (forced-colors: active) {
+  .fit__chart,
+  .fit__key,
+  .net__bar,
+  .photo,
+  .choice span,
+  .canvas {
+    forced-color-adjust: none;
+  }
+}

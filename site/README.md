@@ -80,7 +80,8 @@ The original notes stay outside this repository.
 - `npm test` needs nothing else. Run it before every push.
 - `npm run test:browser` uses the pages in Chromium: keyboard, phone, screen width, accessibility rules, the way back from a proof to the search. It needs Playwright.
 - `npm run check:search` prints how often the right page comes first, next to a search in titles alone. Add new questions to `held_out` in `tests/search-queries.json` before changing the ranking. The questions and the page keywords come from the same author, so the score shows whether a change broke something. It does not predict how well real visitors will search.
-- `python3 checks/verify_python.py` runs the original primality and sliding puzzle code, and records what the pages must agree with. It needs NumPy and git. With `--nhl <clone of IFT-6758>` it also checks the three shot models, which needs pandas.
+- `python3 checks/verify_python.py` runs the original primality, sliding puzzle and word solver code, and records what the pages must agree with. It needs NumPy and git. With `--nhl <clone of IFT-6758>` it also checks the three shot models, which needs pandas.
+- `python3 checks/verify_demos.py` does the same for the demo pages (regression, Bayesian network, room scanner, guessing game, fractals). It also needs PyTorch, Node and a Java compiler.
 
 ## Privacy
 

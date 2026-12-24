@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Regression demo: noise, overfitting and regularization | Faycal Kilali</title>
+    <meta name="description" content="Change the noise, the number of points or the regularization, and watch gradient descent and the closed form refit.">
+    <link rel="canonical" href="https://www.faycalkilali.com/demos/regression/">
+    <!-- Lets Google show a large picture next to the result -->
+    <meta name="robots" content="max-image-preview:large">
+    <!-- The preview shown when someone shares the link -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Faycal Kilali">
+    <meta property="og:title" content="Regression demo: noise, overfitting and regularization | Faycal Kilali">
+    <meta property="og:description" content="Change the noise, the number of points or the regularization, and watch gradient descent and the closed form refit.">
+    <meta property="og:url" content="https://www.faycalkilali.com/demos/regression/">
+    <meta property="og:image" content="https://www.faycalkilali.com/assets/img/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Faycal Kilali, Computer Scientist and Mathematician. M.Sc. Computer Science, B.Sc. (Honours) Computer Science and Mathematics, and the test results of the NHL goal prediction models">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Google does not support SVG icons in search results, so there are PNG and ICO copies -->
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../assets/img/favicon-96.png">
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <!-- A theme picked with the toggle applies before the page is drawn, so that it does not flash -->
+    <script>
+        try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (err) { /* storage is blocked */ }
+    </script>
+    <link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/styles.css?v=4">
+    <script src="../../assets/js/main.js?v=4" defer></script>
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="stylesheet" href="../../assets/css/demos.css?v=4">
+    <script type="module" src="../../assets/js/regression.js?v=4"></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <p class="header__who"><a class="header__name" href="../../">Faycal Kilali</a> <span>Computer Scientist and Mathematician</span></p>
+        <nav class="nav" aria-label="Main">
+            <a href="../../#work">Work</a>
+            <a href="../../#experience">Experience</a>
+            <a href="../../projects/">All projects</a>
+            <a href="../../demos/" aria-current="true">Demos</a>
+            <a href="../../math/">Math</a>
+            <details class="menu">
+                <summary>Résumés</summary>
+                <ul>
+                    <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a></li>
+                    <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a></li>
+                </ul>
+            </details>
+            <a href="../../#contact">Contact</a>
+            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main" class="page">
+        <h1>Multivariate Regression Framework</h1>
+        <p class="lead">Change the noise, the number of points or the regularization, and watch my models refit.</p>
+        <figure class="demo wide" data-regression>
+            <div class="js-only">
+                <p><b>My five experiments</b></p>
+                <p class="demo__bar demo__bar--tight">
+                    <button type="button" data-experiment aria-pressed="false">1. A little noise</button>
+                    <button type="button" data-experiment aria-pressed="false">2. More noise</button>
+                    <button type="button" data-experiment aria-pressed="false">3. More points</button>
+                    <button type="button" data-experiment aria-pressed="true">4. Too many parameters</button>
+                    <button type="button" data-experiment aria-pressed="false">5. Regularization</button>
+                </p>
+            </div>
+            <div class="demo__cols">
+                <div>
+                    <p class="fit__key">
+                        <span><svg viewBox="0 0 32 12" aria-hidden="true"><path class="line--learned" d="M2 6H30"/></svg>Line, learned step by step</span>
+                        <span><svg viewBox="0 0 32 12" aria-hidden="true"><path class="line--solved" d="M2 6H30"/></svg><span data-solved-name>Degree 4 polynomial, solved exactly</span></span>
+                        <span><svg viewBox="0 0 32 12" aria-hidden="true"><path class="line--true" d="M2 6H30"/></svg>The true line</span>
+                    </p>
+                    <div class="fit__chart" data-chart><svg viewBox="0 0 640 422" role="img" aria-label="The points, the true line and the two fitted models. The table lists their errors."><path class="grid" d="M40 349.8H626"/><text x="32" y="354.8" text-anchor="end">−20</text><path class="grid" d="M40 265.3H626"/><text x="32" y="270.3" text-anchor="end">0</text><path class="grid" d="M40 180.9H626"/><text x="32" y="185.9" text-anchor="end">20</text><path class="grid" d="M40 96.4H626"/><text x="32" y="101.4" text-anchor="end">40</text><path class="grid" d="M40 12.0H626"/><text x="32" y="17" text-anchor="end">60</text><text x="40.0" y="412" text-anchor="middle">0</text><text x="157.2" y="412" text-anchor="middle">2</text><text x="274.4" y="412" text-anchor="middle">4</text><text x="391.6" y="412" text-anchor="middle">6</text><text x="508.8" y="412" text-anchor="middle">8</text><text x="626.0" y="412" text-anchor="middle">10</text><clipPath id="fit-clip"><path d="M40 12H626V392H40z"/></clipPath><g clip-path="url(#fit-clip)"><circle class="dot" cx="125.8" cy="257.2" r="5"/><circle class="dot" cx="162.9" cy="263.7" r="5"/><circle class="dot" cx="203.1" cy="238.4" r="5"/><circle class="dot" cx="208.3" cy="235.8" r="5"/><circle class="dot" cx="218.1" cy="243.2" r="5"/><circle class="dot" cx="221.7" cy="226.8" r="5"/><circle class="dot" cx="466.4" cy="179.6" r="5"/><circle class="dot" cx="481.0" cy="165.7" r="5"/><circle class="dot" cx="583.6" cy="104.4" r="5"/><circle class="dot" cx="602.9" cy="116.3" r="5"/><path class="line line--true" d="M40.0 290.7L45.9 288.9L51.7 287.1L57.6 285.3L63.4 283.6L69.3 281.8L75.2 280.0L81.0 278.3L86.9 276.5L92.7 274.7L98.6 272.9L104.5 271.2L110.3 269.4L116.2 267.6L122.0 265.8L127.9 264.1L133.8 262.3L139.6 260.5L145.5 258.7L151.3 257.0L157.2 255.2L163.1 253.4L168.9 251.7L174.8 249.9L180.6 248.1L186.5 246.3L192.4 244.6L198.2 242.8L204.1 241.0L209.9 239.2L215.8 237.5L221.7 235.7L227.5 233.9L233.4 232.1L239.2 230.4L245.1 228.6L251.0 226.8L256.8 225.1L262.7 223.3L268.5 221.5L274.4 219.7L280.3 218.0L286.1 216.2L292.0 214.4L297.8 212.6L303.7 210.9L309.6 209.1L315.4 207.3L321.3 205.5L327.1 203.8L333.0 202.0L338.9 200.2L344.7 198.5L350.6 196.7L356.4 194.9L362.3 193.1L368.2 191.4L374.0 189.6L379.9 187.8L385.7 186.0L391.6 184.3L397.5 182.5L403.3 180.7L409.2 178.9L415.0 177.2L420.9 175.4L426.8 173.6L432.6 171.9L438.5 170.1L444.3 168.3L450.2 166.5L456.1 164.8L461.9 163.0L467.8 161.2L473.6 159.4L479.5 157.7L485.4 155.9L491.2 154.1L497.1 152.3L502.9 150.6L508.8 148.8L514.7 147.0L520.5 145.3L526.4 143.5L532.2 141.7L538.1 139.9L544.0 138.2L549.8 136.4L555.7 134.6L561.5 132.8L567.4 131.1L573.3 129.3L579.1 127.5L585.0 125.7L590.8 124.0L596.7 122.2L602.6 120.4L608.4 118.7L614.3 116.9L620.1 115.1L626.0 113.3"/><path class="line line--solved" d="M40.0 352.8L45.9 343.5L51.7 334.8L57.6 326.5L63.4 318.9L69.3 311.7L75.2 305.0L81.0 298.7L86.9 292.9L92.7 287.5L98.6 282.6L104.5 277.9L110.3 273.7L116.2 269.8L122.0 266.2L127.9 262.9L133.8 259.8L139.6 257.1L145.5 254.6L151.3 252.3L157.2 250.2L163.1 248.4L168.9 246.7L174.8 245.2L180.6 243.8L186.5 242.6L192.4 241.5L198.2 240.5L204.1 239.6L209.9 238.8L215.8 238.1L221.7 237.5L227.5 236.9L233.4 236.3L239.2 235.8L245.1 235.2L251.0 234.7L256.8 234.2L262.7 233.7L268.5 233.2L274.4 232.7L280.3 232.1L286.1 231.5L292.0 230.8L297.8 230.1L303.7 229.3L309.6 228.5L315.4 227.6L321.3 226.6L327.1 225.6L333.0 224.4L338.9 223.2L344.7 221.9L350.6 220.5L356.4 219.0L362.3 217.5L368.2 215.8L374.0 214.0L379.9 212.2L385.7 210.2L391.6 208.2L397.5 206.0L403.3 203.8L409.2 201.5L415.0 199.1L420.9 196.5L426.8 194.0L432.6 191.3L438.5 188.5L444.3 185.7L450.2 182.8L456.1 179.9L461.9 176.9L467.8 173.8L473.6 170.7L479.5 167.6L485.4 164.4L491.2 161.2L497.1 158.0L502.9 154.7L508.8 151.5L514.7 148.3L520.5 145.1L526.4 141.9L532.2 138.8L538.1 135.7L544.0 132.7L549.8 129.7L555.7 126.9L561.5 124.1L567.4 121.4L573.3 118.9L579.1 116.5L585.0 114.3L590.8 112.2L596.7 110.3L602.6 108.6L608.4 107.1L614.3 105.8L620.1 104.8L626.0 104.1"/><path class="line line--learned" d="M40.0 291.8L45.9 290.0L51.7 288.2L57.6 286.4L63.4 284.6L69.3 282.7L75.2 280.9L81.0 279.1L86.9 277.3L92.7 275.5L98.6 273.7L104.5 271.9L110.3 270.1L116.2 268.3L122.0 266.5L127.9 264.7L133.8 262.8L139.6 261.0L145.5 259.2L151.3 257.4L157.2 255.6L163.1 253.8L168.9 252.0L174.8 250.2L180.6 248.4L186.5 246.6L192.4 244.8L198.2 242.9L204.1 241.1L209.9 239.3L215.8 237.5L221.7 235.7L227.5 233.9L233.4 232.1L239.2 230.3L245.1 228.5L251.0 226.7L256.8 224.9L262.7 223.0L268.5 221.2L274.4 219.4L280.3 217.6L286.1 215.8L292.0 214.0L297.8 212.2L303.7 210.4L309.6 208.6L315.4 206.8L321.3 205.0L327.1 203.1L333.0 201.3L338.9 199.5L344.7 197.7L350.6 195.9L356.4 194.1L362.3 192.3L368.2 190.5L374.0 188.7L379.9 186.9L385.7 185.1L391.6 183.2L397.5 181.4L403.3 179.6L409.2 177.8L415.0 176.0L420.9 174.2L426.8 172.4L432.6 170.6L438.5 168.8L444.3 167.0L450.2 165.2L456.1 163.3L461.9 161.5L467.8 159.7L473.6 157.9L479.5 156.1L485.4 154.3L491.2 152.5L497.1 150.7L502.9 148.9L508.8 147.1L514.7 145.3L520.5 143.4L526.4 141.6L532.2 139.8L538.1 138.0L544.0 136.2L549.8 134.4L555.7 132.6L561.5 130.8L567.4 129.0L573.3 127.2L579.1 125.4L585.0 123.5L590.8 121.7L596.7 119.9L602.6 118.1L608.4 116.3L614.3 114.5L620.1 112.7L626.0 110.9"/></g></svg></div>
+                    <p class="demo__out"><output aria-live="polite" data-verdict>The polynomial is closer to these points, but worse on new ones. It fits the noise.</output></p>
+                </div>
+                <div>
+                    <div class="sliders js-only">
+                        <label>Noise <output data-noise-out>2.5</output><input type="range" min="0" max="10" step="0.5" value="2.5" data-noise></label>
+                        <label>Points <output data-count-out>10</output><input type="range" min="0" max="5" value="0" data-count></label>
+                        <label>Degree of the polynomial <output data-degree-out>4</output><input type="range" min="1" max="6" value="4" data-degree></label>
+                        <label>Regularization λ <output data-lambda-out>0</output><input type="range" min="0" max="4" value="0" data-lambda></label>
+                        <label>Learning steps for the line <output data-steps-out>1,000</output><input type="range" min="0" max="11" value="11" data-steps></label>
+                    </div>
+                    <p class="js-only"><button type="button" data-again>New random points</button></p>
+                </div>
+            </div>
+            <table>
+                <caption>Mean squared error</caption>
+                <thead><tr><th scope="col">Model</th><th scope="col" class="num">These points</th><th scope="col" class="num">500 new points</th></tr></thead>
+                <tbody data-rows><tr><th scope="row">Line, learned step by step</th><td class="num">6.60</td><td class="num">6.48</td></tr><tr><th scope="row">Degree 4 polynomial, solved exactly</th><td class="num">3.54</td><td class="num">25.54</td></tr><tr><th scope="row">The true line</th><td class="num">6.69</td><td class="num">6.37</td></tr></tbody>
+            </table>
+        </figure>
+
+        <h2 id="how">What you are looking at</h2>
+        <p>The points come from a straight line, 4.2x − 6, with random noise added. Two models that I wrote try to recover it.</p>
+        <ul class="list">
+            <li><b>The line learns by gradient descent.</b> It starts flat and takes 1,000 small steps that each make its error a little smaller. Move the last slider to see it on the way.</li>
+            <li><b>The polynomial is solved in one step,</b> with the closed form w = (XᵀX + λI)<sup>−1</sup>Xᵀy. With degree 1 it is the best possible line.</li>
+            <li><b>New points show who understood the data.</b> They come from the same line, and no model saw them.</li>
+        </ul>
+
+        <h2 id="try">Worth trying</h2>
+        <ul class="list">
+            <li><b>Overfitting:</b> with ten points, a polynomial of degree 4 follows the noise. It gets closer to the points it saw than the line does, and almost always does worse on new ones.</li>
+            <li><b>Regularization:</b> λ pulls the weights towards zero. Over 400 random sets of ten points, λ = 0.1 lowers the polynomial’s typical (median) error on new points from 14.6 to 10.6. The best line gets 7.2.</li>
+            <li><b>More data:</b> with 250 points, both models get close to the true line, whatever the degree.</li>
+        </ul>
+
+        <h2 id="about">About this version</h2>
+        <p>The project is my Python code from 2024, built on PyTorch tensors. An AI coding agent moved it to JavaScript for this page, and a test compares the fits of both. PyTorch works out the gradient in the original, and here the formula is written out. The two functions that make the data are by Dr. Michael Cormier. To keep the page simple, both models train on every point shown. In the original, gradient descent trains on 70% of them.</p>
+        <ul class="links">
+            <li><a href="https://github.com/faycalki/MultivariateRegression">Code</a></li>
+            <li><a href="https://github.com/faycalki/MultivariateRegression/blob/2a772d755d45285861db8dfd3e4048b4717d4e4f/src/multivariate_linear_regression.py#L133-L230">Gradient descent</a></li>
+            <li><a href="https://github.com/faycalki/MultivariateRegression/blob/2a772d755d45285861db8dfd3e4048b4717d4e4f/src/multivariate_linear_regression.py#L233-L278">Closed form</a></li>
+            <li><a href="../">All demos</a></li>
+        </ul>
+    </main>
+
+    <footer class="footer">
+        <p>© Faycal Kilali, All Rights Reserved.<br>Computer Scientist and Mathematician</p>
+        <ul class="links">
+            <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
+            <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+            <li><a href="https://github.com/faycalki">GitHub</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a></li>
+        </ul>
+    </footer>
+</body>
+
+</html>

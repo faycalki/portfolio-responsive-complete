@@ -267,6 +267,13 @@ img {
   }
 }
 
+/* Keeps the menu on two lines on most phones */
+@media (max-width: 24.25rem) {
+  .nav {
+    column-gap: .85rem;
+  }
+}
+
 .theme-toggle {
   display: grid;
   place-items: center;
@@ -692,7 +699,8 @@ html:not(.js) .js-only {
   gap: .5rem;
 }
 
-.rink button {
+.rink button,
+.agent button {
   padding: .4rem .9rem;
   border: 1px solid var(--on-panel);
   border-radius: 4px;
@@ -702,7 +710,8 @@ html:not(.js) .js-only {
   cursor: pointer;
 }
 
-.rink button:hover {
+.rink button:hover,
+.agent button:hover {
   background: var(--panel-hover);
 }
 
@@ -711,7 +720,8 @@ html:not(.js) .js-only {
   color: var(--panel);
 }
 
-.rink :focus-visible {
+.rink :focus-visible,
+.agent :focus-visible {
   outline-color: var(--on-panel);
 }
 
@@ -726,8 +736,173 @@ html:not(.js) .js-only {
   font-size: .9375rem;
 }
 
-.rink a {
+.rink a,
+.agent a {
   color: inherit;
+}
+
+/* ===== The word agent: pick a word, watch it guess ===== */
+.agent {
+  align-self: start;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--panel);
+  color: var(--on-panel);
+}
+
+.agent h4 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.agent > p,
+.agent form {
+  margin-top: .75rem;
+}
+
+.agent label {
+  font-weight: 600;
+}
+
+.agent__ask,
+.agent__tries,
+.agent__key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+.agent__ask {
+  margin-top: .4rem;
+}
+
+.agent__ask input {
+  width: 8.5rem;
+  padding: .4rem .7rem;
+  border: 1px solid var(--on-panel);
+  border-radius: 4px;
+  background: var(--on-panel);
+  color: #0d1420;
+  font: inherit;
+  letter-spacing: .1em;
+}
+
+.agent__tries {
+  margin-top: .6rem;
+  font-size: .9375rem;
+}
+
+.agent__out {
+  min-height: 1.6em;
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.agent table {
+  margin-top: .5rem;
+  font-size: .9375rem;
+}
+
+.agent th,
+.agent td {
+  padding: .3rem 0 .3rem .75rem;
+  border-color: rgb(255 255 255 / .3);
+  vertical-align: middle;
+}
+
+.agent th:first-child {
+  padding-left: 0;
+}
+
+.agent thead th {
+  vertical-align: bottom;
+  white-space: normal;
+}
+
+.agent__waiting {
+  visibility: hidden;
+}
+
+.agent__word {
+  display: inline-flex;
+  gap: .2rem;
+}
+
+/* Filled is in place, outlined is elsewhere in the word, plain is not in it */
+.agent__tile {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: var(--on-panel-muted);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.agent__tile--near {
+  border: 2px solid var(--on-panel);
+  color: var(--on-panel);
+  font-weight: 600;
+}
+
+.agent__tile--yes {
+  background: var(--on-panel);
+  color: var(--panel);
+  font-weight: 700;
+}
+
+.agent__key {
+  column-gap: 1.1rem;
+  font-size: .875rem;
+}
+
+.agent__key .agent__tile {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: .15rem;
+}
+
+.agent figcaption {
+  margin-top: 1rem;
+  color: var(--on-panel-muted);
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 30rem) {
+  .agent th,
+  .agent td {
+    padding-left: .4rem;
+  }
+
+  .agent td + td,
+  .agent thead th + th {
+    font-size: .875rem;
+  }
+
+  .agent [data-rows] .agent__tile {
+    width: clamp(1.25rem, 6.6vw, 1.75rem);
+    height: 1.75rem;
+  }
+
+  .agent__word {
+    gap: .125rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .agent [data-rows] .agent__tile {
+    width: 1.0625rem;
+  }
+
+  .agent td + td,
+  .agent thead th + th {
+    font-size: .8125rem;
+  }
 }
 
 /* ===== The scores behind it ===== */
@@ -787,6 +962,70 @@ html:not(.js) .js-only {
   margin-top: .75rem;
   color: var(--muted);
   text-wrap: pretty;
+}
+
+/* ===== Three demos on the home page ===== */
+.tries {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  margin-top: 1.75rem;
+}
+
+/* The link covers the whole entry, picture included */
+.tries li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.tries img {
+  width: 100%;
+  border: 1px solid var(--line);
+}
+
+.tries h3 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tries h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.tries li:hover h3 a {
+  text-decoration-thickness: 2px;
+}
+
+.tries li p {
+  margin-top: .25rem;
+  color: var(--muted);
+}
+
+.tries__all {
+  margin-top: 1.75rem;
+  font-weight: 600;
+}
+
+.tries__credit {
+  margin-top: .75rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+@media (min-width: 48rem) {
+  .tries {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tries li {
+    grid-template-columns: none;
+    grid-template-rows: auto 1fr;
+  }
 }
 
 /* ===== Featured work ===== */
@@ -1269,6 +1508,7 @@ tbody th {
   .key li::before,
   .flow .mine,
   .rink,
+  .agent,
   .bars__bar {
     forced-color-adjust: none;
   }

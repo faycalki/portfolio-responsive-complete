@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demos: play with my projects | Faycal Kilali</title>
+    <meta name="description" content="Eight of my projects to try in the browser: a goal predictor, a Wordle solver, regression, a Bayesian network, a room scanner, a language game, fractals and a puzzle.">
+    <link rel="canonical" href="https://www.faycalkilali.com/demos/">
+    <!-- Lets Google show a large picture next to the result -->
+    <meta name="robots" content="max-image-preview:large">
+    <!-- The preview shown when someone shares the link -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Faycal Kilali">
+    <meta property="og:title" content="Demos: play with my projects | Faycal Kilali">
+    <meta property="og:description" content="Eight of my projects to try in the browser: a goal predictor, a Wordle solver, regression, a Bayesian network, a room scanner, a language game, fractals and a puzzle.">
+    <meta property="og:url" content="https://www.faycalkilali.com/demos/">
+    <meta property="og:image" content="https://www.faycalkilali.com/assets/img/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Faycal Kilali, Computer Scientist and Mathematician. M.Sc. Computer Science, B.Sc. (Honours) Computer Science and Mathematics, and the test results of the NHL goal prediction models">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Google does not support SVG icons in search results, so there are PNG and ICO copies -->
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="../assets/img/favicon-96.png">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <!-- A theme picked with the toggle applies before the page is drawn, so that it does not flash -->
+    <script>
+        try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (err) { /* storage is blocked */ }
+    </script>
+    <link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/styles.css?v=4">
+    <script src="../assets/js/main.js?v=4" defer></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <p class="header__who"><a class="header__name" href="../">Faycal Kilali</a> <span>Computer Scientist and Mathematician</span></p>
+        <nav class="nav" aria-label="Main">
+            <a href="../#work">Work</a>
+            <a href="../#experience">Experience</a>
+            <a href="../projects/">All projects</a>
+            <a href="../demos/" aria-current="page">Demos</a>
+            <a href="../math/">Math</a>
+            <details class="menu">
+                <summary>Résumés</summary>
+                <ul>
+                    <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a></li>
+                    <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a></li>
+                </ul>
+            </details>
+            <a href="../#contact">Contact</a>
+            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main" class="page">
+        <h1>Demos</h1>
+        <p class="lead">Eight of my projects that you can play with in your browser.</p>
+        <ul class="rows wide">
+            <li>
+                <div>
+                    <h2><a href="../#puck">NHL shot model</a></h2>
+                    <p class="rows__meta">Machine learning, logistic regression</p>
+                </div>
+                <p>Move the puck, and see the chance of a goal from three models trained on 389,328 NHL shots.</p>
+            </li>
+            <li>
+                <div>
+                    <h2><a href="../#word-agent">Wordle solver</a></h2>
+                    <p class="rows__meta">Information theory</p>
+                </div>
+                <p>Pick a word, and watch my agent find it guess by guess.</p>
+            </li>
+            <li>
+                <div>
+                    <h2><a href="regression/">Regression framework</a></h2>
+                    <p class="rows__meta">Machine learning from scratch, PyTorch</p>
+                </div>
+                <p>Change the noise and the regularization, and watch two models refit.</p>
+            </li>
+            <li>
+                <div>
+                    <h2><a href="bayesian-network/">Bayesian network</a></h2>
+                    <p class="rows__meta">Probabilistic inference, NumPy</p>
+                </div>
+                <p>Set what you know, and see the chance of a burglary change.</p>
+            </li>
+            <li>
+                <div>
+                    <h2><a href="room-scanner/">Room scanner</a></h2>
+                    <p class="rows__meta">Computer vision, Raspberry Pi</p>
+                </div>
+                <p>Scan a room, and hear what is in it and where.</p>
+            </li>
+            <li>
+                <div>
+                    <h2><a href="guess-the-object/">Guess the object</a></h2>
+                    <p class="rows__meta">Computer vision, languages</p>
+                </div>
+                <p>Name the objects that my detection tool found, in French, Spanish, German or Italian.</p>
+            </li>
+            <li>
+                <div>
+                    <h2><a href="fractals/">Fractal generator</a></h2>
+                    <p class="rows__meta">Recursion, Java</p>
+                </div>
+                <p>Click anywhere to grow a fractal.</p>
+            </li>
+            <li>
+                <div>
+                    <h2><a href="../math/sliding-puzzle/">Sliding puzzle</a></h2>
+                    <p class="rows__meta">Algorithms, Python</p>
+                </div>
+                <p>Slide or swap the tiles, and see whether the puzzle can still be solved. Its proof is beside it.</p>
+            </li>
+        </ul>
+        <p>An AI coding agent moved my programs to JavaScript for these pages, and tests compare them with my original code.</p>
+    </main>
+
+    <footer class="footer">
+        <p>© Faycal Kilali, All Rights Reserved.<br>Computer Scientist and Mathematician</p>
+        <ul class="links">
+            <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
+            <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+            <li><a href="https://github.com/faycalki">GitHub</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a></li>
+        </ul>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Guess the object: a language game | Faycal Kilali</title>
+    <meta name="description" content="Name the objects in a photo in French, Spanish, German or Italian. The language game from my object detection tool.">
+    <link rel="canonical" href="https://www.faycalkilali.com/demos/guess-the-object/">
+    <!-- Lets Google show a large picture next to the result -->
+    <meta name="robots" content="max-image-preview:large">
+    <!-- The preview shown when someone shares the link -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Faycal Kilali">
+    <meta property="og:title" content="Guess the object: a language game | Faycal Kilali">
+    <meta property="og:description" content="Name the objects in a photo in French, Spanish, German or Italian. The language game from my object detection tool.">
+    <meta property="og:url" content="https://www.faycalkilali.com/demos/guess-the-object/">
+    <meta property="og:image" content="https://www.faycalkilali.com/assets/img/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Faycal Kilali, Computer Scientist and Mathematician. M.Sc. Computer Science, B.Sc. (Honours) Computer Science and Mathematics, and the test results of the NHL goal prediction models">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Google does not support SVG icons in search results, so there are PNG and ICO copies -->
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../assets/img/favicon-96.png">
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <!-- A theme picked with the toggle applies before the page is drawn, so that it does not flash -->
+    <script>
+        try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (err) { /* storage is blocked */ }
+    </script>
+    <link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/styles.css?v=4">
+    <script src="../../assets/js/main.js?v=4" defer></script>
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="stylesheet" href="../../assets/css/demos.css?v=4">
+    <script type="module" src="../../assets/js/guess.js?v=4"></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <p class="header__who"><a class="header__name" href="../../">Faycal Kilali</a> <span>Computer Scientist and Mathematician</span></p>
+        <nav class="nav" aria-label="Main">
+            <a href="../../#work">Work</a>
+            <a href="../../#experience">Experience</a>
+            <a href="../../projects/">All projects</a>
+            <a href="../../demos/" aria-current="true">Demos</a>
+            <a href="../../math/">Math</a>
+            <details class="menu">
+                <summary>Résumés</summary>
+                <ul>
+                    <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a></li>
+                    <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a></li>
+                </ul>
+            </details>
+            <a href="../../#contact">Contact</a>
+            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main" class="page">
+        <h1>Guess the Object</h1>
+        <p class="lead">The language game in my object detection tool. Name the objects in the photo in another language. You have three attempts for each, and every miss reveals a letter.</p>
+        <figure class="demo wide" data-guess>
+            <div class="demo__bar js-only">
+                <fieldset class="choice"><legend>Language</legend><div>
+                    <label><input type="radio" name="language" value="fr" checked><span>French</span></label>
+                    <label><input type="radio" name="language" value="es"><span>Spanish</span></label>
+                    <label><input type="radio" name="language" value="de"><span>German</span></label>
+                    <label><input type="radio" name="language" value="it"><span>Italian</span></label>
+                </div></fieldset>
+                <fieldset class="choice"><legend>Photo</legend><div>
+                    <label><input type="radio" name="photo" value="corner" checked><span>Table</span></label>
+                    <label><input type="radio" name="photo" value="dog"><span>Living room</span></label>
+                    <label><input type="radio" name="photo" value="stove"><span>Kitchen</span></label>
+                    <label><input type="radio" name="photo" value="open"><span>Open plan</span></label>
+                </div></fieldset>
+            </div>
+            <div class="demo__cols">
+                <div>
+                    <div class="photo photo--tall" data-photo><img src="../../assets/img/demos/corner.webp" width="768" height="1024" alt="A yellow bunch of flowers in a green vase on a small wooden table, between two blue chairs"><svg viewBox="0 0 768 1024" aria-hidden="true"><g data-group="0"><rect x="381" y="595" width="241" height="365"/><rect x="381" y="595" width="241" height="365"/><circle cx="381" cy="595" r="24"/><text x="381" y="605">1</text><rect x="5" y="657" width="67" height="254"/><rect x="5" y="657" width="67" height="254"/><circle cx="28" cy="657" r="24"/><text x="28" y="667">1</text></g><g data-group="1"><rect x="179" y="560" width="44" height="88"/><rect x="179" y="560" width="44" height="88"/><circle cx="179" cy="560" r="24"/><text x="179" y="570">2</text></g><g data-group="2"><rect x="144" y="472" width="108" height="176"/><rect x="144" y="472" width="108" height="176"/><circle cx="144" cy="472" r="24"/><text x="144" y="482">3</text></g><g data-group="3"><rect x="595" y="408" width="168" height="91"/><rect x="595" y="408" width="168" height="91"/><circle cx="595" cy="408" r="24"/><text x="595" y="418">4</text></g></svg></div>
+                    <p class="credit" data-credit>Photo: <a href="https://www.flickr.com/photos/nattarbox/3412538080">Nat Tarbox</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, resized.</p>
+                </div>
+                <form class="js-only" data-form>
+                    <p class="demo__out"><output aria-live="polite" data-score>Name 4 objects in French.</output></p>
+                    <ol class="guess__list" data-items><li><label for="guess-0">1. chair</label><input id="guess-0" type="text" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="guess-0-hint"><p id="guess-0-hint">3 attempts left. Hint: <span class="guess__hint">_ _ _ _ _ _</span></p></li><li><label for="guess-1">2. vase</label><input id="guess-1" type="text" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="guess-1-hint"><p id="guess-1-hint">3 attempts left. Hint: <span class="guess__hint">_ _ _ _</span></p></li><li><label for="guess-2">3. potted plant</label><input id="guess-2" type="text" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="guess-2-hint"><p id="guess-2-hint">3 attempts left. Hint: <span class="guess__hint">_ _ _ _ _ _   _ _   _ _ _</span></p></li><li><label for="guess-3">4. book</label><input id="guess-3" type="text" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="guess-3-hint"><p id="guess-3-hint">3 attempts left. Hint: <span class="guess__hint">_ _ _ _ _</span></p></li></ol>
+                    <p class="demo__bar demo__bar--tight"><button type="submit" class="demo__go" data-check>Check my answers</button> <button type="button" data-again>Start again</button></p>
+                </form>
+            </div>
+            <noscript><p>The game needs JavaScript. The boxes in the photo are what the detector found.</p></noscript>
+        </figure>
+
+        <h2 id="how">How the original works</h2>
+        <p>A learner uploads any photo and picks two languages. My backend runs a pretrained YOLOv10 detector on it, starts with the smallest model, and moves up while it is less than 90% sure of an object. It translates each name with Google Translate, and the game turns the detections into questions.</p>
+
+        <h2 id="about">About this version</h2>
+        <p>I came up with the game and wrote its backend in 2024. An AI coding agent wrote the original desktop window, and this browser version of the game. These four photos were analysed in advance by my original backend code, so nothing is sent anywhere. The translations are a short list written for this page, not Google’s.</p>
+        <p>It is a little kinder than the original. Accents do not matter, common synonyms count, an empty field costs nothing, and an object you have named stays named.</p>
+        <ul class="links">
+            <li><a href="../../work/object-detection/">Case study and evaluation</a></li>
+            <li><a href="https://github.com/faycalki/object-detection-educator">Code</a></li>
+            <li><a href="https://github.com/faycalki/object-detection-educator/blob/01c91ecd1cc0d7ee15e08154f43ce21137401155/src/educational_game.py#L118-L254">The game</a></li>
+            <li><a href="../">All demos</a></li>
+        </ul>
+    </main>
+
+    <footer class="footer">
+        <p>© Faycal Kilali, All Rights Reserved.<br>Computer Scientist and Mathematician</p>
+        <ul class="links">
+            <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
+            <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+            <li><a href="https://github.com/faycalki">GitHub</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a></li>
+        </ul>
+    </footer>
+</body>
+
+</html>

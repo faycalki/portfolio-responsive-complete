@@ -10,15 +10,16 @@ const root = new URL('../../', import.meta.url).pathname;
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 const proofs = loadProofs();
 const urls = ['math/', 'math/search/', ...proofs.map((e) => `math/${e.id}/`)];
-const written = ['', 'projects/', 'evaluations/', 'work/nhl-expected-goals/', 'work/llm-refusal-prediction/', 'work/object-detection/', 'work/word-solver/'];
+const written = ['', 'projects/', 'evaluations/', 'work/nhl-expected-goals/', 'work/llm-refusal-prediction/', 'work/object-detection/', 'work/word-solver/', 'demos/', 'demos/regression/', 'demos/bayesian-network/', 'demos/room-scanner/', 'demos/guess-the-object/', 'demos/fractals/'];
 const pages = new Map(urls.map((u) => [u, read(`${u}index.html`)]));
+const everyPage = new Map([...pages, ...written.map((u) => [u, read(`${u}index.html`)])]);
 const all = (re, s) => [...s.matchAll(re)].map((m) => m[1]);
 const ids = (html) => new Set(all(/\sid="([^"]+)"/g, html));
 const unescape = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"');
 
 test('every internal link and file resolves, with its anchor, from any folder', () => {
   let count = 0;
-  for (const [u, html] of pages) {
+  for (const [u, html] of everyPage) {
     const refs = [...all(/\s(?:href|src|poster|action|data-stats|data-index)="([^"]*)"/g, html)].map(unescape);
     for (const ref of refs) {
       if (/^(https?:|mailto:|data:)/.test(ref)) continue;
@@ -32,7 +33,7 @@ test('every internal link and file resolves, with its anchor, from any folder', 
       count += 1;
     }
   }
-  assert.ok(count > pages.size * 10);
+  assert.ok(count > everyPage.size * 10);
 });
 
 test('scripts only import files that exist', () => {
@@ -44,7 +45,7 @@ test('scripts only import files that exist', () => {
 test('each page has its own title and description, one h1 and unique IDs', () => {
   const titles = new Set();
   const descriptions = new Set();
-  for (const [u, html] of pages) {
+  for (const [u, html] of everyPage) {
     const [title] = all(/<title>([^<]*)<\/title>/g, html);
     const [description] = all(/<meta name="description" content="([^"]*)"/g, html);
     assert.ok(title && !titles.has(title), `${u}: title`);
@@ -83,8 +84,23 @@ test('every page loads the same version of each style sheet and script', () => {
   assert.ok(versions.size > 5);
 });
 
-test('the math pages are in the menu and not on the home page', () => {
-  assert.deepEqual(all(/href="(math\/[^"]*)"/g, read('index.html')), ['math/']);
+test('the math pages are in the menu and not on the home page, apart from the playable puzzle', () => {
+  assert.deepEqual(all(/href="(math\/[^"]*)"/g, read('index.html')), ['math/', 'math/sliding-puzzle/']);
+});
+
+test('the home page features three demos and counts the rest', () => {
+  const home = read('index.html');
+  const tries = home.slice(home.indexOf('class="tries"'), home.indexOf('class="tries__credit"'));
+  assert.deepEqual(all(/href="([^"]*)"/g, tries), ['demos/regression/', 'demos/room-scanner/', 'demos/guess-the-object/', 'demos/']);
+  const rows = all(/<h2><a href="([^"]*)"/g, read('demos/index.html'));
+  assert.match(tries, new RegExp(`See all ${rows.length} demos`));
+});
+
+test('the menu marks the demos page and the pages in it', () => {
+  const current = (u) => all(/<a href="[^"]*demos\/" aria-current="(\w+)">Demos/g, read(`${u}index.html`));
+  assert.deepEqual(current('demos/'), ['page']);
+  assert.deepEqual(current('demos/regression/'), ['true']);
+  assert.deepEqual(current('projects/'), []);
 });
 
 test('each proof has a share picture of the right size', () => {
