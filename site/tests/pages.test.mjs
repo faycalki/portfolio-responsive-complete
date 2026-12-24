@@ -101,7 +101,7 @@ test('experience holds the jobs, each fact is on the home page once, and links t
   const part = (id) => home.slice(home.indexOf(`<section class="section" id="${id}"`)).split('</section>')[0];
   assert.deepEqual(all(/<h3>([^<]*)<\/h3>/g, part('experience')), ['Teaching Assistant', 'Founder &amp; Full-Stack Developer', 'Peer Tutor (Mathematics &amp; Computer Science)', 'Technical Lead', 'Leadership']);
   assert.match(part('projects'), /<h2 id="work">Selected projects/);
-  for (const [id, text] of [['experience', 'Grew to 62 members'], ['experience', 'Led recruitment at club fairs'], ['experience', '$4,000 TD Ignite Grant'], ['projects', 'multilingual educational game'], ['software', 'Managed distributed volunteer teams'], ['skills', 'Certifications: ']]) {
+  for (const [id, text] of [['experience', 'Grew to 62 members'], ['experience', 'Led recruitment at club fairs'], ['experience', '$4,000 TD Ignite Grant'], ['projects', 'multilingual educational game'], ['software', 'Managed distributed volunteer teams'], ['skills', 'Certifications: '], ['coursework', 'Fundamentals of Machine Learning'], ['coursework', 'Real Analysis']]) {
     assert.ok(part(id).includes(text), text);
     assert.equal(home.split(text).length, 2, text);
   }
