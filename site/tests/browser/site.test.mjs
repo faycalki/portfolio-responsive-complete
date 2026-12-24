@@ -193,6 +193,37 @@ test('shot model: sliders, dragging, the sum and reset', async () => {
   await done(page);
 });
 
+test('word agent: finds a typed, picked or random word guess by guess, and explains what it cannot play', async () => {
+  const page = await open('');
+  const agent = page.locator('#word-agent');
+  const say = () => agent.locator('output').innerText();
+  const shown = () => agent.locator('tbody tr:visible').count();
+  assert.equal(await say(), 'Found “spike” in 4 guesses');
+  await agent.locator('input').fill('Model');
+  await page.keyboard.press('Enter');
+  assert.equal(await say(), 'Looking for “model”');
+  assert.equal(await shown(), 1, 'the first guess comes at once');
+  await agent.locator('output', { hasText: 'Found “model” in 4 guesses' }).waitFor();
+  assert.equal(await shown(), 4);
+  assert.deepEqual(await agent.locator('tbody tr').last().locator('td').allTextContents(), ['1', '0.00', '0.00']);
+  for (const [word, answer] of [['ab', /five letters/], ['zzzzz', /does not know “zzzzz”/], ['witch', /rude word/]]) {
+    await agent.locator('input').fill(word);
+    await agent.getByRole('button', { name: 'Find it' }).click();
+    assert.match(await say(), answer);
+    assert.equal(await shown(), 0);
+  }
+  await done(page);
+
+  const small = await open('', { ...phone, reducedMotion: 'reduce' });
+  const there = small.locator('#word-agent');
+  await there.getByRole('button', { name: /hardest/ }).tap();
+  assert.equal(await there.locator('output').innerText(), 'Found “wines” in 10 guesses', 'no pauses when motion is reduced');
+  await there.getByRole('button', { name: 'a random word' }).tap();
+  assert.match(await there.locator('output').innerText(), /^Found “[a-z]{5}” in \d guess(es)?$/);
+  for (const button of await there.locator('button').all()) assert.ok((await button.boundingBox()).height >= 36);
+  await done(small);
+});
+
 test('card shuffle: three shuffles restore eight cards, and another deck starts fresh', async () => {
   const page = await open('math/card-shuffle/');
   const cards = () => page.locator('[data-cards] li').allInnerTexts().then((t) => t.join(' '));
