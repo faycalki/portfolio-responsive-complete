@@ -197,9 +197,74 @@ img {
 }
 
 .nav a:hover,
-.nav a[aria-current] {
+.nav a[aria-current],
+.menu summary:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
+}
+
+/* A menu entry that opens a short list */
+.menu {
+  position: relative;
+}
+
+.menu summary {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding-block: .6rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu summary::after {
+  content: "";
+  width: .45rem;
+  height: .45rem;
+  margin-top: -.2rem;
+  border: solid;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.menu[open] summary::after {
+  margin-top: .2rem;
+  transform: rotate(225deg);
+}
+
+.menu ul {
+  position: absolute;
+  z-index: 3;
+  top: 100%;
+  left: -1rem;
+  padding: .4rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  white-space: nowrap;
+}
+
+.menu li a {
+  display: block;
+}
+
+/* On a phone the entry can sit near the right edge, so its list starts at the left of the menu */
+@media (max-width: 44rem) {
+  .nav {
+    position: relative;
+  }
+
+  .menu {
+    position: static;
+  }
+
+  .menu ul {
+    left: 0;
+  }
 }
 
 .theme-toggle {
@@ -270,7 +335,7 @@ img {
 
 .button {
   display: inline-block;
-  padding: .7rem 1.2rem;
+  padding: .7rem 1rem;
   border: 2px solid var(--panel);
   border-radius: 4px;
   background: var(--panel);
