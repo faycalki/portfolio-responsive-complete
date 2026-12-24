@@ -96,18 +96,21 @@ test('the home page features three demos and counts the rest', () => {
   assert.match(tries, new RegExp(`See all ${rows.length} demos`));
 });
 
-test('experience holds the jobs, and links to the old name of the projects still work', () => {
+test('experience holds the jobs, each fact is on the home page once, and links to old names still work', () => {
   const home = read('index.html');
   const part = (id) => home.slice(home.indexOf(`<section class="section" id="${id}"`)).split('</section>')[0];
-  assert.deepEqual(all(/<h3>([^<]*)<\/h3>/g, part('experience')), ['Teaching Assistant', 'Founder &amp; Full-Stack Developer', 'Peer Tutor (Mathematics &amp; Computer Science)', 'Technical Lead']);
+  assert.deepEqual(all(/<h3>([^<]*)<\/h3>/g, part('experience')), ['Teaching Assistant', 'Founder &amp; Full-Stack Developer', 'Peer Tutor (Mathematics &amp; Computer Science)', 'Technical Lead', 'Leadership']);
   assert.match(part('projects'), /<h2 id="work">Selected projects/);
-  // What moved out of Experience is still on the page, once.
-  for (const [id, text] of [['education', 'Grew to 62 members'], ['education', 'Led recruitment at club fairs'], ['software', 'Managed distributed volunteer teams']]) {
+  for (const [id, text] of [['experience', 'Grew to 62 members'], ['experience', 'Led recruitment at club fairs'], ['experience', '$4,000 TD Ignite Grant'], ['projects', 'multilingual educational game'], ['software', 'Managed distributed volunteer teams'], ['skills', 'Certifications: ']]) {
     assert.ok(part(id).includes(text), text);
     assert.equal(home.split(text).length, 2, text);
   }
-  // The top of the page has these two, so the education section does not repeat them.
-  for (const text of ['Co-op: 6+ month internship', 'Focus: Artificial Intelligence']) assert.equal(home.split(text).length, 2, text);
+  // The degrees are only at the top.
+  const degrees = home.split('<ul class="hero__degrees" id="education">')[1].split('</ul>')[0];
+  for (const text of ['M.Sc. Computer Science (with Co-op)', 'B.Sc. (Honours) Computer Science and Mathematics', 'Co-op: 6+ month internship', 'Focus: Artificial Intelligence', 'UdeM Exemption Scholarship']) {
+    assert.ok(degrees.includes(text), text);
+    assert.equal(home.split('<main')[1].split(text).length, 2, text);
+  }
 });
 
 test('the menu marks the demos page and the pages in it', () => {
