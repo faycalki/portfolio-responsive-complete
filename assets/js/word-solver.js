@@ -1,5 +1,6 @@
 // My word solver from 2024, moved from Python to JavaScript so that it runs on the page.
 // site/tests/words.test.mjs compares it with the original on every word.
+// The functions that make the clue and check a word against it are Dr. Michael Cormier's.
 import { words } from './word-list.js';
 
 // A capital is in the right place, a small letter is elsewhere in the word, _ is not in it.
