@@ -30,8 +30,8 @@
         try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (err) { /* storage is blocked */ }
     </script>
     <link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../assets/css/styles.css?v=1">
-    <script src="../../assets/js/main.js?v=1" defer></script>
+    <link rel="stylesheet" href="../../assets/css/styles.css?v=2">
+    <script src="../../assets/js/main.js?v=2" defer></script>
 </head>
 
 <body>
@@ -102,10 +102,12 @@
                 </tbody>
             </table>
         </div>
-        <h3>Data and split</h3>
+        <p>You can <a href="../../#puck">try my three baselines</a> on the home page: move the puck, and they predict the chance that the shot becomes a goal.</p>
+        <h3 id="data">Data and split</h3>
         <ul class="list">
+            <li>The data is the NHL’s play-by-play data, which lists every shot of a game. The team downloaded it one game at a time from the league’s public web API.</li>
             <li>519,122 shots on goal from the 2016-17 to 2022-23 regular seasons, of which 9.7% were goals. I dropped 17 without coordinates.</li>
-            <li>My baselines trained on a random 75% of those shots and were compared on the other 25%.</li>
+            <li>My baselines trained on a random 75% of those shots (389,328) and were compared on the other 25%.</li>
             <li>Playoff games were left out of training and are reported separately. Shootout attempts were left out of the test.</li>
             <li>Shots from one game can fall on both sides of a random split, so I treat the held-out season as the result that counts. The baselines moved by at most 0.006 between the two.</li>
         </ul>

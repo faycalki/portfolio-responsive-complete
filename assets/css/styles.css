@@ -413,6 +413,12 @@ html:not(.js) .js-only {
   font-size: clamp(1.375rem, 2.1vw, 1.625rem);
 }
 
+.rink__about {
+  max-width: 34rem;
+  margin-top: .5rem;
+  font-size: .9375rem;
+}
+
 .rink__models {
   min-width: 0;
   margin: 1rem 0 0;
@@ -483,6 +489,17 @@ html:not(.js) .js-only {
   height: auto;
   margin-top: 1.1rem;
   touch-action: pan-y;
+}
+
+/* On a short screen the estimate should show without scrolling */
+@media (min-width: 60rem) and (max-height: 50rem) {
+  .panel.rink {
+    padding-block: 1.75rem;
+  }
+
+  .rink__ice {
+    max-width: 25rem;
+  }
 }
 
 .rink__lines {
