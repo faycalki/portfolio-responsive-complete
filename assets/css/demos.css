@@ -39,6 +39,10 @@
   gap: .5rem;
 }
 
+p + .demo__bar--tight {
+  margin-top: .5rem;
+}
+
 .demo__out {
   font-size: 1.1875rem;
   font-weight: 700;
@@ -149,6 +153,7 @@
 
 .sliders output {
   float: right;
+  margin-left: .5rem;
   font-weight: 700;
 }
 
@@ -185,6 +190,10 @@
 
 .demo .num {
   text-align: right;
+}
+
+.demo thead .num {
+  white-space: normal;
 }
 
 /* ===== Regression ===== */
