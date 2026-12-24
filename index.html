@@ -230,7 +230,7 @@
             <div class="hero__text">
                 <h1>Faycal Kilali</h1>
                 <ul class="hero__degrees">
-                    <li><b>M.Sc. Computer Science (with Internship)</b>Université de Montréal, 2026&nbsp;–&nbsp;2028<br>Focus: Artificial Intelligence (Machine Learning)</li>
+                    <li><b>M.Sc. Computer Science (with Co-op)</b>Université de Montréal, 2026&nbsp;–&nbsp;2028<br>Co-op: 6+ month internship<br>Focus: Artificial Intelligence (Machine Learning)</li>
                     <li><b>B.Sc. (Honours) Computer Science and Mathematics</b>Mount Allison University, 2022&nbsp;–&nbsp;2026</li>
                 </ul>
                 <p class="hero__role">Seeking AI/ML and data science roles<br>Also seeking software development roles (see <a href="#software">my software projects</a>)<br>Montréal, Canada</p>
@@ -558,6 +558,20 @@
             <ul class="rows">
                 <li>
                     <div>
+                        <h3 id="model-service">NHL Goal Prediction: Model-as-a-Service</h3>
+                        <p class="rows__meta">Python, Flask, REST<br>Team of 4, 2026</p>
+                    </div>
+                    <div>
+                        <p>Built a Flask REST API and Python client that serve model predictions, with logging, error handling, local model caching, and live model swapping from a versioned registry. Provided the service behind the Streamlit app my team containerized with Docker and deployed to Google Cloud Run.</p>
+                        <ul class="links">
+                            <li><a href="work/nhl-expected-goals/#serving">How it switches models</a></li>
+                            <li><a href="https://github.com/faycalki/IFT-6758/blob/7edbeefcaf30bcca6aeac2333c052141fb41851f/serving/app.py">API code</a></li>
+                            <li><a href="https://github.com/faycalki/IFT-6758/blob/7edbeefcaf30bcca6aeac2333c052141fb41851f/ift6758/serving_client.py">Client code</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <div>
                         <h3>Gravitational Lens Mass Estimation (Kaggle)</h3>
                         <p class="rows__meta">Computer vision, PyTorch</p>
                     </div>
@@ -666,21 +680,54 @@
                 </div>
             </article>
 
+            <article class="work" id="games">
+                <div>
+                    <h3>Open Source Video Games</h3>
+                    <p class="work__meta">Floris Evolved, Tainted Paths, Medieval Conquests, 2015-2019. MBScript, Python, PHP</p>
+                    <dl class="points">
+                        <div>
+                            <dt>What they are</dt>
+                            <dd>Three complete overhauls of the game Mount &amp; Blade: Warband, played alone or in co-op. Medieval Conquests started from the source code of an earlier overhaul, 1257&nbsp;AD.</dd>
+                        </div>
+                        <div>
+                            <dt>What I did</dt>
+                            <dd>Architected &amp; developed approximately 100,000 lines of MBScript &amp; Python code for game logic and modular systems.</dd>
+                        </div>
+                        <div>
+                            <dt>Result</dt>
+                            <dd>The three games have <span id="steam-subscriptions">247,047</span> current subscriptions on Steam (<span id="steam-date">22 December 2026</span>). Steam shows five stars for each of them, from 7,256 ratings in total.</dd>
+                        </div>
+                    </dl>
+                    <ul class="links">
+                        <li><a href="https://github.com/faycalki/medieval-conquests">Medieval Conquests code</a></li>
+                        <li><a href="https://github.com/faycalki/tainted-paths">Tainted Paths code</a></li>
+                    </ul>
+                </div>
+                <table>
+                    <caption>Current subscriptions on Steam, by game</caption>
+                    <tbody>
+                        <tr><th scope="row">Floris Evolved</th><td id="steam-floris" class="num">119,333</td></tr>
+                        <tr><th scope="row">Medieval Conquests</th><td id="steam-medieval" class="num">96,499</td></tr>
+                        <tr><th scope="row">Tainted Paths</th><td id="steam-tainted" class="num">31,215</td></tr>
+                    </tbody>
+                </table>
+                <div class="figures figures--three">
+                    <figure class="figure">
+                        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=582428582"><img src="assets/img/project2.jpg" width="340" height="275" loading="lazy" alt="Floris Evolved on Steam"></a>
+                        <figcaption><b>Floris Evolved.</b> Co-founder &amp; developer of a full-scale software system overhaul, with extremely positive reception from the users. Also involves networking changes to implement co-operative play.</figcaption>
+                    </figure>
+                    <figure class="figure">
+                        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=770266833"><img src="assets/img/projects/medieval-conquests.webp" width="662" height="535" loading="lazy" alt="Medieval Conquests on Steam"></a>
+                        <figcaption><b>Medieval Conquests.</b> Founder &amp; lead developer. A Medieval Ages complete overhaul for Mount &amp; Blade: Warband, taking players back to the 13th century with a fresh new campaign and an improved networking code re-structure for viable co-operative gaming.</figcaption>
+                    </figure>
+                    <figure class="figure">
+                        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1302156823"><img src="assets/img/tp.jpg" width="340" height="275" loading="lazy" alt="Tainted Paths on Steam"></a>
+                        <figcaption><b>Tainted Paths.</b> A full game modification of Mount &amp; Blade: Warband, providing a large-scale experience across multiple time periods and continents shaped by player choices. Managed 50+ volunteers.</figcaption>
+                    </figure>
+                </div>
+            </article>
+
             <ul class="rows">
-                <li>
-                    <div>
-                        <h3>NHL Goal Prediction: Model-as-a-Service</h3>
-                        <p class="rows__meta">Python, Flask, REST<br>Team of 4, 2026</p>
-                    </div>
-                    <div>
-                        <p>Built a Flask REST API and Python client that serve model predictions, with logging, error handling, local model caching, and live model swapping from a versioned registry. Provided the service behind the Streamlit app my team containerized with Docker and deployed to Google Cloud Run.</p>
-                        <ul class="links">
-                            <li><a href="work/nhl-expected-goals/#serving">How it switches models</a></li>
-                            <li><a href="https://github.com/faycalki/IFT-6758/blob/7edbeefcaf30bcca6aeac2333c052141fb41851f/serving/app.py">API code</a></li>
-                            <li><a href="https://github.com/faycalki/IFT-6758/blob/7edbeefcaf30bcca6aeac2333c052141fb41851f/ift6758/serving_client.py">Client code</a></li>
-                        </ul>
-                    </div>
-                </li>
                 <li>
                     <div>
                         <h3>Dreamy Pastures (Multiplayer Board Game Engine)</h3>
@@ -692,6 +739,23 @@
                             <li><a href="https://github.com/faycalki/Dreamy-Pastures">Code</a></li>
                             <li><a href="https://github.com/faycalki/Dreamy-Pastures/tree/master/SequenceDiagrams">UML diagrams</a></li>
                         </ul>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <h3>FruitFrenzy: Escape from the Undead</h3>
+                        <p class="rows__meta">Java, MVC, JUnit, UML<br>2024</p>
+                    </div>
+                    <div>
+                        <p>A game in the terminal: collect every fruit while the zombies move around the map. Each map is generated at random. I designed it with interfaces for its models, views and controllers, a UML class diagram and unit tests.</p>
+                        <ul class="links">
+                            <li><a href="https://github.com/faycalki/JavaOOP-ZombieEscape">Code</a></li>
+                            <li><a href="https://github.com/faycalki/JavaOOP-ZombieEscape/blob/main/UML/ClassDiagram.svg">Class diagram</a></li>
+                        </ul>
+                        <figure class="figure">
+                            <img src="assets/img/projects/fruitfrenzy.webp" width="436" height="398" loading="lazy" alt="The game in a terminal. Scout stands on a grid of flowers with three zombies, one wall and six fruits left. The health is 100 and the keys W, A, S and D move Scout.">
+                            <figcaption><b>A game in progress.</b> Scout has six fruits left to collect.</figcaption>
+                        </figure>
                     </div>
                 </li>
                 <li>
@@ -720,6 +784,22 @@
                 </li>
                 <li>
                     <div>
+                        <h3>Java Fractal Generator</h3>
+                        <p class="rows__meta">Java, JavaFX, MVC, recursion<br>2023</p>
+                    </div>
+                    <div>
+                        <p>A desktop app that draws a fractal wherever you click. It has three recursive patterns and 17 blend modes, which decide how the colours of overlapping drawings mix.</p>
+                        <ul class="links">
+                            <li><a href="https://github.com/faycalki/java-fractals-generator">Code</a></li>
+                        </ul>
+                        <figure class="figure">
+                            <img src="assets/img/projects/java-fractals.webp" width="956" height="698" loading="lazy" alt="Two fractals drawn by the app: a triangle made of ever smaller triangles, and a tree whose branches keep splitting until they curl into a shell.">
+                            <figcaption><b>Two of its three patterns.</b> Each comes from a method that keeps calling itself with a smaller size.</figcaption>
+                        </figure>
+                    </div>
+                </li>
+                <li>
+                    <div>
                         <h3>RSA Encryption &amp; Decryption System</h3>
                         <p class="rows__meta">Python, cryptography<br>2021</p>
                     </div>
@@ -731,7 +811,7 @@
                     </div>
                 </li>
             </ul>
-            <p class="section__intro">Three open source games, about 100,000 lines of code, are under <a href="#experience">experience</a>. <a href="projects/?q=java">More Java projects</a> are in the full list.</p>
+            <p class="section__intro">The prediction API I built for the NHL project is with the <a href="#model-service">machine learning work</a>. <a href="projects/?q=java">More Java projects</a> are in the full list.</p>
         </section>
 
         <section class="section" aria-labelledby="collaboration">
@@ -816,12 +896,9 @@
                         <p class="rows__meta">Floris Evolved, Tainted Paths, Medieval Conquests<br>2015-2019</p>
                     </div>
                     <div>
-                        <p>Architected &amp; developed approximately 100,000 lines of MBScript &amp; Python code for game logic and modular systems. Managed distributed volunteer teams over multiple years across translation, art, testing, and design.</p>
-                        <p>The three games have <span id="steam-subscriptions">247,047</span> current subscriptions on Steam (<span id="steam-date">22 December 2026</span>).</p>
+                        <p>Managed distributed volunteer teams over multiple years across translation, art, testing, and design.</p>
                         <ul class="links">
-                            <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=582428582">Floris Evolved</a></li>
-                            <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=770266833">Medieval Conquests</a></li>
-                            <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1302156823">Tainted Paths</a></li>
+                            <li><a href="#games">The three games</a></li>
                         </ul>
                     </div>
                 </li>
@@ -833,10 +910,11 @@
             <ul class="rows">
                 <li>
                     <div>
-                        <h3>M.Sc. Computer Science (with Internship)</h3>
+                        <h3>M.Sc. Computer Science (with Co-op)</h3>
                         <p class="rows__meta">Université de Montréal — Montreal, QC<br>2026 – 2028</p>
                     </div>
                     <div>
+                        <p>Co-op: 6+ month internship.</p>
                         <p>Focus: Artificial Intelligence (Machine Learning).</p>
                         <p>UdeM Exemption Scholarship — $11,004 CAD/year</p>
                     </div>
@@ -875,7 +953,8 @@
                         <tr><th scope="row">Search and probabilistic inference</th><td><a href="work/word-solver/">Wordle solver agent</a>, <a href="evaluations/#variable-elimination">variable elimination for Bayesian networks</a></td></tr>
                         <tr><th scope="row">Java, SQL, PostgreSQL</th><td><a href="https://github.com/faycalki/Document-Search-and-Management-System">Document search system</a></td></tr>
                         <tr><th scope="row">Object-oriented design, design patterns, UML</th><td><a href="https://github.com/faycalki/Dreamy-Pastures">Dreamy Pastures</a>, <a href="https://github.com/faycalki/OOP-Design-Patterns">design patterns library</a></td></tr>
-                        <tr><th scope="row">Unit tests: JUnit</th><td><a href="https://github.com/faycalki/PriorityQueue">Priority queue</a>, <a href="https://github.com/faycalki/JavaOOP-ZombieEscape">FruitFrenzy maze game</a></td></tr>
+                        <tr><th scope="row">Networking, Python and PHP for games</th><td><a href="#games">Co-operative play in the three open source games</a>, <a href="https://github.com/faycalki/master-server-warband">centralized master server</a></td></tr>
+                        <tr><th scope="row">Unit tests: JUnit</th><td><a href="https://github.com/faycalki/PriorityQueue">Priority queue</a>, <a href="https://github.com/faycalki/JavaOOP-ZombieEscape">FruitFrenzy game</a></td></tr>
                         <tr><th scope="row">Git, pull requests, code review</th><td><a href="https://github.com/faycalki/IFT-6758/pull/16#issuecomment-6245749449">Review of a teammate’s download code</a>, <a href="https://github.com/faycalki/Document-Search-and-Management-System/commit/e13c7d176e76212a5fb35c501ec84d7f4c42a7b5">a change a teammate asked for</a></td></tr>
                     </tbody>
                 </table>
