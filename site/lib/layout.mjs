@@ -40,10 +40,10 @@ ${robots ? `    <meta name="robots" content="${robots}">` : `    <link rel="cano
     </script>
     <link rel="preload" href="${u('assets/fonts/schibsted-grotesk-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="${u('assets/vendor/katex/katex.css')}">
-    <link rel="stylesheet" href="${u('assets/css/styles.css?v=2')}">
-    <link rel="stylesheet" href="${u('assets/css/math.css?v=2')}">
-    <script src="${u('assets/js/main.js?v=2')}" defer></script>
-${['math.js', ...scripts].map((s) => `    <script type="module" src="${u(`assets/js/${s}?v=2`)}"></script>`).join('\n')}
+    <link rel="stylesheet" href="${u('assets/css/styles.css?v=3')}">
+    <link rel="stylesheet" href="${u('assets/css/math.css?v=3')}">
+    <script src="${u('assets/js/main.js?v=3')}" defer></script>
+${['math.js', ...scripts].map((s) => `    <script type="module" src="${u(`assets/js/${s}?v=3`)}"></script>`).join('\n')}
 </head>
 
 <body>

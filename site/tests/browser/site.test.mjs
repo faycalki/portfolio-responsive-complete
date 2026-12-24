@@ -70,7 +70,10 @@ test('no accessibility violations in axe, light and dark, desktop and phone', as
 
 test('home: the name, both degrees, the roles and the rink are on the first screen, the scores come next', async () => {
   const page = await open('', { viewport: { width: 1366, height: 768 } });
-  for (const q of ['h1', '.hero__degrees', '.hero__role', '.hero .actions', '.rink__models', '.rink__ice', '.rink__out']) {
+  const about = await page.locator('.rink').innerText();
+  assert.match(about, /machine learning models/);
+  assert.match(about, /NHL play-by-play data: 389,328 shots on goal from the 2016-17 to 2022-23 regular seasons/);
+  for (const q of ['h1', '.hero__degrees', '.hero__role', '.hero .actions', '.rink__about', '.rink__models', '.rink__ice', '.rink__out']) {
     const box = await page.locator(q).boundingBox();
     assert.ok(box.y >= 0 && box.y + box.height <= 768, q);
   }
