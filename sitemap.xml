@@ -3,7 +3,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://www.faycalkilali.com/</loc>
-        <lastmod>2026-12-24T05:57:15+00:00</lastmod>
+        <lastmod>2026-12-24T06:03:57+00:00</lastmod>
+    </url>
+    <url>
+        <loc>https://www.faycalkilali.com/demos/</loc>
+        <lastmod>2026-12-24T06:03:57+00:00</lastmod>
+    </url>
+    <url>
+        <loc>https://www.faycalkilali.com/demos/bayesian-network/</loc>
+        <lastmod>2026-12-24T06:03:57+00:00</lastmod>
+    </url>
+    <url>
+        <loc>https://www.faycalkilali.com/demos/fractals/</loc>
+        <lastmod>2026-12-24T06:03:57+00:00</lastmod>
+    </url>
+    <url>
+        <loc>https://www.faycalkilali.com/demos/guess-the-object/</loc>
+        <lastmod>2026-12-24T06:03:57+00:00</lastmod>
+    </url>
+    <url>
+        <loc>https://www.faycalkilali.com/demos/regression/</loc>
+        <lastmod>2026-12-24T06:03:57+00:00</lastmod>
+    </url>
+    <url>
+        <loc>https://www.faycalkilali.com/demos/room-scanner/</loc>
+        <lastmod>2026-12-24T06:03:57+00:00</lastmod>
     </url>
     <url>
         <loc>https://www.faycalkilali.com/evaluations/</loc>
@@ -151,7 +175,7 @@
     </url>
     <url>
         <loc>https://www.faycalkilali.com/projects/</loc>
-        <lastmod>2026-12-24T05:57:15+00:00</lastmod>
+        <lastmod>2026-12-24T06:03:57+00:00</lastmod>
     </url>
     <url>
         <loc>https://www.faycalkilali.com/work/llm-refusal-prediction/</loc>
