@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Room scanner demo: hear where things are | Faycal Kilali</title>
+    <meta name="description" content="Pick a photo of a room, and hear what my Raspberry Pi scanner says is in it and where.">
+    <link rel="canonical" href="https://www.faycalkilali.com/demos/room-scanner/">
+    <!-- Lets Google show a large picture next to the result -->
+    <meta name="robots" content="max-image-preview:large">
+    <!-- The preview shown when someone shares the link -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Faycal Kilali">
+    <meta property="og:title" content="Room scanner demo: hear where things are | Faycal Kilali">
+    <meta property="og:description" content="Pick a photo of a room, and hear what my Raspberry Pi scanner says is in it and where.">
+    <meta property="og:url" content="https://www.faycalkilali.com/demos/room-scanner/">
+    <meta property="og:image" content="https://www.faycalkilali.com/assets/img/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Faycal Kilali, Computer Scientist and Mathematician. M.Sc. Computer Science, B.Sc. (Honours) Computer Science and Mathematics, and the test results of the NHL goal prediction models">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Google does not support SVG icons in search results, so there are PNG and ICO copies -->
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../assets/img/favicon-96.png">
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <!-- A theme picked with the toggle applies before the page is drawn, so that it does not flash -->
+    <script>
+        try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (err) { /* storage is blocked */ }
+    </script>
+    <link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/styles.css?v=4">
+    <script src="../../assets/js/main.js?v=4" defer></script>
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="stylesheet" href="../../assets/css/demos.css?v=4">
+    <script type="module" src="../../assets/js/scanner.js?v=4"></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <p class="header__who"><a class="header__name" href="../../">Faycal Kilali</a> <span>Computer Scientist and Mathematician</span></p>
+        <nav class="nav" aria-label="Main">
+            <a href="../../#work">Work</a>
+            <a href="../../#experience">Experience</a>
+            <a href="../../projects/">All projects</a>
+            <a href="../../math/">Math</a>
+            <details class="menu">
+                <summary>Résumés</summary>
+                <ul>
+                    <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a></li>
+                    <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a></li>
+                </ul>
+            </details>
+            <a href="../../#contact">Contact</a>
+            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main" class="page">
+        <h1>Room Scanner &amp; Voice Guidance System</h1>
+        <p class="lead">A Raspberry Pi with a camera, a button and a speaker that tells a blind person what is in the room and where. Pick a room and press the button.</p>
+        <figure class="demo wide" data-scanner>
+            <div class="demo__cols">
+                <div>
+                    <div class="photo" data-photo><img src="../../assets/img/demos/bedroom.webp" width="1024" height="768" alt="A bedroom with a double bed on the left and a red desk chair in front of a desk with a laptop"><svg viewBox="0 0 1024 768" aria-hidden="true"><path class="zone" d="M341.3333333333333 0V768M682.6666666666666 0V768M0 256H1024M0 512H1024"/><g data-group="0"><rect x="480" y="310" width="241" height="363"/><rect x="480" y="310" width="241" height="363"/><circle cx="480" cy="310" r="24"/><text x="480" y="320">1</text></g><g data-group="1"><rect x="5" y="241" width="441" height="522"/><rect x="5" y="241" width="441" height="522"/><circle cx="28" cy="241" r="24"/><text x="28" y="251">2</text></g><g data-group="2"><rect x="709" y="298" width="131" height="75"/><rect x="709" y="298" width="131" height="75"/><circle cx="709" cy="298" r="24"/><text x="709" y="308">3</text></g><g data-group="3"><rect x="772" y="377" width="29" height="17"/><rect x="772" y="377" width="29" height="17"/><circle cx="772" cy="377" r="24"/><text x="772" y="387">4</text></g></svg></div>
+                    <p class="credit" data-credit>Photo: <a href="https://www.flickr.com/photos/maximemcduff/2383319204/">Maxime Mc Duff</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, resized.</p>
+                </div>
+                <div>
+                    <fieldset class="choice js-only"><legend>Room</legend><div>
+                    <label><input type="radio" name="photo" value="kitchen"><span>Kitchen</span></label>
+                    <label><input type="radio" name="photo" value="bedroom" checked><span>Bedroom</span></label>
+                    <label><input type="radio" name="photo" value="corner"><span>Table</span></label>
+                    <label><input type="radio" name="photo" value="teddy"><span>Couch</span></label>
+                    </div></fieldset>
+                    <p class="scan__button js-only"><button type="button" data-scan>Scan</button> <label><input type="checkbox" checked data-sound> Read aloud</label></p>
+                    <p class="demo__out"><output aria-live="polite" data-status>It found 4 objects.</output></p>
+                    <ol class="scan__said" data-said><li><b aria-hidden="true">1</b>1 chair located in front of the camera and at the center of the view.</li><li><b aria-hidden="true">2</b>1 bed located to the left of the camera and at the center of the view.</li><li><b aria-hidden="true">3</b>1 laptop located to the right of the camera and at the center of the view.</li><li><b aria-hidden="true">4</b>1 mouse located to the right of the camera and at the center of the view.</li></ol>
+                </div>
+            </div>
+        </figure>
+
+        <h2 id="how">How it decides what to say</h2>
+        <ol class="flow">
+            <li class="mine"><b>Button</b>A press takes a picture<span class="visually-hidden"> (built by me)</span></li>
+            <li><b>YOLOv10</b>A pretrained detector finds the objects and draws a box around each</li>
+            <li class="mine"><b>Position</b>Compares the middle of each box with the lines at one and two thirds of the picture<span class="visually-hidden"> (built by me)</span></li>
+            <li class="mine"><b>Summary</b>One sentence for each kind of object<span class="visually-hidden"> (built by me)</span></li>
+            <li><b>Voice</b>Google’s text to speech on the device, your browser’s own voice here</li>
+        </ol>
+        <p>The dotted lines in the photo are the ones that it compares with. A single picture cannot tell how far away an object is, so the scanner says only which way to face.</p>
+
+        <h2 id="about">About this version</h2>
+        <p>The project is from 2024. I wrote the position rule and the summary in Python, and an AI coding agent moved them to JavaScript for this page. A test compares every sentence with the original. The photos were analysed in advance by the scanner’s own detector code, with the smallest YOLOv10, as on the device. It makes mistakes, and the page shows them as they are. Hardware built with Ryan Budd and Yuezun Shan. An AI coding agent wrote the README.</p>
+        <p><b>The published program has a fault that this page does not.</b> Its detector sends each box as <code>box</code>, but the main program <a href="https://github.com/faycalki/room-scanner-rpi/blob/51a64e2eb11bd7684d90d8184da71356b162f0e3/src/main.py#L59-L65">looks for</a> <code>bounding_box</code> and for the size of the picture. It finds neither, so the device names the objects but places every one of them at the top left. This page passes the box on, and the rule itself is unchanged.</p>
+        <ul class="links">
+            <li><a href="https://github.com/faycalki/room-scanner-rpi">Code</a></li>
+            <li><a href="https://github.com/faycalki/room-scanner-rpi/blob/51a64e2eb11bd7684d90d8184da71356b162f0e3/src/main.py#L10-L36">Position rule</a></li>
+            <li><a href="https://github.com/faycalki/room-scanner-rpi/blob/51a64e2eb11bd7684d90d8184da71356b162f0e3/src/main.py#L67-L82">Summary</a></li>
+            <li><a href="../">All demos</a></li>
+        </ul>
+    </main>
+
+    <footer class="footer">
+        <p>© Faycal Kilali, All Rights Reserved.<br>Computer Scientist and Mathematician</p>
+        <ul class="links">
+            <li><!--email_off--><a href="mailto:root@faycalkilali.com">root@faycalkilali.com</a><!--/email_off--></li>
+            <li><a href="https://www.linkedin.com/in/faycalkilali/">LinkedIn</a></li>
+            <li><a href="https://github.com/faycalki">GitHub</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager.pdf">AI/ML résumé (PDF)</a></li>
+            <li><a href="https://github.com/faycalki/resume/blob/main/faycal_kilali_resume_2pager_software.pdf">Software résumé (PDF)</a></li>
+        </ul>
+    </footer>
+</body>
+
+</html>
