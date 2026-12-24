@@ -208,9 +208,8 @@
     <header class="header">
         <p class="header__who"><a class="header__name" href="./">Faycal Kilali</a> <span>Computer Scientist and Mathematician</span></p>
         <nav class="nav" aria-label="Main">
-            <a href="#work">Work</a>
             <a href="#experience">Experience</a>
-            <a href="projects/">All projects</a>
+            <a href="#projects">Projects</a>
             <a href="demos/">Demos</a>
             <a href="math/">Math</a>
             <details class="menu">
@@ -231,8 +230,8 @@
         <section class="hero" aria-label="Introduction">
             <div class="hero__text">
                 <h1>Faycal Kilali</h1>
-                <ul class="hero__degrees">
-                    <li><b>M.Sc. Computer Science (with Co-op)</b>Université de Montréal, 2026&nbsp;–&nbsp;2028<br>Co-op: 6+ month internship<br>Focus: Artificial Intelligence (Machine Learning)</li>
+                <ul class="hero__degrees" id="education">
+                    <li><b>M.Sc. Computer Science (with Co-op)</b>Université de Montréal, 2026&nbsp;–&nbsp;2028<br>Co-op: 6+ month internship<br>Focus: Artificial Intelligence (Machine Learning)<br>UdeM Exemption Scholarship — $11,004 CAD/year</li>
                     <li><b>B.Sc. (Honours) Computer Science and Mathematics</b>Mount Allison University, 2022&nbsp;–&nbsp;2026</li>
                 </ul>
                 <p class="hero__role">Seeking AI/ML and data science roles<br>Also seeking software development roles (see <a href="#software">my software projects</a>)<br>Montréal, Canada</p>
@@ -298,37 +297,54 @@
             </figure>
         </section>
 
-        <section class="section" aria-labelledby="tries-title">
-            <h2 id="tries-title">More to try</h2>
-            <ul class="tries">
+        <section class="section" id="experience">
+            <h2>Experience</h2>
+            <ul class="rows">
                 <li>
-                    <img src="assets/img/demos/card-regression.svg" width="640" height="400" loading="lazy" alt="Ten points, a straight line and a curve that bends to follow the points">
                     <div>
-                        <h3><a href="demos/regression/">Regression framework</a></h3>
-                        <p>Machine learning from scratch: change the noise, and watch my models refit.</p>
+                        <h3>Teaching Assistant</h3>
+                        <p class="rows__meta">Université de Montréal<br>09 / 2026 - Present</p>
                     </div>
+                    <p>Run weekly Mathematica/Wolfram Language labs, teaching functional &amp; symbolic programming (expressions, lists, functions, recursion, iteration, differentiation, integration, 2D/3D graphics); present and solve problems live and hold office hours, reinforcing computational thinking and mathematical programming fluency across the class.</p>
                 </li>
                 <li>
-                    <img src="assets/img/demos/card-room-scanner.webp" width="800" height="500" loading="lazy" alt="A bedroom with numbered boxes around the chair, the bed and the laptop">
                     <div>
-                        <h3><a href="demos/room-scanner/">Room scanner</a></h3>
-                        <p>Pick a room, and hear what is in it and where. The original runs on a Raspberry Pi.</p>
+                        <h3>Founder &amp; Full-Stack Developer</h3>
+                        <p class="rows__meta">AI Object Detection Framework &amp; Educational Tool<br>05 / 2024 - 09 / 2024</p>
                     </div>
+                    <p>Grant-funded venture supported by Mount Allison University. Secured $4,000 TD Ignite Grant. <a href="#object-detection">See the project</a></p>
                 </li>
                 <li>
-                    <img src="assets/img/demos/card-guess-the-object.webp" width="800" height="500" loading="lazy" alt="A small table between two chairs, with numbered boxes around the chairs, a vase and a plant">
                     <div>
-                        <h3><a href="demos/guess-the-object/">Guess the object</a></h3>
-                        <p>Name what my detection tool found in a photo, in French, Spanish, German or Italian.</p>
+                        <h3>Peer Tutor (Mathematics &amp; Computer Science)</h3>
+                        <p class="rows__meta">Mount Allison University<br>03 / 2023 - 09 / 2024</p>
+                    </div>
+                    <p>Tutored 50+ students across various mathematical subjects with consistently positive feedback. Authorized tutor for Applied Calculus, Calculus 2, Discrete Structures, and Programming Techniques &amp; Algorithms.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3>Technical Lead</h3>
+                        <p class="rows__meta">Dorchester Moving Forward Co-Operative<br>01 / 2023 - 08 / 2023</p>
+                    </div>
+                    <p>Led data collection, mapping, and software development; collaborated with multiple departments to integrate technical solutions.</p>
+                </li>
+                <li>
+                    <div>
+                        <h3>Leadership</h3>
+                        <p class="rows__meta">Mount Allison University</p>
+                    </div>
+                    <div>
+                        <p><b>Founder &amp; President of the Robotics &amp; AI Society</b>, 2023 - 2026<br>Grew to 62 members; recruited 3 faculty advisors and secured hardware resources &amp; funding for projects; organized project plans and coordinated members around hands-on AI &amp; robotics initiatives.</p>
+                        <p><b>Vice President &amp; Co-Founder of the Mature Students Club</b>, 2023 - 2025<br>Led recruitment at club fairs, engaging 50+ prospective members; organized peer tutoring sessions in CS &amp; mathematics.</p>
                     </div>
                 </li>
             </ul>
-            <p class="tries__all"><a href="demos/">See all 8 demos</a></p>
-            <p class="tries__credit">Photos: <a href="https://www.flickr.com/photos/maximemcduff/2383319204/">Maxime Mc Duff</a> and <a href="https://www.flickr.com/photos/nattarbox/3412538080">Nat Tarbox</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped, with boxes added.</p>
         </section>
 
-        <section class="section" id="work">
-            <h2>Selected work</h2>
+        <section class="section" id="projects">
+            <!-- Links to #work are in use elsewhere, so the heading keeps that name -->
+            <h2 id="work">Selected projects</h2>
+            <p class="section__intro">My four main projects. <a href="#more">More machine learning projects</a> and <a href="#software">software projects</a> are further down, and <a href="projects/">all projects</a> has the full list.</p>
             <ul class="key">
                 <li class="mine">Built by me</li>
                 <li>Not built by me</li>
@@ -425,10 +441,10 @@
                 </div>
             </article>
 
-            <article class="work">
+            <article class="work" id="object-detection">
                 <div>
                     <h3><a href="work/object-detection/">AI Object Detection Framework &amp; Educational Tool</a></h3>
-                    <p class="work__meta">Solo, funded by a $4,000 TD Ignite Grant, 2024. Python, Flask, YOLOv10</p>
+                    <p class="work__meta">Solo, grant-funded, 2024. Python, Flask, YOLOv10</p>
                     <dl class="points">
                         <div>
                             <dt>Problem</dt>
@@ -436,7 +452,7 @@
                         </div>
                         <div>
                             <dt>What I did</dt>
-                            <dd>I put pretrained YOLOv10 detectors behind a Flask API and wrote the rule that picks a model size. I did not train the detectors. I also came up with the guessing game and wrote its backend. An AI coding agent wrote the web and desktop interfaces and the README.</dd>
+                            <dd>I put pretrained YOLOv10 detectors behind a Flask API and wrote the rule that picks a model size. I did not train the detectors. Built image/video detection workflows and a multilingual educational game using translated object names; integrated REST APIs, multi-platform deployment, and technical documentation. I came up with the game and wrote its backend. An AI coding agent wrote the web and desktop interfaces and the README.</dd>
                         </div>
                         <div>
                             <dt>Result</dt>
@@ -601,8 +617,37 @@
             </article>
         </section>
 
+        <section class="section" aria-labelledby="tries-title">
+            <h2 id="tries-title">More to try</h2>
+            <ul class="tries">
+                <li>
+                    <img src="assets/img/demos/card-regression.svg" width="640" height="400" loading="lazy" alt="Ten points, a straight line and a curve that bends to follow the points">
+                    <div>
+                        <h3><a href="demos/regression/">Regression framework</a></h3>
+                        <p>Machine learning from scratch: change the noise, and watch my models refit.</p>
+                    </div>
+                </li>
+                <li>
+                    <img src="assets/img/demos/card-room-scanner.webp" width="800" height="500" loading="lazy" alt="A bedroom with numbered boxes around the chair, the bed and the laptop">
+                    <div>
+                        <h3><a href="demos/room-scanner/">Room scanner</a></h3>
+                        <p>Pick a room, and hear what is in it and where. The original runs on a Raspberry Pi.</p>
+                    </div>
+                </li>
+                <li>
+                    <img src="assets/img/demos/card-guess-the-object.webp" width="800" height="500" loading="lazy" alt="A small table between two chairs, with numbered boxes around the chairs, a vase and a plant">
+                    <div>
+                        <h3><a href="demos/guess-the-object/">Guess the object</a></h3>
+                        <p>Name what my detection tool found in a photo, in French, Spanish, German or Italian.</p>
+                    </div>
+                </li>
+            </ul>
+            <p class="tries__all"><a href="demos/">See all 8 demos</a></p>
+            <p class="tries__credit">Photos: <a href="https://www.flickr.com/photos/maximemcduff/2383319204/">Maxime Mc Duff</a> and <a href="https://www.flickr.com/photos/nattarbox/3412538080">Nat Tarbox</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped, with boxes added.</p>
+        </section>
+
         <section class="section" aria-labelledby="more">
-            <h2 id="more">More machine learning work</h2>
+            <h2 id="more">More machine learning projects</h2>
             <ul class="rows">
                 <li>
                     <div>
@@ -742,7 +787,7 @@
                         </div>
                         <div>
                             <dt>What I did</dt>
-                            <dd>Architected &amp; developed approximately 100,000 lines of MBScript &amp; Python code for game logic and modular systems.</dd>
+                            <dd>Architected &amp; developed approximately 100,000 lines of MBScript &amp; Python code for game logic and modular systems. Managed distributed volunteer teams over multiple years across translation, art, testing, and design.</dd>
                         </div>
                         <div>
                             <dt>Result</dt>
@@ -876,7 +921,7 @@
                     </div>
                 </li>
             </ul>
-            <p class="section__intro">The prediction API I built for the NHL project is with the <a href="#model-service">machine learning work</a>. <a href="projects/?q=java">More Java projects</a> are in the full list.</p>
+            <p class="section__intro">The prediction API I built for the NHL project is with the <a href="#model-service">machine learning projects</a>. <a href="projects/?q=java">More Java projects</a> are in the full list.</p>
         </section>
 
         <section class="section" aria-labelledby="collaboration">
@@ -910,100 +955,11 @@
             </ul>
         </section>
 
-        <section class="section" id="experience">
-            <h2>Experience</h2>
-            <ul class="rows">
-                <li>
-                    <div>
-                        <h3>Teaching Assistant</h3>
-                        <p class="rows__meta">Université de Montréal<br>09 / 2026 - Present</p>
-                    </div>
-                    <p>Run weekly Mathematica/Wolfram Language labs, teaching functional &amp; symbolic programming (expressions, lists, functions, recursion, iteration, differentiation, integration, 2D/3D graphics); present and solve problems live and hold office hours, reinforcing computational thinking and mathematical programming fluency across the class.</p>
-                </li>
-                <li>
-                    <div>
-                        <h3>Fullstack Software Developer</h3>
-                        <p class="rows__meta">AI Object Detection Framework &amp; Educational Tool<br>05 / 2024 - 09 / 2024</p>
-                    </div>
-                    <p>Secured $4,000 TD Ignite Grant; implemented YOLOv10 in a Flask backend. Built image/video detection workflows and a multilingual educational game using translated object names; integrated REST APIs, multi-platform deployment, and technical documentation. An AI coding agent wrote the web and desktop interfaces and the README.</p>
-                </li>
-                <li>
-                    <div>
-                        <h3>Founder &amp; President of the Robotics &amp; AI Society</h3>
-                        <p class="rows__meta">Mount Allison University<br>2023 - 2026</p>
-                    </div>
-                    <p>Grew to 62 members; recruited 3 faculty advisors and secured hardware resources &amp; funding for projects; organized project plans and coordinated members around hands-on AI &amp; robotics initiatives.</p>
-                </li>
-                <li>
-                    <div>
-                        <h3>Peer Tutor (Mathematics &amp; Computer Science)</h3>
-                        <p class="rows__meta">Mount Allison University<br>03 / 2023 - 09 / 2024</p>
-                    </div>
-                    <p>Tutored 50+ students across various mathematical subjects with consistently positive feedback. Authorized tutor for Applied Calculus, Calculus 2, Discrete Structures, and Programming Techniques &amp; Algorithms.</p>
-                </li>
-                <li>
-                    <div>
-                        <h3>Vice President &amp; Co-Founder of the Mature Students Club</h3>
-                        <p class="rows__meta">Mount Allison University<br>2023 - 2025</p>
-                    </div>
-                    <p>Led recruitment at club fairs, engaging 50+ prospective members; organized peer tutoring sessions in CS &amp; mathematics.</p>
-                </li>
-                <li>
-                    <div>
-                        <h3>Technical Lead</h3>
-                        <p class="rows__meta">Dorchester Moving Forward Co-Operative<br>01 / 2023 - 08 / 2023</p>
-                    </div>
-                    <p>Led data collection, mapping, and software development; collaborated with multiple departments to integrate technical solutions.</p>
-                </li>
-                <li>
-                    <div>
-                        <h3>Open Source Video Games</h3>
-                        <p class="rows__meta">Floris Evolved, Tainted Paths, Medieval Conquests<br>2015-2019</p>
-                    </div>
-                    <div>
-                        <p>Managed distributed volunteer teams over multiple years across translation, art, testing, and design.</p>
-                        <ul class="links">
-                            <li><a href="#games">The three games</a></li>
-                        </ul>
-                    </div>
-                </li>
-            </ul>
-        </section>
-
-        <section class="section" id="education">
-            <h2>Education and skills</h2>
-            <ul class="rows">
-                <li>
-                    <div>
-                        <h3>M.Sc. Computer Science (with Co-op)</h3>
-                        <p class="rows__meta">Université de Montréal — Montreal, QC<br>2026 – 2028</p>
-                    </div>
-                    <div>
-                        <p>Co-op: 6+ month internship.</p>
-                        <p>Focus: Artificial Intelligence (Machine Learning).</p>
-                        <p>UdeM Exemption Scholarship — $11,004 CAD/year</p>
-                    </div>
-                </li>
-                <li>
-                    <div>
-                        <h3>B.Sc. (Honours) Computer Science and Mathematics</h3>
-                        <p class="rows__meta">Mount Allison University — Sackville, NB<br>2022 – 2026</p>
-                    </div>
-                    <div>
-                        <p>Fundamentals of Machine Learning, Data Science, Artificial Intelligence, Probability and Statistics, Mathematical Optimization, Software Design, Database Systems, Operating Systems, Advanced Data Structures &amp; Algorithms.</p>
-                        <p>Mathematics: Real Analysis, Modern Algebra, Linear Algebra, Advanced Linear Algebra, Vector Calculus, Multivariable Calculus, Differential Equations, Mathematical Modeling, Discrete Structures.</p>
-                    </div>
-                </li>
-                <li>
-                    <div>
-                        <h3>Certifications</h3>
-                    </div>
-                    <p>Machine Learning with Python (IBM), Object Oriented Design (UAlberta), Microsoft Learn AI Skills (Microsoft Corporation)</p>
-                </li>
-            </ul>
+        <section class="section" id="skills">
+            <h2>Skills</h2>
             <div class="scroll" tabindex="0" role="region" aria-labelledby="skills-caption">
                 <table>
-                    <caption id="skills-caption">Skills, with the work where I used them</caption>
+                    <caption id="skills-caption" class="visually-hidden">Skills, with the work where I used them</caption>
                     <thead>
                         <tr><th scope="col">Skill</th><th scope="col">Where I used it</th></tr>
                     </thead>
@@ -1024,7 +980,26 @@
                     </tbody>
                 </table>
             </div>
+            <p class="section__intro">Certifications: Machine Learning with Python (IBM), Object Oriented Design (UAlberta), Microsoft Learn AI Skills (Microsoft Corporation)</p>
             <p class="section__intro">Languages: English (Native), French, Standard Arabic (Professional), Saudi Arabic (Professional), Darija (Native)</p>
+        </section>
+
+        <section class="section" id="coursework">
+            <h2>Coursework</h2>
+            <ul class="rows">
+                <li>
+                    <h3>Data Science &amp; AI</h3>
+                    <p>Fundamentals of Machine Learning, Data Science, Artificial Intelligence, Introduction to Data Science.</p>
+                </li>
+                <li>
+                    <h3>Computer Science</h3>
+                    <p>Software Design, Operating Systems, Advanced Data Structures &amp; Algorithms, Database Systems, Computer Networks, Algorithm Analysis, Systems Programming, Digital Electronics and Digital Signal Processing, Simulation and Modeling, Computer Organization &amp; Architecture, Object-Oriented Design.</p>
+                </li>
+                <li>
+                    <h3>Mathematics &amp; Physics</h3>
+                    <p>Vector Calculus, Multivariable Calculus, Calculus 2, Applied Calculus, Advanced Linear Algebra, Linear Algebra, Mathematical Modeling, Probability and Statistics, Discrete Structures, Real Analysis, Mathematical Optimization, Modern Algebra, Differential Equations, General Physics I &amp; II.</p>
+                </li>
+            </ul>
         </section>
 
         <section class="section contact" id="contact">
