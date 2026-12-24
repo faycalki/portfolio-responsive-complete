@@ -81,8 +81,7 @@ test('home: the name, both degrees, the roles and the rink are on the first scre
   assert.match(await page.locator('.hero__role').textContent(), /Seeking AI\/ML and data science roles.*Also seeking software development roles/s);
   assert.deepEqual(await page.locator('.hero .actions a').allTextContents(), ['NHL case study', 'AI/ML résumé', 'Software résumé']);
   assert.equal(await page.locator('main > section').nth(1).locator('h2').textContent(), 'Where the shot was taken does most of the work');
-  assert.equal(await page.locator('main > section').nth(2).locator('h2').textContent(), 'More to try');
-  assert.deepEqual((await page.locator('main h2').allTextContents()).slice(3, 6), ['Selected work', 'More machine learning work', 'Software projects']);
+  assert.deepEqual((await page.locator('main > section > h2').allTextContents()), ['Experience', 'Selected projects', 'More to try', 'Education and skills', 'More machine learning projects', 'Software projects', 'Working with others', 'Contact']);
   assert.doesNotMatch(await page.content(), /machine learning engineer/i);
   await done(page);
 });

@@ -96,11 +96,26 @@ test('the home page features three demos and counts the rest', () => {
   assert.match(tries, new RegExp(`See all ${rows.length} demos`));
 });
 
+test('experience holds the jobs, and links to the old name of the projects still work', () => {
+  const home = read('index.html');
+  const part = (id) => home.slice(home.indexOf(`<section class="section" id="${id}"`)).split('</section>')[0];
+  assert.deepEqual(all(/<h3>([^<]*)<\/h3>/g, part('experience')), ['Teaching Assistant', 'Founder &amp; Full-Stack Developer', 'Peer Tutor (Mathematics &amp; Computer Science)', 'Technical Lead']);
+  assert.match(part('projects'), /<h2 id="work">Selected projects/);
+  // What moved out of Experience is still on the page, once.
+  for (const [id, text] of [['education', 'Grew to 62 members'], ['education', 'Led recruitment at club fairs'], ['software', 'Managed distributed volunteer teams']]) {
+    assert.ok(part(id).includes(text), text);
+    assert.equal(home.split(text).length, 2, text);
+  }
+  // The top of the page has these two, so the education section does not repeat them.
+  for (const text of ['Co-op: 6+ month internship', 'Focus: Artificial Intelligence']) assert.equal(home.split(text).length, 2, text);
+});
+
 test('the menu marks the demos page and the pages in it', () => {
   const current = (u) => all(/<a href="[^"]*demos\/" aria-current="(\w+)">Demos/g, read(`${u}index.html`));
   assert.deepEqual(current('demos/'), ['page']);
   assert.deepEqual(current('demos/regression/'), ['true']);
   assert.deepEqual(current('projects/'), []);
+  assert.match(read('projects/index.html'), /<a href="\.\.\/#projects" aria-current="true">Projects</);
 });
 
 test('each proof has a share picture of the right size', () => {
