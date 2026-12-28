@@ -53,9 +53,21 @@ for (const figure of document.querySelectorAll('[data-shot]')) {
     draw();
   });
 
-  drag(figure.querySelector('svg'), find('puck'),
+  const ice = figure.querySelector('svg');
+  const move = (x, y) => { side.value = (x - CENTRE) / 10; out.value = (y - GOAL_LINE) / 10; draw(); };
+  let dragged = false;
+  drag(ice, find('puck'),
     () => [CENTRE + side.value * 10, GOAL_LINE + out.value * 10],
-    (x, y) => { side.value = (x - CENTRE) / 10; out.value = (y - GOAL_LINE) / 10; draw(); });
+    (x, y) => { dragged = true; move(x, y); });
+
+  // A tap on the ice brings the puck there. Letting go of the puck counts as a click too, but must not move it again.
+  ice.addEventListener('pointerdown', () => { dragged = false; });
+  ice.addEventListener('click', (event) => {
+    if (dragged || event.target.closest('[data-puck]')) return;
+    const { left, top, width } = ice.getBoundingClientRect();
+    const scale = ice.viewBox.baseVal.width / width;
+    move((event.clientX - left) * scale, (event.clientY - top) * scale);
+  });
 
   draw();
 }

@@ -11,6 +11,7 @@
 Draw \(n\) straight lines in the plane. The regions between them can be coloured red and blue so that no two regions that share an edge have the same colour.
 %% step: Try small numbers of lines
 Notice from the \(n=1, 2, 3, 4\) we showed whenever a new line is introduced it divides the plane into two halves, and regardless of which half we swap the the region's colors the non-adjacency of colours will be maintained.
+%% fix: swap the the region's -> swap the region's
 %% step: State what has to hold for n lines
     Suppose p(n) is the statement: if you draw any positive integer n lines, then the regions can be coloured red and blue so that no adjacent regions have the same colour.
 
@@ -19,6 +20,7 @@ Notice from the \(n=1, 2, 3, 4\) we showed whenever a new line is introduced it 
     Inductive step: Suppose p(n) is true, then
     
     We add in an extra straight line in general position, this line halves the plane. We choose any half of the plane to  to keep the same regional colors, while swapping all the other half of the plane's colors. The none-adjacency of colours is maintained, adding an extra straight line in general position to p(n) gives us p(n+1).
+%% fix: half of the plane to  to keep -> half of the plane to keep
 %% note
 Two neighbours on the same side of the new line had different colours before, and they still do, whether both were swapped or neither was. Two neighbours across the new line were one region with one colour. Now exactly one of them is swapped.
 %% step: Conclude
