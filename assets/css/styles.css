@@ -291,6 +291,32 @@ img {
   height: 1.25rem;
 }
 
+/* A phone has little room, so the lines of the header sit closer together */
+@media (max-width: 44rem), (max-height: 30rem) {
+  .header {
+    row-gap: 0;
+    padding-block: .45rem .3rem;
+  }
+
+  .header__who {
+    font-size: .9375rem;
+  }
+
+  .header__name {
+    padding-block: .15rem;
+    font-size: 1.0625rem;
+  }
+
+  .nav a,
+  .menu summary {
+    padding-block: .3rem;
+  }
+
+  .theme-toggle {
+    height: 2.25rem;
+  }
+}
+
 /* ===== First screen ===== */
 .hero {
   display: grid;
@@ -561,6 +587,10 @@ html:not(.js) .js-only {
   height: auto;
   margin-top: 1.1rem;
   touch-action: pan-y;
+}
+
+.js .rink__ice {
+  cursor: pointer;
 }
 
 /* On a short screen the estimate should show without scrolling */
@@ -1457,6 +1487,35 @@ thead th {
 
 tbody th {
   font-weight: 600;
+}
+
+/* On a phone a table of results has smaller text and headings on two lines, so that every column shows */
+@media (max-width: 36rem) {
+  .scroll:has(.num) table {
+    font-size: .875rem;
+    line-height: 1.45;
+  }
+
+  .scroll:has(.num) :is(th, td) {
+    padding: .5rem .4rem .5rem 0;
+  }
+
+  .scroll:has(.num) :is(th, td):last-child {
+    padding-right: 0;
+  }
+
+  .scroll:has(.num) :is(caption, thead th, .range) {
+    font-size: .8125rem;
+  }
+
+  .scroll .num {
+    white-space: normal;
+  }
+}
+
+/* Stays in one piece when the numbers before it move to another line */
+.range {
+  white-space: nowrap;
 }
 
 /* ===== All projects ===== */

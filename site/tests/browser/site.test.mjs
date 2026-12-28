@@ -118,6 +118,19 @@ test('résumé menu: opens by mouse, keyboard or finger, links both résumés an
   }
 });
 
+test('on a phone every column of the results shows, and the header leaves most of the first screen to the page', async () => {
+  for (const width of [360, 390, 430]) {
+    for (const p of ['work/nhl-expected-goals/', 'work/object-detection/', 'work/word-solver/', 'evaluations/']) {
+      const page = await open(p, { ...phone, viewport: { width, height: 664 } });
+      const [table, header] = await page.evaluate(() => [document.querySelector('.scroll:has(.num)'), document.querySelector('.header')].map((e) => [e.scrollWidth - e.clientWidth, e.offsetHeight]));
+      assert.equal(table[0], 0, `${p}: the table is cut off at ${width}px`);
+      assert.ok(header[1] < 664 / 4, `${p}: the header is ${header[1]}px high at ${width}px`);
+      for (const link of await page.locator('.nav > a, .menu summary').all()) assert.ok((await link.boundingBox()).height >= 36, 'the menu stays easy to tap');
+      await done(page);
+    }
+  }
+});
+
 test('rink on a phone: the puck follows a finger, and the page still scrolls beside it', async () => {
   const page = await open('', phone);
   const session = await page.context().newCDPSession(page);
@@ -134,6 +147,10 @@ test('rink on a phone: the puck follows a finger, and the page still scrolls bes
   await swipe(middle, { x: middle.x - 100, y: middle.y + 60 });
   assert.match(await page.locator('.rink__out output').innerText(), /^9%|^8%|^10%/);
   assert.equal(await page.evaluate(() => scrollY), top, 'the page stays still while the puck moves');
+  await page.waitForTimeout(400); // browsers drop a tap that comes right after a swipe
+  const rink = await page.locator('.rink__ice').boundingBox();
+  await page.touchscreen.tap(rink.x + rink.width * 0.7, rink.y + rink.height * 0.8);
+  assert.match(await page.locator('.rink__out output').innerText(), /^7%[^]*43 ft from the net/, 'a tap on the ice brings the puck there');
   const ice = await page.locator('.rink__ice').boundingBox();
   await swipe({ x: ice.x + ice.width * 0.92, y: ice.y + ice.height * 0.9 }, { x: ice.x + ice.width * 0.92, y: ice.y + ice.height * 0.9 - 150 });
   await page.waitForFunction((y) => scrollY > y + 50, top);
@@ -184,8 +201,12 @@ test('shot model: sliders, dragging, the sum and reset', async () => {
   await page.mouse.move(puck.x + puck.width / 2, puck.y + puck.height / 2);
   await page.mouse.down();
   await page.mouse.move(view.x + view.width * 0.2, view.y + view.height * 0.9, { steps: 6 });
+  const held = await read();
   await page.mouse.up();
-  assert.match(await read(), /^5%[^]*5[34] ft from the net, 2[89]° from straight on$/);
+  assert.match(held, /^5%[^]*5[34] ft from the net, 2[89]° from straight on$/);
+  assert.equal(await read(), held, 'letting go does not move the puck');
+  await page.mouse.click(view.x + view.width * 0.7, view.y + view.height * 0.8);
+  assert.match(await read(), /^7%[^]*43 ft from the net, 23° from straight on$/, 'a click on the ice brings the puck there');
   await page.getByRole('button', { name: 'Reset' }).click();
   assert.match(await read(), /^13%/);
   assert.equal(await page.locator('[data-working]').isVisible(), false);
