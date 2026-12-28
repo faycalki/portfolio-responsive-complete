@@ -58,8 +58,8 @@ ${['math.js', ...scripts].map((s) => `    <script type="module" src="${u(`assets
             <details class="menu">
                 <summary>Résumés</summary>
                 <ul>
-                    <li><a href="${site.resume}">AI/ML résumé (PDF)</a></li>
-                    <li><a href="${site.softwareResume}">Software résumé (PDF)</a></li>
+                    <li><a href="${u(site.resume)}">AI/ML résumé (PDF)</a></li>
+                    <li><a href="${u(site.softwareResume)}">Software résumé (PDF)</a></li>
                 </ul>
             </details>
             <a href="${u('')}#contact">Contact</a>
@@ -79,8 +79,8 @@ ${body.trim()}
             <li>${mail}</li>
             <li><a href="${site.linkedin}">LinkedIn</a></li>
             <li><a href="${site.github}">GitHub</a></li>
-            <li><a href="${site.resume}">AI/ML résumé (PDF)</a></li>
-            <li><a href="${site.softwareResume}">Software résumé (PDF)</a></li>
+            <li><a href="${u(site.resume)}">AI/ML résumé (PDF)</a></li>
+            <li><a href="${u(site.softwareResume)}">Software résumé (PDF)</a></li>
         </ul>
     </footer>
 </body>
